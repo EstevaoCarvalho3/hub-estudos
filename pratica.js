@@ -429,7 +429,8 @@ function montarCriar(caixa, p, t, m, chave) {
       ${p.modelos.length ? `<div class="comparar">${v.campos.map((c, k) => `<div class="par"><h5>${esc(c.rotulo)}</h5><div><small>Você</small><p>${esc(c.valor).replace(/\n/g, '<br>')}</p></div><div class="modelo"><small>Uma resposta possível</small><p>${esc(p.modelos[k] || '')}</p></div></div>`).join('')}</div>` : camposHtml(v.campos)}
       ${p.confira.length ? `<fieldset class="confira"><legend>Confira o seu texto</legend>${p.confira.map((c, k) => `<label><input type="checkbox" data-c="${k}" ${v.marcados.includes(k) ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('')}<p class="aviso" data-placar></p></fieldset>` : ''}
       ${antes ? `<details class="evolucao" ${p.antes ? 'open' : ''}><summary>Veja o quanto você evoluiu</summary>${antesDepoisHtml(antes, v)}</details>` : ''}
-      <div class="acoes"><button type="button" data-melhorar>Melhorar minha versão</button><button type="button" data-colega>Pedir revisão a um colega</button><button type="button" data-ia>Pedir revisão a uma IA</button><button type="button" data-copiar>Copiar</button></div>
+      <div class="acoes"><button type="button" data-melhorar>Melhorar minha versão</button></div>
+      <details class="mais-tarefas"><summary>Pedir revisão ou copiar</summary><div class="acoes"><button type="button" data-colega>Pedir a um colega</button><button type="button" data-ia>Pedir a uma IA</button><button type="button" data-copiar>Copiar o texto</button></div></details>
       <p class="aviso" data-aviso-colega role="status"></p>`;
     const placar = () => {
       const alvo = caixa.querySelector('[data-placar]');
@@ -793,7 +794,7 @@ async function resumoEvolucao(cat) {
   const numeros = [
     [praticadas.length, praticadas.length === 1 ? 'habilidade praticada' : 'habilidades praticadas', novas],
     [criacoes().length, criacoes().length === 1 ? 'coisa criada' : 'coisas criadas', criacoes().filter((x) => x.versoes[0].data >= inicio).length],
-    [total(['questoes', 'praticas']), 'exercícios feitos', total(['questoes', 'praticas'], inicio)],
+    [total(['questoes', 'praticas']), total(['questoes', 'praticas']) === 1 ? 'exercício feito' : 'exercícios feitos', total(['questoes', 'praticas'], inicio)],
   ];
   const perto = aulas.filter((x) => x.s.nivel === 1 && x.s.feitos && x.s.faltam).sort((a, b) => a.s.faltam - b.s.faltam || b.s.feitos - a.s.feitos)[0];
   return `<section class="resumo-evolucao"><h2>Sua evolução</h2>

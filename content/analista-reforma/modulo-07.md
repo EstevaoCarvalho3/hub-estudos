@@ -47,6 +47,17 @@ C) Sim, se a mudança for pequena
 | Versão | a1b2c3 |
 | Prova | Imagem 4 |
 
+```pratica
+tipo: criar
+id: pedir-prova
+titulo: Que prova convence você?
+pedido: O critério é: "Dado um pedido de R$ 100, quando aplico 5%, então o total é R$ 95." Descreva a prova que você aceitaria.
+campo: A prova | O que precisa aparecer nela?
+modelo: Uma imagem da versão atual com o pedido de R$ 100, o desconto de 5% e o total de R$ 95 na mesma tela.
+confira: Dá para ver os três números
+confira: Falei de qual versão é a prova
+```
+
 ### Erro, gosto ou pedido novo?
 
 - **Fugiu do critério:** devolve.

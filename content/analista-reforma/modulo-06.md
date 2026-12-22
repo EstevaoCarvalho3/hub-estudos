@@ -59,6 +59,16 @@ C) Para listar as pessoas que não participam da entrega
 > Ela limita a mudança e dá um motivo claro para recusar alterações extras.
 ```
 
+```pratica
+tipo: criar
+id: cerca
+titulo: Levante a cerca
+pedido: A tarefa é: "Na tela de cliente, trocar o texto do botão Salvar por Guardar." Escreva duas coisas que ninguém deve mudar.
+campo: Fora do escopo | Não mudar...
+modelo: Não mudar o botão das outras telas. Não mudar a cor, o lugar nem o que o botão faz.
+confira: São coisas que a IA poderia querer mudar por conta própria
+```
+
 ### Um exemplo pronto
 
 - **Título:** Mostrar por que a lista de pedidos ficou vazia ao filtrar

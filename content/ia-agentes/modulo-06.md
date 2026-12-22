@@ -19,6 +19,16 @@ D) aprovar cada ação à mão, para que nada passe sem ser conferido
 > No estudo citado na aula, os arquivos de contexto, em geral, não melhoraram o sucesso e custaram mais. A verificação é o que mostra se funcionou.
 ```
 
+```pratica
+tipo: criar
+id: desconfiar
+titulo: Uma boa pergunta antes de acreditar
+pedido: Escolha uma tendência da tabela. Escreva a pergunta que você faria antes de mudar o seu jeito de trabalhar por causa dela.
+campo: Minha pergunta | Pense em quem mediu, quanto e como
+modelo: O salto de 68% para 88% veio de 25 tarefas. Ele se repete com outras tarefas e com outro modelo?
+confira: A pergunta pode ser respondida com um teste ou um dado
+```
+
 ### Quanto a IA aumenta a produtividade?
 
 **Ninguém tem uma resposta limpa para desenvolvedores experientes.** Os dados do METR ajudam a evitar conclusões fáceis:

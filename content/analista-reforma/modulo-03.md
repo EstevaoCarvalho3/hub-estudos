@@ -52,6 +52,17 @@ B) O cliente é importante
 
 Uma boa mensagem mostra o próximo passo. "Erro 409" não ajuda. "Estorne o pagamento antes de cancelar" resolve.
 
+```pratica
+tipo: criar
+id: mensagem
+titulo: Conserte a mensagem
+pedido: O vendedor tenta vender 5 cadeiras, mas só há 2. A tela mostra "Operação inválida". Escreva uma mensagem que ajude.
+campo: A mensagem nova | O que houve e o que fazer agora
+modelo: Só há 2 cadeiras em estoque. Diminua a quantidade ou fale com o setor de compras.
+confira: Diz o que aconteceu
+confira: Diz o próximo passo
+```
+
 ### Palavras para trocar
 
 | Evite | Escreva |

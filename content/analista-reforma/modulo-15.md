@@ -45,6 +45,17 @@ item: Fábrica pequena que vende peças para indústrias | Vale estudar por fora
 item: Salão de beleza | Tende a ficar no DAS | Quase todos os clientes são pessoas físicas.
 ```
 
+```pratica
+tipo: criar
+id: pergunta-contador
+titulo: A pergunta para o contador
+pedido: Invente uma empresa do Simples e diga para quem ela vende. Escreva a pergunta que ela deveria levar ao contador antes de escolher.
+campo: A pergunta | Quem sou, para quem vendo e o que quero saber
+modelo: Tenho uma oficina, e quase todos os meus clientes são transportadoras. Se eu pagar CBS e IBS por fora, quanto pago a mais e quanto de crédito eles ganham?
+confira: Disse para quem a empresa vende
+confira: A resposta pode vir com números
+```
+
 ### Os prazos
 
 - A escolha para janeiro a junho de 2027 terminou em **30/10/2026**.

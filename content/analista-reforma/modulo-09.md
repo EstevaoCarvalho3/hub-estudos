@@ -30,6 +30,17 @@ C) A revisão deixa de ser necessária
 > A IA amplifica o que já existe. Sem revisão, ela acelera também os erros.
 ```
 
+```pratica
+tipo: criar
+id: amplificar
+titulo: O que a IA aumentaria em você?
+pedido: Pense em um hábito seu de trabalho ou de estudo. Se a IA deixasse isso dez vezes mais rápido, o resultado melhoraria ou pioraria?
+campo: Meu hábito e o que mudaria | Seja sincero
+modelo: Respondo mensagens sem reler. Com a IA, eu responderia mais gente, com mais erros. Primeiro preciso criar o hábito de conferir.
+confira: Citei um hábito de verdade
+confira: Disse o que preciso arrumar antes de acelerar
+```
+
 ### Quatro jeitos de organizar o trabalho
 
 <figure class="desenho"><svg viewBox="0 0 620 380" role="img" aria-label="Os quatro se combinam: uma empresa pode usar todos ao mesmo tempo." font-family="Outfit,Inter,sans-serif">

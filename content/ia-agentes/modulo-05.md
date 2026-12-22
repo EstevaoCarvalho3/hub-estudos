@@ -44,6 +44,17 @@ D) MCP define regras permanentes; Skill executa comandos no terminal
 > MCP é a ponte para sistemas como e-mail ou planilhas. Skill é um procedimento empacotado, carregado quando a tarefa pede.
 ```
 
+```pratica
+tipo: criar
+id: descricao-skill
+titulo: A descrição que acorda a skill
+pedido: O agente só vê o nome e a descrição antes de decidir se usa a skill. Escreva a descrição de uma skill que transforma receitas em lista de compras.
+campo: Descrição | O que faz. Use quando...
+modelo: Transforma receitas em uma lista de compras, separada por setor do mercado. Use quando eu enviar uma receita ou pedir a lista da semana.
+confira: Disse o que ela faz
+confira: Disse em que situação usar
+```
+
 ### Qual escolher
 
 - **CLI:** programa que se usa digitando comandos, sem botões. O `git`, que guarda versões de arquivos, é um exemplo.

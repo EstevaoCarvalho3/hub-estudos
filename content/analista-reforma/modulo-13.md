@@ -42,6 +42,17 @@ pergunta: Vai para o governo | v*0.1 | Governo: 10% de {v} = R$ {v*0.1}
 pergunta: Cai na conta da loja | v | Loja: R$ {v}
 ```
 
+```pratica
+tipo: criar
+id: cade-o-dinheiro
+titulo: "Cadê os R$ 10?"
+pedido: Um cliente pagou R$ 110 por Pix, e caíram R$ 100 na conta da loja. A dona achou que o banco cobrou tarifa. Responda em até duas frases.
+campo: Minha resposta | Simples e com os números
+modelo: O banco não cobrou tarifa: os R$ 10 eram o imposto da venda e já foram para o governo. A sua parte, R$ 100, está completa.
+confira: Expliquei para onde foram os R$ 10
+confira: Uma pessoa sem contato com impostos entende
+```
+
 ### Dois modelos
 
 | Modelo | Como calcula | Consequência |

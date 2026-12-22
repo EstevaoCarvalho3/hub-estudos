@@ -63,6 +63,17 @@ C) O imposto é de R$ 200
 > Os 3 primeiros dígitos são o CST. O percentual exato está na tabela oficial, na linha desse código.
 ```
 
+```pratica
+tipo: criar
+id: comparar-codigos
+titulo: Explique com uma comparação
+pedido: Um colega não entendeu a diferença entre CST e cClassTrib. Explique com algo do dia a dia.
+campo: Minha comparação | É como...
+modelo: É como um endereço: o CST é o bairro, e o cClassTrib é a rua com o número. O primeiro diz a região, e o segundo leva à regra exata.
+confira: Um é geral e o outro é exato
+confira: Meu colega entenderia sem abrir a tabela
+```
+
 ### Quando passou a valer
 
 | Nota | Campos novos exigidos a partir de |

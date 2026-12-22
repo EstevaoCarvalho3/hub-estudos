@@ -47,6 +47,17 @@ item: Corte de cabelo em Recife | Onde é prestado | É um serviço presencial n
 item: Consultoria on-line para quem mora em Porto Alegre | Domicílio de quem compra | É um serviço a distância.
 ```
 
+```pratica
+tipo: criar
+id: pergunta-da-tela
+titulo: Que pergunta a tela faz?
+pedido: Um cliente encomenda a pintura de um galpão. Escreva a pergunta que a tela deve fazer para o imposto ir para a cidade certa.
+campo: A pergunta da tela | Uma frase só
+modelo: Em que cidade fica o imóvel que vai ser pintado?
+confira: Não perguntei só o endereço do cliente
+confira: A resposta é uma cidade
+```
+
 ### Durante a transição, dois endereços
 
 Enquanto ISS e IBS convivem, o mesmo serviço pode ter ISS para uma cidade e IBS para outra. O sistema não pode copiar a cidade de um imposto para o outro.

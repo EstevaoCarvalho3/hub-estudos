@@ -336,7 +336,7 @@
    "descricao": "Como um LLM funciona, engenharia de contexto, agentes, workflows, MCP, Skills e tendências de 2026.",
    "area": "Tecnologia",
    "cor": "violeta",
-   "resumo": "6 módulos · 18 exercícios · flashcards",
+   "resumo": "6 módulos · 23 exercícios · flashcards",
    "status": "ativa",
    "materiais": [
     {
@@ -538,7 +538,7 @@
    "titulo": "Analista de sistemas na era da IA e a reforma tributária",
    "descricao": "Como transformar pedidos em tarefas claras para a IA, conferir a entrega e entender CBS, IBS, crédito, Simples e nota fiscal.",
    "praticas": true,
-   "resumo": "18 aulas curtas · 80 exercícios · um projeto seu · avaliação final",
+   "resumo": "18 aulas curtas · 97 exercícios · um projeto seu · avaliação final",
    "materiais": [
     {
      "id": "comece-aqui",

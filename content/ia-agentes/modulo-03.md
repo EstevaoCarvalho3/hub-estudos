@@ -71,6 +71,18 @@ item: Duas tarefas mexeram no mesmo arquivo e se atrapalharam | Isolamento | Cad
 item: Em toda sessão, ele esquece como rodar o projeto | Instruções | Isso cabe no arquivo de instruções permanente.
 ```
 
+```pratica
+tipo: criar
+id: instrucao-controle
+titulo: Uma instrução e um controle
+pedido: Um agente vai organizar as fotos do seu computador. Escreva o que ele deve fazer sempre e o que ele nunca pode fazer.
+campo: Instrução | O jeito de trabalhar
+campo: Controle | O limite que não depende da vontade dele
+modelo: Separar as fotos em pastas por ano e mês.
+modelo: Sem permissão para apagar arquivos, nem mesmo as fotos repetidas.
+confira: O controle evita um estrago sem volta
+```
+
 ### Três ritmos de autonomia
 
 1. **Acompanhada:** esforço baixo, você revisa cada passo.

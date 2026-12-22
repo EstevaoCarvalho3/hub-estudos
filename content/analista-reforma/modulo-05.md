@@ -57,6 +57,17 @@ item: O sistema calcula o desconto corretamente | Está vago | Falta dizer qual 
 
 Se você não sabe como provar, a IA também não sabe quando terminou.
 
+```pratica
+tipo: criar
+id: consertar-criterio
+titulo: Conserte um critério vago
+pedido: O critério diz: "O desconto deve aparecer de forma clara." Reescreva para que duas pessoas cheguem à mesma resposta.
+campo: O critério novo | Dado..., quando..., então...
+modelo: Dado um cliente com direito a 5%, quando abro o pedido dele, então aparece "Desconto: 5%" logo abaixo do total.
+confira: Tirei a palavra "clara"
+confira: Escrevi o texto exato que aparece
+```
+
 ### Quantos critérios escrever
 
 Um para o caminho em que tudo dá certo e um para cada exceção que custaria dinheiro, nota fiscal ou confiança. Quatro bons critérios valem mais que quinze genéricos.

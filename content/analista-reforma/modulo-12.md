@@ -51,6 +51,17 @@ pergunta: Crédito | (c+d)*0.1 | Crédito: 10% de ({c} + {d}) = R$ {(c+d)*0.1}
 pergunta: Quanto recolhe | (s-c-d)*0.1 | Recolhe: {s*0.1} − {(c+d)*0.1} = R$ {(s-c-d)*0.1}
 ```
 
+```pratica
+tipo: criar
+id: inventar-mes
+titulo: Invente um mês
+pedido: Crie um mês da Loja Aurora com alíquota de 10%. Escolha quanto ela vendeu e quanto comprou e mostre quanto recolhe.
+campo: Vendas, compras e resultado | Débito, crédito e diferença
+modelo: Vendeu R$ 8.000: débito de R$ 800. Comprou R$ 3.000: crédito de R$ 300. Recolhe R$ 500.
+confira: Débito veio das vendas, e crédito, das compras
+confira: Débito menos crédito dá o que ela recolhe
+```
+
 ### O que dá crédito
 
 Quase tudo que a empresa compra para trabalhar: mercadoria, energia, aluguel, software. A exceção principal são itens de uso e consumo pessoal.

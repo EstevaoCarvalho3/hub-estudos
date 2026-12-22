@@ -67,6 +67,16 @@ passo: ICMS e ISS acabam
 dica: 2026, 2027, 2029 a 2032 e 2033.
 ```
 
+```pratica
+tipo: criar
+id: corrigir-colega
+titulo: Corrija o colega
+pedido: Um colega disse: "Em 2027 acabam todos os impostos antigos." Corrija em uma ou duas frases, usando a tabela.
+campo: A correção | O que acaba primeiro? E depois?
+modelo: Em março de 2027 saem PIS e Cofins. ICMS e ISS diminuem a partir de 2029 e só acabam em 2033.
+confira: Separei o que sai em 2027 do que sai em 2033
+```
+
 ### Atenção: a data de 2027 mudou
 
 A lei previa a cobrança da CBS a partir de 01/01/2027. Em **21/12/2026**, um ministro do Supremo Tribunal Federal (STF), a corte mais alta do país, aceitou um acordo entre o governo e entidades empresariais. A cobrança da CBS, do IBS de 0,1% e do Imposto Seletivo passou para **01/03/2027**. Até lá, seguem os impostos de hoje.

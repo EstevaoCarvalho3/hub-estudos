@@ -68,6 +68,17 @@ item: Pedido 10 sem pagamento: o botão não aparece. Registro o pagamento: apar
 item: O gerente pode liberar uma entrega urgente | Quando não | Também é uma exceção. Falta dizer se fica gravado quem liberou.
 ```
 
+```pratica
+tipo: criar
+id: uma-prova
+titulo: Crie uma prova
+pedido: A regra é: a Loja Aurora só troca produto em até 30 dias. Escreva uma prova com dois casos, um de cada lado do prazo.
+campo: Minha prova | Compra de ... dias: ... Compra de ... dias: ...
+modelo: Compra feita há 30 dias: o botão Trocar aparece. Compra feita há 31 dias: o botão não aparece, e a tela diz "Prazo de troca encerrado".
+confira: Tenho um caso em que troca e um em que não troca
+confira: Usei números
+```
+
 ### Conferir também é seu trabalho
 
 No fim chegam provas: imagens de tela, registros, resultado de testes. Você compara cada prova com o que pediu. "Não ficou bom" não ajuda ninguém. Diga o que esperava e o que viu.

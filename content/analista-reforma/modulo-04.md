@@ -52,6 +52,19 @@ C) homologação
 > Repetir a ação não duplica o efeito. Em dinheiro e nota fiscal, essa exceção é obrigatória.
 ```
 
+```pratica
+tipo: criar
+id: segundo-clique
+titulo: O segundo clique
+pedido: Pense em um aplicativo que você usa. Escreva algo que não pode acontecer duas vezes e o que a tela deveria mostrar no segundo clique.
+campo: O que não pode repetir | Ex.: pedir um carro, pagar...
+campo: O que a tela mostra | A frase exata
+modelo: Pedir comida: um segundo clique não pode criar outro pedido.
+modelo: "Seu pedido já foi feito e está em preparo."
+confira: O segundo clique não cria nada novo
+confira: A mensagem acalma em vez de assustar
+```
+
 ### Uma exceção completa tem três partes
 
 - **Quando** acontece: o Pix já foi registrado.

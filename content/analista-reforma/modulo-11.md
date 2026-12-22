@@ -62,6 +62,17 @@ pergunta: IBS | v*0.001 | IBS: 0,1% de {v} = R$ {v*0.001}
 pergunta: Total que o cliente paga | v*1.105 | Total: {v} + {v*0.104} + {v*0.001} = R$ {v*1.105}
 ```
 
+```pratica
+tipo: criar
+id: montar-cupom
+titulo: Monte um cupom
+pedido: Invente um produto e um preço. Escreva as linhas do cupom com CBS de 10,4%, IBS de 0,1% e o total.
+campo: Meu cupom | Produto, CBS, IBS e total
+modelo: Mochila: R$ 100,00. CBS: R$ 10,40. IBS: R$ 0,10. Total: R$ 110,50.
+confira: Calculei os dois impostos sobre o preço
+confira: A soma fecha com o total
+```
+
 ### O IBS é uma soma
 
 A alíquota do IBS é a do **estado** mais a do **município** de destino. Por isso o sistema precisa saber para onde vai a venda.

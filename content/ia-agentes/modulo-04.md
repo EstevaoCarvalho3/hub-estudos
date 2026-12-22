@@ -22,6 +22,17 @@ item: Revisar três capítulos independentes ao mesmo tempo | Paralelização | 
 item: Um escreve, outro dá nota e o texto volta até passar | Avaliador | Um cria, outro avalia, em ciclo.
 ```
 
+```pratica
+tipo: criar
+id: meu-roteamento
+titulo: Invente um roteamento
+pedido: Pense nas mensagens que você recebe. Separe em três tipos e diga para onde vai cada um.
+campo: Os três caminhos | Tipo: o que acontece
+modelo: Dúvida: respondo na hora. Convite: vai para a agenda. Propaganda: arquivo sem ler.
+confira: Cada mensagem cabe em um tipo só
+confira: Cada tipo tem um destino
+```
+
 ### Agente, subagente, sessão ou nuvem
 
 | Situação | Use |

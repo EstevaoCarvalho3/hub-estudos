@@ -39,6 +39,17 @@ pergunta: Imposto do sabonete | a*0.1 | Sabonete: 10% de {a} = R$ {a*0.1}
 pergunta: Imposto do copo | b*0.25 | Copo: 25% de {b} = R$ {b*0.25}
 ```
 
+```pratica
+tipo: criar
+id: inventar-reducao
+titulo: Invente a sua conta
+pedido: Escolha um preço e uma redução: 30%, 60% ou 100%. Com a alíquota padrão de 25%, mostre a alíquota final e o imposto.
+campo: Minha conta | Preço, alíquota final e imposto
+modelo: Item de R$ 200 com redução de 30%: 25% × 0,7 = 17,5%. Imposto de R$ 35.
+confira: Reduzi a alíquota, não o preço
+confira: Multipliquei pelo que sobra, não pelo que foi reduzido
+```
+
 ### Quem entra em cada degrau
 
 | Redução | Exemplos |

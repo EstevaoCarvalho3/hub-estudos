@@ -79,6 +79,17 @@ C) Para que o teste do produto não seja necessário
 - **Muda algo que a pessoa vê ou faz:** alguém precisa usar o produto. É QA.
 - **Grande ou arriscada:** divida em partes, ou deixe com uma pessoa experiente.
 
+```pratica
+tipo: criar
+id: sem-conversa
+titulo: Reescreva para quem não ouviu a conversa
+pedido: Alguém escreveu a tarefa: "Arrumar aquilo do cliente que falamos ontem." Invente o que faltou e reescreva em uma frase que qualquer pessoa entenda.
+campo: A frase nova | Diga a tela, o problema e o resultado
+modelo: No cadastro de cliente, não deixar salvar com o telefone em branco e mostrar "Informe o telefone".
+confira: Quem não estava na conversa entende
+confira: Dá para saber qual tela muda
+```
+
 ### Pronto não é publicado
 
 Uma tarefa só termina quando a versão que está **com o cliente** contém a mudança e ela funciona lá. Código aprovado e parado não resolve o problema de ninguém.

@@ -49,6 +49,19 @@ D) Variável
 > V de Verificação: dizer como provar que a tarefa deu certo, por exemplo um teste que precisa passar.
 ```
 
+```pratica
+tipo: criar
+id: so-ve
+titulo: Agora só as duas últimas letras
+pedido: O pedido é: "Faça a lista de compras da semana." Escreva a verificação e a evidência que faltam.
+campo: Verificação | Um teste de sim ou não
+campo: Evidência | O que a IA mostra para você conferir
+modelo: A lista tem no máximo 20 itens e custa até R$ 200.
+modelo: O preço estimado de cada item e a soma no fim.
+confira: A verificação tem um número ou um limite
+confira: Consigo conferir sem confiar na palavra da IA
+```
+
 ### Quatro técnicas de contexto
 
 1. **Recuperação sob demanda:** cite caminho, card ou consulta em vez de colar tudo.
