@@ -95,6 +95,17 @@ pergunta: A primeira ser azul | a*10 | {a} ÷ 10 = {a*10}%
 pergunta: As duas serem azuis | a*a | {a}/10 × {a}/10 = {a*a}/100 = {a*a}%
 ```
 
+```pratica
+tipo: criar
+id: inventar-chance
+titulo: Invente uma chance
+pedido: Crie uma situação com objetos da sua casa e calcule a probabilidade.
+campo: Minha situação e a conta | Casos que quero ÷ total
+modelo: Uma gaveta tem 6 meias pretas e 4 brancas. A chance de pegar uma preta sem olhar é 6 ÷ 10 = 60%.
+confira: Contei todos os casos no total
+confira: O resultado ficou entre 0% e 100%
+```
+
 ### Estatística
 
 | Medida | Como obter |

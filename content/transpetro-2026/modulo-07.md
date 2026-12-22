@@ -34,6 +34,17 @@ dica: Cada enlace serve a dois dispositivos. Por isso, n × (n − 1) precisa se
 pergunta: Total de enlaces | n*(n-1)/2 | {n} × {n-1} ÷ 2 = {n*(n-1)/2}
 ```
 
+```pratica
+tipo: criar
+id: rede-de-casa
+titulo: A rede perto de você
+pedido: Pense na rede da sua casa, escola ou trabalho. Diga a topologia e o que acontece se uma peça parar.
+campo: Minha rede | Topologia, ligação e ponto fraco
+modelo: Estrela: celular, TV e computador se ligam ao roteador. Se o roteador parar, ninguém navega. Se a TV parar, o resto continua.
+confira: Disse quem se liga a quem
+confira: Disse qual falha derruba tudo
+```
+
 ### Modelo OSI
 
 As camadas são Física, Enlace, Rede, Transporte, Sessão, Apresentação e Aplicação. Redes de campo costumam usar só Física, Enlace e Aplicação.

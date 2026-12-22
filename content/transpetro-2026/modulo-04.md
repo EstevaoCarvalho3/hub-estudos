@@ -166,6 +166,17 @@ pergunta: Corrente enviada | 4+1.6*p | 4 + 16 × {p}/10 = {4+1.6*p} mA
 pergunta: Quanto da faixa já foi usado | p*10 | {p} ÷ 10 = {p*10}% | %
 ```
 
+```pratica
+tipo: criar
+id: inventar-transmissor
+titulo: Invente um transmissor
+pedido: Escolha a faixa de um tanque e o nível medido. Calcule a corrente que o transmissor de 4 a 20 mA envia.
+campo: Meu transmissor | Faixa, medida e corrente
+modelo: Tanque de 0 a 8 m, com 2 m de nível: 4 + 16 × 2 ÷ 8 = 8 mA.
+confira: A corrente ficou entre 4 e 20 mA
+confira: Tanque vazio dá 4 mA, não zero
+```
+
 ### Metrologia
 
 | Termo | Definição curta |
