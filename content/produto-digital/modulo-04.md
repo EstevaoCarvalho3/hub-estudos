@@ -103,9 +103,9 @@ confira: Sei que número vou olhar
 
 ### Em dupla
 
-Mostre a sua peça ao colega por cinco segundos e esconda. Ele diz para quem é e o que deve fazer. Se errar, a mensagem ainda não está clara.
+Mostre o título e o convite da sua peça ao colega por cinco segundos e esconda. Ele diz o que vai ganhar e o que deve fazer. Se errar, a mensagem ainda não está clara.
 
-Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+Está sozinho? Guarde a peça e releia amanhã, por poucos segundos. Ficou claro o que fazer?
 
 ### Se quiser ir além
 

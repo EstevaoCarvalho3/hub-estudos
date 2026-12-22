@@ -160,6 +160,6 @@ confira: A conta fecha em 600 rpm
 
 ### Em dupla
 
-Desenhe duas polias de tamanhos diferentes. O colega diz qual gira mais devagar e por quê. A resposta é a maior.
+Desenhe duas polias de tamanhos diferentes, ligadas por uma correia. O colega diz qual gira mais devagar e por quê. Confiram com a fórmula da aula.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

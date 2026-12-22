@@ -152,6 +152,6 @@ confira: Usei o nome do princípio e o motivo
 
 ### Em dupla
 
-Soprem entre duas folhas de papel penduradas lado a lado. Antes, cada um diz o que vai acontecer. Elas se aproximam. Expliquem com a pressão.
+Segure duas folhas de papel, uma de frente para a outra, com um espaço de três dedos. Cada um diz o que vai acontecer. Depois, sopre entre elas. Confiram: elas se aproximam. Expliquem com a pressão.
 
-Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+Está sozinho? Escreva o seu palpite, faça o teste e explique em voz alta.

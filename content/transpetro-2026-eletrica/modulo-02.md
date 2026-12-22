@@ -132,6 +132,6 @@ confira: A economia tem um número
 
 ### Em dupla
 
-Pegue uma conta de luz ou invente uma. Um explica o que é kWh. O outro calcula o gasto de um chuveiro de 5.500 W ligado por meia hora. São 2,75 kWh.
+Um explica o que é kWh. O outro calcula o consumo de um chuveiro de 5.500 W ligado por meia hora. Confiram: 5,5 × 0,5 = 2,75 kWh.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

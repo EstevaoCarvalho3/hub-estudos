@@ -158,6 +158,6 @@ confira: Dei uma pista visível, mesmo que não tenha certeza
 
 ### Em dupla
 
-Peguem um objeto de metal. Cada um escreve em segredo como acha que ele foi feito. Comparem e defendam as respostas com pistas do objeto.
+Peguem um objeto de metal sem ponta nem corte. Cada um escreve em segredo como acha que ele foi feito. Comparem e defendam as respostas com pistas do objeto.
 
-Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+Está sozinho? Escreva o seu palpite e duas pistas do objeto. Depois, confira na tabela de processos.

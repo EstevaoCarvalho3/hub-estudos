@@ -71,6 +71,6 @@ Valores da [página de modelos](https://platform.claude.com/docs/en/models/overv
 
 ### Em dupla
 
-Escolha três termos da tabela e explique cada um sem olhar, com um exemplo do dia a dia. O colega repete com as palavras dele. Se ele trocar algum, expliquem de novo.
+Escolha três termos da tabela e explique cada um sem olhar, com um exemplo do dia a dia. O colega repete com as palavras dele. Se ele trocar algum, explique de novo.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

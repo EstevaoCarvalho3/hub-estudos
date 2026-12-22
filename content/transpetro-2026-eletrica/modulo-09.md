@@ -129,4 +129,4 @@ confira: Comecei por eliminar o risco
 
 Um diz os passos da desenergização e pula um de propósito. O outro descobre qual faltou e o que poderia acontecer. É só um jogo de memória, longe de qualquer instalação.
 
-Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+Está sozinho? Escreva cada passo em um papel, embaralhe e tire um sem olhar. Ponha os outros em ordem e descubra qual faltou.

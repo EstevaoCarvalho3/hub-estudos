@@ -162,6 +162,6 @@ confira: Escrevi um risco real
 
 ### Em dupla
 
-Um explica como o transformador muda a tensão. O outro pergunta: "e por que ele não funciona com corrente contínua?". Pensem antes de ler: ele depende de um fluxo magnético que varia, e a corrente contínua constante não faz o fluxo variar.
+Um explica como o transformador muda a tensão. O outro pergunta: "e por que ele não funciona com corrente contínua?". Pensem juntos e confiram na Lei de Faraday, no começo da aula. Dica: o fluxo precisa variar.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

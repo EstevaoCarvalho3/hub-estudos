@@ -217,6 +217,6 @@ confira: Multipliquei os fatores em vez de somar porcentagens
 
 ### Em dupla
 
-Invente um preço com dois aumentos seguidos de 10%. Antes de calcular, o colega diz se o total dá 20%. Confiram: dá 21%, e expliquem por quê.
+Invente um preço com dois aumentos seguidos de 10%. Antes de calcular, o colega diz se o total dá 20%. Confiram: dá 21%. Depois, expliquem por quê.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

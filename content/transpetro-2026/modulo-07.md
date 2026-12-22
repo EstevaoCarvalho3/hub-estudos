@@ -122,6 +122,6 @@ confira: Falei do ponto fraco da minha rede
 
 ### Em dupla
 
-Desenhe quatro pontos e ligue-os em uma topologia. O colega apaga uma ligação e diz quem ficou sem comunicação.
+Desenhe quatro pontos e ligue-os em uma topologia. O colega apaga uma ligação e diz quem ficou sem comunicação. No anel simples, uma falha para a rede toda.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

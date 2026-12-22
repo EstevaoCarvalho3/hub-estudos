@@ -138,6 +138,6 @@ confira: O número combina com o tipo de alavanca
 
 ### Em dupla
 
-Um segura a porta perto da dobradiça, e o outro empurra de leve perto da maçaneta. Troquem de lugar. Expliquem com a palavra torque. Cuidado com os dedos.
+Deixe uma porta meio aberta. O colega diz onde vai ser mais fácil empurrar: perto da maçaneta ou no meio. Depois, empurre de leve nos dois pontos, com a mão aberta. Expliquem com a palavra torque. Ninguém põe a mão perto da dobradiça nem do batente.
 
-Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+Está sozinho? Escreva o seu palpite, empurre nos dois pontos e explique em voz alta.

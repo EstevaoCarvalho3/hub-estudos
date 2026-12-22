@@ -143,4 +143,4 @@ confira: No 1º diedro, a superior ficou embaixo
 
 Desenhe as vistas frontal e superior de um objeto escondido. O colega adivinha o que é. Se errar, vejam juntos que linha faltou.
 
-Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+Está sozinho? Desenhe as duas vistas, guarde o objeto e veja amanhã se o desenho basta para reconhecê-lo.

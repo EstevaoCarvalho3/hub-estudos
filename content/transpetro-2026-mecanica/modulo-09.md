@@ -158,6 +158,6 @@ confira: O ciclo termina onde começou
 
 ### Em dupla
 
-Um conta os quatro tempos do motor, na ordem. O outro interrompe a cada tempo e pergunta: "e o que entra ou sai agora?".
+Um conta os quatro tempos do motor, na ordem. O outro interrompe a cada tempo e pergunta: "e o que entra ou sai agora?". Dica: em dois tempos, as válvulas ficam fechadas.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

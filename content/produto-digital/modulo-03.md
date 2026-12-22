@@ -111,7 +111,7 @@ confira: O preço tem um motivo além de "parece bom"
 
 ### Em dupla
 
-Apresente a sua oferta em trinta segundos. O colega faz o papel de cliente e responde: o que eu ganho, quanto pago e por que não uso a opção grátis?
+Apresente a sua oferta em trinta segundos. O colega faz o papel de cliente e pergunta: "o que eu ganho?", "quanto pago?" e "por que não uso a opção grátis?". Você responde em uma frase cada.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
 

@@ -245,6 +245,6 @@ confira: Resolvi a minha própria questão
 
 ### Em dupla
 
-Desenhe um circuito com uma fonte e dois resistores. O colega diz se estão em série ou em paralelo e calcula a corrente. Depois, troquem os papéis.
+Desenhe um circuito com uma fonte e dois resistores. Escreva os valores, como 12 V, 2 Ω e 4 Ω. O colega diz se estão em série ou em paralelo e calcula a corrente da fonte. Nesse exemplo, são 2 A em série e 9 A em paralelo. Depois, troquem os papéis.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

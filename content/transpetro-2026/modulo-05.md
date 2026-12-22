@@ -211,6 +211,6 @@ confira: Resolvi a minha própria questão
 
 ### Em dupla
 
-Um faz o papel do forno e diz a temperatura. O outro faz o papel do controlador e diz se aquece mais ou menos. Depois, digam quem foi o sensor e quem foi o atuador.
+Combinem a temperatura desejada, como 180 °C. Um é o forno e diz a temperatura de agora. O outro é o controlador e diz se aquece mais ou menos. Depois, respondam: em um forno de verdade, que peça mede e que peça esquenta?
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

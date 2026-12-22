@@ -176,6 +176,6 @@ confira: O tratamento serve para esse material
 
 ### Em dupla
 
-Diga um objeto de metal, como uma faca, uma panela ou uma mola. O colega diz que qualidade ele precisa ter e que material ou tratamento usaria.
+Diga um objeto de metal, como uma faca, uma panela ou uma engrenagem. O colega diz que qualidade ele precisa ter e que material ou tratamento usaria.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

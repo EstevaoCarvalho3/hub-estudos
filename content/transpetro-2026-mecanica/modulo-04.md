@@ -154,6 +154,6 @@ confira: Dei um exemplo real
 
 ### Em dupla
 
-Diga um objeto, como uma régua, um elástico ou um giz. O colega diz como ele se comporta ao ser puxado: volta, estica de vez ou quebra.
+Diga um objeto, como um elástico, uma sacola plástica ou um giz. O colega diz o que acontece se ele for puxado com força: volta ao tamanho, estica e não volta, ou quebra sem esticar. É só na conversa: não quebrem nada.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

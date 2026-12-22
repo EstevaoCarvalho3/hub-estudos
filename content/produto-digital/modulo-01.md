@@ -106,7 +106,7 @@ confira: O critério para seguir tem um número
 
 Entreviste o colega por três minutos sobre um problema real dele. Não fale da sua ideia. No fim, ele diz qual pergunta tentou puxar a resposta para o seu lado.
 
-Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+Está sozinho? Escreva cinco perguntas de entrevista. Risque as que pedem opinião ou falam do futuro.
 
 ### Se quiser ir além
 

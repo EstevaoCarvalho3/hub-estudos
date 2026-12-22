@@ -108,6 +108,6 @@ confira: A prova não depende da palavra do agente
 
 ### Em dupla
 
-O colega faz o papel de um agente que cumpre as ordens ao pé da letra. Você dá uma tarefa pequena, e ele procura um jeito de cumpri-la errado. Que limite faltou?
+O colega faz o papel de um agente que cumpre as ordens ao pé da letra. Você dá uma tarefa pequena, como "limpe a mesa". Ele procura um jeito de obedecer e dar errado, como jogar tudo no lixo. Que limite faltou?
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

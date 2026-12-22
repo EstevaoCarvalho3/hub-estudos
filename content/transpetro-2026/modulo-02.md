@@ -231,6 +231,6 @@ confira: Falei do terra
 
 ### Em dupla
 
-Explique sem olhar por que a ponte de diodos perde duas quedas de tensão, e não uma. O colega segue o caminho da corrente com o dedo no desenho.
+Explique sem olhar por que a ponte de diodos perde duas quedas de tensão, e não uma. O colega pergunta: "quantos diodos conduzem por vez?" e "quantos volts se perdem?". Confiram: são 2 diodos de 0,7 V, ou seja, 1,4 V.
 
 Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
