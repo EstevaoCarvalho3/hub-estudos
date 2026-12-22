@@ -1,5 +1,26 @@
 **Este curso ensina duas coisas que se completam: como pensar como analista de sistemas agora que a IA escreve o código, e como funciona a reforma tributária, que vai gerar muito desse trabalho nos próximos anos.** São 18 módulos curtos, de 5 a 10 minutos cada, para ler na ordem.
 
+### Comece fazendo
+
+A **Loja Aurora** é uma loja fictícia que vende produtos e presta serviços. Ela usa um **ERP**, o sistema que cuida de vendas, estoque, financeiro e notas fiscais. Você é o analista desse sistema.
+
+O dono da loja mandou este áudio:
+
+> "Quero que o sistema dê um desconto para cliente bom, mas sem virar bagunça."
+
+```pratica
+tipo: criar
+id: ponto-de-partida
+titulo: Seu ponto de partida
+pedido: Escreva como você pediria essa mudança a uma IA ou a um programador hoje. Não pesquise nem capriche demais. Este texto serve para você ver, depois, o quanto evoluiu.
+campo: Meu pedido de hoje | Escreva do seu jeito
+livre: sim
+```
+
+Na Parte 1, você transforma essa frase em uma tarefa completa, uma peça por aula. No módulo 6, compara o resultado com o que acabou de escrever.
+
+Os exercícios ficam aqui mesmo, sem abrir outro site. O que você criar fica guardado em **Criações**.
+
 ### O curso em uma tabela
 
 | Parte | Módulos | O que você sai sabendo |
@@ -9,10 +30,6 @@
 | Juntando tudo | 18 | Pegar um artigo de lei e transformar em regra de sistema |
 
 A Parte 1 não exige saber programar. A Parte 2 não exige saber de imposto.
-
-### O exemplo que acompanha o curso
-
-Quase todos os exemplos usam a **Loja Aurora**, uma loja fictícia que vende produtos e presta serviços. Ela usa um **ERP**, o sistema que cuida de vendas, estoque, financeiro e notas fiscais. Você é o analista desse sistema.
 
 ### Palavras que vão aparecer
 
@@ -31,25 +48,6 @@ Quase todos os exemplos usam a **Loja Aurora**, uma loja fictícia que vende pro
 | Conciliação | Comparar o sistema com o extrato do banco |
 | SHA | Código que identifica uma versão do programa |
 
-### Seu projeto durante o curso
-
-Em cada aula você faz exercícios aqui mesmo, sem abrir outro site. Alguns pedem que você **crie** algo. O que você criar fica guardado em **Criações**.
-
-Na Parte 1, quase tudo gira em torno de um pedido só. O dono da Loja Aurora mandou este áudio:
-
-> "Quero que o sistema dê um desconto para cliente bom, mas sem virar bagunça."
-
-Você vai transformar essa frase em uma tarefa completa, uma peça por aula. Na aula 6, você compara o resultado com o que escrever agora.
-
-```pratica
-tipo: criar
-id: ponto-de-partida
-titulo: Seu ponto de partida
-pedido: Escreva como você pediria essa mudança a uma IA ou a um programador hoje. Não pesquise nem capriche demais. Este texto serve para você ver, depois, o quanto evoluiu.
-campo: Meu pedido de hoje | Escreva do seu jeito
-livre: sim
-```
-
 ### Como estudar em dupla
 
 1. Cada um faz a aula sozinho, com todos os exercícios.
@@ -58,6 +56,8 @@ livre: sim
 4. No domingo, copiem o resumo em **Evolução** e mandem um para o outro.
 
 Um ou dois módulos por dia bastam: em duas semanas vocês terminam.
+
+Terminou um treino? Use **Desafiar meu colega**: o link leva às mesmas perguntas, e no fim aparecem os dois placares.
 
 ### Aviso
 

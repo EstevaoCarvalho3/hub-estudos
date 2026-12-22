@@ -1267,6 +1267,8 @@ async function abrirTela() {
       await telaLeitura(p[1], p[3], p[4]);
     } else if (p[0] === 'trilha' && p[2] === 'treino') {
       await telaTreino(p[1]);
+    } else if (p[0] === 'desafio') {
+      await telaDesafio(p[1]);
     } else if (p[0] === 'colega') {
       await telaColega(p[1]);
     } else if (p[0] === 'criacoes') {

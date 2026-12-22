@@ -532,6 +532,21 @@ function misturarAlternativas(q) {
   return { ...q, alternativas, resposta };
 }
 
+/** Tudo que uma aula tem para treinar: perguntas, contas e cada item de classificar. */
+function itensDaAula(t, m, indice) {
+  const chave = `${t.id}/${m.id}`;
+  const itens = [];
+  indice[m.id].questoes.forEach((q, k) => itens.push({ m, tipo: 'questao', chave: `inline/${chave}/${k + 1}`, q }));
+  indice[m.id].praticas.forEach((p) => {
+    if (p.tipo === 'conta') {
+      itens.push({ m, tipo: 'conta', chave: `inline/${chave}/${p.id}`, p });
+    } else if (p.tipo === 'classificar') {
+      p.itens.forEach((_, k) => itens.push({ m, tipo: 'questao', chave: `inline/${chave}/${p.id}-${k}`, q: itemComoQuestao(p, k) }));
+    }
+  });
+  return itens;
+}
+
 async function itensDeTreino(t, quantos = 6) {
   const indice = await indiceTrilha(t);
   const baldes = [];
@@ -541,15 +556,7 @@ async function itensDeTreino(t, quantos = 6) {
     if (!s.nivel || !s.total) {
       return;
     }
-    const itens = [];
-    indice[m.id].questoes.forEach((q, k) => itens.push({ m, tipo: 'questao', chave: `inline/${chave}/${k + 1}`, q }));
-    indice[m.id].praticas.forEach((p) => {
-      if (p.tipo === 'conta') {
-        itens.push({ m, tipo: 'conta', chave: `inline/${chave}/${p.id}`, p });
-      } else if (p.tipo === 'classificar') {
-        p.itens.forEach((_, k) => itens.push({ m, tipo: 'questao', chave: `inline/${chave}/${p.id}-${k}`, q: itemComoQuestao(p, k) }));
-      }
-    });
+    const itens = itensDaAula(t, m, indice);
     const prioridade = (x) => (estado.erros[x.chave] ? 0 : 1);
     baldes.push({ ordem: s.retidos + Math.random(), itens: embaralhar(itens).sort((a, b) => prioridade(a) - prioridade(b)) });
   });
@@ -565,10 +572,20 @@ async function itensDeTreino(t, quantos = 6) {
   return escolhidos;
 }
 
-async function telaTreino(id) {
+async function telaTreino(id, desafio) {
   marcarNav('inicio');
   const t = await trilhaPorId(id);
-  const itens = await itensDeTreino(t);
+  let itens;
+  if (desafio) {
+    const indiceDesafio = await indiceTrilha(t);
+    const todos = t.materiais.flatMap((m) => itensDaAula(t, m, indiceDesafio));
+    itens = desafio.itens.map((c) => todos.find((x) => x.chave === c)).filter(Boolean);
+    if (!itens.length) {
+      throw new Error('Este desafio mudou de lugar. Peça um link novo.');
+    }
+  } else {
+    itens = await itensDeTreino(t);
+  }
   const cor = esc(t.cor || 'azul');
   const voltar = `<a class="voltar" href="#/trilha/${esc(id)}">← ${esc(t.titulo)}</a>`;
   if (!itens.length) {
@@ -615,17 +632,23 @@ async function telaTreino(id) {
       const anteriores = estado.treinos.filter((x) => x.trilha === id).slice(-6);
       const errados = [...new Map(resultado.filter((r) => !r.certo).map((r) => [r.item.m.id, r.item.m])).values()];
       const subiram = itens.map((x) => x.m).filter((m, k, l) => l.indexOf(m) === k && situacaoAula(t, m, indice).nivel > antes[m.id]);
-      app.innerHTML = `${voltar}<div class="cartas cor-${cor}"><h1>Treino feito</h1>
+      const placar = desafio ? `<div class="numeros"><div class="numero"><b>${certas}/${itens.length}</b><span>você</span></div><div class="numero"><b>${desafio.certas}/${desafio.itens.length}</b><span>${esc(desafio.nome || 'seu colega')}</span></div></div>` : '';
+      app.innerHTML = `${voltar}<div class="cartas cor-${cor}"><h1>${desafio ? 'Desafio feito' : 'Treino feito'}</h1>${placar}
         <p class="sub">Você acertou ${certas} de ${itens.length}. ${certas === itens.length ? 'Está fixando bem.' : 'Errar aqui é bom: mostra o que rever.'}</p>
         ${subiram.map((m) => `<p class="selo ok">Agora você domina: ${esc(subtituloModulo(m.titulo))}</p>`).join('')}
         ${anteriores.length > 1 ? `<h2>Seus últimos treinos</h2><div class="barras-treino">${anteriores.map((x) => `<div><i style="height:${Math.max(6, Math.round((x.certas / x.de) * 100))}%"></i><b>${x.certas}/${x.de}</b></div>`).join('')}</div>` : ''}
         ${errados.length ? `<h2>Vale rever</h2><div class="tarefas">${errados.map((m) => `<a class="tarefa" href="#/trilha/${esc(id)}/ler/${esc(m.id)}"><b>${esc(numeroModulo(m.titulo))}</b><span>${esc(subtituloModulo(m.titulo))}</span></a>`).join('')}</div>` : ''}
-        <div class="acoes"><button class="principal" id="outro">Mais um treino</button><a class="botao" href="#/trilha/${esc(id)}">Voltar ao curso</a></div></div>`;
+        <div class="acoes"><button class="principal" id="outro">Mais um treino</button><button id="desafiar">${desafio ? 'Copiar meu resultado' : 'Desafiar meu colega'}</button><a class="botao" href="#/trilha/${esc(id)}">Voltar ao curso</a></div><p class="aviso" id="aviso-desafio" role="status"></p></div>`;
+      document.getElementById('desafiar').onclick = (e) => {
+        copiarTexto(desafio ? `Fiz o seu desafio de ${t.titulo}: acertei ${certas} de ${itens.length}. Você acertou ${desafio.certas}. ${errados.length ? `Quero rever: ${errados.map((m) => subtituloModulo(m.titulo)).join(', ')}.` : 'Qual o próximo?'}`
+          : enderecoDoHub(`desafio/${paraCodigo({ n: estado.nome, t: id, i: itens.map((x) => x.chave), c: certas })}`), e.currentTarget);
+        document.getElementById('aviso-desafio').textContent = desafio ? 'Resultado copiado. Cole na conversa com quem desafiou.' : 'Link copiado. Quem abrir responde às mesmas perguntas e vê o seu placar no fim.';
+      };
       document.getElementById('outro').onclick = () => telaTreino(id);
       return;
     }
     const item = itens[i];
-    app.innerHTML = `${voltar}<div class="cartas cor-${cor}"><div class="meta"><span>Treino · ${i + 1} de ${itens.length}</span><span>${esc(subtituloModulo(item.m.titulo))}</span></div>
+    app.innerHTML = `${voltar}<div class="cartas cor-${cor}"><div class="meta"><span>${desafio ? `Desafio de ${esc(desafio.nome || 'um colega')}` : 'Treino'} · ${i + 1} de ${itens.length}</span><span>${esc(subtituloModulo(item.m.titulo))}</span></div>
       ${barra(Math.round((i / itens.length) * 100))}<div class="questao-inline" id="caixa"></div>
       <div class="acoes"><button class="principal" id="seguir" hidden>${i + 1 < itens.length ? 'Próxima →' : 'Ver resultado'}</button></div></div>`;
     const caixa = document.getElementById('caixa');
@@ -748,25 +771,42 @@ function precisaoHtml() {
 
 const ENDERECO_PUBLICO = 'https://estevaocarvalho3.github.io/hub-estudos/';
 
-/** O texto viaja no próprio link, depois do #: não passa por servidor nenhum. */
-function linkParaColega(chave, versao) {
-  const dados = JSON.stringify({ n: estado.nome, k: chave, c: versao.campos.map((c) => c.valor) });
-  const codigo = btoa(String.fromCharCode(...new TextEncoder().encode(dados))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+/** Os dados viajam no próprio link, depois do #: não passam por servidor nenhum. */
+function paraCodigo(dados) {
+  return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(dados)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+}
+
+function doCodigo(codigo) {
+  try {
+    return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(codigo.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0)))) || {};
+  } catch (erro) {
+    return {};
+  }
+}
+
+function enderecoDoHub(rota) {
   const noHub = /(^|\.)github\.io$|^127\.0\.0\.1$|^localhost$/.test(window.location.hostname);
-  return `${noHub ? window.location.origin + window.location.pathname : ENDERECO_PUBLICO}#/colega/${codigo}`;
+  return `${noHub ? window.location.origin + window.location.pathname : ENDERECO_PUBLICO}#/${rota}`;
+}
+
+function linkParaColega(chave, versao) {
+  return enderecoDoHub(`colega/${paraCodigo({ n: estado.nome, k: chave, c: versao.campos.map((c) => c.valor) })}`);
 }
 
 function lerLinkDoColega(codigo) {
-  try {
-    const bytes = Uint8Array.from(atob(codigo.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
-    const d = JSON.parse(new TextDecoder().decode(bytes));
-    if (typeof d.k === 'string' && Array.isArray(d.c)) {
-      return { nome: String(d.n || '').slice(0, 60), chave: d.k, valores: d.c.map(String) };
-    }
-  } catch (erro) {
-    console.warn('Link de revisão inválido.', erro);
+  const d = doCodigo(codigo);
+  if (typeof d.k !== 'string' || !Array.isArray(d.c)) {
+    throw new Error('Este link de revisão está incompleto. Peça para a pessoa copiar de novo.');
   }
-  throw new Error('Este link de revisão está incompleto. Peça para a pessoa copiar de novo.');
+  return { nome: String(d.n || '').slice(0, 60), chave: d.k, valores: d.c.map(String) };
+}
+
+async function telaDesafio(codigo) {
+  const d = doCodigo(codigo);
+  if (typeof d.t !== 'string' || !Array.isArray(d.i)) {
+    throw new Error('Este link de desafio está incompleto. Peça para a pessoa copiar de novo.');
+  }
+  await telaTreino(d.t, { nome: String(d.n || '').slice(0, 60), itens: d.i.slice(0, 20).map(String), certas: Number(d.c) || 0 });
 }
 
 async function telaColega(codigo) {
