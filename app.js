@@ -49,7 +49,8 @@ async function buscar(caminho, tipo = 'json') {
   if (cache[caminho]) {
     return cache[caminho];
   }
-  const resposta = await fetch(caminho);
+  // confere com o servidor: depois de uma atualização, ninguém fica com o texto antigo
+  const resposta = await fetch(caminho, { cache: 'no-cache' });
   if (!resposta.ok) {
     throw new Error(`Falha ao carregar ${caminho}`);
   }
@@ -377,11 +378,15 @@ async function tarefasDaTrilha(t) {
   const prox = proximoModulo(t, indice);
   if (prox) {
     const s = situacaoAula(t, prox, indice);
-    const legenda = s.feitos ? `Continue de onde parou · ${s.faltam} ${s.faltam === 1 ? 'exercício' : 'exercícios'}` : `Próxima aula${s.total ? ` · ${s.total} ${s.total === 1 ? 'exercício' : 'exercícios'}` : ''}`;
+    const legenda = s.total && !s.faltam ? 'Exercícios feitos. Falta só concluir a aula' : s.feitos ? `Continue de onde parou · ${s.faltam} ${s.faltam === 1 ? 'exercício' : 'exercícios'}` : `Próxima aula${s.total ? ` · ${s.total} ${s.total === 1 ? 'exercício' : 'exercícios'}` : ''}`;
     tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/ler/${esc(prox.id)}"><b>${esc(numeroModulo(prox.titulo))}</b><span>${esc(subtituloModulo(prox.titulo))}<small>${legenda}</small></span></a>`);
   }
   if ((await itensDeTreino(t)).length) {
     tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/treino"><b>5'</b><span>Treino rápido, com o que você já viu<small>${esc(t.titulo)}</small></span></a>`);
+  }
+  const velha = criacaoParaMelhorar(t.id, indice);
+  if (velha) {
+    tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/ler/${esc(velha.modulo)}/${esc(velha.chave.split('/')[2])}"><b>+1</b><span>Melhore uma criação sua<small>${esc(velha.titulo)} · ${velha.faltam} ${velha.faltam === 1 ? 'ponto' : 'pontos'} para conferir</small></span></a>`);
   }
   if (t.flashcards) {
     const fila = filaDeHoje(t.id, await buscar(`content/${t.id}/${t.flashcards}`));
@@ -408,12 +413,16 @@ async function painelHoje(cat) {
   }
   const tarefas = [];
   const iniciadas = cat.trilhas.filter((t) => t.status === 'ativa' && trilhaIniciada(t));
-  for (const t of iniciadas) {
-    tarefas.push(...await tarefasDaTrilha(t));
-  }
+  // a trilha aberta por último vem primeiro; as outras mostram só o próximo passo
+  const atual = (estado.ultima || {}).trilha;
+  iniciadas.sort((a, b) => (b.id === atual) - (a.id === atual));
+  const errosHtml = [];
   const erros = Object.keys(estado.erros).length;
   if (erros) {
-    tarefas.push(`<a class="tarefa erros" href="#/revisar"><b>${erros}</b><span>Questões no caderno de erros<small>Refaça até acertar</small></span></a>`);
+    errosHtml.push(`<a class="tarefa erros" href="#/revisar"><b>${erros}</b><span>Questões no caderno de erros<small>Refaça até acertar</small></span></a>`);
+  }
+  for (const [k, t] of iniciadas.entries()) {
+    tarefas.push(...(await tarefasDaTrilha(t)).slice(0, k ? 1 : 4), ...(k ? [] : errosHtml));
   }
   const vazio = '<p class="aviso">Você ainda não começou nenhuma trilha. Escolha uma abaixo: 15 minutos por dia já fazem diferença.</p>';
   return `<section class="painel">
@@ -433,7 +442,7 @@ async function painelHoje(cat) {
       </div>
       <div class="painel-tarefas">
         <h2>O que fazer agora</h2>
-        ${tarefas.length ? `<div class="tarefas">${tarefas.slice(0, 6).join('')}</div>` : vazio}
+        ${tarefas.length ? `<div class="tarefas">${tarefas.slice(0, 7).join('')}</div>` : vazio}
         <p class="aviso pontos-legenda">Fazer vale mais que ler: criação ${PONTOS.criacao} pontos, exercício ${PONTOS.pratica}, leitura ${PONTOS.leitura}, pergunta ${PONTOS.questao}, cartão ${PONTOS.carta}.</p>
       </div>
     </section>`;
@@ -1196,6 +1205,8 @@ async function rotear() {
       await telaLeitura(p[1], p[3], p[4]);
     } else if (p[0] === 'trilha' && p[2] === 'treino') {
       await telaTreino(p[1]);
+    } else if (p[0] === 'colega') {
+      await telaColega(p[1]);
     } else if (p[0] === 'criacoes') {
       await telaCriacoes();
     } else if (p[0] === 'trilha' && p[2] === 'avaliacao') {

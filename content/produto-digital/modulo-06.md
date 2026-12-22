@@ -54,9 +54,38 @@ A [Lei de Direitos Autorais (Lei 9.610/1998)](https://www.planalto.gov.br/ccivil
 
 Citar a fonte é obrigatório e é boa prática, mas **citar não autoriza copiar**.
 
+```pratica
+tipo: classificar
+id: pode
+titulo: Que cuidado pesa mais aqui?
+pedido: É um exercício de estudo, não orientação jurídica.
+grupos: Dados pessoais | Consumidor | Direito autoral
+item: Pedir a data de nascimento sem usar para nada | Dados pessoais | Fere a necessidade: colete só o que tem finalidade.
+item: Esconder o botão de cancelar a assinatura | Consumidor | A forma de cancelar precisa estar clara.
+item: Copiar trechos de uma apostila e citar o autor | Direito autoral | Citar não autoriza copiar.
+item: Cobrar a renovação sem avisar antes da compra | Consumidor | A renovação automática precisa estar visível.
+```
+
 ### Formalização
 
 Para cobrar, você vai precisar emitir nota e pagar impostos. Os caminhos mais comuns são MEI e microempresa no Simples Nacional. O MEI tem limite de faturamento anual e uma lista de atividades permitidas, que mudam ao longo do tempo. Confira os valores atuais no Portal do Empreendedor e valide com um contador se a sua atividade se encaixa.
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: dados
+titulo: O que você coleta e por quê
+pedido: Faça a lista mínima de dados do seu produto e explique em linguagem simples.
+campo: Dado e finalidade | Um por linha
+campo: O que decidi não pedir | E por que não preciso
+campo: Aviso para o usuário | Até três frases
+modelo: E-mail: para entrar e recuperar a conta. Progresso: para mostrar a evolução.
+modelo: CPF e telefone. Nenhuma função usa esses dados.
+modelo: Guardamos seu e-mail e seu progresso para você continuar de onde parou. Não vendemos seus dados. Para apagar tudo, use "Excluir conta".
+confira: Todo dado tem uma finalidade
+confira: Uma pessoa leiga entende o aviso
+```
 
 ### No seu Hub
 

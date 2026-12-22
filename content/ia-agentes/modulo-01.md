@@ -36,3 +36,26 @@ C) cache de prompt
 D) embedding
 > Alucinação é uma resposta plausível e falsa. A defesa é dar o dado pelo contexto ou por uma ferramenta e conferir a fonte.
 ```
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: termos
+titulo: Que termo explica isto?
+pedido: Ligue cada situação ao termo da aula.
+grupos: Alucinação | Corte de conhecimento | RAG | Janela de contexto
+item: A IA citou uma lei que não existe | Alucinação | A resposta parecia certa, mas era falsa.
+item: Ela não sabe de uma notícia da semana passada | Corte de conhecimento | O treinamento parou antes. É preciso pesquisar.
+item: O sistema busca o manual e entrega o trecho para ela responder | RAG | Busca primeiro, resposta depois.
+item: Tudo que ela consegue ver nesta conversa | Janela de contexto | O que ficou de fora, ela não vê.
+```
+
+```pratica
+tipo: criar
+id: pedido-hoje
+titulo: Seu ponto de partida
+pedido: Escreva um pedido que você faria hoje a uma IA, do jeito que faria sem pensar muito. No próximo módulo, você vai melhorá-lo e comparar os dois. Não inclua dado de cliente nem nome de empresa.
+campo: Meu pedido de hoje | Ex.: faz um resumo disso pra mim
+livre: sim
+```

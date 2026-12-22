@@ -51,7 +51,35 @@ Uma skill é uma pasta com `SKILL.md`, seguindo um [formato aberto](https://agen
 - Revise plugin ou skill de terceiros, porque eles podem executar código.
 - Use conexão somente leitura em banco de produção.
 
-**Exercício:** rode `/context`, liste os servidores ativos e desligue um que você não usa há uma semana.
+```pratica
+tipo: classificar
+id: qual
+titulo: O que você usaria?
+pedido: Escolha a peça para cada necessidade.
+grupos: MCP | Skill | Hook | CLI
+item: Ler o calendário, que não tem comando de terminal | MCP | É a ponte para um sistema externo.
+item: Sempre revisar um texto com o mesmo passo a passo | Skill | É um procedimento que se repete.
+item: Impedir, sem exceção, a leitura de um arquivo de senhas | Hook | Regra sem exceção não pode depender de lembrança.
+item: Criar uma versão do código com o git | CLI | Já existe um comando confiável.
+```
+
+```pratica
+tipo: criar
+id: skill
+titulo: Escreva a sua primeira skill
+pedido: Escolha algo que você explica sempre do mesmo jeito para uma IA. Escreva o começo do arquivo SKILL.md.
+campo: Nome | Curto, com hífens
+campo: Descrição | O que faz e quando usar
+campo: Passos | De três a cinco
+campo: Nunca fazer | Um limite claro
+modelo: revisar-texto
+modelo: Revisa textos curtos em português. Use quando eu pedir para revisar, corrigir ou simplificar um texto.
+modelo: 1. Ler o texto inteiro. 2. Corrigir erros. 3. Cortar repetições. 4. Mostrar o que mudou e por quê.
+modelo: Mudar números, nomes ou o sentido de uma frase.
+confira: A descrição diz quando usar, não só o que é
+confira: Outra pessoa conseguiria seguir os passos
+confira: Escrevi um limite
+```
 
 ```questao
 Qual frase descreve a diferença entre MCP e Skill?

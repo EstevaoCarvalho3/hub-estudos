@@ -40,7 +40,41 @@ Verificação: cada hipótese precisa de um log ou trecho de código.
 Evidência: responda com fato, inferência e próximo passo.
 ```
 
-**Exercício:** reescreva três pedidos seus da última semana usando OCRVE e compare quantas correções cada um precisou.
+```pratica
+tipo: classificar
+id: letras
+titulo: Que letra do OCRVE é esta?
+pedido: As frases são de um pedido para corrigir uma planilha de horas.
+grupos: Objetivo | Contexto | Restrições | Verificação | Evidência
+item: Somar as horas extras de cada pessoa | Objetivo | É o que precisa acontecer.
+item: As horas estão na aba "Dezembro", uma linha por dia | Contexto | É o que ela precisa saber para começar.
+item: Não altere a aba com os dados originais | Restrições | É o que não pode ser mexido.
+item: O total de Ana deve dar 12 horas | Verificação | É o teste que diz se deu certo.
+item: Mostre a fórmula usada e o total de cada pessoa | Evidência | É a prova que volta para você.
+```
+
+```pratica
+tipo: criar
+id: ocrve
+titulo: O mesmo pedido, agora com OCRVE
+pedido: Reescreva o pedido que você criou no Módulo 1 usando as cinco letras.
+antes: modulo-01/pedido-hoje
+campo: Objetivo | O que precisa acontecer?
+campo: Contexto | O que a IA precisa saber ou ler?
+campo: Restrições | O que ela não pode fazer?
+campo: Verificação | Como saber se deu certo?
+campo: Evidência | O que ela deve mostrar no fim?
+modelo: Resumir a ata da reunião em decisões e tarefas.
+modelo: O texto da ata está abaixo. Quem vai ler não participou da reunião.
+modelo: Não incluir opinião nem inventar prazo que não está na ata.
+modelo: Cada tarefa tem um responsável. Se a ata não diz quem é, aparece "sem responsável".
+modelo: Ao lado de cada decisão, o trecho da ata que a comprova.
+confira: O objetivo cabe em uma frase
+confira: Escrevi pelo menos uma coisa que a IA não pode fazer
+confira: A verificação tem resposta de sim ou não
+```
+
+Use o seu pedido novo numa IA e veja se ele precisou de menos correções. Depois, volte e guarde uma versão melhor.
 
 ```questao
 Na sigla OCRVE desta trilha, a letra V significa

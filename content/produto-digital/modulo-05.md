@@ -32,6 +32,18 @@ C) recompensa variável
 > Investimento é o que o usuário coloca no produto e que aumenta o valor dele com o tempo, tornando mais difícil abandonar.
 ```
 
+```pratica
+tipo: classificar
+id: gancho
+titulo: Que etapa do gancho é esta?
+pedido: Os exemplos são de um site de estudos.
+grupos: Gatilho | Ação | Recompensa | Investimento
+item: Um lembrete às 7h30, depois do café | Gatilho | Lembra a pessoa de agir.
+item: Responder uma única questão | Ação | É o menor passo possível.
+item: Ver que acertou algo que errou ontem | Recompensa | Mostra progresso real.
+item: Guardar um texto que a pessoa escreveu | Investimento | O produto passa a valer mais para ela.
+```
+
 ### Gamificação com cuidado
 
 Sequência de dias, pontos e metas funcionam porque dão sensação de progresso. Mas há riscos:
@@ -59,6 +71,26 @@ D) Estudar várias horas no mesmo dia
 ### Reconquistar quem sumiu
 
 Quando alguém para de usar, uma mensagem útil e específica funciona melhor que "sentimos sua falta". Exemplo: "Você tem 12 cartões de Sistemas trifásicos esperando, e são 5 minutos". Com login, e-mails e notificações ficam possíveis. Sempre com consentimento e opção de sair.
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: primeiro-dia
+titulo: O primeiro dia e a volta
+pedido: Desenhe o caminho de uma pessoa nova até sentir o valor do seu produto, e a mensagem que a traz de volta.
+campo: Passo 1 | O que ela vê primeiro?
+campo: Passo 2 | O que ela faz?
+campo: Passo 3: o momento "aha" | Quando sente o valor?
+campo: Mensagem para quem sumiu | Útil e específica
+modelo: Uma pergunta: "O que você quer aprender?"
+modelo: Responde três questões, sem criar conta.
+modelo: Vê o que já sabe e o que falta, com o próximo passo pronto.
+modelo: "Faltam 2 exercícios para terminar a aula de crédito. Leva 5 minutos."
+confira: Não peço cadastro antes de mostrar valor
+confira: São no máximo três passos
+confira: A mensagem não culpa a pessoa
+```
 
 ### No seu Hub
 

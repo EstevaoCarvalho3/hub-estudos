@@ -47,6 +47,17 @@ D) R$ 300
 > 3% de 600 são 18 clientes. CAC = R$ 300 ÷ 18 ≈ R$ 16,67.
 ```
 
+```pratica
+tipo: conta
+id: anuncio
+titulo: Quanto custou cada cliente?
+var: g = 200..800 passo 100
+pedido: Você gastou R$ {g} em anúncios e recebeu 1.000 cliques. Dos visitantes, 2% assinaram, ou seja, 20 pessoas.
+dica: CPC é gasto ÷ cliques. CAC é gasto ÷ clientes.
+pergunta: CPC | g/1000 | CPC: {g} ÷ 1.000 = R$ {g/1000}
+pergunta: CAC | g/20 | CAC: {g} ÷ 20 = R$ {g/20}
+```
+
 ### Testes A/B
 
 Um teste A/B mostra duas versões a grupos diferentes e compara o resultado. Mude **uma coisa por vez**: o título, a imagem ou o preço. Com poucos visitantes, as diferenças podem ser sorte. Antes de concluir, espere ter algumas centenas de pessoas em cada versão.
@@ -54,6 +65,26 @@ Um teste A/B mostra duas versões a grupos diferentes e compara o resultado. Mud
 ### Indicação
 
 Quem estuda para concurso costuma estudar com colegas. Uma indicação funciona melhor quando beneficia os dois lados: por exemplo, uma semana do plano completo para quem indica e para quem chega. Só ligue a indicação quando a retenção estiver boa; caso contrário, você só traz mais gente para sair.
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: post
+titulo: Escreva a peça que traz a primeira pessoa
+pedido: Crie um texto curto que ensina algo útil e convida para o seu produto.
+campo: Título | O que a pessoa ganha ao ler?
+campo: O que ensina | Duas ou três frases úteis
+campo: Convite | Um próximo passo só
+campo: Onde publicar e como medir | Canal e número
+modelo: Como revisar 10 fórmulas em 5 minutos
+modelo: Cubra a resposta, tente lembrar e só depois confira. Errou? Revise de novo amanhã. Acertou? Só daqui a 3 dias.
+modelo: Faça o treino grátis de 5 minutos.
+modelo: Em um grupo de estudos em que já participo. Conto quantas pessoas começam o treino.
+confira: O texto ajuda mesmo quem não clicar
+confira: Há um convite só
+confira: Sei que número vou olhar
+```
 
 ### No seu Hub
 

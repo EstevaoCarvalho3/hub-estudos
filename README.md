@@ -60,7 +60,9 @@ item: Só entrega com pagamento | Regra | É o caso geral.
 ```
 ````
 
-`ordenar` usa uma linha `passo:` para cada etapa, na ordem certa. Em `criar`, `antes: modulo/id` mostra o antes e depois, e `livre: sim` desliga o aviso de palavra vaga. No catálogo, `habilidade` diz o que a pessoa sai sabendo da aula.
+Depois de mexer em exercícios, rode `python -X utf8 ferramentas/validar.py`.
+
+Em `conta`, o valor é em reais. Para outra unidade, use `unidade: V` ou um quarto trecho em `pergunta`. `ordenar` usa uma linha `passo:` para cada etapa, na ordem certa. Em `criar`, `antes: modulo/id` mostra o antes e depois, e `livre: sim` desliga o aviso de palavra vaga. No catálogo, `habilidade` diz o que a pessoa sai sabendo da aula.
 
 O que a pessoa escreve fica em **Criações**. Cada aula tem três marcas: começou, praticou tudo e domina (acertou no treino, em outro dia, três vezes).
 

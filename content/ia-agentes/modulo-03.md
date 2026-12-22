@@ -41,7 +41,34 @@ Confira no menu `/` do app, porque nem todo comando do terminal aparece no Deskt
 2. **Delimitada:** plano aprovado, permissão Auto ou Smart, verificação no fim.
 3. **Em segundo plano:** worktree ou nuvem, critério forte e PR como entrega.
 
-**Exercício:** antes de uma correção, peça o plano com os arquivos e a verificação. Aprove, execute e confira se a evidência final prova o critério.
+```pratica
+tipo: classificar
+id: harness
+titulo: Que parte do harness faltou?
+pedido: Escolha a parte que teria evitado cada problema.
+grupos: Instruções | Controles | Isolamento | Verificação
+item: O agente apagou uma pasta sem perguntar | Controles | Uma permissão ou bloqueio limitaria a ação.
+item: Ele disse "pronto", mas o programa nem abria | Verificação | Faltou um teste que provasse o resultado.
+item: Duas tarefas mexeram no mesmo arquivo e se atrapalharam | Isolamento | Cada uma precisava da própria cópia.
+item: Em toda sessão, ele esquece como rodar o projeto | Instruções | Isso cabe no arquivo de instruções permanente.
+```
+
+```pratica
+tipo: criar
+id: plano
+titulo: Um plano antes de executar
+pedido: Escolha uma tarefa pequena e escreva o que você aprovaria antes de um agente começar.
+campo: O que vai mudar | Um resultado só
+campo: O que ele pode mexer | Lista fechada
+campo: O que precisa de autorização | O que não tem volta?
+campo: Como provo no fim | Teste, imagem ou consulta
+modelo: O botão Salvar passa a mostrar "Salvo" depois de gravar.
+modelo: Só a tela de cadastro e o teste dela.
+modelo: Apagar arquivos, enviar mensagens e publicar.
+modelo: Uma imagem da tela com "Salvo" e o teste do cadastro passando.
+confira: Dá para saber se ele saiu do combinado
+confira: A prova não depende da palavra do agente
+```
 
 ```questao
 Pela fórmula Agente = Modelo + Harness, o harness é

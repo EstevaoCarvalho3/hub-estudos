@@ -37,6 +37,19 @@ D) 400
 > 200 × 1 × 0,5 ÷ 4 = 25.
 ```
 
+```pratica
+tipo: conta
+id: rice
+unidade: pontos
+titulo: Qual ideia vem primeiro?
+var: a = 100..400 passo 100
+var: b = 50..200 passo 50
+pedido: A ideia A alcança {a} pessoas, com impacto 1, confiança 50% e esforço de 2 semanas. A ideia B alcança {b} pessoas, com impacto 2, confiança 80% e esforço de 1 semana.
+dica: Alcance × impacto × confiança ÷ esforço. Use 0,5 para 50% e 0,8 para 80%.
+pergunta: RICE da ideia A | a*0.5/2 | A: {a} × 1 × 0,5 ÷ 2 = {a*0.5/2}
+pergunta: RICE da ideia B | b*2*0.8 | B: {b} × 2 × 0,8 ÷ 1 = {b*2*0.8}. A nota maior vem primeiro.
+```
+
 ### MoSCoW para cortar escopo
 
 Outra técnica, boa para fechar o escopo de uma versão, divide os itens em quatro grupos:
@@ -64,6 +77,33 @@ C) é obrigatório na próxima semana
 D) depende de aprovação do cliente
 > "Won't have (this time)" deixa claro o que não entra agora, sem descartar a ideia no futuro.
 ```
+
+### Agora é com você: o plano de uma página
+
+```pratica
+tipo: criar
+id: plano
+titulo: Seu plano de uma página
+pedido: Junte o que você criou no curso. Já trouxemos o que dá. Corte o que sobra e complete o que falta.
+antes: modulo-01/ideia
+campo: Problema e público | Quem e o quê | modulo-01/problema
+campo: Como sei que funciona | Os números | modulo-02/metricas
+campo: Como ganha dinheiro | A oferta | modulo-03/oferta
+campo: Primeiro dia da pessoa | O caminho | modulo-05/primeiro-dia
+campo: Próximas 2 semanas | Um objetivo só, verificável
+campo: Não vou fazer agora | O que fica de fora de propósito
+modelo: Quem trabalha e estuda à noite perde o ritmo e não sabe o que revisar.
+modelo: Dias de estudo por pessoa, por semana.
+modelo: Uma trilha grátis. O plano completo custa R$ 20 por mês.
+modelo: Escolhe o tema, responde três questões e recebe o próximo passo.
+modelo: Cinco pessoas estudam pelo menos três dias por semana.
+modelo: Aplicativo de celular, ranking e novas trilhas.
+confira: Cabe em uma página
+confira: O objetivo das duas semanas tem um número
+confira: Escrevi o que não vou fazer
+```
+
+Olhe o quadro **Veja o quanto você evoluiu**: é a sua ideia do primeiro módulo ao lado do seu plano.
 
 ### No seu Hub
 

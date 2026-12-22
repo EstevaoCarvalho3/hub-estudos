@@ -56,6 +56,17 @@ D) um aumento de preço
 > 12 × R$ 19,90 = R$ 238,80. R$ 199 é cerca de 10 meses de mensalidade.
 ```
 
+```pratica
+tipo: conta
+id: plano-anual
+titulo: Monte o plano anual
+var: m = 10..40 passo 5
+pedido: O plano mensal custa R$ {m}. No anual, você quer dar 2 meses grátis.
+dica: O ano tem 12 meses. A pessoa paga 10.
+pergunta: Preço do plano anual | m*10 | Anual: 10 × {m} = R$ {m*10}
+pergunta: Quanto a pessoa economiza | m*2 | Economia: 2 × {m} = R$ {m*2}
+```
+
 ### Custos de um produto digital
 
 | Custo | Exemplos | Comportamento |
@@ -65,6 +76,25 @@ D) um aumento de preço
 | Seu tempo | Criar conteúdo, suporte, código | O custo mais caro e mais esquecido |
 
 Meios de pagamento cobram uma porcentagem por transação, que varia entre Pix, boleto e cartão. Some essa taxa ao custo antes de definir o preço.
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: oferta
+titulo: Sua oferta
+pedido: Monte a primeira versão de como o seu produto ganha dinheiro.
+campo: Quem paga | Nem sempre é quem usa
+campo: O que é grátis | E por quê
+campo: O que é pago | O que a pessoa ganha a mais?
+campo: Preço e motivo | Compare com o que ela já usa
+modelo: O próprio aluno.
+modelo: Uma trilha inteira, para ele sentir o valor antes de pagar.
+modelo: Todas as trilhas, simulados ilimitados e plano até a data da prova.
+modelo: R$ 20 por mês. Fica abaixo de um cursinho e cobre os custos por pessoa.
+confira: O grátis é barato de manter
+confira: O preço tem um motivo além de "parece bom"
+```
 
 ### No seu Hub
 

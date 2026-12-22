@@ -13,7 +13,7 @@ const indices = {};
 /* ---------- Leitura do bloco ---------- */
 
 function lerPratica(texto) {
-  const p = { tipo: '', id: '', titulo: '', pedido: '', dica: '', antes: '', campos: [], modelos: [], confira: [], vars: [], perguntas: [], grupos: [], itens: [], passos: [] };
+  const p = { tipo: '', id: '', titulo: '', pedido: '', dica: '', antes: '', unidade: '', campos: [], modelos: [], confira: [], vars: [], perguntas: [], grupos: [], itens: [], passos: [] };
   const listas = { modelo: 'modelos', confira: 'confira', passo: 'passos' };
   texto.trim().split(/\r?\n/).forEach((linha) => {
     const m = linha.match(/^(\w+):\s*(.*)$/);
@@ -28,7 +28,7 @@ function lerPratica(texto) {
       const v = valor.match(/^(\w+)\s*=\s*(\d+)\.\.(\d+)\s+passo\s+(\d+)$/);
       p.vars.push({ nome: v[1], de: Number(v[2]), ate: Number(v[3]), passo: Number(v[4]) });
     } else if (chave === 'pergunta') {
-      p.perguntas.push({ rotulo: partes[0], conta: partes[1], explicacao: partes[2] || '' });
+      p.perguntas.push({ rotulo: partes[0], conta: partes[1], explicacao: partes[2] || '', unidade: partes[3] || '' });
     } else if (chave === 'grupos') {
       p.grupos = partes;
     } else if (chave === 'item') {
@@ -155,7 +155,7 @@ function montarConta(caixa, p, { rotulo, aoTerminar }) {
   const texto = (s) => esc(s.replace(/\{([^}]+)\}/g, (_, e) => numeroBr(calcular(e, vars))));
   let erros = 0;
   caixa.innerHTML = `<span class="etiqueta">${esc(rotulo)}</span><h4>${esc(p.titulo)}</h4><p>${texto(p.pedido)}</p>
-    <form class="conta">${p.perguntas.map((q, k) => `<label>${esc(q.rotulo)}<span class="com-prefixo">R$ <input type="text" inputmode="decimal" autocomplete="off" data-k="${k}"></span></label>`).join('')}
+    <form class="conta">${p.perguntas.map((q, k) => `<label>${esc(q.rotulo)}<span class="com-prefixo">${q.unidade || p.unidade ? '' : 'R$ '}<input type="text" inputmode="decimal" autocomplete="off" data-k="${k}">${esc(q.unidade || p.unidade)}</span></label>`).join('')}
     <button class="principal">Conferir</button></form><div class="retorno" role="status"></div>`;
   const retorno = caixa.querySelector('.retorno');
   const fim = (certo) => {
@@ -398,7 +398,8 @@ function montarCriar(caixa, p, t, m, chave) {
       ${p.modelos.length ? `<div class="comparar">${v.campos.map((c, k) => `<div class="par"><h5>${esc(c.rotulo)}</h5><div><small>Você</small><p>${esc(c.valor).replace(/\n/g, '<br>')}</p></div><div class="modelo"><small>Uma resposta possível</small><p>${esc(p.modelos[k] || '')}</p></div></div>`).join('')}</div>` : camposHtml(v.campos)}
       ${p.confira.length ? `<fieldset class="confira"><legend>Confira o seu texto</legend>${p.confira.map((c, k) => `<label><input type="checkbox" data-c="${k}" ${v.marcados.includes(k) ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('')}<p class="aviso" data-placar></p></fieldset>` : ''}
       ${antes ? `<details class="evolucao" ${p.antes ? 'open' : ''}><summary>Veja o quanto você evoluiu</summary>${antesDepoisHtml(antes, v)}</details>` : ''}
-      <div class="acoes"><button type="button" data-melhorar>Melhorar minha versão</button><button type="button" data-copiar>Copiar</button><a class="botao" href="#/criacoes">Minhas criações</a></div>`;
+      <div class="acoes"><button type="button" data-melhorar>Melhorar minha versão</button><button type="button" data-colega>Pedir revisão a um colega</button><button type="button" data-copiar>Copiar</button></div>
+      <p class="aviso" data-aviso-colega></p>`;
     const placar = () => {
       const alvo = caixa.querySelector('[data-placar]');
       if (alvo) {
@@ -416,6 +417,10 @@ function montarCriar(caixa, p, t, m, chave) {
     });
     placar();
     caixa.querySelector('[data-melhorar]').onclick = editar;
+    caixa.querySelector('[data-colega]').onclick = (e) => {
+      copiarTexto(linkParaColega(chave, v), e.currentTarget);
+      caixa.querySelector('[data-aviso-colega]').textContent = 'Link copiado. Quem abrir vê este texto, confere os pontos e devolve um comentário. O texto vai dentro do link: não inclua dado de cliente.';
+    };
     caixa.querySelector('[data-copiar]').onclick = (e) => copiarTexto(`${p.titulo}\n${textoDaVersao(v)}`, e.currentTarget);
   };
 
@@ -716,4 +721,76 @@ function precisaoHtml() {
     return '';
   }
   return `<h2>Acertos por semana</h2><div class="barras-treino largas">${com.map((x) => { const pct = Math.round((x.certas / x.total) * 100); return `<div title="${x.certas} de ${x.total}"><i style="height:${Math.max(6, pct)}%"></i><b>${pct}%</b><small>${x.nome}</small></div>`; }).join('')}</div>`;
+}
+
+/* ---------- Revisão entre colegas ---------- */
+
+const ENDERECO_PUBLICO = 'https://estevaocarvalho3.github.io/hub-estudos/';
+
+/** O texto viaja no próprio link, depois do #: não passa por servidor nenhum. */
+function linkParaColega(chave, versao) {
+  const dados = JSON.stringify({ n: estado.nome, k: chave, c: versao.campos.map((c) => c.valor) });
+  const codigo = btoa(String.fromCharCode(...new TextEncoder().encode(dados))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const noHub = /(^|\.)github\.io$|^127\.0\.0\.1$|^localhost$/.test(window.location.hostname);
+  return `${noHub ? window.location.origin + window.location.pathname : ENDERECO_PUBLICO}#/colega/${codigo}`;
+}
+
+function lerLinkDoColega(codigo) {
+  try {
+    const bytes = Uint8Array.from(atob(codigo.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+    const d = JSON.parse(new TextDecoder().decode(bytes));
+    if (typeof d.k === 'string' && Array.isArray(d.c)) {
+      return { nome: String(d.n || '').slice(0, 60), chave: d.k, valores: d.c.map(String) };
+    }
+  } catch (erro) {
+    console.warn('Link de revisão inválido.', erro);
+  }
+  throw new Error('Este link de revisão está incompleto. Peça para a pessoa copiar de novo.');
+}
+
+async function telaColega(codigo) {
+  marcarNav('criacoes');
+  const { nome, chave, valores } = lerLinkDoColega(codigo);
+  const [trilhaId, moduloId, praticaId] = chave.split('/');
+  const t = await trilhaPorId(trilhaId);
+  const p = ((await indiceTrilha(t))[moduloId] || { praticas: [] }).praticas.find((x) => x.id === praticaId);
+  if (!p) {
+    throw new Error('Este exercício mudou de lugar. Peça um link novo.');
+  }
+  const autor = nome || 'Seu colega';
+  const pontos = p.confira.length ? p.confira : ['Entendi sem precisar perguntar'];
+  app.innerHTML = `<div class="cor-${esc(t.cor)}"><h1>${esc(autor)} pediu a sua revisão</h1>
+    <p class="sub">Leia como quem não participou da conversa. O melhor presente é uma pergunta que o texto não responde.</p>
+    <section class="pratica criar"><span class="etiqueta">${esc(t.titulo)}</span><h4>${esc(p.titulo)}</h4><p class="aviso">${esc(p.pedido)}</p>
+      ${camposHtml(p.campos.map((c, k) => ({ rotulo: c.rotulo, valor: valores[k] || '' })))}
+      <form><fieldset class="confira"><legend>Marque o que o texto já tem</legend>${pontos.map((c, k) => `<label><input type="checkbox" data-c="${k}"><span>${esc(c)}</span></label>`).join('')}</fieldset>
+        <label class="campo"><b>Uma coisa boa</b><textarea rows="2" id="bom" placeholder="Ex.: o exemplo com números ajudou muito"></textarea></label>
+        <label class="campo"><b>Uma pergunta que ficou</b><textarea rows="2" id="duvida" placeholder="Ex.: e se o cliente..."></textarea></label>
+        <p class="ruim" role="status" id="falta"></p><div class="acoes"><button class="principal">Copiar minha revisão</button><a class="botao" href="#/trilha/${esc(trilhaId)}/ler/${esc(moduloId)}/${esc(praticaId)}">Fazer este exercício também</a></div></form></section></div>`;
+  let contou = false;
+  app.querySelector('form').onsubmit = (evento) => {
+    evento.preventDefault();
+    const bom = document.getElementById('bom').value.trim();
+    const duvida = document.getElementById('duvida').value.trim();
+    document.getElementById('falta').textContent = duvida ? '' : 'Escreva pelo menos uma pergunta. É ela que ajuda a melhorar.';
+    if (!duvida) {
+      return;
+    }
+    const marcas = [...app.querySelectorAll('[data-c]')].map((x) => `${x.checked ? '✓' : '○'} ${pontos[Number(x.dataset.c)]}`).join('\n');
+    copiarTexto(`Revisei "${p.titulo}"\n${marcas}\n${bom ? `Gostei: ${bom}\n` : ''}Pergunta: ${duvida}`, app.querySelector('form .principal'));
+    if (!contou) {
+      contou = true;
+      registrar('pratica');
+      salvar();
+    }
+  };
+}
+
+/** Uma criação de outro dia que ainda tem o que melhorar. */
+function criacaoParaMelhorar(trilhaId, indice) {
+  const limite = somarDias(dataLocal(), -2);
+  return criacoes(trilhaId).filter((x) => x.ultima.data <= limite).map((x) => {
+    const p = indice[x.modulo] && indice[x.modulo].praticas.find((y) => y.id === x.chave.split('/')[2]);
+    return { ...x, faltam: p ? p.confira.length - x.ultima.marcados.length : 0 };
+  }).filter((x) => x.faltam > 0).sort((a, b) => b.faltam - a.faltam)[0];
 }

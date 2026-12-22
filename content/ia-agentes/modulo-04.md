@@ -28,7 +28,34 @@
 - [Equipes de agentes são caras](https://code.claude.com/docs/en/costs.md): cerca de 7 vezes mais tokens em modo Plan.
 - Prefira poucas passagens de bastão. Um levantamento cita [falhas frequentes acima de quatro handoffs](https://marmelab.com/blog/2026/09/24/the-state-of-ai-harness-engineering-2026.html), mas essa é uma fonte secundária.
 
-**Exercício:** classifique cinco tarefas recorrentes suas em uma linha da segunda tabela. Crie uma skill apenas para a que mais se repete.
+```pratica
+tipo: classificar
+id: padroes
+titulo: Que padrão é este?
+pedido: Escolha o padrão de cada situação.
+grupos: Encadeamento | Roteamento | Paralelização | Avaliador
+item: Separar mensagens em dúvida, erro ou pedido e mandar cada uma para um lugar | Roteamento | Primeiro classifica, depois escolhe o caminho.
+item: Resumir um texto e usar o resumo para escrever um e-mail | Encadeamento | A saída de um passo alimenta o próximo.
+item: Revisar três capítulos independentes ao mesmo tempo | Paralelização | As partes não dependem uma da outra.
+item: Um escreve, outro dá nota e o texto volta até passar | Avaliador | Um cria, outro avalia, em ciclo.
+```
+
+```pratica
+tipo: criar
+id: fluxo
+titulo: Desenhe o seu fluxo
+pedido: Pense numa tarefa que você repete toda semana e descreva o fluxo mais simples que resolve.
+campo: A tarefa | O que se repete?
+campo: Os passos | No máximo quatro
+campo: Onde uma pessoa confere | Em qual passo e por quê?
+campo: O que não vou automatizar | E o motivo
+modelo: Transformar anotações de reunião em tarefas.
+modelo: 1. Juntar as anotações. 2. A IA separa decisões e tarefas. 3. Eu confiro. 4. As tarefas vão para o quadro.
+modelo: No passo 3, antes de as tarefas chegarem a outras pessoas.
+modelo: Definir prazo e responsável, porque isso é combinado entre pessoas.
+confira: Nenhum passo existe só porque parece moderno
+confira: Uma pessoa confere antes de algo sair do meu controle
+```
 
 ```questao
 A orientação da Anthropic para montar workflows de agentes é

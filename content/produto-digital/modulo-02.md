@@ -61,9 +61,50 @@ D) R$ 20
 > O cliente fica em média 1 ÷ 0,05 = 20 meses. LTV = R$ 20 × 20 = R$ 400.
 ```
 
+```pratica
+tipo: conta
+id: assinatura
+titulo: A assinatura se paga?
+var: p = 10..40 passo 5
+var: c = 20..60 passo 10
+pedido: Um app cobra R$ {p} por mês e tem churn de 10% ao mês. Cada cliente novo custa R$ {c} em anúncios.
+dica: Com 10% de churn, o cliente fica em média 1 ÷ 0,10 = 10 meses.
+pergunta: LTV | p*10 | LTV: {p} × 10 meses = R$ {p*10}
+pergunta: Sobra depois do CAC | p*10-c | Sobra: {p*10} − {c} = R$ {p*10-c}
+```
+
 ### Métrica norte
 
 A métrica norte (*North Star metric*) é o número que melhor representa o valor entregue ao usuário. Ela orienta o time inteiro. Para um site de estudos, um bom candidato é **minutos de estudo ativo por semana** ou **dias com a meta cumprida por usuário**. Receita é consequência, não métrica norte.
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: funil
+titulo: Em que etapa está o vazamento?
+pedido: Descubra a etapa do funil em cada caso.
+grupos: Aquisição | Ativação | Retenção | Receita
+item: Muita gente entra e sai sem responder nenhuma questão | Ativação | A primeira experiência não mostrou valor.
+item: Quem usa gosta, mas só chegam 3 pessoas por semana | Aquisição | Falta gente chegando.
+item: Todos usam no primeiro dia e somem na semana seguinte | Retenção | As pessoas não voltam.
+item: Usam todo dia, mas ninguém assina | Receita | O valor existe, mas a cobrança não convenceu.
+```
+
+```pratica
+tipo: criar
+id: metricas
+titulo: Os três números do seu produto
+pedido: Defina os números que você olharia toda semana.
+campo: Usuário ativado é quem | O que a pessoa fez no primeiro dia?
+campo: Minha métrica norte | O número que mostra valor entregue
+campo: Se ela cair, eu | A decisão que esse número muda
+modelo: Respondeu 3 questões e criou 1 texto no primeiro dia.
+modelo: Dias de estudo por pessoa, por semana.
+modelo: Converso com 3 pessoas que pararam antes de criar função nova.
+confira: Os números dependem do que a pessoa faz, não só de visitas
+confira: Sei que decisão cada número muda
+```
 
 ### No seu Hub
 

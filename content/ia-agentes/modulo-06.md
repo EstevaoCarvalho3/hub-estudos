@@ -27,7 +27,35 @@
 - Todo mês: rode `/doctor prompt-audit` e remova regras antigas.
 - A cada novo modelo: refaça a tabela de modelo e esforço.
 
-**Exercício:** escolha uma regra do seu `CLAUDE.md`. Teste a mesma tarefa com e sem ela. Mantenha a regra apenas se fizer diferença.
+```pratica
+tipo: classificar
+id: evidencia
+titulo: Dá para confiar?
+pedido: Avalie a força de cada evidência.
+grupos: Evidência mais forte | Só um sinal
+item: Testei 10 casos com e sem a regra e contei os acertos | Evidência mais forte | Há comparação e contagem.
+item: Quem vende a ferramenta diz que ela dobra a produtividade | Só um sinal | A fonte tem interesse no resultado.
+item: As pessoas acham que ficaram mais rápidas | Só um sinal | É autodeclarado. Sensação e medida podem divergir.
+item: Tarefas sorteadas entre fazer com IA e sem IA, com o tempo medido | Evidência mais forte | O sorteio torna a comparação mais justa.
+```
+
+```pratica
+tipo: criar
+id: experimento
+titulo: Seu experimento
+pedido: Escolha uma mudança no seu jeito de usar IA e planeje um teste pequeno para esta semana.
+campo: O que vou mudar | Uma coisa só
+campo: Como vou comparar | Com e sem a mudança
+campo: O que vou medir | Um número
+campo: O que decido depois | Se melhorar... Se não...
+modelo: Escrever a verificação antes de cada pedido.
+modelo: Cinco pedidos com verificação e cinco sem, de tamanho parecido.
+modelo: Quantas correções precisei pedir em cada um.
+modelo: Se cair pela metade, viro regra. Se não mudar, paro de fazer.
+confira: Mudei uma coisa só
+confira: Vou medir um número, não uma sensação
+confira: Já sei o que faço com cada resultado
+```
 
 ```questao
 Segundo este módulo, a tendência mais útil no uso de agentes é
