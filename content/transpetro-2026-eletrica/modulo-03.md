@@ -6,6 +6,43 @@ Este módulo cobre o item 4 do edital e valeu 2 questões em 2023. As outras pro
 
 Linha é o que se mede nos fios da rede: **VL** é a tensão entre dois fios de fase e **IL**, a corrente em um fio. Fase é o que cada ramo da carga recebe: tensão Vf e corrente If.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 232" role="img" aria-label="À esquerda, estrela: três ramos saem de um ponto central. A tensão de linha, entre duas pontas, é raiz de 3 vezes a tensão de um ramo. À direita, triângulo: a corrente de linha entra em um canto e se divide em dois ramos. Ela vale raiz de 3 vezes a corrente de um ramo.">
+<g fill="currentColor" font-size="14">
+<text x="85" y="18" text-anchor="middle" font-weight="700">Estrela (Y)</text>
+<text x="255" y="18" text-anchor="middle" font-weight="700">Triângulo (Δ)</text>
+<g transform="translate(85 128) rotate(-90)"><path d="M0 0H19.1M46.9 0H66" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="19.1" y="-6" width="27.7" height="12" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2"/></g>
+<g transform="translate(85 128) rotate(149.9)"><path d="M0 0H19.1M46.8 0H65.9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="19.1" y="-6" width="27.7" height="12" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2"/></g>
+<g transform="translate(85 128) rotate(30.1)"><path d="M0 0H19.1M46.8 0H65.9" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="19.1" y="-6" width="27.7" height="12" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2"/></g>
+<circle cx="85" cy="128" r="3.5" fill="currentColor"/>
+<circle cx="85" cy="62" r="3.5" fill="currentColor"/>
+<circle cx="28" cy="161" r="3.5" fill="currentColor"/>
+<circle cx="142" cy="161" r="3.5" fill="currentColor"/>
+<text x="70" y="100" text-anchor="end">Vf</text>
+<path d="M103 60L153 146.6" fill="none" stroke="#e8590c" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M-5 -5L5 0L-5 5Z" transform="translate(101.5 57.4) rotate(240)" fill="#e8590c"/>
+<path d="M-5 -5L5 0L-5 5Z" transform="translate(154.5 149.2) rotate(60)" fill="#e8590c"/>
+<text x="136" y="97" font-weight="700">VL</text>
+<g transform="translate(255 70) rotate(120)"><path d="M0 0H32.5M79.5 0H112" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="32.5" y="-6" width="47" height="12" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2"/></g>
+<g transform="translate(255 70) rotate(60)"><path d="M0 0H32.5M79.5 0H112" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="32.5" y="-6" width="47" height="12" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2"/></g>
+<g transform="translate(199 167) rotate(0)"><path d="M0 0H32.5M79.5 0H112" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><rect x="32.5" y="-6" width="47" height="12" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2"/></g>
+<circle cx="255" cy="70" r="3.5" fill="currentColor"/>
+<circle cx="199" cy="167" r="3.5" fill="currentColor"/>
+<circle cx="311" cy="167" r="3.5" fill="currentColor"/>
+<path d="M255 30V54" fill="none" stroke="#e8590c" stroke-width="3" stroke-linejoin="round"/>
+<path d="M-6 -6L6 0L-6 6Z" transform="translate(255 57) rotate(90)" fill="#e8590c"/>
+<text x="265" y="46" font-weight="700">IL</text>
+<path d="M233 80L217 107.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-4.5 -4.5L4.5 0L-4.5 4.5Z" transform="translate(216 109.5) rotate(120)" fill="currentColor"/>
+<path d="M277 80L293 107.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-4.5 -4.5L4.5 0L-4.5 4.5Z" transform="translate(294 109.5) rotate(60)" fill="currentColor"/>
+<text x="212" y="92" text-anchor="end">If</text>
+<text x="298" y="92">If</text>
+<text x="85" y="197" text-anchor="middle" font-weight="700">VL = √3 · Vf</text>
+<text x="85" y="218" text-anchor="middle">IL = If</text>
+<text x="255" y="197" text-anchor="middle" font-weight="700">IL = √3 · If</text>
+<text x="255" y="218" text-anchor="middle">VL = Vf</text>
+</g></svg><figcaption>Estrela: √3 na tensão. Triângulo: √3 na corrente.</figcaption></figure>
+
 | Ligação | Tensões | Correntes |
 | --- | --- | --- |
 | Estrela (Y) | VL = √3·Vf | IL = If |

@@ -37,6 +37,56 @@ item: Encostar na carcaça de um motor com a isolação rompida | Contato indire
 
 Massa é a parte metálica que não deveria ter tensão, como a carcaça da geladeira. A primeira letra fala da fonte: **T** é aterrada, **I** é isolada. A segunda fala das massas: **T** é aterrada em eletrodo próprio, **N** é ligada ao aterramento da fonte. Depois, **S** é separado e **C** é combinado.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 318" role="img" aria-label="Dois desenhos de uma geladeira com a fase encostada na carcaça. No TN-S, a corrente de falta volta à fonte pelo fio PE e é alta. No TT, a geladeira tem eletrodo próprio, a corrente volta pelo solo e é baixa.">
+<g fill="currentColor" font-size="14">
+<text x="8" y="15" font-weight="700">TN-S: volta pelo fio</text>
+<rect x="8" y="122" width="324" height="30" fill="#1f63c4" opacity=".25"/>
+<path d="M8 122H332" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M60 42H275" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M255 66H285V62" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="255" y="26" width="60" height="86" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M261 112h8v10h-8zM301 112h8v10h-8z"/>
+<path d="M305 72V92" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="285" cy="50" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M60 66H255V92H24" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M24 92V42H60" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M24 92V140" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M60 42a6 6 0 0 1 0 8a6 6 0 0 1 0 8a6 6 0 0 1 0 8" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M17 140H31" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 -13L3.5 -4.5L12 -7L6.5 0L12 7L3.5 4.5L0 13L-3.5 4.5L-12 7L-6.5 0L-12 -7L-3.5 -4.5Z" transform="translate(255 66)" fill="#e8590c"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(170 66) rotate(0)" fill="#e8590c"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(130 92) rotate(180)" fill="#e8590c"/>
+<text x="120" y="37" text-anchor="middle">neutro</text>
+<text x="120" y="60" text-anchor="middle">fase</text>
+<text x="195" y="87" text-anchor="middle">PE</text>
+<text x="140" y="112" text-anchor="middle" font-weight="700">corrente alta</text>
+<text x="140" y="142" text-anchor="middle">solo</text>
+<text x="285" y="17" text-anchor="middle">geladeira</text>
+<text x="8" y="177" font-weight="700">TT: volta pelo solo</text>
+<rect x="8" y="284" width="324" height="30" fill="#1f63c4" opacity=".25"/>
+<path d="M8 284H332" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M60 204H275" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M255 228H285V224" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<rect x="255" y="188" width="60" height="86" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M261 274h8v10h-8zM301 274h8v10h-8z"/>
+<path d="M305 234V254" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="285" cy="212" r="12" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M60 228H255V274V302" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M24 302V204H60" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M255 302H24" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<path d="M60 204a6 6 0 0 1 0 8a6 6 0 0 1 0 8a6 6 0 0 1 0 8" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M17 302H31" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M248 302H262" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M0 -13L3.5 -4.5L12 -7L6.5 0L12 7L3.5 4.5L0 13L-3.5 4.5L-12 7L-6.5 0L-12 -7L-3.5 -4.5Z" transform="translate(255 228)" fill="#e8590c"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(170 228) rotate(0)" fill="#e8590c"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(125 302) rotate(180)" fill="#e8590c"/>
+<text x="120" y="199" text-anchor="middle">neutro</text>
+<text x="120" y="222" text-anchor="middle">fase</text>
+<text x="140" y="265" text-anchor="middle" font-weight="700">corrente baixa</text>
+<text x="300" y="304" text-anchor="middle">solo</text>
+<text x="285" y="179" text-anchor="middle">geladeira</text>
+</g></svg><figcaption>Pelo solo, a corrente é baixa: o TT exige DR.</figcaption></figure>
+
 | Esquema | Como é | Corrente de falta | Proteção típica |
 | --- | --- | --- | --- |
 | TN-S | Neutro e PE separados desde a fonte | Alta, de curto-circuito | Disjuntor atua rápido; DR complementa |

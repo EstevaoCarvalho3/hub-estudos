@@ -71,6 +71,27 @@ V_{ef} = \frac{V_p}{\sqrt{2}} \qquad V_{pp} = 2V_p \qquad V_{med,\,meia\ onda} =
 
 Exemplo: pico de 212 V dá eficaz de 212/1,414 ≈ 150 V. A rede de 127 V eficazes tem pico de cerca de 180 V.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 230" role="img" aria-label="Onda senoidal que sobe até o pico de 180 volts e desce até menos 180. Uma faixa constante em 127 volts marca o valor eficaz, a tensão contínua que aquece igual.">
+<g fill="currentColor" font-size="14">
+<rect x="58" y="65" width="270" height="60" fill="#1f63c4" opacity=".25"/>
+<path d="M58 28V218" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M58 125H330" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M58 40H125.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M58 210H260" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="4 4"/>
+<path d="M58 125L61.8 117.6L65.5 110.2L69.3 103L73 95.9L76.8 89.1L80.5 82.5L84.3 76.2L88 70.4L91.8 64.9L95.5 59.9L99.3 55.4L103 51.4L106.8 48L110.5 45.1L114.3 42.9L118 41.3L121.8 40.3L125.5 40L129.3 40.3L133 41.3L136.8 42.9L140.5 45.1L144.3 48L148 51.4L151.8 55.4L155.5 59.9L159.3 64.9L163 70.4L166.8 76.2L170.5 82.5L174.3 89.1L178 95.9L181.8 103L185.5 110.2L189.3 117.6L193 125L196.8 132.4L200.5 139.8L204.3 147L208 154.1L211.8 160.9L215.5 167.5L219.3 173.8L223 179.6L226.8 185.1L230.5 190.1L234.3 194.6L238 198.6L241.8 202L245.5 204.9L249.3 207.1L253 208.7L256.8 209.7L260.5 210L264.3 209.7L268 208.7L271.8 207.1L275.5 204.9L279.3 202L283 198.6L286.8 194.6L290.5 190.1L294.3 185.1L298 179.6L301.8 173.8L305.5 167.5L309.3 160.9L313 154.1L316.8 147L320.5 139.8L324.3 132.4L328 125" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M58 65H328" fill="none" stroke="#e8590c" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="125.5" cy="40" r="4" fill="currentColor"/>
+<text x="52" y="45" text-anchor="end">180 V</text>
+<text x="52" y="70" text-anchor="end" font-weight="700">127 V</text>
+<text x="52" y="130" text-anchor="end">0</text>
+<text x="52" y="215" text-anchor="end">−180 V</text>
+<text x="125.5" y="28" text-anchor="middle">pico</text>
+<text x="262" y="56" text-anchor="middle" font-weight="700">eficaz</text>
+<text x="262" y="90" text-anchor="middle">contínua que</text>
+<text x="262" y="108" text-anchor="middle">aquece igual</text>
+<text x="125" y="145" text-anchor="middle">tempo</text>
+</g></svg><figcaption>A onda chega a 180 V, mas aquece como 127 V contínuos.</figcaption></figure>
+
 ```questao
 Uma tomada de 127 V eficazes tem tensão de pico de cerca de
 A) 90 V

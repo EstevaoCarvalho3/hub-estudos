@@ -39,6 +39,30 @@ pergunta: Força com o dobro da corrente | i*l | A força também dobra: {i*l} N
 
 O número 1 indica o primário (entrada) e o 2, o secundário (saída). **N** é o número de espiras e **η**, o rendimento.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 240" role="img" aria-label="Transformador: um núcleo em forma de moldura. No lado esquerdo, 10 espiras ligadas a 220 volts. No direito, 5 espiras entregam 110 volts. O fluxo magnético circula pelo núcleo e atravessa as duas bobinas.">
+<g fill="currentColor" font-size="14">
+<path d="M95 40H245V220H95ZM131 76V184H209V76Z" fill-rule="evenodd" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2"/>
+<path d="M113 58H227V202H113Z" fill="none" stroke="#e8590c" stroke-width="3" stroke-linejoin="round" stroke-dasharray="8 5"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(172 58) rotate(0)" fill="#e8590c"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(168 202) rotate(180)" fill="#e8590c"/>
+<path d="M90 88L136 83M90 98L136 93M90 108L136 103M90 118L136 113M90 128L136 123M90 138L136 133M90 148L136 143M90 158L136 153M90 168L136 163M90 178L136 173" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M204 113L250 108M204 123L250 118M204 133L250 128M204 143L250 138M204 153L250 148" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M90 88H20M90 178H20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M250 108H320M250 148H320" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<circle cx="20" cy="88" r="3.5" fill="currentColor"/>
+<circle cx="20" cy="178" r="3.5" fill="currentColor"/>
+<circle cx="320" cy="108" r="3.5" fill="currentColor"/>
+<circle cx="320" cy="148" r="3.5" fill="currentColor"/>
+<text x="170" y="28" text-anchor="middle">núcleo</text>
+<text x="170" y="135" text-anchor="middle" font-weight="700">fluxo</text>
+<text x="45" y="68" text-anchor="middle">Primário</text>
+<text x="50" y="138" text-anchor="middle" font-weight="700">220 V</text>
+<text x="45" y="210" text-anchor="middle">10 espiras</text>
+<text x="295" y="68" text-anchor="middle">Secundário</text>
+<text x="290" y="133" text-anchor="middle" font-weight="700">110 V</text>
+<text x="295" y="210" text-anchor="middle">5 espiras</text>
+</g></svg><figcaption>O fluxo liga os dois: metade das espiras, metade da tensão.</figcaption></figure>
+
 | Perda | Onde ocorre | Como reduzir | Ensaio que mede |
 | --- | --- | --- | --- |
 | Histerese | Núcleo | Aço-silício de grão orientado | A vazio |

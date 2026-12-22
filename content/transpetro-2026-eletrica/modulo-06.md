@@ -4,6 +4,31 @@ Este módulo cobre o item 7 do edital e valeu 4 questões em 2023. A banca pergu
 
 ### Instrumentos
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 232" role="img" aria-label="Uma fonte alimenta uma lâmpada. O amperímetro está no meio do fio, em série, e a corrente passa por dentro dele. O voltímetro liga suas pontas nos dois lados da lâmpada, em paralelo.">
+<g fill="currentColor" font-size="14">
+<path d="M50 116V50H112M148 50H215V103M215 147V205H50V134" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M215 80H290V107M290 143V170H215" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M30 116H70" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M39 134H61" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+<text x="24" y="108" text-anchor="middle">+</text>
+<circle cx="130" cy="50" r="18" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="290" cy="125" r="18" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="215" cy="125" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M199.4 109.4L230.6 140.6M230.6 109.4L199.4 140.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="215" cy="80" r="4.5" fill="currentColor"/>
+<circle cx="215" cy="170" r="4.5" fill="currentColor"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(185 50) rotate(0)" fill="#e8590c"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(130 205) rotate(180)" fill="#e8590c"/>
+<text x="130" y="55" text-anchor="middle" font-weight="700">A</text>
+<text x="290" y="130" text-anchor="middle" font-weight="700">V</text>
+<text x="130" y="20" text-anchor="middle" font-weight="700">Amperímetro</text>
+<text x="130" y="87" text-anchor="middle">em série</text>
+<text x="284" y="194" text-anchor="middle" font-weight="700">Voltímetro</text>
+<text x="284" y="212" text-anchor="middle">em paralelo</text>
+<text x="78" y="130">fonte</text>
+<text x="186" y="130" text-anchor="end">lâmpada</text>
+</g></svg><figcaption>Amperímetro entra no caminho; voltímetro toca as duas pontas.</figcaption></figure>
+
 | Instrumento | Mede ou faz | Como ligar ou usar |
 | --- | --- | --- |
 | Voltímetro | Tensão | Em paralelo, com resistência interna alta |

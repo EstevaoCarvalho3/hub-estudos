@@ -20,6 +20,24 @@ Carga indutiva absorve reativo (Q positivo); capacitor fornece reativo (Q negati
 
 Exemplo: S = 100 kVA e P = 60 kW. Q = √(100² − 60²) = 80 kvar e FP = 0,6.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 240" role="img" aria-label="Triângulo retângulo de potências. A base é P, 60 quilowatts. O lado em pé é Q, 80 quilovar. O lado inclinado é S, 100 quilovolt-ampères. O ângulo entre P e S é fi.">
+<g fill="currentColor" font-size="14">
+<g transform="translate(0 -32)">
+<path d="M90 215H210V55Z" fill="#1f63c4" opacity=".25"/>
+<path d="M90 215H210V55" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M198 215V203H210" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M90 215L210 55" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M120 215A30 30 0 0 0 108 191" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<text x="130" y="204" text-anchor="middle">φ</text>
+<text x="150" y="238" text-anchor="middle" font-weight="700">P = 60 kW</text>
+<text x="150" y="256" text-anchor="middle">trabalho útil</text>
+<text x="222" y="132" font-weight="700">Q = 80 kvar</text>
+<text x="222" y="150">vai e volta</text>
+<text x="130" y="100" text-anchor="end" font-weight="700">S = 100 kVA</text>
+<text x="130" y="118" text-anchor="end">a rede fornece</text>
+</g>
+</g></svg><figcaption>S é o lado inclinado: 100, e não 60 + 80.</figcaption></figure>
+
 ```questao
 Uma carga tem P = 8 kW e Q = 6 kvar. A potência aparente e o fator de potência são
 *A) 10 kVA e 0,8

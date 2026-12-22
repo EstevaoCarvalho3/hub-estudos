@@ -55,6 +55,45 @@ confira: A emergência aparece com NÃO
 
 CLP é o controlador lógico programável, o computador que comanda máquinas.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 232" role="img" aria-label="O mesmo circuito duas vezes. Com a chave aberta, o resistor de pull-up leva o positivo de 12 volts até a entrada do CLP: nível alto. Com a chave fechada, a corrente passa pelo resistor e desce pela chave até 0 volt: nível baixo.">
+<g fill="currentColor" font-size="14">
+<text x="84" y="18" text-anchor="middle" font-weight="700">Chave aberta</text>
+<text x="54" y="42" text-anchor="middle">+12 V</text>
+<path d="M54 125H102" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M54 48V62M54 100V125" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<rect x="45" y="62" width="18" height="38" fill="#1f63c4" fill-opacity=".3" stroke="#e8590c" stroke-width="3"/>
+<path d="M54 125V150" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M54 185L32 153" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M54 185V205" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M38 205H70" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="54" cy="125" r="4.5" fill="currentColor"/>
+<circle cx="54" cy="150" r="4" fill="currentColor"/>
+<circle cx="54" cy="185" r="4" fill="currentColor"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(84 125) rotate(0)" fill="#e8590c"/>
+<rect x="102" y="105" width="56" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<text x="130" y="130" text-anchor="middle">CLP</text>
+<text x="122" y="168" text-anchor="middle" font-weight="700">nível alto</text>
+<text x="54" y="225" text-anchor="middle">0 V</text>
+<text x="72" y="86">pull-up</text>
+<text x="258" y="18" text-anchor="middle" font-weight="700">Chave fechada</text>
+<text x="228" y="42" text-anchor="middle">+12 V</text>
+<path d="M228 125H276" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M228 48V62M228 100V125" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<rect x="219" y="62" width="18" height="38" fill="#1f63c4" fill-opacity=".3" stroke="#e8590c" stroke-width="3"/>
+<path d="M228 125V150" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M228 150V185" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M228 185V205" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M212 205H244" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="228" cy="125" r="4.5" fill="currentColor"/>
+<circle cx="228" cy="150" r="4" fill="currentColor"/>
+<circle cx="228" cy="185" r="4" fill="currentColor"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(228 170) rotate(90)" fill="#e8590c"/>
+<rect x="276" y="105" width="56" height="40" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<text x="304" y="130" text-anchor="middle">CLP</text>
+<text x="296" y="168" text-anchor="middle" font-weight="700">nível baixo</text>
+<text x="228" y="225" text-anchor="middle">0 V</text>
+</g></svg><figcaption>Chave aberta, nível alto. Chave fechada, nível baixo.</figcaption></figure>
+
 O resistor de pull-up é como a mola de uma porta: sem ninguém mexer, a entrada volta sempre para o nível alto. Ele liga a entrada ao positivo da fonte. A chave liga a entrada ao 0 V.
 
 - **Chave aberta:** a entrada fica em nível alto. A tensão se divide entre o resistor e a resistência interna da entrada. Se o resistor for grande demais, sobra pouca tensão na entrada.

@@ -102,6 +102,32 @@ O diagrama de força mostra o caminho da energia até o motor. O diagrama de com
 
 Partida direta com selo, passo a passo:
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 182" role="img" aria-label="Circuito de comando com o motor ligado e o botão LIGA solto. A corrente sai da fase, passa pelo botão DESLIGA fechado, desvia pelo contato de selo K1 fechado, que está em paralelo com LIGA, atravessa a bobina K1 e volta pelo neutro.">
+<g fill="currentColor" font-size="14">
+<g transform="translate(0 -22)">
+<path d="M120 90H152M188 90H220" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M12 90H52M88 90H120V155H152M188 155H220V90H242M292 90H328" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M46 95H94" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M146 150H194" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<path d="M70 95V68M58 68H82" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M146 76H194M170 76V60M158 60H182" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="52" cy="90" r="4" fill="currentColor"/>
+<circle cx="88" cy="90" r="4" fill="currentColor"/>
+<circle cx="152" cy="90" r="4" fill="currentColor"/><circle cx="152" cy="155" r="4" fill="currentColor"/>
+<circle cx="188" cy="90" r="4" fill="currentColor"/><circle cx="188" cy="155" r="4" fill="currentColor"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(120 126) rotate(90)" fill="#e8590c"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(220 120) rotate(270)" fill="#e8590c"/>
+<rect x="242" y="74" width="50" height="32" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2.5"/>
+<text x="267" y="95" text-anchor="middle" font-weight="700">K1</text>
+<text x="267" y="64" text-anchor="middle">bobina</text>
+<text x="70" y="46" text-anchor="middle">DESLIGA</text>
+<text x="170" y="46" text-anchor="middle">LIGA (solto)</text>
+<text x="170" y="182" text-anchor="middle" font-weight="700">contato K1 = selo</text>
+<text x="12" y="114">fase</text>
+<text x="328" y="126" text-anchor="end">neutro</text>
+</g>
+</g></svg><figcaption>Soltou o LIGA? A corrente continua pelo selo.</figcaption></figure>
+
 1. Alguém aperta LIGA. A bobina do contator K1 recebe energia, e o motor gira.
 2. Um contato NA de K1 se fecha, em paralelo com o botão LIGA. É o **selo**.
 3. O botão é solto. A energia continua passando pelo selo.

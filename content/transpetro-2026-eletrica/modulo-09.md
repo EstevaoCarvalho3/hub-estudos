@@ -28,6 +28,48 @@ D) liberações verbais dadas pelo encarregado
 
 ### Desenergização, nesta ordem
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 300" role="img" aria-label="Seis passos em ordem. 1, chave aberta. 2, cadeado. 3, medidor marcando 0 volt. 4, três condutores unidos e ligados à terra. 5, cobertura sobre um cabo energizado vizinho. 6, placa dizendo não religue.">
+<g fill="currentColor" font-size="14">
+<path d="M58 14V36M58 80V104" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M58 80L32 42" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="58" cy="36" r="4.5" fill="currentColor"/>
+<circle cx="58" cy="80" r="4.5" fill="currentColor"/>
+<path d="M155 56V38a15 15 0 0 1 30 0V56" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+<rect x="144" y="56" width="52" height="42" rx="5" fill="#1f63c4" fill-opacity=".3" stroke="#e8590c" stroke-width="3.5"/>
+<circle cx="170" cy="73" r="5" fill="currentColor"/>
+<path d="M170 74V86" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+<rect x="244" y="14" width="50" height="80" rx="6" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2.5"/>
+<rect x="250" y="21" width="38" height="24" rx="2" fill="none" stroke="#e8590c" stroke-width="2.5"/>
+<text x="269" y="38" text-anchor="middle" font-weight="700">0 V</text>
+<circle cx="269" cy="66" r="12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M269 66L277 58" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M260 94V104H318V62M278 94V98H306V62" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M306 62V40M318 62V40" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+<path d="M306 40V30M318 40V30" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<path d="M34 167V203" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M58 167V203" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M82 167V203" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M34 203H82M58 203V233" fill="none" stroke="#e8590c" stroke-width="4" stroke-linejoin="round"/>
+<circle cx="34" cy="203" r="5" fill="#e8590c"/>
+<circle cx="58" cy="203" r="5" fill="#e8590c"/>
+<circle cx="82" cy="203" r="5" fill="#e8590c"/>
+<path d="M38 233H78M46 242H70M53 251H63" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+<path d="M118 213H222" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>
+<rect x="138" y="183" width="64" height="60" rx="6" fill="#1f63c4" fill-opacity=".3" stroke="#e8590c" stroke-width="3.5"/>
+<path d="M175 189L158 217H168L164 237L183 208H172Z"/>
+<path d="M250 197L282 169L314 197" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="282" cy="169" r="3.5" fill="currentColor"/>
+<rect x="240" y="197" width="84" height="52" rx="4" fill="#1f63c4" fill-opacity=".3" stroke="#e8590c" stroke-width="3.5"/>
+<text x="282" y="219" text-anchor="middle" font-weight="700" font-size="13">NÃO</text>
+<text x="282" y="237" text-anchor="middle" font-weight="700" font-size="13">RELIGUE</text>
+<text x="58" y="130" text-anchor="middle" font-weight="700">1. Seccionar</text>
+<text x="170" y="130" text-anchor="middle" font-weight="700">2. Travar</text>
+<text x="282" y="130" text-anchor="middle" font-weight="700">3. Medir</text>
+<text x="58" y="279" text-anchor="middle" font-weight="700">4. Aterrar</text>
+<text x="170" y="279" text-anchor="middle" font-weight="700">5. Proteger</text>
+<text x="282" y="279" text-anchor="middle" font-weight="700">6. Sinalizar</text>
+</g></svg><figcaption>Primeiro trave, depois meça, só então aterre.</figcaption></figure>
+
 1. Seccionamento: separar o circuito da fonte.
 2. Impedimento de reenergização: travar, por exemplo com cadeado, para ninguém religar.
 3. Constatação da ausência de tensão: medir para confirmar.
