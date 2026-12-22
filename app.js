@@ -17,7 +17,7 @@ let aoSalvar = null;
 let aoAbrir = null;
 
 function estadoVazio() {
-  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], cartoes: {}, marcos: {}, combinado: '', meta: 30, ultima: null };
+  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], cartoes: {}, marcos: {}, completas: {}, combinado: '', meta: 30, ultima: null };
 }
 
 function carregarEstado() {
@@ -630,7 +630,7 @@ async function telaTrilha(id) {
     ${acoes.length ? `<div class="acoes-rapidas cor-${esc(t.cor || 'azul')}">${acoes.join('')}</div>` : ''}
     ${projetosHtml(t)}
     ${p.lidos || Object.keys(estado.dias).length ? missoesHtml() : ''}
-    ${modulos.length ? `<h2>Módulos</h2><p class="aviso legenda-nivel">Três marcas por aula: começou, praticou tudo, e domina (acertou de novo em outro dia, no treino).</p><div class="modulos cor-${esc(t.cor || 'azul')}">${modulos.map((m) => { const st = situacaoAula(t, m, indice); return `<a class="modulo ${st.nivel >= 2 ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
+    ${modulos.length ? `<h2>Módulos</h2><p class="aviso legenda-nivel">Três marcas por aula: começou, praticou tudo e domina (acertou de novo em outro dia, no treino).</p><div class="modulos cor-${esc(t.cor || 'azul')}">${modulos.map((m) => { const st = situacaoAula(t, m, indice); return `<a class="modulo ${st.nivel >= 2 ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
       <span class="num">${st.nivel >= 2 ? '✓' : esc(numeroModulo(m.titulo))}</span><span>${esc(subtituloModulo(m.titulo))}${seloNivel(st)}${st.feitos && st.faltam ? `<small>${st.feitos} de ${st.total} exercícios</small>` : ''}</span></a>`; }).join('')}</div>` : ''}
     ${apoio.length ? `<h2>Apoio</h2><div class="modulos cor-${esc(t.cor || 'azul')}">${apoio.map((m) => `<a class="modulo ${lido(m) ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
       <span class="num">${lido(m) ? '✓' : '•'}</span><span>${esc(m.titulo)}</span></a>`).join('')}</div>` : ''}

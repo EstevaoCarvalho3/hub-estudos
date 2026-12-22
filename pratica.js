@@ -73,13 +73,30 @@ function situacaoAula(t, m, indice) {
   const feitos = testes + praticas;
   const lido = Boolean(estado.lidos[chave]);
   const retidos = (estado.dominio[chave] || {}).certas || 0;
+  // aula completa continua completa, mesmo que ela ganhe exercícios depois
+  if (total && feitos === total && !estado.completas[chave]) {
+    estado.completas[chave] = dataLocal();
+    salvar();
+  }
   let nivel = 0;
-  if (total && feitos === total) {
+  if (total && estado.completas[chave]) {
     nivel = retidos >= ACERTOS_PARA_DOMINAR ? 3 : 2;
   } else if (lido || feitos) {
     nivel = 1;
   }
   return { total, feitos, faltam: total - feitos, lido, nivel, retidos };
+}
+
+/** O próximo passo de uma habilidade, em uma frase curta. */
+function proximoPasso(s) {
+  if (!s.total || !s.nivel) {
+    return '';
+  }
+  if (s.faltam) {
+    const n = s.faltam === 1 ? '1 exercício' : `${s.faltam} exercícios`;
+    return s.nivel === 1 ? `${s.faltam === 1 ? 'Falta' : 'Faltam'} ${n} para chegar a Praticou` : `A aula ganhou ${n} ${s.faltam === 1 ? 'novo' : 'novos'}`;
+  }
+  return s.nivel === 2 ? `Lembre em outros dias, no treino, para chegar a Domina: ${s.retidos} de ${ACERTOS_PARA_DOMINAR}` : '';
 }
 
 function seloNivel(s) {
@@ -749,7 +766,7 @@ async function evolucaoHtml(t) {
   const indice = await indiceTrilha(t);
   const aulas = t.materiais.filter((m) => m.id.startsWith('modulo')).map((m) => ({ m, s: situacaoAula(t, m, indice) }));
   const conta = (n) => aulas.filter((x) => x.s.nivel >= n).length;
-  const linha = ({ m, s }) => `<li class="n${s.nivel}"><a href="#/trilha/${esc(t.id)}/ler/${esc(m.id)}">${esc(m.habilidade || subtituloModulo(m.titulo))}</a>${seloNivel(s)}</li>`;
+  const linha = ({ m, s }) => `<li class="n${s.nivel}"><a href="#/trilha/${esc(t.id)}/ler/${esc(m.id)}">${esc(m.habilidade || subtituloModulo(m.titulo))}${proximoPasso(s) ? `<small>${proximoPasso(s)}</small>` : ''}</a>${seloNivel(s)}</li>`;
   // o que já foi conquistado aparece primeiro; o resto fica recolhido
   const comecadas = aulas.filter((x) => x.s.nivel).sort((a, b) => b.s.nivel - a.s.nivel);
   const futuras = aulas.filter((x) => !x.s.nivel);

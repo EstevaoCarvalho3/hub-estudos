@@ -333,6 +333,7 @@ table.medidas td:last-child { font-weight: 700; }
 .habilidades li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 8px 0; border-top: 1px solid var(--linha); }
 .habilidades li a { color: var(--texto); text-decoration: none; }
 .habilidades li a:hover { text-decoration: underline; }
+.habilidades li a small { display: block; color: var(--suave); font-size: 0.85rem; }
 .habilidades li.n0 a { color: var(--suave); }
 .habilidades .nivel { flex: none; width: 150px; margin: 0; }
 
