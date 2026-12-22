@@ -30,17 +30,39 @@ function carregarEstado() {
 }
 
 const estado = carregarEstado();
+let naoSalvou = false;
 
 function salvar() {
   try {
     localStorage.setItem(CHAVE, JSON.stringify(estado));
+    naoSalvou = false;
   } catch (erro) {
+    naoSalvou = true;
     console.warn('Não foi possível salvar o progresso.', erro);
   }
+  avisarFalhaAoSalvar();
   atualizarSelo();
   conferirMarcos();
   if (aoSalvar) {
     aoSalvar();
+  }
+}
+
+/** Sem espaço ou com o armazenamento bloqueado, a pessoa precisa saber antes de fechar a página. */
+function avisarFalhaAoSalvar() {
+  let aviso = document.getElementById('nao-salvou');
+  if (!naoSalvou) {
+    if (aviso) {
+      aviso.remove();
+    }
+    return;
+  }
+  if (!aviso) {
+    aviso = document.createElement('div');
+    aviso.id = 'nao-salvou';
+    aviso.setAttribute('role', 'alert');
+    aviso.innerHTML = 'Este navegador não está salvando o seu progresso. Antes de fechar, <a href="#/progresso">baixe o backup em Evolução</a>.';
+    document.body.prepend(aviso);
   }
 }
 
@@ -265,7 +287,8 @@ function proximoIntervalo(caixaAtual, nota) {
 function avaliarCarta(id, frente, nota) {
   const srs = srsTrilha(id);
   const dia = diaDeHoje();
-  if (!srs[frente]) {
+  // cartão feito pela própria pessoa não gasta o limite de novos do curso
+  if (!srs[frente] && !(estado.cartoes[id] || []).some((c) => c.frente === frente)) {
     dia.novas[id] = (dia.novas[id] || 0) + 1;
   }
   const r = proximoIntervalo(srs[frente] ? srs[frente].caixa : 0, nota);
@@ -402,7 +425,7 @@ function questaoInterativa(caixa, q, { rotulo, marcada, aoResponder, aoRefazer, 
     });
     const refazer = caixa.querySelector('[data-refazer]');
     if (refazer) {
-      refazer.onclick = () => { aoRefazer(); desenhar(''); };
+      refazer.onclick = () => { aoRefazer(); desenhar(''); focar(caixa); };
     }
   };
   desenhar(marcada || '');
@@ -545,7 +568,7 @@ async function telaInicio() {
     const ativa = t.status === 'ativa';
     const corpo = `<span class="etiqueta">${esc(ativa ? t.area : 'Em construção')}</span>
       <h3>${esc(t.titulo)}</h3><p>${esc(t.descricao)}</p>
-      ${ativa ? `<small class="aviso">${esc(t.resumo || '')}</small>${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} lidos</span><span>${nota ? `Melhor nota: ${nota.total}/${nota.de}` : `${p.pct}%`}</span></div>` : ''}`;
+      ${ativa ? `<small class="aviso">${esc(t.resumo || '')}</small>${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} lidos</span><span>${nota ? `Melhor nota: ${esc(nota.total)}/${esc(nota.de)}` : `${p.pct}%`}</span></div>` : ''}`;
     return ativa
       ? `<a class="trilha-cartao cor-${esc(t.cor || 'azul')}" href="#/trilha/${esc(t.id)}">${corpo}</a>`
       : `<div class="trilha-cartao cor-${esc(t.cor || 'cinza')}" aria-disabled="true">${corpo}</div>`;
@@ -622,7 +645,7 @@ function desempenhoHtml(t) {
   return `<h2>Desempenho por tópico</h2>
     <p class="aviso">Junta simulados, exercícios das aulas e treinos. Os tópicos mais fracos aparecem primeiro.</p>
     <div class="topicos">${linhas.map((r) => `<a class="topico ${r.pct < 50 ? 'fraco' : r.pct < 70 ? 'medio' : 'forte'}" href="#/trilha/${esc(t.id)}/ler/${esc(r.m.id)}">
-      <span>${esc(subtituloModulo(r.m.titulo))}</span>${barra(r.pct)}<small>${r.certas} de ${r.total} · ${r.pct}%${r.pct < 50 ? ' · revise este' : ''}</small></a>`).join('')}</div>`;
+      <span>${esc(subtituloModulo(r.m.titulo))}</span>${barra(r.pct)}<small>${esc(r.certas)} de ${esc(r.total)} · ${r.pct}%${r.pct < 50 ? ' · revise este' : ''}</small></a>`).join('')}</div>`;
 }
 
 async function telaTrilha(id) {
@@ -656,7 +679,7 @@ async function telaTrilha(id) {
     const nota = melhorNota(id, a.id);
     const andamento = estado.rascunhos[`${id}/${a.id}`];
     acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/avaliacao/${esc(a.id)}"><strong>${esc(a.titulo)}</strong>
-      <span>${andamento ? 'Tentativa em andamento' : nota ? `Melhor nota: ${nota.total} de ${nota.de}` : 'Ainda não feito'}</span></a>`);
+      <span>${andamento ? 'Tentativa em andamento' : nota ? `Melhor nota: ${esc(nota.total)} de ${esc(nota.de)}` : 'Ainda não feito'}</span></a>`);
   });
   const erros = errosDaTrilha(id);
   if (erros) {
@@ -787,8 +810,9 @@ async function telaLeitura(id, materialId, praticaId) {
   };
   window.addEventListener('scroll', aoRolar, { passive: true });
   aoRolar();
-  const concluir = () => {
-    estado.lidos[chave] = !estado.lidos[chave];
+  // grava o que o botão mostrava: outra aba pode ter concluído antes
+  const concluir = (valor) => {
+    estado.lidos[chave] = valor;
     const dia = diaDeHoje();
     if (estado.lidos[chave] && !dia.lidos.includes(chave)) {
       dia.lidos.push(chave);
@@ -840,7 +864,7 @@ async function telaLeitura(id, materialId, praticaId) {
       fim.innerHTML = `${s.faltam ? `<p>${s.faltam === 1 ? 'Falta 1 exercício' : `Faltam ${s.faltam} exercícios`} nesta aula. É fazendo que fixa.</p>` : s.total ? '<p>Você fez todos os exercícios desta aula.</p>' : ''}
         <div class="acoes">${s.faltam ? '<button class="principal" id="ir-falta">Ir para o que falta</button>' : ''}<button id="lido" class="${s.faltam ? '' : 'principal'}">${s.faltam ? 'Concluir mesmo assim' : `Concluir aula · +${PONTOS.leitura} pontos`}</button></div>`;
     }
-    document.getElementById('lido').onclick = concluir;
+    document.getElementById('lido').onclick = () => concluir(!s.lido);
     const falta = document.getElementById('ir-falta');
     if (falta) {
       falta.onclick = () => {
@@ -966,7 +990,7 @@ async function telaAvaliacao(id, avaliacaoId) {
       <p class="sub">${esc(prova.descricao)}</p>
       <div class="numeros"><div class="numero"><b>${prova.questoes.length}</b><span>questões</span></div>
       <div class="numero"><b>${prova.minutos} min</b><span>tempo de prova</span></div>
-      ${nota ? `<div class="numero"><b>${nota.total}/${nota.de}</b><span>sua melhor nota</span></div>` : ''}</div>
+      ${nota ? `<div class="numero"><b>${esc(nota.total)}/${esc(nota.de)}</b><span>sua melhor nota</span></div>` : ''}</div>
       <p>Mínimos: ${prova.grupos.map((g) => `${esc(g.titulo)} ${g.minimo} (meta ${g.meta})`).join(' · ')}. As respostas ficam salvas enquanto você faz a prova. As que você errar vão para o caderno de erros.</p>
       <div class="acoes"><button class="principal" id="iniciar">Iniciar agora</button></div></section>`;
     document.getElementById('iniciar').onclick = () => {
@@ -997,8 +1021,21 @@ async function telaAvaliacao(id, avaliacaoId) {
   atualizar();
   ligarMapa();
   cronometro = setInterval(atualizar, 1000);
+  // a mesma prova pode estar aberta em outra aba: junta as respostas; se já foi entregue lá, recomeça a tela
+  const juntar = () => {
+    const atual = estado.rascunhos[chave];
+    if (!atual || atual.inicio !== rascunho.inicio) {
+      telaAvaliacao(id, avaliacaoId);
+      return false;
+    }
+    Object.assign(rascunho.respostas, atual.respostas);
+    return true;
+  };
   app.onchange = (evento) => {
     if (evento.target.matches('input[type=radio]')) {
+      if (!juntar()) {
+        return;
+      }
       rascunho.respostas[evento.target.name.slice(1)] = evento.target.value;
       estado.rascunhos[chave] = rascunho; // outra aba pode ter trocado o estado
       salvar();
@@ -1008,6 +1045,9 @@ async function telaAvaliacao(id, avaliacaoId) {
     }
   };
   const entregar = () => {
+    if (!juntar()) {
+      return;
+    }
     const faltam = prova.questoes.length - Object.keys(rascunho.respostas).length;
     if (faltam > 0 && !window.confirm(`Faltam ${faltam} questões. Entregar mesmo assim?`)) {
       return;
@@ -1101,7 +1141,7 @@ async function telaRevisar(filtro) {
       ${!filtro && Object.keys(porTrilha).length > 1 ? Object.entries(porTrilha).map(([id, n]) => `<a class="botao" href="#/revisar/${esc(id)}">${esc(trilha(id).titulo)} · ${n}</a>`).join('') : ''}
       ${filtro ? '<a class="botao" href="#/revisar">Ver todas as trilhas</a>' : ''}</div>
     <ul class="lista-erros">${lista.map(([, e]) => `<li class="cor-${esc(trilha(e.trilha).cor)}"><span class="etiqueta">${esc(nomeModulo(e) || trilha(e.trilha).titulo)}</span>
-      <p>${esc(e.enunciado)}</p><small class="aviso">${esc(e.origem || '')} · errada ${e.vezes} ${e.vezes === 1 ? 'vez' : 'vezes'}</small></li>`).join('')}</ul>`;
+      <p>${esc(e.enunciado)}</p><small class="aviso">${esc(e.origem || '')} · errada ${esc(e.vezes)} ${e.vezes === 1 ? 'vez' : 'vezes'}</small></li>`).join('')}</ul>`;
   document.getElementById('comecar').onclick = () => {
     const fila = entradas().map(([chave]) => chave);
     let i = 0;
@@ -1146,7 +1186,7 @@ async function telaRevisar(filtro) {
           seguir.focus();
         },
       });
-      document.getElementById('seguir').onclick = () => { i += 1; desenhar(); };
+      document.getElementById('seguir').onclick = () => { i += 1; desenhar(); focar(document.getElementById('caixa') || app); };
     };
     desenhar();
   };
@@ -1293,7 +1333,7 @@ async function telaFlashcards(id, modo) {
         <p class="aviso"><a href="#/trilha/${esc(id)}/flashcards/todos">Ver todos os cartões em modo livre</a></p><div id="novo-cartao"></div>
       </div>`;
     montarNovoCartao(id, todas, criado);
-    const virar = () => { virada = true; desenhar(); };
+    const virar = () => { virada = true; desenhar(); focar(document.getElementById('virar')); };
     document.getElementById('virar').onclick = () => { if (!virada) { virar(); } };
     const mostrar = document.getElementById('mostrar');
     if (mostrar) {
@@ -1309,6 +1349,7 @@ async function telaFlashcards(id, modo) {
         }
         virada = false;
         desenhar();
+        focar(document.getElementById('virar') || app);
       };
     });
   };
@@ -1320,6 +1361,7 @@ async function telaFlashcards(id, modo) {
       evento.preventDefault();
       virada = true;
       desenhar();
+      focar(document.getElementById('virar'));
     } else if (virada && ['1', '2', '3'].includes(evento.key)) {
       const botao = app.querySelectorAll('[data-nota]')[Number(evento.key) - 1];
       if (botao) {
@@ -1331,6 +1373,33 @@ async function telaFlashcards(id, modo) {
 }
 
 /* ---------- Progresso ---------- */
+
+/** O arquivo pode ter sido alterado por fora: só entra o que tem o formato esperado, e nada vira código. */
+function limparBackup(dados) {
+  const base = estadoVazio();
+  const limpo = {};
+  Object.keys(base).forEach((c) => {
+    const [valor, padrao] = [dados[c], base[c]];
+    if (padrao === null ? !Array.isArray(valor) && (valor === null || typeof valor === 'object') : valor != null && typeof valor === typeof padrao && Array.isArray(valor) === Array.isArray(padrao)) {
+      limpo[c] = valor;
+    }
+  });
+  ['dias', 'dominio', 'erros', 'praticas', 'topicos', 'srs', 'rascunhos', 'cartoes'].forEach((c) => {
+    Object.entries(limpo[c] || {}).forEach(([k, v]) => {
+      if (!v || typeof v !== 'object') {
+        delete limpo[c][k];
+      }
+    });
+  });
+  ['tentativas', 'treinos'].forEach((c) => { limpo[c] = (limpo[c] || []).filter((x) => x && typeof x === 'object'); });
+  Object.values(limpo.erros || {}).forEach((e) => {
+    e.vezes = Number(e.vezes) || 1;
+    if (e.passagem) {
+      e.passagem = String(e.passagem).replace(/</g, '&lt;').replace(/(javascript|data|vbscript)\s*:/gi, '');
+    }
+  });
+  return limpo;
+}
 
 async function telaProgresso() {
   marcarNav('progresso');
@@ -1379,7 +1448,7 @@ async function telaProgresso() {
     <input type="text" id="nome" value="${esc(estado.nome)}" maxlength="60">
     <h2>Trilhas</h2>
     <div class="grade">${ativas.map((t) => { const p = progressoTrilha(t); const n = melhorNota(t.id); return `<a class="trilha-cartao cor-${esc(t.cor || 'azul')}" href="#/trilha/${esc(t.id)}">
-      <h3>${esc(t.titulo)}</h3>${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} lidos</span><span>${n ? `Melhor: ${n.total}/${n.de}` : 'Sem simulado'}</span></div></a>`; }).join('')}</div>
+      <h3>${esc(t.titulo)}</h3>${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} lidos</span><span>${n ? `Melhor: ${esc(n.total)}/${esc(n.de)}` : 'Sem simulado'}</span></div></a>`; }).join('')}</div>
     <h2>Simulados entregues</h2>
     ${linhas ? `<div class="hist-caixa"><table class="hist"><thead><tr><th>Data</th><th>Trilha</th><th>Nota</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>` :'<p class="aviso">Nenhum simulado entregue ainda.</p>'}
     <h2>Backup</h2>
@@ -1401,15 +1470,23 @@ async function telaProgresso() {
       }
       const msg = document.getElementById('msg');
       msg.innerHTML = 'Isto troca o progresso deste navegador pelo do arquivo. Se precisar do atual, baixe um backup antes. <button type="button" id="trocar">Trocar mesmo assim</button>';
-      document.getElementById('trocar').onclick = () => {
+      document.getElementById('trocar').onclick = async () => {
+        const antes = JSON.stringify(estado);
         // campo que não existe no arquivo volta ao padrão, para não misturar dois progressos
-        Object.assign(estado, estadoVazio(), dados);
+        Object.assign(estado, estadoVazio(), limparBackup(dados));
         // número é número: o arquivo pode ter sido alterado por fora
-        const numeros = (x) => Object.keys(x || {}).forEach((c) => { if (typeof x[c] !== 'object' && !['data', 'dia', 'trilha'].includes(c)) { x[c] = Number(x[c]) || 0; } });
+        const numeros = (x) => Object.keys(x || {}).forEach((c) => { if ((typeof x[c] !== 'object' || (Array.isArray(x[c]) && c === 'pontos')) && !['data', 'dia', 'trilha'].includes(c)) { x[c] = Number(x[c]) || 0; } });
         [...Object.values(estado.dias), ...Object.values(estado.dominio), ...estado.treinos].forEach(numeros);
         estado.meta = Number(estado.meta) || 30;
-        salvar();
-        telaProgresso();
+        try {
+          salvar();
+          await telaProgresso();
+        } catch (erro) { // arquivo com defeito: devolve o progresso que estava aqui
+          Object.assign(estado, estadoVazio(), JSON.parse(antes));
+          salvar();
+          await telaProgresso();
+          document.getElementById('msg').textContent = 'Este arquivo está com defeito. O seu progresso continua como estava.';
+        }
       };
     } catch (erro) {
       document.getElementById('msg').textContent = 'Arquivo de backup inválido.';
@@ -1513,14 +1590,15 @@ if (pular) {
 }
 // outra aba salvou: usa o que ela gravou, para uma não apagar o texto da outra
 window.addEventListener('storage', (evento) => {
-  if (evento.key === CHAVE && evento.newValue) {
+  if (evento.key === CHAVE && evento.newValue && !naoSalvou) {
     Object.assign(estado, JSON.parse(evento.newValue));
     atualizarSelo();
   }
 });
 // aba que ficou parada no celular: ao voltar, relê o que foi salvo
 document.addEventListener('visibilitychange', () => {
-  const salvo = document.visibilityState === 'visible' && localStorage.getItem(CHAVE);
+  // se a última gravação falhou, a memória é mais nova que o disco
+  const salvo = document.visibilityState === 'visible' && !naoSalvou && localStorage.getItem(CHAVE);
   if (salvo) {
     Object.assign(estado, JSON.parse(salvo));
     atualizarSelo();

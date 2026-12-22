@@ -505,3 +505,5 @@ html:has(.tela-desenho[open]) { overflow: hidden; }
 #faixa-marco small { display: block; color: var(--suave); }
 #faixa-marco b { color: var(--certo); font-size: 20px; }
 @media print { #faixa-marco { display: none; } }
+#nao-salvou { position: sticky; top: 0; z-index: 25; padding: 12px 18px; background: var(--superficie); color: var(--texto); border-bottom: 3px solid var(--errado); text-align: center; }
+[tabindex="-1"]:focus { outline: none; }

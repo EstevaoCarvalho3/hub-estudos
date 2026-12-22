@@ -167,11 +167,19 @@ function numeroBr(n) {
   return n.toLocaleString('pt-BR', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
+/** O botão clicado sumiu da tela: leva o foco ao conteúdo novo, para teclado e leitor de tela. */
+function focar(alvo) {
+  if (!alvo.matches('button, a, input, textarea')) {
+    alvo.tabIndex = -1;
+  }
+  alvo.focus({ preventScroll: true });
+}
+
 function lerNumero(texto) {
   let s = texto.replace(/[−–]/g, '-').replace(/[^\d.,-]/g, '');
   if (s.includes(',')) {
     s = s.replace(/\./g, '').replace(',', '.');
-  } else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+  } else if (/^-?[1-9]\d{0,2}(\.\d{3})+$/.test(s)) {
     s = s.replace(/\./g, '');
   }
   return s && !Number.isNaN(Number(s)) ? Number(s) : null;
@@ -190,7 +198,7 @@ function montarConta(caixa, p, { rotulo, aoTerminar }) {
     caixa.querySelectorAll('input, form button').forEach((x) => { x.disabled = true; });
     retorno.innerHTML = `<p class="expl ${certo ? 'ok' : 'ruim'}"><strong>${certo ? (erros ? 'Agora sim.' : 'Acertou de primeira.') : 'Veja a conta:'}</strong> <span>${p.perguntas.map((q) => texto(q.explicacao || `${q.rotulo}: {${q.conta}}`)).join('<br>')}</span></p>
       <button type="button" class="link" data-outra>Fazer outra com números novos</button>`;
-    retorno.querySelector('[data-outra]').onclick = () => montarConta(caixa, p, { rotulo, aoTerminar });
+    retorno.querySelector('[data-outra]').onclick = () => { montarConta(caixa, p, { rotulo, aoTerminar }); focar(caixa); };
     aoTerminar(certo, certo && !erros);
   };
   caixa.querySelector('form').onsubmit = (evento) => {
@@ -388,11 +396,12 @@ function montarCriar(caixa, p, t, m, chave) {
       const { vagas } = medirTexto(ler());
       dicas.innerHTML = vagas.length && !p.livre ? `<p class="dica-vaga">Talvez vago: ${vagas.map((x) => `<b>${esc(x)}</b>`).join(', ')}. Dá para trocar por um valor, uma lista ou uma situação?</p>` : '';
     };
-    areas.forEach((a) => {
+    areas.forEach((a, k) => {
       a.oninput = () => {
         ajustar(a);
         avisar();
-        guardar({ rascunho: Object.fromEntries(areas.map((x, k) => [k, x.value])) });
+        // só o campo digitado muda: outra aba pode ter escrito nos outros
+        guardar({ rascunho: { ...(reg().rascunho || Object.fromEntries(areas.map((x, n) => [n, x.value]))), [k]: a.value } });
       };
     });
     requestAnimationFrame(() => areas.filter((a) => a.value).forEach(ajustar));
@@ -467,7 +476,7 @@ function montarCriar(caixa, p, t, m, chave) {
       };
     });
     placar();
-    caixa.querySelector('[data-melhorar]').onclick = editar;
+    caixa.querySelector('[data-melhorar]').onclick = () => { editar(); focar(caixa); };
     caixa.querySelector('[data-colega]').onclick = (e) => {
       copiarTexto(linkParaColega(chave, v), e.currentTarget);
       caixa.querySelector('[data-aviso-colega]').textContent = 'Link copiado. Quem abrir vê este texto, confere os pontos e devolve um comentário. O texto vai dentro do link: não inclua dado de cliente.';
@@ -706,7 +715,7 @@ async function telaTreino(id, desafio) {
     } else {
       questaoInterativa(caixa, misturarAlternativas(item.q), { rotulo: 'Sem olhar a aula', aoResponder: (_, certo) => responder(item, certo) });
     }
-    document.getElementById('seguir').onclick = () => { i += 1; desenhar(); window.scrollTo(0, 0); };
+    document.getElementById('seguir').onclick = () => { i += 1; desenhar(); window.scrollTo(0, 0); focar(document.getElementById('caixa') || app); };
   };
   desenhar();
 }
