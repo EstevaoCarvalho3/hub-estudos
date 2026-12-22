@@ -157,13 +157,13 @@ Ordem dos quatro tempos: **admissão, compressão, expansão (combustão) e esca
 Cilindrada = área do pistão × curso × número de cilindros.
 
 ```questao
-No motor de quatro tempos, a etapa em que a válvula de admissão e a de escape estão fechadas e o pistão sobe comprimindo a mistura é a
-*A) compressão
-B) lavagem
-C) escape
-D) admissão
-E) expansão
-> Na compressão as duas válvulas estão fechadas e o pistão sobe. Na expansão também estão fechadas, mas o pistão desce empurrado pelos gases.
+Um motor de quatro tempos gira a 1.800 rpm. Quantos ciclos completos cada cilindro faz por minuto?
+*A) 900
+B) 1.800
+C) 3.600
+D) 450
+E) 7.200
+> No motor de quatro tempos, cada ciclo leva duas voltas do virabrequim: 1.800 ÷ 2 = 900. No de dois tempos, seriam 1.800.
 ```
 
 ```pratica

@@ -42,7 +42,7 @@ id: padroes
 titulo: Que padrão é este?
 pedido: Escolha o padrão de cada situação.
 grupos: Encadeamento | Roteamento | Paralelização | Avaliador
-item: Separar mensagens em dúvida, erro ou pedido e mandar cada uma para um lugar | Roteamento | Primeiro classifica, depois escolhe o caminho.
+item: Ler cada currículo e mandar para a área certa: vendas, finanças ou suporte | Roteamento | Primeiro classifica, depois escolhe o caminho.
 item: Resumir um texto e usar o resumo para escrever um e-mail | Encadeamento | A saída de um passo alimenta o próximo.
 item: Revisar três capítulos independentes ao mesmo tempo | Paralelização | As partes não dependem uma da outra.
 item: Um escreve, outro dá nota e o texto volta até passar | Avaliador | Um cria, outro avalia, em ciclo.

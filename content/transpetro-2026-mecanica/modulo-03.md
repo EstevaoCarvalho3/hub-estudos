@@ -51,11 +51,11 @@ Na alavanca, F × braço da força = P × braço da carga. Quanto maior o braço
 <text x="140" y="314" font-weight="700">F</text>
 </g></svg><figcaption>Olhe o que está no meio: apoio, carga ou força.</figcaption></figure>
 
-Aqui, **P** é o peso da carga. Exemplo: carga de 400 N a 0,2 m do apoio e força a 0,8 m do apoio.
+Aqui, **P** é o peso da carga. Exemplo: carga de 480 N a 0,2 m do apoio e força a 0,8 m do apoio.
 
-1. Lado da carga: 400 × 0,2 = 80 N·m.
-2. Lado da força: F × 0,8 = 80.
-3. F = 80 ÷ 0,8 = 100 N.
+1. Lado da carga: 480 × 0,2 = 96 N·m.
+2. Lado da força: F × 0,8 = 96.
+3. F = 96 ÷ 0,8 = 120 N.
 
 Quando cada polia móvel fica presa ao cabo da anterior, cada uma divide a força por 2: com n polias móveis, F = P/2ⁿ. Se as n polias móveis ficam no mesmo bloco, F = P/(2n).
 

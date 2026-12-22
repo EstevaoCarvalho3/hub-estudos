@@ -173,12 +173,12 @@ Exemplo: chegaram 8 mA de um transmissor de 0 a 10 bar.
 3. 25% de 10 bar = 2,5 bar.
 
 ```questao
-Um transmissor de 0 a 100 °C com saída de 4 a 20 mA indica 12 mA. A temperatura é
+Um transmissor de 0 a 100 °C com saída de 4 a 20 mA indica 10 mA. A temperatura é
 A) 25 °C
-*B) 50 °C
-C) 60 °C
-D) 75 °C
-> (12 − 4) / 16 = 0,5, ou seja, 50% da faixa: 50 °C. Esquecer o zero vivo de 4 mA leva a 60 °C.
+*B) 37,5 °C
+C) 50 °C
+D) 62,5 °C
+> (10 − 4) / 16 = 0,375, ou seja, 37,5% da faixa: 37,5 °C. Esquecer o zero vivo de 4 mA leva a 50 °C.
 ```
 
 ```pratica

@@ -89,12 +89,12 @@ O caminho crítico é A–B–E–F, com 13 dias. A atividade D tem folga de 1 d
 </g></svg><figcaption>O caminho mais longo manda no prazo: 13 dias.</figcaption></figure>
 
 ```questao
-No PERT, uma atividade tem estimativas otimista de 4, mais provável de 6 e pessimista de 14 dias. A duração esperada é
-A) 6 dias
-*B) 7 dias
-C) 8 dias
-D) 8,5 dias
-> te = (o + 4m + p) / 6 = (4 + 24 + 14) / 6 = 7 dias.
+No PERT, uma atividade tem estimativas otimista de 3, mais provável de 5 e pessimista de 13 dias. A duração esperada é
+A) 5 dias
+*B) 6 dias
+C) 7 dias
+D) 8 dias
+> te = (o + 4m + p) / 6 = (3 + 20 + 13) / 6 = 6 dias.
 ```
 
 ```pratica

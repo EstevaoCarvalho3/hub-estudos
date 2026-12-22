@@ -153,7 +153,7 @@ Aumentos sucessivos multiplicam. Exemplo: +10% e depois +10% dão fator 1,21, ou
 tipo: conta
 id: aumento
 titulo: Dois aumentos seguidos
-var: p = 10..50 passo 10
+var: p = 20..50 passo 10
 pedido: Um produto de R$ 100 subiu {p}% e depois subiu {p}% de novo.
 dica: O segundo aumento incide sobre o preço já aumentado. Multiplique pelo fator duas vezes.
 pergunta: Preço final | 100*(1+p/100)*(1+p/100) | 100 × {1+p/100} × {1+p/100} = R$ {100*(1+p/100)*(1+p/100)}

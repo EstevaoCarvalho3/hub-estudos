@@ -58,12 +58,12 @@ Trabalhe na etapa mais fraca. Não adianta trazer mais gente (aquisição) se qu
 - **Churn:** a porcentagem de assinantes que cancela em um período. Se 10% cancelam no mês, 90% ficaram: os dois sempre somam 100%.
 
 ```questao
-Uma curva de retenção cai nas primeiras semanas e depois fica estável em 25%. Isso indica que
-A) o produto fracassou, porque 75% saíram
-*B) há um grupo fiel que continua usando, o que é um bom sinal
-C) é preciso investir mais em anúncios imediatamente
-D) a métrica está errada, porque retenção nunca cai
-> Toda curva cai no início. Achatar significa que existe um núcleo de pessoas para quem o produto tem valor.
+Veja a retenção nas semanas 1, 2, 4 e 8. App A: 60%, 40%, 22% e 9%. App B: 45%, 30%, 25% e 25%. Qual tem o melhor sinal?
+A) App A, porque começou mais alto
+*B) App B, porque a curva parou de cair
+C) Os dois são iguais, porque toda curva cai no começo
+D) Nenhum, porque o App B perdeu 75% das pessoas
+> Toda curva cai no início. A de B parou em 25%: ficou um grupo de pessoas para quem o produto tem valor. A de A continua caindo.
 ```
 
 ### Economia da assinatura

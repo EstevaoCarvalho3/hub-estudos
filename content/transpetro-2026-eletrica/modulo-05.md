@@ -102,6 +102,11 @@ O diagrama de força mostra o caminho da energia até o motor. O diagrama de com
 
 Partida direta com selo, passo a passo:
 
+1. Alguém aperta LIGA. A bobina do contator K1 recebe energia, e o motor gira.
+2. Um contato NA de K1 se fecha, em paralelo com o botão LIGA. É o **selo**.
+3. O botão é solto. A energia continua passando pelo selo.
+4. Alguém aperta DESLIGA, um contato NF em série. O caminho se abre, e o motor para.
+
 <figure class="desenho compacto"><svg viewBox="0 0 340 182" role="img" aria-label="Circuito de comando com o motor ligado e o botão LIGA solto. A corrente sai da fase, passa pelo botão DESLIGA fechado, desvia pelo contato de selo K1 fechado, que está em paralelo com LIGA, atravessa a bobina K1 e volta pelo neutro.">
 <g fill="currentColor" font-size="14">
 <g transform="translate(0 -22)">
@@ -127,11 +132,6 @@ Partida direta com selo, passo a passo:
 <text x="328" y="126" text-anchor="end">neutro</text>
 </g>
 </g></svg><figcaption>Soltou o LIGA? A corrente continua pelo selo.</figcaption></figure>
-
-1. Alguém aperta LIGA. A bobina do contator K1 recebe energia, e o motor gira.
-2. Um contato NA de K1 se fecha, em paralelo com o botão LIGA. É o **selo**.
-3. O botão é solto. A energia continua passando pelo selo.
-4. Alguém aperta DESLIGA, um contato NF em série. O caminho se abre, e o motor para.
 
 Reversão de sentido: dois contatores trocam duas fases. Use intertravamento elétrico (contato NF de cada contator em série com a bobina do outro) e, de preferência, mecânico.
 

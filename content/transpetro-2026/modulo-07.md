@@ -44,7 +44,7 @@ Este módulo cobre os itens 6.2 e 6.3 do edital e valeu 3 questões em 2023. A p
 <circle cx="269.7" cy="249" r="7" fill="currentColor"/>
 <circle cx="220.3" cy="249" r="7" fill="currentColor"/>
 <circle cx="205.1" cy="202" r="7" fill="currentColor"/>
-</g></svg><figcaption>Laranja: onde uma falha pesa mais. A malha tem outros caminhos.</figcaption></figure>
+</g></svg><figcaption>Laranja: onde uma falha pesa mais (no anel, em qualquer trecho). A malha tem outros caminhos.</figcaption></figure>
 
 | Topologia | Ligação | Vantagem | Fraqueza |
 | --- | --- | --- | --- |

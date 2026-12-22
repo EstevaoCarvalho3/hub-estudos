@@ -81,12 +81,12 @@ Uma skill é uma pasta com `SKILL.md`, seguindo um [formato aberto](https://agen
 3. **Execução:** segue as instruções e usa scripts ou referências.
 
 ```questao
-Qual frase descreve a diferença entre MCP e Skill?
-*A) MCP liga o agente a outros sistemas; Skill ensina um passo a passo
-B) MCP ensina um passo a passo; Skill liga o agente a outros sistemas
-C) MCP guarda a memória do agente; Skill bloqueia ações perigosas
-D) MCP define regras permanentes; Skill executa comandos no terminal
-> MCP é a ponte para sistemas como e-mail ou planilhas. Skill é um procedimento empacotado, carregado quando a tarefa pede.
+Você quer que o agente leia seus e-mails e escreva o resumo sempre no mesmo formato. O que usar?
+*A) MCP para chegar aos e-mails e Skill para o formato do resumo
+B) Skill para chegar aos e-mails e MCP para o formato do resumo
+C) Só MCP, porque ele também ensina o formato do resumo
+D) Só Skill, porque ela também abre a conexão com o e-mail
+> MCP é a ponte para o sistema de e-mail. Skill é o procedimento, carregado quando a tarefa pede.
 ```
 
 ```pratica

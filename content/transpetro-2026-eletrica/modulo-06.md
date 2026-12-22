@@ -45,12 +45,12 @@ Este módulo cobre o item 7 do edital e valeu 4 questões em 2023. A banca pergu
 Índice de polarização (IP) = resistência de isolação aos 10 minutos / resistência a 1 minuto. Um IP abaixo de 1 indica isolação comprometida; acima de 2 é considerado bom.
 
 ```questao
-Para medir a corrente de um circuito, o amperímetro deve ser ligado
-A) em paralelo com a carga
-*B) em série com a carga
-C) entre fase e terra
-D) em paralelo com a fonte
-> O amperímetro entra em série e tem resistência interna muito baixa. Em paralelo, ele vira um curto-circuito.
+Por engano, alguém liga um amperímetro em paralelo com a lâmpada. O que acontece?
+A) Ele mostra a corrente certa da lâmpada
+*B) Passa uma corrente muito alta por ele, quase um curto-circuito
+C) Ele mostra a tensão da lâmpada
+D) Nada, porque a resistência interna dele é alta
+> O amperímetro tem resistência interna muito baixa. Por isso, entra em série. Em paralelo, ele vira um curto-circuito.
 ```
 
 ```pratica

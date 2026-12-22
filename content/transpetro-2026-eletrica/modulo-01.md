@@ -93,12 +93,12 @@ Exemplo: pico de 212 V dá eficaz de 212/1,414 ≈ 150 V. A rede de 127 V eficaz
 </g></svg><figcaption>A onda chega a 180 V, mas aquece como 127 V contínuos.</figcaption></figure>
 
 ```questao
-Uma tomada de 127 V eficazes tem tensão de pico de cerca de
-A) 90 V
-*B) 180 V
-C) 127 V
-D) 254 V
-> Vp = Vef × √2 = 127 × 1,414 ≈ 180 V. Dividir por √2 é o caminho inverso, do pico para o eficaz.
+Uma rede de 380 V eficazes tem tensão de pico de cerca de
+A) 269 V
+*B) 537 V
+C) 380 V
+D) 760 V
+> Vp = Vef × √2 = 380 × 1,414 ≈ 537 V. Dividir por √2 é o caminho inverso, do pico para o eficaz.
 ```
 
 ```pratica

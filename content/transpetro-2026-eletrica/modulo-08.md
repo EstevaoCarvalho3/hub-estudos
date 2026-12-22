@@ -151,7 +151,7 @@ Na prova, basta olhar os números que acompanham s² e s.
 
 Para uma malha fechada com polinômio s³ + a·s² + b·s + K, o sistema fica no limite de estabilidade quando K = a·b. Nesse ponto surgem polos imaginários puros em ±j√b, e a saída oscila com amplitude constante.
 
-Exemplo: em s³ + 10s² + 20s + K, a = 10 e b = 20. Então K = 10 × 20 = 200, e a saída oscila na frequência de √20 ≈ 4,5 rad/s.
+Exemplo: em s³ + 8s² + 25s + K, a = 8 e b = 25. Então K = 8 × 25 = 200, e a saída oscila na frequência de √25 = 5 rad/s.
 
 ```pratica
 tipo: conta

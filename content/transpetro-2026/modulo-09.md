@@ -154,8 +154,8 @@ id: crase
 titulo: Tem crase?
 pedido: Troque por um nome masculino. Se aparecer "ao", há crase.
 grupos: Tem crase | Não tem crase
-item: A equipe chegou (a) conclusão | Tem crase | Chegou ao resultado, chegou à conclusão.
-item: Ela começou (a) estudar | Não tem crase | Não há crase antes de verbo.
+item: O gerente foi (a) reunião | Tem crase | Foi ao encontro, foi à reunião.
+item: O motor voltou (a) funcionar | Não tem crase | Não há crase antes de verbo.
 item: O técnico trabalha (a) noite | Tem crase | "À noite" é locução feminina.
 item: Refiro-me (a) situações difíceis | Não tem crase | "A" no singular antes de plural: só há preposição.
 ```
