@@ -66,6 +66,19 @@ D) Nenhum, porque o App B perdeu 75% das pessoas
 > Toda curva cai no início. A de B parou em 25%: ficou um grupo de pessoas para quem o produto tem valor. A de A continua caindo.
 ```
 
+```pratica
+tipo: conta
+id: coorte
+titulo: Quantos ficaram?
+var: a = 20..35 passo 5
+var: b = 8..18 passo 2
+unidade: %
+pedido: Na semana 1, 50 pessoas começaram a usar um app. Na semana 2, {a} delas voltaram. Na semana 4, {b} voltaram.
+dica: Divida quem voltou por quem começou e multiplique por 100. O grupo do começo é sempre o mesmo: 50.
+pergunta: Retenção na semana 2 | a*2 | {a} ÷ 50 × 100 = {a*2}%
+pergunta: Retenção na semana 4 | b*2 | {b} ÷ 50 × 100 = {b*2}%. A base continua 50, não {a}.
+```
+
 ### Economia da assinatura
 
 | Sigla | O que é | Conta simplificada |

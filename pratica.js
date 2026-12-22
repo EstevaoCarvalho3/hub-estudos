@@ -163,7 +163,8 @@ function calcular(expressao, vars) {
   return Math.round(soma() * 100 + 1e-6) / 100;
 }
 
-function numeroBr(n) {
+function numeroBr(valor) {
+  const n = Math.round(valor * 1e9) / 1e9; // 0,28 × 100 dá 28,000000000000004 no computador
   return n.toLocaleString('pt-BR', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
@@ -222,7 +223,7 @@ function montarConta(caixa, p, { rotulo, aoTerminar }) {
       return;
     }
     erros += 1;
-    retorno.innerHTML = `<p class="expl ruim"><strong>Ainda não.</strong> <span>${certos.some(Boolean) ? 'O que está em verde já bateu. ' : ''}${texto(p.dica || 'Confira a alíquota e a base.')}</span></p>
+    retorno.innerHTML = `<p class="expl ruim"><strong>Ainda não.</strong> <span>${certos.some(Boolean) ? 'O que está em verde já bateu. ' : ''}${texto(p.dica || 'Confira os números e a ordem da conta.')}</span></p>
       ${erros > 1 ? '<button type="button" class="link" data-ver>Ver a conta resolvida</button>' : ''}`;
     const ver = retorno.querySelector('[data-ver]');
     if (ver) {

@@ -21,6 +21,18 @@ D) Porque o preço do plano pago é calculado a partir do plano grátis
 > Se 2% a 5% pagam, cada assinante cobre o custo de cerca de 19 a 49 pessoas que usam de graça.
 ```
 
+```pratica
+tipo: conta
+id: freemium
+titulo: Quem paga cobre quem não paga?
+var: p = 10..30 passo 5
+var: c = 100..250 passo 50
+pedido: Um app tem 1.000 usuários. Só 3% pagam, e cada um paga R$ {p} por mês. Manter o app no ar custa R$ {c} por mês.
+dica: Primeiro descubra quantas pessoas pagam: 3% de 1.000.
+pergunta: Receita do mês | 30*p | 30 pessoas × R$ {p} = R$ {30*p}
+pergunta: Sobra do mês | 30*p-c | {30*p} − {c} = R$ {30*p-c}. Ainda faltam impostos, taxas e o seu tempo.
+```
+
 ### O que deixar grátis
 
 O plano grátis tem dois trabalhos: mostrar o valor e criar o desejo pelo resto. Duas abordagens:

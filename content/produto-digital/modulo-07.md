@@ -80,6 +80,19 @@ Outra técnica, boa para fechar o escopo de uma versão, divide os itens em quat
 - **Could have:** desejável, se sobrar tempo.
 - **Won't have (desta vez):** fica de fora, por escolha consciente.
 
+```pratica
+tipo: classificar
+id: cortar
+titulo: O que entra na primeira versão?
+pedido: Você vai lançar um site de cartões de estudo para cinco amigos. O objetivo é saber se eles voltam por duas semanas.
+grupos: Must | Could | Won't
+item: Mostrar um cartão e a resposta | Must | Sem isso não existe produto.
+item: Guardar quais cartões a pessoa errou | Must | Sem isso, ela não tem motivo para voltar amanhã.
+item: Escolher a cor dos cartões | Could | Agradável, se sobrar tempo.
+item: Cobrar assinatura | Won't | O objetivo agora é saber se voltam. Cobrar fica para depois.
+item: Aplicativo na loja do celular | Won't | Custa muito e não ajuda a responder à pergunta.
+```
+
 ### Ciclos curtos e feedback
 
 1. Escolha um objetivo para as próximas 2 semanas.

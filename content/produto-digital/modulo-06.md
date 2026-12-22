@@ -77,6 +77,18 @@ confira: Diz o preço e a renovação
 confira: Diz como cancelar
 ```
 
+```pratica
+tipo: criar
+id: resposta-desistencia
+titulo: Responda a quem desistiu
+pedido: Uma pessoa comprou o seu curso pelo site e escreve 4 dias depois: "Não gostei. Quero meu dinheiro". Escreva a resposta.
+campo: Sua resposta | Curta, clara e educada
+modelo: Oi! Tudo certo, você está dentro dos 7 dias. Já pedi a devolução do valor inteiro, pelo mesmo meio de pagamento. Aviso você aqui quando for concluída. Se quiser, conte o que não funcionou, mas não é obrigatório.
+confira: Confirma a devolução do valor inteiro
+confira: Não exige um motivo
+confira: Diz o que acontece agora
+```
+
 ### Direito autoral
 
 A [Lei de Direitos Autorais (Lei 9.610/1998)](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm) protege textos, apostilas, vídeos e imagens.

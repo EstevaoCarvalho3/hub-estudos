@@ -76,6 +76,21 @@ Um MVP não precisa ser software:
 
 Antes de começar, escreva o critério de sucesso. Exemplo: "Se 6 de 10 amigos usarem pelo menos 3 dias na primeira semana, sigo em frente". Sem critério definido antes, qualquer resultado parece bom.
 
+```pratica
+tipo: criar
+id: teste-barato
+titulo: Teste sem escrever código
+pedido: Alguém quer criar um aplicativo que monta o cardápio da semana. Invente um teste que caiba em 7 dias e custe quase nada.
+campo: O que eu faço à mão | Sem programar
+campo: Com quem | Quantas pessoas, e onde as encontro
+campo: Sigo em frente se | Um número, escrito antes de começar
+modelo: Monto o cardápio de cada pessoa numa mensagem, todo domingo.
+modelo: Cinco colegas de trabalho que reclamam de não saber o que cozinhar.
+modelo: Três das cinco cozinharem pelo menos quatro dos pratos e pedirem o cardápio seguinte.
+confira: Dá para começar amanhã
+confira: O critério é uma ação da pessoa, não um elogio
+```
+
 ### Encaixe entre produto e mercado
 
 *Product-market fit* é quando o produto atende tão bem um mercado que a demanda puxa o crescimento. Um teste conhecido, proposto por Sean Ellis, pergunta aos usuários: "Como você se sentiria se não pudesse mais usar este produto?". Se 40% ou mais responderem "muito desapontado", é um bom sinal.
