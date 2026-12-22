@@ -263,8 +263,8 @@ select:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; 
 .passos-aula { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 24px; margin: 14px 0 22px; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--trilha, var(--destaque)) 9%, transparent); }
 .passos-aula p { margin: 0; }
 .passos-aula small, .conquista small { display: block; color: var(--suave); font-size: 13px; }
-.bolinhas { display: flex; gap: 5px; margin-bottom: 4px; }
-.bolinhas i { width: 22px; height: 8px; border-radius: 99px; background: var(--superficie); border: 1px solid var(--linha); }
+.bolinhas { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 4px; }
+.bolinhas i { flex: 0 0 22px; height: 8px; border-radius: 99px; background: var(--superficie); border: 1px solid var(--linha); }
 .bolinhas i.feito { background: var(--certo); border-color: var(--certo); }
 
 .pratica { margin: 22px 0; padding: 18px; border: 2px solid var(--trilha, var(--destaque)); border-radius: var(--raio); background: var(--superficie); scroll-margin-top: 76px; }

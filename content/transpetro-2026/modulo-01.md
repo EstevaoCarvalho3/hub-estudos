@@ -227,6 +227,18 @@ Em ressonância, X\_L = X\_C. O circuito série tem impedância mínima, igual a
 
 Exemplo: 1 mH em série com dois capacitores de 2 mF em série (C = 1 mF). LC = 10⁻⁶, então ω0 = 1000 rad/s.
 
+```pratica
+tipo: conta
+id: ressonancia
+titulo: O que sobra na ressonância?
+var: k = 2..8
+pedido: Um circuito RLC série está em ressonância, com ω₀ = 1.000 rad/s. O indutor tem {k} mH e o resistor tem 2 Ω.
+dica: Reatância do indutor = ω₀ × L, com L em henrys. Na ressonância, indutor e capacitor se anulam.
+pergunta: Reatância do indutor | k | 1.000 × {k} ÷ 1.000 = {k} Ω | Ω
+pergunta: Reatância do capacitor | k | Na ressonância ela é igual à do indutor: {k} Ω | Ω
+pergunta: Impedância do circuito | 2 | As duas se anulam e sobra só o resistor: 2 Ω | Ω
+```
+
 ### Potência em CA
 
 **φ** é o ângulo entre a tensão e a corrente. O fator de potência diz quanto da potência aparente vira trabalho.

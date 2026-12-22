@@ -23,6 +23,18 @@ Exemplo: dois resistores de 20 Ω em paralelo, em série com um de 5 Ω, sob 30 
 2. Soma com o que está em série: 10 + 5 = 15 Ω.
 3. Corrente: 30 ÷ 15 = 2 A.
 
+```pratica
+tipo: conta
+id: misto
+titulo: Paralelo primeiro, série depois
+var: k = 1..4
+pedido: Dois resistores de {4*k} Ω estão em paralelo. O conjunto está em série com um de {k} Ω, e a fonte tem 36 V.
+dica: Dois resistores iguais em paralelo valem a metade de um. Depois some o que está em série.
+pergunta: Resistência do paralelo | 2*k | {4*k} ÷ 2 = {2*k} Ω | Ω
+pergunta: Resistência total | 3*k | {2*k} + {k} = {3*k} Ω | Ω
+pergunta: Corrente da fonte | 36/(3*k) | 36 ÷ {3*k} = {36/(3*k)} A | A
+```
+
 Exemplo nodal: fonte de 100 V ligada ao nó por 10 Ω, com dois resistores de 10 Ω do nó ao terra. **V** é a tensão do nó. Entra (100 − V)/10 e saem duas correntes de V/10. Então (100 − V)/10 = 2V/10, ou seja, 100 − V = 2V e V = 33,3 V.
 
 ```questao

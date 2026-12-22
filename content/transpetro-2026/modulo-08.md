@@ -17,6 +17,19 @@ PFD é a chance de a proteção falhar bem na hora em que é chamada, como um ex
 | 3 | 10⁻⁴ a 10⁻³ | 1.000 a 10.000 |
 | 4 | 10⁻⁵ a 10⁻⁴ | 10.000 a 100.000 |
 
+```pratica
+tipo: classificar
+id: nivel-sil
+titulo: Que SIL é este?
+pedido: Cada proteção falha uma vez a cada tantas chamadas. Esse número é o fator de redução. Ache a linha da tabela.
+grupos: SIL 1 | SIL 2 | SIL 3
+item: Falha 1 vez em 50 chamadas | SIL 1 | 50 está entre 10 e 100.
+item: Falha 1 vez em 500 chamadas | SIL 2 | 500 está entre 100 e 1.000.
+item: Falha 1 vez em 5.000 chamadas | SIL 3 | 5.000 está entre 1.000 e 10.000.
+item: Falha 1 vez em 20 chamadas | SIL 1 | 20 está entre 10 e 100.
+item: Falha 1 vez em 800 chamadas | SIL 2 | 800 está entre 100 e 1.000.
+```
+
 Votação MooN significa que M de N canais precisam atuar. Em 2oo3, dois de três sensores precisam concordar, o que equilibra segurança e paradas falsas.
 
 O ciclo de vida de segurança vai da análise de risco à especificação, projeto, instalação, operação, testes periódicos e descomissionamento.

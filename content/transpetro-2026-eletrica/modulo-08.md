@@ -105,6 +105,18 @@ Exemplo: 12 V, entrada com 4 kΩ, nível alto a partir de 9 V e no máximo 0,2 W
 2. Potência com a chave fechada: 12²/R ≤ 0,2, então R ≥ 720 Ω.
 3. Um resistor de 1 kΩ atende às duas condições.
 
+```pratica
+tipo: conta
+id: pullup-conta
+titulo: Chave aberta, chave fechada
+var: e = 2..5
+pedido: A fonte tem 12 V, o resistor de pull-up tem 1 kΩ e a entrada do CLP tem {e} kΩ.
+dica: Com a chave aberta, os 12 V se dividem entre o resistor e a entrada. Com ela fechada, o resistor fica com tudo.
+pergunta: Tensão na entrada, chave aberta | 12*e/(1+e) | 12 × {e} ÷ (1 + {e}) = {12*e/(1+e)} V | V
+pergunta: Tensão no resistor, chave fechada | 12 | A entrada vai a 0 V e os 12 V caem no resistor | V
+pergunta: Potência no resistor, chave fechada | 144 | 12² ÷ 1.000 = 0,144 W, ou 144 mW | mW
+```
+
 ### CLP e automação
 
 O CLP repete o ciclo: lê as entradas, executa o programa e atualiza as saídas. As linguagens da IEC 61131-3 são Ladder, Diagrama de Blocos, Texto Estruturado, Lista de Instruções e SFC. No Ladder, contatos em série fazem E; em paralelo, OU.
