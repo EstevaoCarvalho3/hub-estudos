@@ -102,7 +102,7 @@ campo: O que impede o acidente | Elétrico e mecânico
 campo: Como eu testaria | Um teste e o resultado
 modelo: Dois contatores. O segundo troca duas fases.
 modelo: O contato NF de um fica em série com a bobina do outro, mais uma trava mecânica.
-modelo: Com K1 ligado, aperto o botão de K2. K2 não pode ligar.
+modelo: Com o circuito de força desligado e só o comando energizado, ligo K1 e aperto o botão de K2. K2 não pode ligar.
 confira: Expliquei o intertravamento
 confira: O teste mostra que os dois não ligam juntos
 ```

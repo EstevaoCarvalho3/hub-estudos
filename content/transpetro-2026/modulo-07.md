@@ -91,7 +91,7 @@ campo: Meio físico e motivo | Pense no ruído
 campo: O que acontece se um cabo romper | Seja específico
 modelo: Estrela. É fácil achar o defeito e tirar um ponto sem parar os outros.
 modelo: Fibra óptica no trecho longo, porque é imune à interferência eletromagnética.
-modelo: Só aquele instrumento sai da rede. Se o nó central falhar, todos param.
+modelo: Se romper o cabo de um instrumento, só ele sai da rede. Se romper o trecho longo de fibra ou o nó central falhar, todos perdem a comunicação com o controle.
 confira: Cada escolha tem um motivo
 confira: Falei do ponto fraco da minha rede
 ```

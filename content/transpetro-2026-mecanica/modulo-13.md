@@ -89,7 +89,7 @@ tipo: conta
 id: escala
 unidade: mm
 titulo: Papel e peça
-var: k = 2..10 passo 2
+var: k = 5..10 passo 5
 var: m = 15..60 passo 5
 pedido: Um desenho em escala 1:{k} mostra um lado com {m} mm no papel. Outro lado tem {k*30} mm na peça.
 dica: Em 1:{k}, a peça é {k} vezes maior que o desenho. A cota mostra a medida real.
@@ -117,9 +117,9 @@ pedido: Desenhe no papel a vista frontal e a superior de uma caneca, no 1º died
 campo: Vista frontal | O que aparece?
 campo: Vista superior | O que aparece e onde fica?
 campo: Cotas necessárias | Quais medidas?
-modelo: Um retângulo com a alça ao lado.
+modelo: Um retângulo com a alça ao lado. Linhas tracejadas mostram o interior, que não se vê.
 modelo: Dois círculos, um dentro do outro, e a alça. Fica abaixo da frontal.
-modelo: Altura, diâmetro externo, espessura da parede e tamanho da alça.
+modelo: Altura, diâmetro externo, espessura da parede e do fundo e tamanho da alça.
 confira: Fiz o desenho no papel
 confira: No 1º diedro, a superior ficou embaixo
 ```

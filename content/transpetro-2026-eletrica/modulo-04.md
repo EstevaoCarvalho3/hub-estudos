@@ -108,7 +108,7 @@ pedido: Ligue a frase à perda do transformador.
 grupos: Histerese | Correntes parasitas | Cobre
 item: Diminui quando o núcleo é feito de chapas isoladas | Correntes parasitas | Laminar corta o caminho dessas correntes.
 item: Medida no ensaio em curto-circuito | Cobre | Nesse ensaio, a corrente nos enrolamentos é a nominal.
-item: Diminui com aço-silício de grão orientado | Histerese | O material magnetiza com menos perda.
+item: Diminui quando o material do núcleo tem laço de magnetização estreito | Histerese | A área do laço é a energia perdida em cada ciclo.
 item: Cresce com o quadrado da corrente | Cobre | É o efeito Joule: R × I².
 ```
 

@@ -86,7 +86,7 @@ id: tracao
 unidade: %
 titulo: Alongamento e estricção
 var: l = 10..30 passo 5
-var: a = 20..60 passo 10
+var: a = 30..60 passo 10
 pedido: Um corpo de prova foi de 100 mm para {100+l} mm de comprimento. A área foi de 100 mm² para {100-a} mm².
 dica: Alongamento usa comprimento. Estricção usa área. Divida pelo valor inicial.
 pergunta: Alongamento | l | ({100+l} − 100) ÷ 100 = {l}%

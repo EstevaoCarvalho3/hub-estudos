@@ -732,8 +732,13 @@ async function evolucaoHtml(t) {
   const indice = await indiceTrilha(t);
   const aulas = t.materiais.filter((m) => m.id.startsWith('modulo')).map((m) => ({ m, s: situacaoAula(t, m, indice) }));
   const conta = (n) => aulas.filter((x) => x.s.nivel >= n).length;
-  return `<div class="habilidades cor-${esc(t.cor || 'azul')}"><div class="meta"><span>${conta(2)} de ${aulas.length} praticadas</span><span>${conta(3)} dominadas</span></div>
-    <ul>${aulas.map(({ m, s }) => `<li class="n${s.nivel}"><a href="#/trilha/${esc(t.id)}/ler/${esc(m.id)}">${esc(m.habilidade || subtituloModulo(m.titulo))}</a>${seloNivel(s)}</li>`).join('')}</ul></div>`;
+  const linha = ({ m, s }) => `<li class="n${s.nivel}"><a href="#/trilha/${esc(t.id)}/ler/${esc(m.id)}">${esc(m.habilidade || subtituloModulo(m.titulo))}</a>${seloNivel(s)}</li>`;
+  // o que já foi conquistado aparece primeiro; o resto fica recolhido
+  const comecadas = aulas.filter((x) => x.s.nivel).sort((a, b) => b.s.nivel - a.s.nivel);
+  const futuras = aulas.filter((x) => !x.s.nivel);
+  return `<div class="habilidades cor-${esc(t.cor || 'azul')}"><div class="meta"><span>${conta(2)} de ${aulas.length} praticadas</span><span>${conta(3)} ${conta(3) === 1 ? 'dominada' : 'dominadas'}</span></div>
+    ${comecadas.length ? `<ul>${comecadas.map(linha).join('')}</ul>` : ''}
+    ${futuras.length ? `<details><summary>${futuras.length === 1 ? 'Falta 1 habilidade' : `Faltam ${futuras.length} habilidades`}</summary><ul>${futuras.map(linha).join('')}</ul></details>` : '<p class="selo ok">Você já começou todas.</p>'}</div>`;
 }
 
 /** O par mais marcante: um exercício que refaz outro do começo do curso. */
@@ -931,4 +936,20 @@ function lembreteDiario(hora, combinado) {
     `DTSTART:${inicio}`, 'DURATION:PT10M', 'RRULE:FREQ=DAILY', 'SUMMARY:Estudar 10 minutos',
     `DESCRIPTION:${limpar(`${combinado ? `${combinado}. ` : ''}Um exercício já conta o dia. ${ENDERECO_PUBLICO}`)}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Hora de estudar', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
+}
+
+/* ---------- Calendário de estudo ---------- */
+
+/** Doze semanas, uma coluna por semana. Dia vazio não é falta: só fica em branco. */
+function calendarioHtml(semanas = 12) {
+  const hoje = dataLocal();
+  const [ano, mes, dia] = hoje.split('-').map(Number);
+  const inicio = somarDias(hoje, -(new Date(ano, mes - 1, dia).getDay() + (semanas - 1) * 7));
+  const datas = Array.from({ length: semanas * 7 }, (_, k) => somarDias(inicio, k)).filter((d) => d <= hoje);
+  const pontos = (d) => (estado.dias[d] || {}).pontos || 0;
+  const forca = (d) => (!pontos(d) ? 0 : pontos(d) >= estado.meta ? 3 : pontos(d) >= estado.meta / 2 ? 2 : 1);
+  const ativos = datas.filter(pontos).length;
+  return `<h2>Meu calendário</h2><p class="aviso">${ativos} ${ativos === 1 ? 'dia estudado' : 'dias estudados'} nas últimas ${semanas} semanas.</p>
+    <div class="calendario" role="img" aria-label="${ativos} dias com estudo nas últimas ${semanas} semanas">${datas.map((d) => `<i class="f${forca(d)}${d === hoje ? ' hoje' : ''}" title="${formatarData(d)}: ${pontos(d)} pontos"></i>`).join('')}</div>
+    <p class="aviso legenda-calendario"><i class="f0"></i> sem estudo <i class="f1"></i> estudou <i class="f3"></i> meta cumprida</p>`;
 }

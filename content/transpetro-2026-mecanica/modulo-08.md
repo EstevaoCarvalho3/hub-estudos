@@ -116,7 +116,7 @@ pedido: Escreva o roteiro de partida de uma bomba centrífuga para alguém novo.
 campo: Antes de ligar | O que preparar?
 campo: Ao ligar | Em que ordem?
 campo: Sinal para parar | O que observar?
-modelo: Encher a carcaça e a sucção de líquido (escorva) e deixar a descarga fechada.
+modelo: Abrir totalmente a válvula de sucção, encher a carcaça e a sucção de líquido (escorva) e deixar a descarga fechada.
 modelo: Ligar, esperar a rotação e abrir a descarga aos poucos.
 modelo: Barulho de cascalho e vibração podem indicar cavitação.
 confira: A escorva vem antes de ligar

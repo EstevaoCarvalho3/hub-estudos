@@ -1211,14 +1211,15 @@ async function telaProgresso() {
   app.innerHTML = `<h1>Minha evolução</h1>
     <p class="sub">Tudo aqui fica só neste navegador. Para usar em outro aparelho, baixe o backup e restaure lá.</p>
     <div class="numeros">
-      <div class="numero"><b>${sequencia()}</b><span>dias seguidos</span></div>
-      <div class="numero"><b>${totais.ativos}</b><span>dias estudados</span></div>
+      <div class="numero"><b>${sequencia()}</b><span>${sequencia() === 1 ? 'dia seguido' : 'dias seguidos'}</span></div>
+      <div class="numero"><b>${totais.ativos}</b><span>${totais.ativos === 1 ? 'dia estudado' : 'dias estudados'}</span></div>
       <div class="numero"><b>${totais.pontos}</b><span>pontos no total</span></div>
       <div class="numero"><b>${totais.cartas}</b><span>cartões revisados</span></div>
       <div class="numero"><b>${totais.exercicios}</b><span>exercícios feitos</span></div>
       <div class="numero"><b>${criacoes().length}</b><span>criações suas</span></div>
     </div>
     ${habilidades.length ? `<h2>O que eu já sei fazer</h2>${habilidades.join('')}` : '<h2>O que eu já sei fazer</h2><p class="aviso">Faça os exercícios da primeira aula e a sua lista começa aqui.</p>'}
+    ${calendarioHtml()}
     ${marcosHtml(iniciadas)}
     ${antesDepois ? `<h2>Seu antes e depois</h2><p class="aviso">O mesmo pedido, escrito por você em dois momentos do curso.</p><div class="pratica criar">${antesDepois}</div>` : ''}
     ${precisao}
