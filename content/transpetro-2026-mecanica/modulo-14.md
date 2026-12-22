@@ -129,6 +129,18 @@ confira: A disponibilidade ficou abaixo de 100%
 
 Ordem de prioridade das medidas de controle: eliminar o risco, substituir, proteção coletiva (EPC), medidas administrativas e, por último, EPI. Antes de intervir num equipamento: **permissão de trabalho**, bloqueio e etiquetagem das fontes de energia e teste de energia zero.
 
+```pratica
+tipo: ordenar
+id: controle-risco
+titulo: O barulho da máquina
+pedido: Uma máquina faz barulho demais. Ponha as medidas na ordem de prioridade, da melhor para a última opção.
+passo: Eliminar: tirar a máquina do processo
+passo: Substituir: trocar por um modelo silencioso
+passo: Proteção coletiva: fechar a máquina em uma cabine
+passo: Medida administrativa: limitar o tempo de cada pessoa perto dela
+passo: EPI: entregar protetor auricular
+```
+
 ### Noções de eletrotécnica
 
 ```latex
@@ -148,6 +160,18 @@ V = R\,I \qquad P = V\,I = R\,I^2 \qquad P_{3\phi} = \sqrt{3}\,V_L\,I_L\cos\varp
 | NÃO (NOT) | A entrada é 0 |
 | NE (NAND) | Nem todas as entradas são 1 |
 | NOU (NOR) | Todas as entradas são 0 |
+
+```pratica
+tipo: classificar
+id: portas
+titulo: E, OU ou NÃO?
+pedido: Ache a porta lógica escondida em cada situação.
+grupos: E | OU | NÃO
+item: O cofre só abre com a chave e a senha | E | As duas entradas precisam ser 1.
+item: A luz interna do carro acende com qualquer porta aberta | OU | Basta uma entrada em 1.
+item: A luz de emergência acende quando a energia falta | NÃO | A saída é o contrário da entrada.
+item: A prensa só desce com os dois botões apertados | E | Isso mantém as duas mãos longe do perigo.
+```
 
 ```questao
 Um motor de indução trifásico de 6 polos é alimentado em 60 Hz. A velocidade síncrona é de

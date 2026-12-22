@@ -133,6 +133,18 @@ A maior tensão de flexão ocorre na seção de **maior momento fletor**, nas **
 
 Como I depende de h³, uma viga retangular é muito mais rígida "em pé" do que deitada.
 
+```pratica
+tipo: conta
+id: viga
+unidade: N·m
+titulo: A mesma carga em duas vigas
+var: p = 400..1200 passo 200
+pedido: Uma carga de {p} N age em uma viga de 2 m. Primeiro, a viga tem dois apoios e a carga fica no meio. Depois, a viga fica em balanço e a carga vai para a ponta.
+dica: Dois apoios: P × L ÷ 4. Em balanço: P × L.
+pergunta: Momento máximo com dois apoios | p/2 | {p} × 2 ÷ 4 = {p/2} N·m
+pergunta: Momento máximo em balanço | p*2 | {p} × 2 = {p*2} N·m: 4 vezes maior
+```
+
 ### Torção
 
 ```latex

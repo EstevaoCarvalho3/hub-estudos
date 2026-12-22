@@ -115,6 +115,18 @@ I_D = \tfrac{1}{2} k (V_{GS} - V_t)^2 \quad (\text{saturação}) \qquad P_{cond}
 
 Exemplo: k = 2 mA/V², Vt = 2 V e VGS = 4 V. ID = ½ × 2 × 2² = 4 mA.
 
+```pratica
+tipo: conta
+id: mosfet
+unidade: mA
+titulo: Quanto o MOSFET conduz?
+var: g = 5..7
+pedido: Um MOSFET canal N tem k = 2 mA/V² e Vt = 2 V. Considere a saturação.
+dica: Primeiro VGS − Vt. Eleve ao quadrado e multiplique por ½ × k, que aqui é 1.
+pergunta: Corrente com VGS = {g} V | (g-2)*(g-2) | ½ × 2 × ({g} − 2)² = {(g-2)*(g-2)} mA
+pergunta: Corrente com VGS = 1 V | 0 | VGS está abaixo de Vt: o MOSFET não conduz.
+```
+
 Comparação rápida: o TJB é controlado por corrente e o MOSFET por tensão. Em eletrônica de potência, o MOSFET chaveia mais rápido em baixas e médias tensões.
 
 ### Amplificador operacional ideal

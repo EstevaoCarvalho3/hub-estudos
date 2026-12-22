@@ -26,6 +26,18 @@ CCC e CFC são dois jeitos de os átomos se arrumarem: cúbica de corpo centrado
 | Perlita | Lamelas de ferrita e cementita | Resistência intermediária |
 | Martensita | Formada no resfriamento rápido da austenita | A mais dura; frágil sem revenimento |
 
+```pratica
+tipo: classificar
+id: constituintes
+titulo: Quem é quem dentro do aço?
+pedido: Ligue a pista ao constituinte.
+grupos: Ferrita | Cementita | Perlita | Martensita
+item: Quase sem carbono, fácil de deformar | Ferrita | É a parte mole e dúctil.
+item: Camadas alternadas, uma mole e uma dura | Perlita | São lamelas de ferrita e cementita.
+item: Aparece quando o aço muito quente esfria de repente | Martensita | É a mais dura e fica frágil sem revenimento.
+item: Um carboneto, duro e quebradiço | Cementita | É o Fe₃C.
+```
+
 A transformação eutetoide ocorre a 727 °C: no resfriamento lento, a austenita vira perlita.
 
 ```pratica
@@ -165,6 +177,18 @@ O aço é inoxidável a partir de cerca de 10,5% de cromo, que forma uma camada 
 | Nodular | Em nódulos (esferas) | Dúctil; peças sujeitas a esforço |
 | Branco | Sem grafita, carbono como cementita | Muito duro; resistência à abrasão |
 | Maleável | Em aglomerados, por tratamento do branco | Tenacidade intermediária |
+
+```pratica
+tipo: classificar
+id: escolher-metal
+titulo: Que metal você escolheria?
+pedido: Pense no que cada peça precisa aguentar.
+grupos: Inox 304 | Inox 420 | Ferro fundido cinzento
+item: Pia de cozinha | Inox 304 | Resiste à corrosão e não precisa de têmpera.
+item: Lâmina de faca | Inox 420 | É temperável, então segura o corte.
+item: Base de uma máquina que vibra | Ferro fundido cinzento | A grafita em lamelas amortece a vibração.
+item: Peça inox que precisa endurecer por têmpera | Inox 420 | O 304 não endurece por têmpera.
+```
 
 ### Não ferrosos e não metálicos
 

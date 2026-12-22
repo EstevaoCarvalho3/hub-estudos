@@ -47,6 +47,18 @@ A vista frontal é a principal e deve mostrar a peça com o máximo de detalhes.
 <text x="240" y="222" font-weight="700">à direita</text>
 </g></svg><figcaption>No 1º diedro, a vista de cima fica embaixo.</figcaption></figure>
 
+```pratica
+tipo: classificar
+id: diedros
+titulo: Que diedro é este?
+pedido: Use a posição das vistas na folha.
+grupos: 1º diedro | 3º diedro
+item: A vista superior está abaixo da frontal | 1º diedro | A caixa tombou para baixo.
+item: A vista esquerda está à esquerda da frontal | 3º diedro | Cada vista fica do lado de onde se olha.
+item: Desenho feito pelo padrão mais comum no Brasil | 1º diedro | É o adotado pela ABNT.
+item: A vista superior está acima da frontal | 3º diedro | É comum em desenhos dos Estados Unidos.
+```
+
 ### Linhas
 
 | Linha | Uso |

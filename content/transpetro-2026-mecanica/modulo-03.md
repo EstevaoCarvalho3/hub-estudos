@@ -57,6 +57,18 @@ Aqui, **P** é o peso da carga. Exemplo: carga de 480 N a 0,2 m do apoio e forç
 2. Lado da força: F × 0,8 = 96.
 3. F = 96 ÷ 0,8 = 120 N.
 
+```pratica
+tipo: conta
+id: polias
+unidade: N
+titulo: Três polias, dois jeitos
+var: p = 240..960 passo 240
+pedido: Você quer erguer {p} N com três polias móveis. Compare os dois jeitos de montar, sem atrito.
+dica: Uma presa ao cabo da outra: P ÷ 2³, e 2³ = 8. Todas no mesmo bloco: P ÷ (2 × 3).
+pergunta: Cada polia presa ao cabo da anterior | p/8 | {p} ÷ 8 = {p/8} N
+pergunta: As três no mesmo bloco | p/6 | {p} ÷ 6 = {p/6} N
+```
+
 Quando cada polia móvel fica presa ao cabo da anterior, cada uma divide a força por 2: com n polias móveis, F = P/2ⁿ. Se as n polias móveis ficam no mesmo bloco, F = P/(2n).
 
 ```questao

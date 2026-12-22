@@ -96,6 +96,18 @@ E) Termistor NTC
 
 Medição direta: visor de vidro, régua, boia. Medição indireta: pressão diferencial (h = Δp/ρg), radar, ultrassom, capacitivo e por empuxo (deslocador). Em tanque pressurizado, o transmissor de pressão diferencial compensa a pressão do gás acima do líquido.
 
+```pratica
+tipo: conta
+id: nivel
+unidade: m
+titulo: Que altura tem o líquido?
+var: p = 16..48 passo 16
+pedido: Um sensor no fundo de um tanque aberto marca {p} kPa. Cada metro de água faz cerca de 10 kPa. Cada metro de óleo faz cerca de 8 kPa.
+dica: Divida a pressão pelo que cada metro de líquido faz.
+pergunta: Nível, se for água | p/10 | {p} ÷ 10 = {p/10} m
+pergunta: Nível, se for óleo | p/8 | {p} ÷ 8 = {p/8} m. A mesma pressão, outra altura: a densidade importa.
+```
+
 ### Vazão
 
 ```latex

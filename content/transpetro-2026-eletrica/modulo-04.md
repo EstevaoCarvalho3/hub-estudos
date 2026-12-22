@@ -163,6 +163,17 @@ Exemplo: 220 V, 30 A da rede, Rf = 110 Ω, Ra = 0,5 Ω e perdas rotacionais de 3
 4. Potência desenvolvida: 206 × 28 = 5.768 W.
 5. Potência na saída: 5.768 − 368 = 5.400 W.
 
+```pratica
+tipo: conta
+id: shunt
+titulo: Motor shunt passo a passo
+var: i = 22..42 passo 10
+pedido: Um motor shunt de 220 V puxa {i} A da rede. Rf = 110 Ω e Ra = 0,5 Ω.
+dica: Primeiro tire a corrente de campo: 220 ÷ 110 = 2 A. Depois, E = V − Ia × Ra.
+pergunta: Corrente de armadura | i-2 | {i} − 2 = {i-2} A | A
+pergunta: Tensão gerada | 220-(i-2)/2 | 220 − {i-2} × 0,5 = {220-(i-2)/2} V | V
+```
+
 | Excitação | Traço marcante |
 | --- | --- |
 | Shunt | Velocidade quase constante |

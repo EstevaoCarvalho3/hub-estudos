@@ -109,6 +109,17 @@ Dinâmica é o jeito como a saída muda com o tempo.
 
 Exemplo: com τ = 2 min, a saída faz 63,2% da mudança em 2 min e estabiliza em cerca de 10 min.
 
+```pratica
+tipo: conta
+id: tanque
+titulo: O tanque que esquenta
+var: t = 3..7
+pedido: Um tanque sai de 20 °C e vai estabilizar em 120 °C. A resposta é de primeira ordem, com τ = {t} min.
+dica: A mudança total é de 100 °C. Em 1τ, ele fez 63,2% dela. Some aos 20 °C do começo.
+pergunta: Temperatura depois de 1τ | 83.2 | 20 + 0,632 × 100 = 83,2 °C | °C
+pergunta: Tempo para estabilizar, em cerca de 5τ | 5*t | 5 × {t} = {5*t} min | min
+```
+
 Na prova, a fórmula é G(s) = K/(τs + 1). **G(s)** liga a entrada à saída. **K** é o ganho: quanto a saída muda para cada unidade de entrada.
 
 **Segunda ordem:** pode passar do ponto e balançar, como um carro com amortecedor gasto depois da lombada.

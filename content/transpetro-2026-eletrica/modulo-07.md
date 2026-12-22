@@ -190,6 +190,18 @@ As redes de distribuição primária de 13,8 kV usam a classe de 15 kV. Os compo
 
 SPDA é o sistema de proteção contra descargas atmosféricas, o para-raios do prédio. O SPDA externo tem captação, descidas e aterramento. Os métodos de captação são ângulo de proteção (Franklin), esfera rolante e malha (gaiola de Faraday). Os níveis de proteção vão de I (mais rigoroso) a IV.
 
+```pratica
+tipo: classificar
+id: spda
+titulo: As três partes do para-raios
+pedido: O raio cai no prédio. Diga a que parte do SPDA externo cada peça pertence.
+grupos: Captação | Descida | Aterramento
+item: Haste no ponto mais alto do prédio | Captação | Recebe o raio.
+item: Condutor que corre pela fachada até o chão | Descida | Leva a corrente para baixo.
+item: Eletrodos enterrados em volta do prédio | Aterramento | Espalham a corrente no solo.
+item: Malha de condutores sobre o telhado | Captação | É o método da gaiola de Faraday.
+```
+
 ### Armadilhas de prova
 
 - Achar que o esquema TN-S dispensa o DR.
