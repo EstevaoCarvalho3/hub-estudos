@@ -1,282 +1,352 @@
 [
  {
   "frente": "Resolução do paquímetro",
-  "verso": "Menor divisão da escala fixa ÷ divisões do nônio"
+  "verso": "Menor divisão da escala fixa ÷ divisões do nônio",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Resolução do micrômetro comum",
-  "verso": "0,01 mm (passo 0,5 mm ÷ 50 divisões)"
+  "verso": "0,01 mm (passo 0,5 mm ÷ 50 divisões)",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Incerteza de medição",
-  "verso": "Intervalo de incerteza + probabilidade de abrangência"
+  "verso": "Intervalo de incerteza + probabilidade de abrangência",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Rastreabilidade",
-  "verso": "Cadeia de calibrações até o padrão nacional"
+  "verso": "Cadeia de calibrações até o padrão nacional",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Furo-base",
-  "verso": "Furo sempre H; o eixo varia"
+  "verso": "Furo sempre H; o eixo varia",
+  "modulo": "modulo-01"
  },
  {
   "frente": "H7/g6, H7/k6, H7/p6",
-  "verso": "Folga, incerto e interferência"
+  "verso": "Folga, incerto e interferência",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Folga máxima",
-  "verso": "Furo máximo − eixo mínimo"
+  "verso": "Furo máximo − eixo mínimo",
+  "modulo": "modulo-01"
  },
  {
   "frente": "N8",
-  "verso": "Ra = 3,2 µm"
+  "verso": "Ra = 3,2 µm",
+  "modulo": "modulo-01"
  },
  {
   "frente": "rpm para rad/s",
-  "verso": "Multiplicar por 2π/60"
+  "verso": "Multiplicar por 2π/60",
+  "modulo": "modulo-01"
  },
  {
   "frente": "1 bar",
-  "verso": "100 kPa"
+  "verso": "100 kPa",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Pt100",
-  "verso": "Platina com 100 Ω a 0 °C"
+  "verso": "Platina com 100 Ω a 0 °C",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Termopar T",
-  "verso": "Cobre-constantan; baixas temperaturas"
+  "verso": "Cobre-constantan; baixas temperaturas",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Termopar K",
-  "verso": "Cromel-alumel; o mais usado"
+  "verso": "Cromel-alumel; o mais usado",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Coriolis",
-  "verso": "Mede vazão mássica diretamente"
+  "verso": "Mede vazão mássica diretamente",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Placa de orifício",
-  "verso": "Q ∝ √Δp; alta perda de carga"
+  "verso": "Q ∝ √Δp; alta perda de carga",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Eletromagnético",
-  "verso": "Só fluidos condutores"
+  "verso": "Só fluidos condutores",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Alavanca interpotente",
-  "verso": "Força no meio; força maior que a carga"
+  "verso": "Força no meio; força maior que a carga",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Polias móveis",
-  "verso": "F = P / 2ⁿ"
+  "verso": "F = P / 2ⁿ",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Torricelli",
-  "verso": "v² = v₀² + 2 a Δs"
+  "verso": "v² = v₀² + 2 a Δs",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Velocidade periférica",
-  "verso": "v = ω r"
+  "verso": "v = ω r",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Potência rotativa",
-  "verso": "P = T ω"
+  "verso": "P = T ω",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Lei de Hooke",
-  "verso": "σ = E ε"
+  "verso": "σ = E ε",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Alongamento elástico",
-  "verso": "ΔL = F L / (E A)"
+  "verso": "ΔL = F L / (E A)",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Tensão de flexão",
-  "verso": "σ = M c / I"
+  "verso": "σ = M c / I",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Momento máximo em balanço",
-  "verso": "P × L, no engaste"
+  "verso": "P × L, no engaste",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Torção em eixo maciço",
-  "verso": "τ = 16 T / (π d³)"
+  "verso": "τ = 16 T / (π d³)",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Cortar uma mola",
-  "verso": "Menos espiras: rigidez aumenta"
+  "verso": "Menos espiras: rigidez aumenta",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Rolamento 62XX, furo",
-  "verso": "A partir de 04: número × 5 mm"
+  "verso": "A partir de 04: número × 5 mm",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Rolos cônicos",
-  "verso": "Carga radial e axial; montados aos pares"
+  "verso": "Carga radial e axial; montados aos pares",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Relação de transmissão",
-  "verso": "n₁/n₂ = d₂/d₁ = z₂/z₁"
+  "verso": "n₁/n₂ = d₂/d₁ = z₂/z₁",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Módulo da engrenagem",
-  "verso": "m = dp / z"
+  "verso": "m = dp / z",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Diâmetro externo da engrenagem",
-  "verso": "m (z + 2)"
+  "verso": "m (z + 2)",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Coroa e sem-fim",
-  "verso": "Eixos reversos; grande redução"
+  "verso": "Eixos reversos; grande redução",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Stevin",
-  "verso": "p = p₀ + ρ g h"
+  "verso": "p = p₀ + ρ g h",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Continuidade",
-  "verso": "A₁ v₁ = A₂ v₂"
+  "verso": "A₁ v₁ = A₂ v₂",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Reynolds laminar",
-  "verso": "Abaixo de cerca de 2.000 a 2.300"
+  "verso": "Abaixo de cerca de 2.000 a 2.300",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Venturi",
-  "verso": "p₁ − p₂ = ρ (v₂² − v₁²) / 2"
+  "verso": "p₁ − p₂ = ρ (v₂² − v₁²) / 2",
+  "modulo": "modulo-06"
  },
  {
   "frente": "ISO VG",
-  "verso": "Viscosidade média em cSt a 40 °C"
+  "verso": "Viscosidade média em cSt a 40 °C",
+  "modulo": "modulo-07"
  },
  {
   "frente": "API S e C",
-  "verso": "S gasolina; C diesel"
+  "verso": "S gasolina; C diesel",
+  "modulo": "modulo-07"
  },
  {
   "frente": "NLGI",
-  "verso": "Consistência de graxa, 000 a 6"
+  "verso": "Consistência de graxa, 000 a 6",
+  "modulo": "modulo-07"
  },
  {
   "frente": "Aditivo EP",
-  "verso": "Extrema pressão, enxofre e fósforo"
+  "verso": "Extrema pressão, enxofre e fósforo",
+  "modulo": "modulo-07"
  },
  {
   "frente": "Escorva",
-  "verso": "Encher bomba e sucção de líquido antes da partida"
+  "verso": "Encher bomba e sucção de líquido antes da partida",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Cavitação",
-  "verso": "Pressão na sucção abaixo da de vapor"
+  "verso": "Pressão na sucção abaixo da de vapor",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Leis de afinidade",
-  "verso": "Q ∝ n, H ∝ n², P ∝ n³"
+  "verso": "Q ∝ n, H ∝ n², P ∝ n³",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Válvula gaveta",
-  "verso": "Só bloqueio"
+  "verso": "Só bloqueio",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Válvula globo",
-  "verso": "Regulagem"
+  "verso": "Regulagem",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Ciclo Rankine",
-  "verso": "Bomba, caldeira, turbina, condensador"
+  "verso": "Bomba, caldeira, turbina, condensador",
+  "modulo": "modulo-09"
  },
  {
   "frente": "Quatro tempos",
-  "verso": "Admissão, compressão, expansão, escape"
+  "verso": "Admissão, compressão, expansão, escape",
+  "modulo": "modulo-09"
  },
  {
   "frente": "Trocador de calor",
-  "verso": "Q = U A F ΔTml"
+  "verso": "Q = U A F ΔTml",
+  "modulo": "modulo-09"
  },
  {
   "frente": "Aço eutetoide",
-  "verso": "0,77% de C; 100% perlita"
+  "verso": "0,77% de C; 100% perlita",
+  "modulo": "modulo-10"
  },
  {
   "frente": "Martensita",
-  "verso": "Têmpera; dura e frágil"
+  "verso": "Têmpera; dura e frágil",
+  "modulo": "modulo-10"
  },
  {
   "frente": "Revenimento",
-  "verso": "Após a têmpera; reduz a fragilidade"
+  "verso": "Após a têmpera; reduz a fragilidade",
+  "modulo": "modulo-10"
  },
  {
   "frente": "SAE 4140",
-  "verso": "Cr-Mo com 0,40% de C"
+  "verso": "Cr-Mo com 0,40% de C",
+  "modulo": "modulo-10"
  },
  {
   "frente": "Inox austenítico",
-  "verso": "304 e 316; não magnético"
+  "verso": "304 e 316; não magnético",
+  "modulo": "modulo-10"
  },
  {
   "frente": "Estricção",
-  "verso": "(A₀ − Af) / A₀"
+  "verso": "(A₀ − Af) / A₀",
+  "modulo": "modulo-11"
  },
  {
   "frente": "Vickers",
-  "verso": "Pirâmide de diamante, 136°"
+  "verso": "Pirâmide de diamante, 136°",
+  "modulo": "modulo-11"
  },
  {
   "frente": "Brinell e resistência",
-  "verso": "LR ≈ 3,45 × HB, em MPa"
+  "verso": "LR ≈ 3,45 × HB, em MPa",
+  "modulo": "modulo-11"
  },
  {
   "frente": "Partículas magnéticas",
-  "verso": "Superfície e subsuperfície; só ferromagnéticos"
+  "verso": "Superfície e subsuperfície; só ferromagnéticos",
+  "modulo": "modulo-11"
  },
  {
   "frente": "Fluência",
-  "verso": "Deformação lenta sob carga em alta temperatura"
+  "verso": "Deformação lenta sob carga em alta temperatura",
+  "modulo": "modulo-11"
  },
  {
   "frente": "Velocidade de corte",
-  "verso": "Vc = π D n / 1000"
+  "verso": "Vc = π D n / 1000",
+  "modulo": "modulo-12"
  },
  {
   "frente": "Trefilação e extrusão",
-  "verso": "Puxar e empurrar"
+  "verso": "Puxar e empurrar",
+  "modulo": "modulo-12"
  },
  {
   "frente": "TIG",
-  "verso": "Tungstênio não consumível e gás inerte"
+  "verso": "Tungstênio não consumível e gás inerte",
+  "modulo": "modulo-12"
  },
  {
   "frente": "Mordedura",
-  "verso": "Sulco na margem do cordão"
+  "verso": "Sulco na margem do cordão",
+  "modulo": "modulo-12"
  },
  {
   "frente": "1º diedro",
-  "verso": "Vista superior abaixo da frontal"
+  "verso": "Vista superior abaixo da frontal",
+  "modulo": "modulo-13"
  },
  {
   "frente": "Isométrica",
-  "verso": "Eixos a 120°"
+  "verso": "Eixos a 120°",
+  "modulo": "modulo-13"
  },
  {
   "frente": "Disponibilidade",
-  "verso": "MTBF / (MTBF + MTTR)"
+  "verso": "MTBF / (MTBF + MTTR)",
+  "modulo": "modulo-14"
  },
  {
   "frente": "Manutenção preditiva",
-  "verso": "Age pela condição medida"
+  "verso": "Age pela condição medida",
+  "modulo": "modulo-14"
  },
  {
   "frente": "NR-13",
-  "verso": "Caldeiras e vasos de pressão"
+  "verso": "Caldeiras e vasos de pressão",
+  "modulo": "modulo-14"
  },
  {
   "frente": "NR-35",
-  "verso": "Trabalho em altura acima de 2 m"
+  "verso": "Trabalho em altura acima de 2 m",
+  "modulo": "modulo-14"
  },
  {
   "frente": "Velocidade síncrona",
-  "verso": "ns = 120 f / p"
+  "verso": "ns = 120 f / p",
+  "modulo": "modulo-14"
  }
 ]

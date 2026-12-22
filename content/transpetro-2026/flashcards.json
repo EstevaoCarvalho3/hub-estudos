@@ -1,194 +1,242 @@
 [
  {
   "frente": "Curto virtual",
-  "verso": "Entradas do amp-op na mesma tensão, com realimentação negativa"
+  "verso": "Entradas do amp-op na mesma tensão, com realimentação negativa",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Vth e Rth",
-  "verso": "Tensão em aberto; resistência com fontes anuladas"
+  "verso": "Tensão em aberto; resistência com fontes anuladas",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Fator de potência",
-  "verso": "P/S = cos φ"
+  "verso": "P/S = cos φ",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Ressonância",
-  "verso": "XL = XC; ω0 = 1/√(LC)"
+  "verso": "XL = XC; ω0 = 1/√(LC)",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Constante de tempo",
-  "verso": "RC ou L/R; 63,2% em uma τ"
+  "verso": "RC ou L/R; 63,2% em uma τ",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Região ativa do TJB",
-  "verso": "BE direta e BC reversa"
+  "verso": "BE direta e BC reversa",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Ganho do buck",
-  "verso": "D"
+  "verso": "D",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Ganho do boost",
-  "verso": "1/(1 − D)"
+  "verso": "1/(1 − D)",
+  "modulo": "modulo-02"
  },
  {
   "frente": "SCR",
-  "verso": "Dispara no gatilho e corta sem corrente de manutenção"
+  "verso": "Dispara no gatilho e corta sem corrente de manutenção",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Nobreak online",
-  "verso": "Dupla conversão, sem transferência"
+  "verso": "Dupla conversão, sem transferência",
+  "modulo": "modulo-02"
  },
  {
   "frente": "De Morgan",
-  "verso": "(AB)' = A' + B'; (A + B)' = A'B'"
+  "verso": "(AB)' = A' + B'; (A + B)' = A'B'",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Ordem do Karnaugh",
-  "verso": "00, 01, 11, 10"
+  "verso": "00, 01, 11, 10",
+  "modulo": "modulo-03"
  },
  {
   "frente": "JK com J = K = 1",
-  "verso": "Inverte a saída"
+  "verso": "Inverte a saída",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Contador Johnson",
-  "verso": "2N estados"
+  "verso": "2N estados",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Pt100",
-  "verso": "100 Ω a 0 °C"
+  "verso": "100 Ω a 0 °C",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Junção fria",
-  "verso": "Ponto de referência do termopar"
+  "verso": "Ponto de referência do termopar",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Vazão na placa",
-  "verso": "Proporcional à raiz de ΔP"
+  "verso": "Proporcional à raiz de ΔP",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Coriolis",
-  "verso": "Mede massa e densidade diretamente"
+  "verso": "Mede massa e densidade diretamente",
+  "modulo": "modulo-04"
  },
  {
   "frente": "4–20 mA",
-  "verso": "Zero vivo; 12 mA = 50%"
+  "verso": "Zero vivo; 12 mA = 50%",
+  "modulo": "modulo-04"
  },
  {
   "frente": "3–15 psi",
-  "verso": "Sinal pneumático padrão"
+  "verso": "Sinal pneumático padrão",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Exatidão",
-  "verso": "Proximidade do valor verdadeiro"
+  "verso": "Proximidade do valor verdadeiro",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Precisão",
-  "verso": "Proximidade entre repetições"
+  "verso": "Proximidade entre repetições",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Histerese",
-  "verso": "Leitura depende do sentido"
+  "verso": "Leitura depende do sentido",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Metrologia legal",
-  "verso": "Comércio, saúde, segurança e ambiente"
+  "verso": "Comércio, saúde, segurança e ambiente",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Ação integral",
-  "verso": "Remove erro de regime"
+  "verso": "Remove erro de regime",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Ação derivativa",
-  "verso": "Antecipa pela tendência e amplifica ruído"
+  "verso": "Antecipa pela tendência e amplifica ruído",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Razão de amortecimento",
-  "verso": "ζ = σ/ωn"
+  "verso": "ζ = σ/ωn",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Ciclo do CLP",
-  "verso": "Lê, executa, atualiza"
+  "verso": "Lê, executa, atualiza",
+  "modulo": "modulo-05"
  },
  {
   "frente": "IEC 61131-3",
-  "verso": "Norma das linguagens de CLP"
+  "verso": "Norma das linguagens de CLP",
+  "modulo": "modulo-05"
  },
  {
   "frente": "SDCD",
-  "verso": "Controle distribuído de processos contínuos"
+  "verso": "Controle distribuído de processos contínuos",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Stevin",
-  "verso": "P = ρgh"
+  "verso": "P = ρgh",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Tag PDT",
-  "verso": "Transmissor de pressão diferencial"
+  "verso": "Transmissor de pressão diferencial",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Tag FCV",
-  "verso": "Válvula de controle de vazão autooperada. Se um controlador comanda a válvula, a sigla é FV."
+  "verso": "Válvula de controle de vazão autooperada. Se um controlador comanda a válvula, a sigla é FV.",
+  "modulo": "modulo-06"
  },
  {
   "frente": "P&ID",
-  "verso": "Fluxograma de engenharia"
+  "verso": "Fluxograma de engenharia",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Matriz de causa e efeito",
-  "verso": "Relaciona eventos a ações"
+  "verso": "Relaciona eventos a ações",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Malha completa",
-  "verso": "n(n − 1)/2 enlaces"
+  "verso": "n(n − 1)/2 enlaces",
+  "modulo": "modulo-07"
  },
  {
   "frente": "Profibus DP e PA",
-  "verso": "Periferia; automação de processo"
+  "verso": "Periferia; automação de processo",
+  "modulo": "modulo-07"
  },
  {
   "frente": "HART",
-  "verso": "FSK 1200/2200 Hz sobre 4–20 mA"
+  "verso": "FSK 1200/2200 Hz sobre 4–20 mA",
+  "modulo": "modulo-07"
  },
  {
   "frente": "Modbus",
-  "verso": "Mestre-escravo, simples e aberto"
+  "verso": "Mestre-escravo, simples e aberto",
+  "modulo": "modulo-07"
  },
  {
   "frente": "Foundation H1",
-  "verso": "31,25 kbit/s"
+  "verso": "31,25 kbit/s",
+  "modulo": "modulo-07"
  },
  {
   "frente": "SIL",
-  "verso": "Nível de redução de risco, de 1 a 4"
+  "verso": "Nível de redução de risco, de 1 a 4",
+  "modulo": "modulo-08"
  },
  {
   "frente": "2oo3",
-  "verso": "Dois de três canais precisam concordar"
+  "verso": "Dois de três canais precisam concordar",
+  "modulo": "modulo-08"
  },
  {
   "frente": "PERT",
-  "verso": "(O + 4M + P)/6"
+  "verso": "(O + 4M + P)/6",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Caminho crítico",
-  "verso": "Mais longo, com folga zero"
+  "verso": "Mais longo, com folga zero",
+  "modulo": "modulo-08"
  },
  {
   "frente": "NR-7",
-  "verso": "PCMSO"
+  "verso": "PCMSO",
+  "modulo": "modulo-08"
  },
  {
   "frente": "NR-10",
-  "verso": "Segurança em eletricidade"
+  "verso": "Segurança em eletricidade",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Preditiva",
-  "verso": "Age pela condição do equipamento"
+  "verso": "Age pela condição do equipamento",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Comissionamento",
-  "verso": "Verifica a instalação antes da partida"
+  "verso": "Verifica a instalação antes da partida",
+  "modulo": "modulo-08"
  }
 ]

@@ -17,7 +17,7 @@ let aoSalvar = null;
 let aoAbrir = null;
 
 function estadoVazio() {
-  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], cartoes: {}, marcos: {}, completas: {}, combinado: '', meta: 30, ultima: null };
+  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], cartoes: {}, marcos: {}, completas: {}, cartasLivres: {}, combinado: '', meta: 30, ultima: null };
 }
 
 function carregarEstado() {
@@ -240,11 +240,14 @@ function filaDeHoje(id, todas) {
   const hoje = dataLocal();
   const dia = diaDeHoje();
   const devidas = todas.filter((c) => srs[c.frente] && srs[c.frente].proxima <= hoje);
-  const ineditas = todas.filter((c) => !srs[c.frente]);
+  // cartão do curso só entra depois que a pessoa começou a aula dele: antes disso não há o que lembrar
+  const visto = (c) => c.meu || !c.modulo || estado.cartasLivres[id] || estado.lidos[`${id}/${c.modulo}`] || estado.inicioAula[`${id}/${c.modulo}`];
+  const semVer = todas.filter((c) => !srs[c.frente]);
+  const ineditas = semVer.filter(visto);
   const liberadas = NOVAS_POR_DIA + (dia.extras[id] || 0) - (dia.novas[id] || 0);
   // o limite diário vale para os cartões do curso, não para os que a pessoa criou
   const novas = [...ineditas.filter((c) => c.meu), ...ineditas.filter((c) => !c.meu).slice(0, Math.max(0, liberadas))];
-  return { devidas, novas, ineditas: ineditas.length };
+  return { devidas, novas, ineditas: ineditas.length, guardadas: semVer.length - ineditas.length };
 }
 
 function proximoIntervalo(caixaAtual, nota) {
@@ -628,7 +631,7 @@ async function telaTrilha(id) {
     const fila = filaDeHoje(id, todas);
     const total = fila.devidas.length + fila.novas.length;
     const est = estatisticasCartas(id, todas);
-    acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/flashcards"><strong>Flashcards${total ? ` · ${total} para hoje` : ''}</strong><span>${est.dominadas} de ${todas.length} dominados${total ? '' : ' · nada para revisar hoje'}</span></a>`);
+    acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/flashcards"><strong>Flashcards${total ? ` · ${total} para hoje` : ''}</strong><span>${est.dominadas} de ${todas.length} dominados${total ? '' : fila.guardadas ? ' · chegam conforme você faz as aulas' : ' · nada para revisar hoje'}</span></a>`);
   }
   t.avaliacoes.forEach((a) => {
     const nota = melhorNota(id, a.id);
@@ -1225,13 +1228,22 @@ async function telaFlashcards(id, modo) {
     if (!fila.length) {
       const srs = srsTrilha(id);
       const futuras = Object.values(srs).map((x) => x.proxima).filter((d) => d > dataLocal()).sort();
-      const restam = todas.filter((c) => !srs[c.frente]).length;
+      const { ineditas: restam, guardadas } = filaDeHoje(id, todas);
       app.innerHTML = `<a class="voltar" href="#/trilha/${esc(id)}">← ${esc(t.titulo)}</a>
         <div class="cartas cor-${cor}"><h1>${feitas ? 'Sessão de hoje concluída' : 'Nada para revisar agora'}</h1>
         <p class="sub">${feitas ? `Você revisou ${feitas} ${feitas === 1 ? 'cartão' : 'cartões'}. ` : ''}${futuras.length ? `A próxima revisão é em ${esc(formatarData(futuras[0]))}.` : ''} Cada cartão volta no momento em que você estaria quase esquecendo.</p>
         ${chips}${barra(Math.round((est.dominadas / todas.length) * 100))}
+        ${guardadas ? `<p class="aviso">${guardadas === 1 ? '1 cartão espera' : `${guardadas} cartões esperam`} você começar a aula do assunto. <button class="link" id="liberar">Quero todos agora</button></p>` : ''}
         <div class="acoes">${restam ? `<button class="principal" id="mais">Aprender mais ${Math.min(NOVAS_POR_DIA, restam)} novos</button>` : ''}<a class="botao" href="#/trilha/${esc(id)}/flashcards/todos">Ver todos os cartões</a></div><div id="novo-cartao"></div></div>`;
       montarNovoCartao(id, todas, criado);
+      const liberar = document.getElementById('liberar');
+      if (liberar) {
+        liberar.onclick = () => {
+          estado.cartasLivres[id] = true;
+          salvar();
+          telaFlashcards(id);
+        };
+      }
       const mais = document.getElementById('mais');
       if (mais) {
         mais.onclick = () => {

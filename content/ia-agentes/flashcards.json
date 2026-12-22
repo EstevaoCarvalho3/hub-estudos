@@ -1,98 +1,122 @@
 [
-  {
-    "frente": "Token",
-    "verso": "Unidade de texto processada pelo modelo"
-  },
-  {
-    "frente": "Janela de contexto",
-    "verso": "Tudo que o modelo vê na requisição"
-  },
-  {
-    "frente": "Esforço",
-    "verso": "Controle de profundidade e gasto"
-  },
-  {
-    "frente": "Cache de prompt",
-    "verso": "Reuso do início repetido da conversa"
-  },
-  {
-    "frente": "Alucinação",
-    "verso": "Afirmação plausível e falsa"
-  },
-  {
-    "frente": "RAG",
-    "verso": "Buscar dados e entregar ao modelo"
-  },
-  {
-    "frente": "Engenharia de contexto",
-    "verso": "Escolher o que o modelo vê em cada momento"
-  },
-  {
-    "frente": "Agente",
-    "verso": "Modelo em ciclo com ferramentas"
-  },
-  {
-    "frente": "Harness",
-    "verso": "Contexto, ferramentas e controles em volta do modelo"
-  },
-  {
-    "frente": "`CLAUDE.md`",
-    "verso": "Instruções permanentes do Claude"
-  },
-  {
-    "frente": "`AGENTS.md`",
-    "verso": "Padrão aberto de instruções para agentes"
-  },
-  {
-    "frente": "Rule",
-    "verso": "Instrução sempre ativa ou por caminho"
-  },
-  {
-    "frente": "Skill",
-    "verso": "Procedimento carregado sob demanda"
-  },
-  {
-    "frente": "Hook",
-    "verso": "Comando acionado por um evento do agente"
-  },
-  {
-    "frente": "Permissão `deny`",
-    "verso": "Regra que bloqueia em todos os modos"
-  },
-  {
-    "frente": "Modo Auto",
-    "verso": "Classificador revisa ações antes de executar"
-  },
-  {
-    "frente": "Subagente",
-    "verso": "Agente com contexto próprio para uma parte da tarefa"
-  },
-  {
-    "frente": "Worktree",
-    "verso": "Cópia de trabalho isolada no mesmo repositório Git"
-  },
-  {
-    "frente": "Eval",
-    "verso": "Teste que mede a qualidade do agente"
-  },
-  {
-    "frente": "MCP",
-    "verso": "Protocolo que conecta agentes a sistemas"
-  },
-  {
-    "frente": "Tool",
-    "verso": "Ação exposta ao agente"
-  },
-  {
-    "frente": "Resource",
-    "verso": "Dado exposto como contexto"
-  },
-  {
-    "frente": "Plugin",
-    "verso": "Pacote de skills, hooks, agentes ou MCP"
-  },
-  {
-    "frente": "Handoff",
-    "verso": "Passagem de bastão: entregar a tarefa a outro agente ou ambiente"
-  }
+ {
+  "frente": "Token",
+  "verso": "Unidade de texto processada pelo modelo",
+  "modulo": "modulo-01"
+ },
+ {
+  "frente": "Janela de contexto",
+  "verso": "Tudo que o modelo vê na requisição",
+  "modulo": "modulo-01"
+ },
+ {
+  "frente": "Esforço",
+  "verso": "Controle de profundidade e gasto",
+  "modulo": "modulo-01"
+ },
+ {
+  "frente": "Cache de prompt",
+  "verso": "Reuso do início repetido da conversa",
+  "modulo": "modulo-01"
+ },
+ {
+  "frente": "Alucinação",
+  "verso": "Afirmação plausível e falsa",
+  "modulo": "modulo-01"
+ },
+ {
+  "frente": "RAG",
+  "verso": "Buscar dados e entregar ao modelo",
+  "modulo": "modulo-01"
+ },
+ {
+  "frente": "Engenharia de contexto",
+  "verso": "Escolher o que o modelo vê em cada momento",
+  "modulo": "modulo-02"
+ },
+ {
+  "frente": "Agente",
+  "verso": "Modelo em ciclo com ferramentas",
+  "modulo": "modulo-03"
+ },
+ {
+  "frente": "Harness",
+  "verso": "Contexto, ferramentas e controles em volta do modelo",
+  "modulo": "modulo-03"
+ },
+ {
+  "frente": "`CLAUDE.md`",
+  "verso": "Instruções permanentes do Claude",
+  "modulo": "modulo-03"
+ },
+ {
+  "frente": "`AGENTS.md`",
+  "verso": "Padrão aberto de instruções para agentes",
+  "modulo": "modulo-03"
+ },
+ {
+  "frente": "Rule",
+  "verso": "Instrução sempre ativa ou por caminho",
+  "modulo": "modulo-03"
+ },
+ {
+  "frente": "Skill",
+  "verso": "Procedimento carregado sob demanda",
+  "modulo": "modulo-03"
+ },
+ {
+  "frente": "Hook",
+  "verso": "Comando acionado por um evento do agente",
+  "modulo": "modulo-03"
+ },
+ {
+  "frente": "Permissão `deny`",
+  "verso": "Regra que bloqueia em todos os modos",
+  "modulo": "modulo-03"
+ },
+ {
+  "frente": "Modo Auto",
+  "verso": "Classificador revisa ações antes de executar",
+  "modulo": "modulo-03"
+ },
+ {
+  "frente": "Subagente",
+  "verso": "Agente com contexto próprio para uma parte da tarefa",
+  "modulo": "modulo-04"
+ },
+ {
+  "frente": "Worktree",
+  "verso": "Cópia de trabalho isolada no mesmo repositório Git",
+  "modulo": "modulo-04"
+ },
+ {
+  "frente": "Eval",
+  "verso": "Teste que mede a qualidade do agente",
+  "modulo": "modulo-06"
+ },
+ {
+  "frente": "MCP",
+  "verso": "Protocolo que conecta agentes a sistemas",
+  "modulo": "modulo-05"
+ },
+ {
+  "frente": "Tool",
+  "verso": "Ação exposta ao agente",
+  "modulo": "modulo-05"
+ },
+ {
+  "frente": "Resource",
+  "verso": "Dado exposto como contexto",
+  "modulo": "modulo-05"
+ },
+ {
+  "frente": "Plugin",
+  "verso": "Pacote de skills, hooks, agentes ou MCP",
+  "modulo": "modulo-05"
+ },
+ {
+  "frente": "Handoff",
+  "verso": "Passagem de bastão: entregar a tarefa a outro agente ou ambiente",
+  "modulo": "modulo-04"
+ }
 ]

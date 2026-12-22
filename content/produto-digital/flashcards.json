@@ -1,170 +1,212 @@
 [
  {
   "frente": "MVP",
-  "verso": "A versão mais simples que permite aprender algo verdadeiro com usuários reais"
+  "verso": "A versão mais simples que permite aprender algo verdadeiro com usuários reais",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Ciclo da Startup Enxuta",
-  "verso": "Construir, medir, aprender"
+  "verso": "Construir, medir, aprender",
+  "modulo": "modulo-01"
  },
  {
   "frente": "The Mom Test",
-  "verso": "Pergunte sobre o passado e fatos, não sobre opiniões e o futuro"
+  "verso": "Pergunte sobre o passado e fatos, não sobre opiniões e o futuro",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Concorrente real",
-  "verso": "A alternativa que a pessoa já usa hoje, mesmo que ruim"
+  "verso": "A alternativa que a pessoa já usa hoje, mesmo que ruim",
+  "modulo": "modulo-01"
  },
  {
   "frente": "MVP concierge",
-  "verso": "Fazer à mão o que o produto faria, para testar antes de automatizar"
+  "verso": "Fazer à mão o que o produto faria, para testar antes de automatizar",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Teste de Sean Ellis",
-  "verso": "40% ou mais \"muito desapontados\" sem o produto indica encaixe com o mercado"
+  "verso": "40% ou mais \"muito desapontados\" sem o produto indica encaixe com o mercado",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Product-market fit",
-  "verso": "Quando o produto atende tão bem um mercado que a demanda puxa o crescimento"
+  "verso": "Quando o produto atende tão bem um mercado que a demanda puxa o crescimento",
+  "modulo": "modulo-01"
  },
  {
   "frente": "Métrica de vaidade",
-  "verso": "Número que só cresce e não muda decisão, como total de cadastros"
+  "verso": "Número que só cresce e não muda decisão, como total de cadastros",
+  "modulo": "modulo-02"
  },
  {
   "frente": "AARRR",
-  "verso": "Aquisição, ativação, retenção, indicação e receita"
+  "verso": "Aquisição, ativação, retenção, indicação e receita",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Ativação",
-  "verso": "A primeira experiência boa, que mostra o valor do produto"
+  "verso": "A primeira experiência boa, que mostra o valor do produto",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Coorte",
-  "verso": "Grupo de usuários que começou no mesmo período"
+  "verso": "Grupo de usuários que começou no mesmo período",
+  "modulo": "modulo-02"
  },
  {
   "frente": "D7",
-  "verso": "Porcentagem de usuários que voltou 7 dias depois do primeiro uso"
+  "verso": "Porcentagem de usuários que voltou 7 dias depois do primeiro uso",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Curva de retenção saudável",
-  "verso": "Cai no começo e depois achata"
+  "verso": "Cai no começo e depois achata",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Churn",
-  "verso": "Porcentagem de assinantes que cancela em um período"
+  "verso": "Porcentagem de assinantes que cancela em um período",
+  "modulo": "modulo-02"
  },
  {
   "frente": "MRR",
-  "verso": "Receita recorrente mensal: assinantes × preço mensal"
+  "verso": "Receita recorrente mensal: assinantes × preço mensal",
+  "modulo": "modulo-02"
  },
  {
   "frente": "LTV simplificado",
-  "verso": "Preço mensal ÷ churn mensal"
+  "verso": "Preço mensal ÷ churn mensal",
+  "modulo": "modulo-02"
  },
  {
   "frente": "CAC",
-  "verso": "Gasto com marketing ÷ novos clientes pagantes"
+  "verso": "Gasto com marketing ÷ novos clientes pagantes",
+  "modulo": "modulo-02"
  },
  {
   "frente": "LTV/CAC",
-  "verso": "Regra prática: pelo menos 3"
+  "verso": "Regra prática: pelo menos 3",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Métrica norte",
-  "verso": "O número que melhor representa o valor entregue ao usuário"
+  "verso": "O número que melhor representa o valor entregue ao usuário",
+  "modulo": "modulo-02"
  },
  {
   "frente": "Freemium",
-  "verso": "Parte grátis para sempre e recursos extras pagos"
+  "verso": "Parte grátis para sempre e recursos extras pagos",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Conversão típica do freemium",
-  "verso": "Na faixa de 2% a 5%, como referência"
+  "verso": "Na faixa de 2% a 5%, como referência",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Piso e teto do preço",
-  "verso": "Custo por usuário e valor percebido"
+  "verso": "Custo por usuário e valor percebido",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Ancoragem de preço",
-  "verso": "Um plano mais caro ao lado faz o do meio parecer razoável"
+  "verso": "Um plano mais caro ao lado faz o do meio parecer razoável",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Plano anual",
-  "verso": "Desconto comum de cerca de 2 meses; melhora caixa e retenção"
+  "verso": "Desconto comum de cerca de 2 meses; melhora caixa e retenção",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Método Bullseye",
-  "verso": "Listar canais, testar os promissores barato, focar no vencedor"
+  "verso": "Listar canais, testar os promissores barato, focar no vencedor",
+  "modulo": "modulo-04"
  },
  {
   "frente": "CTR",
-  "verso": "Cliques ÷ impressões"
+  "verso": "Cliques ÷ impressões",
+  "modulo": "modulo-04"
  },
  {
   "frente": "CPC",
-  "verso": "Gasto ÷ cliques"
+  "verso": "Gasto ÷ cliques",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Teste A/B",
-  "verso": "Duas versões, uma mudança por vez, grupos diferentes"
+  "verso": "Duas versões, uma mudança por vez, grupos diferentes",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Momento \"aha\"",
-  "verso": "Quando a pessoa sente o valor do produto pela primeira vez"
+  "verso": "Quando a pessoa sente o valor do produto pela primeira vez",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Modelo do gancho",
-  "verso": "Gatilho, ação, recompensa variável e investimento"
+  "verso": "Gatilho, ação, recompensa variável e investimento",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Gatilho interno",
-  "verso": "Uma emoção ou necessidade que leva ao produto sem lembrete"
+  "verso": "Uma emoção ou necessidade que leva ao produto sem lembrete",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Investimento (gancho)",
-  "verso": "O que o usuário coloca e que aumenta o valor do produto para ele"
+  "verso": "O que o usuário coloca e que aumenta o valor do produto para ele",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Prática de recuperação",
-  "verso": "Tentar lembrar antes de conferir"
+  "verso": "Tentar lembrar antes de conferir",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Repetição espaçada",
-  "verso": "Revisar quando está quase esquecendo, em intervalos crescentes"
+  "verso": "Revisar quando está quase esquecendo, em intervalos crescentes",
+  "modulo": "modulo-05"
  },
  {
   "frente": "LGPD",
-  "verso": "Lei 13.709/2018, de proteção de dados pessoais"
+  "verso": "Lei 13.709/2018, de proteção de dados pessoais",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Princípio da necessidade",
-  "verso": "Coletar só o mínimo para a finalidade informada"
+  "verso": "Coletar só o mínimo para a finalidade informada",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Art. 49 do CDC",
-  "verso": "7 dias para desistir de compra feita fora do estabelecimento"
+  "verso": "7 dias para desistir de compra feita fora do estabelecimento",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Atos oficiais e direito autoral",
-  "verso": "Leis e editais não são protegidos (Lei 9.610, art. 8º, IV)"
+  "verso": "Leis e editais não são protegidos (Lei 9.610, art. 8º, IV)",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Citar a fonte",
-  "verso": "Obrigatório, mas não autoriza copiar material protegido"
+  "verso": "Obrigatório, mas não autoriza copiar material protegido",
+  "modulo": "modulo-06"
  },
  {
   "frente": "RICE",
-  "verso": "Alcance × impacto × confiança ÷ esforço"
+  "verso": "Alcance × impacto × confiança ÷ esforço",
+  "modulo": "modulo-07"
  },
  {
   "frente": "MoSCoW",
-  "verso": "Must, Should, Could e Won't have (desta vez)"
+  "verso": "Must, Should, Could e Won't have (desta vez)",
+  "modulo": "modulo-07"
  },
  {
   "frente": "História de usuário",
-  "verso": "Como [quem], quero [o quê], para [por quê]"
+  "verso": "Como [quem], quero [o quê], para [por quê]",
+  "modulo": "modulo-07"
  }
 ]

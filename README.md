@@ -66,7 +66,7 @@ Em `conta`, o valor é em reais. Para outra unidade, use `unidade: V` ou um quar
 
 O que a pessoa escreve fica em **Criações**. Cada aula tem três marcas: começou, praticou tudo e domina (lembrou no treino em três dias diferentes; vale a primeira resposta do dia sobre a aula). Pergunta nova entra depois das que já existem, porque a resposta é guardada pela posição.
 
-Questões erradas, no simulado ou no teste rápido, vão para o caderno de erros (Revisar). Os flashcards usam repetição espaçada: Errei volta na mesma sessão, Difícil e Fácil marcam a próxima revisão.
+Questões erradas, no simulado ou no teste rápido, vão para o caderno de erros (Revisar). Cada flashcard tem o campo `modulo` (opcional): ele só entra na fila depois que a pessoa começa aquela aula. Os flashcards usam repetição espaçada: Errei volta na mesma sessão, Difícil e Fácil marcam a próxima revisão.
 
 ## Testar localmente
 

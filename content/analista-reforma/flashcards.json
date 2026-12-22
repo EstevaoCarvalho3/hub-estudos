@@ -1,166 +1,207 @@
 [
  {
   "frente": "As três perguntas antes de entregar uma tarefa",
-  "verso": "O que acontece? Quando não acontece? Como eu provo?"
+  "verso": "O que acontece? Quando não acontece? Como eu provo?",
+  "modulo": "modulo-01"
  },
  {
   "frente": "As quatro peças de uma regra",
-  "verso": "Quando, se, então, senão"
+  "verso": "Quando, se, então, senão",
+  "modulo": "modulo-03"
  },
  {
   "frente": "Critério de aceite",
-  "verso": "Frase que responde passou ou não passou, com cenário, ação e resultado"
+  "verso": "Frase que responde passou ou não passou, com cenário, ação e resultado",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Formato de um critério",
-  "verso": "Dado o cenário, quando a ação, então o resultado"
+  "verso": "Dado o cenário, quando a ação, então o resultado",
+  "modulo": "modulo-05"
  },
  {
   "frente": "Idempotência",
-  "verso": "Repetir a mesma ação não duplica o resultado"
+  "verso": "Repetir a mesma ação não duplica o resultado",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Partes de uma exceção completa",
-  "verso": "Quando acontece, o que o sistema faz, o que a pessoa vê"
+  "verso": "Quando acontece, o que o sistema faz, o que a pessoa vê",
+  "modulo": "modulo-04"
  },
  {
   "frente": "Fora do escopo",
-  "verso": "O que não deve ser alterado naquela tarefa"
+  "verso": "O que não deve ser alterado naquela tarefa",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Bom título de tarefa",
-  "verso": "Verbo + resultado que a pessoa vai ver"
+  "verso": "Verbo + resultado que a pessoa vai ver",
+  "modulo": "modulo-06"
  },
  {
   "frente": "Partes de uma devolução",
-  "verso": "Cenário, esperado, observado, versão e prova"
+  "verso": "Cenário, esperado, observado, versão e prova",
+  "modulo": "modulo-07"
  },
  {
   "frente": "Prova de uma versão antiga",
-  "verso": "Não serve para aprovar a versão atual"
+  "verso": "Não serve para aprovar a versão atual",
+  "modulo": "modulo-07"
  },
  {
   "frente": "Revisor sem contexto",
-  "verso": "Lê só a tarefa e o resultado, e acha o que ficou subentendido"
+  "verso": "Lê só a tarefa e o resultado, e acha o que ficou subentendido",
+  "modulo": "modulo-07"
  },
  {
   "frente": "Homologação",
-  "verso": "Cópia do sistema usada só para testar"
+  "verso": "Cópia do sistema usada só para testar",
+  "modulo": "modulo-04"
  },
  {
   "frente": "MCP",
-  "verso": "Padrão aberto para ligar a IA a ferramentas"
+  "verso": "Padrão aberto para ligar a IA a ferramentas",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Skill",
-  "verso": "Instruções guardadas para um tipo de trabalho"
+  "verso": "Instruções guardadas para um tipo de trabalho",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Agente",
-  "verso": "IA que executa várias etapas usando ferramentas"
+  "verso": "IA que executa várias etapas usando ferramentas",
+  "modulo": "modulo-08"
  },
  {
   "frente": "O freio de um loop",
-  "verso": "O critério de aceite"
+  "verso": "O critério de aceite",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Injeção de prompt",
-  "verso": "Texto lido pela IA que tenta dar ordens a ela"
+  "verso": "Texto lido pela IA que tenta dar ordens a ela",
+  "modulo": "modulo-08"
  },
  {
   "frente": "Ownership",
-  "verso": "Quem constrói também responde pelo que está no ar"
+  "verso": "Quem constrói também responde pelo que está no ar",
+  "modulo": "modulo-09"
  },
  {
   "frente": "Spec-driven",
-  "verso": "A especificação vem primeiro e guia o plano, as tarefas e o código"
+  "verso": "A especificação vem primeiro e guia o plano, as tarefas e o código",
+  "modulo": "modulo-09"
  },
  {
   "frente": "CBS",
-  "verso": "Tributo federal que substitui PIS e Cofins"
+  "verso": "Tributo federal que substitui PIS e Cofins",
+  "modulo": "modulo-11"
  },
  {
   "frente": "IBS",
-  "verso": "Imposto de estados e municípios que substitui ICMS e ISS"
+  "verso": "Imposto de estados e municípios que substitui ICMS e ISS",
+  "modulo": "modulo-11"
  },
  {
   "frente": "Imposto Seletivo",
-  "verso": "Tributo sobre itens que fazem mal à saúde ou ao meio ambiente"
+  "verso": "Tributo sobre itens que fazem mal à saúde ou ao meio ambiente",
+  "modulo": "modulo-11"
  },
  {
   "frente": "Alíquotas de teste em 2026",
-  "verso": "CBS de 0,9% e IBS de 0,1%"
+  "verso": "CBS de 0,9% e IBS de 0,1%",
+  "modulo": "modulo-10"
  },
  {
   "frente": "CBS padrão a partir de 01/03/2027",
-  "verso": "10,4%: referência de 10,5% menos 0,1 ponto"
+  "verso": "10,4%: referência de 10,5% menos 0,1 ponto",
+  "modulo": "modulo-10"
  },
  {
   "frente": "Quando ICMS e ISS acabam",
-  "verso": "2033"
+  "verso": "2033",
+  "modulo": "modulo-10"
  },
  {
   "frente": "Imposto por fora",
-  "verso": "Não entra na própria base: 100 + 10% = 110"
+  "verso": "Não entra na própria base: 100 + 10% = 110",
+  "modulo": "modulo-11"
  },
  {
   "frente": "Quem administra o IBS",
-  "verso": "O Comitê Gestor do IBS"
+  "verso": "O Comitê Gestor do IBS",
+  "modulo": "modulo-11"
  },
  {
   "frente": "Débito e crédito",
-  "verso": "Débito é o imposto das vendas; crédito é o das compras"
+  "verso": "Débito é o imposto das vendas; crédito é o das compras",
+  "modulo": "modulo-12"
  },
  {
   "frente": "Quanto a empresa recolhe",
-  "verso": "Débito menos crédito"
+  "verso": "Débito menos crédito",
+  "modulo": "modulo-12"
  },
  {
   "frente": "Split payment",
-  "verso": "O imposto é separado no momento do pagamento"
+  "verso": "O imposto é separado no momento do pagamento",
+  "modulo": "modulo-13"
  },
  {
   "frente": "Redução de 60%",
-  "verso": "Paga 40% da alíquota padrão"
+  "verso": "Paga 40% da alíquota padrão",
+  "modulo": "modulo-14"
  },
  {
   "frente": "Três degraus de redução",
-  "verso": "30%, 60% e 100%"
+  "verso": "30%, 60% e 100%",
+  "modulo": "modulo-14"
  },
  {
   "frente": "Cashback da reforma",
-  "verso": "Devolução de parte do imposto a famílias de baixa renda do CadÚnico"
+  "verso": "Devolução de parte do imposto a famílias de baixa renda do CadÚnico",
+  "modulo": "modulo-14"
  },
  {
   "frente": "A escolha do Simples",
-  "verso": "Pagar CBS e IBS dentro do DAS ou por fora"
+  "verso": "Pagar CBS e IBS dentro do DAS ou por fora",
+  "modulo": "modulo-15"
  },
  {
   "frente": "Princípio do destino",
-  "verso": "O imposto vai para o lugar do consumo"
+  "verso": "O imposto vai para o lugar do consumo",
+  "modulo": "modulo-16"
  },
  {
   "frente": "IBS de produto físico",
-  "verso": "Vai para o local da entrega"
+  "verso": "Vai para o local da entrega",
+  "modulo": "modulo-16"
  },
  {
   "frente": "IBS de serviço ligado a imóvel",
-  "verso": "Vai para o local do imóvel"
+  "verso": "Vai para o local do imóvel",
+  "modulo": "modulo-16"
  },
  {
   "frente": "CST",
-  "verso": "Três dígitos que dizem a situação tributária geral"
+  "verso": "Três dígitos que dizem a situação tributária geral",
+  "modulo": "modulo-17"
  },
  {
   "frente": "cClassTrib",
-  "verso": "Seis dígitos que dizem a regra exata e a redução"
+  "verso": "Seis dígitos que dizem a regra exata e a redução",
+  "modulo": "modulo-17"
  },
  {
   "frente": "Os sete filtros da lei",
-  "verso": "Vigência, escopo, dados, cálculo, exceções, documento e evidência"
+  "verso": "Vigência, escopo, dados, cálculo, exceções, documento e evidência",
+  "modulo": "modulo-18"
  },
  {
   "frente": "Falta a alíquota do ano",
-  "verso": "Bloquear e avisar; nunca calcular com zero"
+  "verso": "Bloquear e avisar; nunca calcular com zero",
+  "modulo": "modulo-18"
  }
 ]
