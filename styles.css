@@ -398,3 +398,5 @@ table.medidas td:last-child { font-weight: 700; }
 .lembrete input { font: inherit; padding: 7px 10px; border: 1px solid var(--linha); border-radius: 10px; background: var(--superficie); color: var(--texto); }
 .marcos { background: var(--superficie); border: 1px solid var(--linha); border-radius: 14px; padding: 14px 18px; }
 .marcos h3 { margin: 12px 0 4px; font-size: 15px; }
+.novo-cartao { margin: 18px 0 0; padding: 14px 18px; background: var(--superficie); border: 1px solid var(--linha); border-radius: 14px; }
+.novo-cartao summary { cursor: pointer; font-weight: 600; }

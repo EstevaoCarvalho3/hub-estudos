@@ -17,7 +17,7 @@ let aoSalvar = null;
 let aoAbrir = null;
 
 function estadoVazio() {
-  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], combinado: '', meta: 30, ultima: null };
+  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], cartoes: {}, combinado: '', meta: 30, ultima: null };
 }
 
 function carregarEstado() {
@@ -186,6 +186,34 @@ function srsTrilha(id) {
     (estado.cartas[id] || []).forEach((frente) => { estado.srs[id][frente] = { caixa: 2, proxima: dataLocal() }; });
   }
   return estado.srs[id];
+}
+
+/** Os cartões que a pessoa criou vêm antes dos do curso: são os que ela mais quer lembrar. */
+async function cartoesDaTrilha(t) {
+  const meus = (estado.cartoes[t.id] || []).map((c) => ({ ...c, meu: true }));
+  return [...meus, ...await buscar(`content/${t.id}/${t.flashcards}`)];
+}
+
+function montarNovoCartao(id, todas, aoCriar) {
+  const alvo = document.getElementById('novo-cartao');
+  alvo.innerHTML = `<details class="novo-cartao"><summary>Criar um cartão meu</summary><form>
+      <label class="campo"><b>Pergunta</b><textarea rows="2" id="cartao-frente" placeholder="O que você quer lembrar daqui a um mês?"></textarea></label>
+      <label class="campo"><b>Resposta, com as suas palavras</b><textarea rows="2" id="cartao-verso" placeholder="Curta: uma ou duas frases"></textarea></label>
+      <p class="ruim" id="cartao-falta" role="status"></p><div class="acoes"><button class="principal">Guardar cartão</button></div></form></details>`;
+  alvo.querySelector('form').onsubmit = (evento) => {
+    evento.preventDefault();
+    const frente = document.getElementById('cartao-frente').value.trim();
+    const verso = document.getElementById('cartao-verso').value.trim();
+    const falta = !frente || !verso ? 'Preencha a pergunta e a resposta.' : todas.some((c) => c.frente === frente) ? 'Já existe um cartão com essa pergunta.' : '';
+    document.getElementById('cartao-falta').textContent = falta;
+    if (falta) {
+      return;
+    }
+    estado.cartoes[id] = [...(estado.cartoes[id] || []), { frente, verso }];
+    registrar('pratica');
+    salvar();
+    aoCriar({ frente, verso, meu: true });
+  };
 }
 
 function filaDeHoje(id, todas) {
@@ -403,7 +431,7 @@ async function tarefasDaTrilha(t) {
     tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/ler/${esc(velha.modulo)}/${esc(velha.chave.split('/')[2])}"><b>+1</b><span>Melhore uma criação sua<small>${esc(velha.titulo)} · ${velha.faltam} ${velha.faltam === 1 ? 'ponto' : 'pontos'} para conferir</small></span></a>`);
   }
   if (t.flashcards) {
-    const fila = filaDeHoje(t.id, await buscar(`content/${t.id}/${t.flashcards}`));
+    const fila = filaDeHoje(t.id, await cartoesDaTrilha(t));
     const total = fila.devidas.length + fila.novas.length;
     if (total) {
       tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/flashcards"><b>${total}</b><span>Cartões para hoje<small>${esc(t.titulo)}</small></span></a>`);
@@ -556,7 +584,7 @@ async function telaTrilha(id) {
     acoes.push(`<a class="acao" href="#/criacoes"><strong>Minhas criações · ${nCriacoes}</strong><span>Reveja, melhore ou copie</span></a>`);
   }
   if (t.flashcards) {
-    const todas = await buscar(`content/${id}/${t.flashcards}`);
+    const todas = await cartoesDaTrilha(t);
     const fila = filaDeHoje(id, todas);
     const total = fila.devidas.length + fila.novas.length;
     const est = estatisticasCartas(id, todas);
@@ -1002,7 +1030,25 @@ async function explorarCartas(t, todas) {
           <span class="carta-interna"><span class="face" aria-hidden="${virada}"><small>Pergunta</small>${esc(c.frente)}</span><span class="face verso" aria-hidden="${!virada}"><small>Resposta</small>${esc(c.verso)}</span></span>
         </button>
         <div class="acoes"><button id="ant">← Anterior</button><button id="misturar">Embaralhar</button><button id="prox">Próximo →</button></div>
+        ${c.meu ? '<p><button class="link" id="apagar-cartao">Apagar este cartão, que é meu</button></p>' : ''}
       </div>`;
+    const apagar = document.getElementById('apagar-cartao');
+    if (apagar) {
+      apagar.onclick = () => {
+        if (!apagar.dataset.certeza) {
+          apagar.dataset.certeza = '1';
+          apagar.textContent = 'Apagar mesmo?';
+          return;
+        }
+        estado.cartoes[t.id] = estado.cartoes[t.id].filter((x) => x.frente !== c.frente);
+        delete srsTrilha(t.id)[c.frente];
+        cartas.splice(i, 1);
+        i = Math.min(i, cartas.length - 1);
+        virada = false;
+        salvar();
+        desenhar();
+      };
+    }
     const ir = (passo) => { i = (i + passo + cartas.length) % cartas.length; virada = false; desenhar(); };
     document.getElementById('virar').onclick = () => {
       virada = !virada;
@@ -1040,7 +1086,7 @@ async function explorarCartas(t, todas) {
 async function telaFlashcards(id, modo) {
   marcarNav('inicio');
   const t = await trilhaPorId(id);
-  const todas = await buscar(`content/${id}/${t.flashcards}`);
+  const todas = await cartoesDaTrilha(t);
   if (modo === 'todos') {
     await explorarCartas(t, todas);
     return;
@@ -1050,6 +1096,13 @@ async function telaFlashcards(id, modo) {
   let virada = false;
   let feitas = 0;
   const cor = esc(t.cor || 'azul');
+  const criado = (c) => {
+    todas.unshift(c);
+    fila.push(c);
+    virada = false;
+    desenhar();
+    document.getElementById('novo-cartao').insertAdjacentHTML('afterbegin', '<p class="selo ok" role="status">Cartão guardado. Ele já entrou na fila de hoje.</p>');
+  };
   const desenhar = () => {
     const est = estatisticasCartas(id, todas);
     const chips = `<div class="chips"><span>${est.novas} novos</span><span>${est.aprendendo} aprendendo</span><span class="ok">${est.dominadas} dominados</span></div>`;
@@ -1061,7 +1114,8 @@ async function telaFlashcards(id, modo) {
         <div class="cartas cor-${cor}"><h1>${feitas ? 'Sessão de hoje concluída' : 'Nada para revisar agora'}</h1>
         <p class="sub">${feitas ? `Você revisou ${feitas} ${feitas === 1 ? 'cartão' : 'cartões'}. ` : ''}${futuras.length ? `A próxima revisão é em ${esc(formatarData(futuras[0]))}.` : ''} Cada cartão volta no momento em que você estaria quase esquecendo.</p>
         ${chips}${barra(Math.round((est.dominadas / todas.length) * 100))}
-        <div class="acoes">${restam ? `<button class="principal" id="mais">Aprender mais ${Math.min(NOVAS_POR_DIA, restam)} novos</button>` : ''}<a class="botao" href="#/trilha/${esc(id)}/flashcards/todos">Ver todos os cartões</a></div></div>`;
+        <div class="acoes">${restam ? `<button class="principal" id="mais">Aprender mais ${Math.min(NOVAS_POR_DIA, restam)} novos</button>` : ''}<a class="botao" href="#/trilha/${esc(id)}/flashcards/todos">Ver todos os cartões</a></div><div id="novo-cartao"></div></div>`;
+      montarNovoCartao(id, todas, criado);
       const mais = document.getElementById('mais');
       if (mais) {
         mais.onclick = () => {
@@ -1083,14 +1137,15 @@ async function telaFlashcards(id, modo) {
         <div class="meta"><span>Faltam ${fila.length}${ineditas && novas.length ? ` · ${fila.filter((x) => !srs[x.frente]).length} novos` : ''}</span><span>${feitas} revisados</span></div>
         ${chips}
         <button class="carta ${virada ? 'virada' : ''}" id="virar">
-          <span class="carta-interna"><span class="face" aria-hidden="${virada}">${caixa ? '' : '<em class="nova">Novo</em>'}<small>Pergunta</small>${esc(c.frente)}</span><span class="face verso" aria-hidden="${!virada}"><small>Resposta</small>${esc(c.verso)}</span></span>
+          <span class="carta-interna"><span class="face" aria-hidden="${virada}">${c.meu ? '<em class="nova">Seu cartão</em>' : caixa ? '' : '<em class="nova">Novo</em>'}<small>Pergunta</small>${esc(c.frente)}</span><span class="face verso" aria-hidden="${!virada}"><small>Resposta</small>${esc(c.verso)}</span></span>
         </button>
         <div class="acoes notas" id="notas">${virada
           ? opcoes.map(([nota, rotulo, tecla]) => `<button class="nota-${nota}" data-nota="${nota}"><b>${rotulo}</b><small>${nota === 'errei' ? 'volta já' : textoDias(proximoIntervalo(caixa, nota).dias)}<span class="tecla"> · tecla ${tecla}</span></small></button>`).join('')
           : '<button class="principal" id="mostrar">Mostrar resposta</button>'}</div>
         <p class="aviso">Tente lembrar antes de virar. Seja honesto na nota: é ela que decide quando o cartão volta.</p>
-        <p class="aviso"><a href="#/trilha/${esc(id)}/flashcards/todos">Ver todos os cartões em modo livre</a></p>
+        <p class="aviso"><a href="#/trilha/${esc(id)}/flashcards/todos">Ver todos os cartões em modo livre</a></p><div id="novo-cartao"></div>
       </div>`;
+    montarNovoCartao(id, todas, criado);
     const virar = () => { virada = true; desenhar(); };
     document.getElementById('virar').onclick = () => { if (!virada) { virar(); } };
     const mostrar = document.getElementById('mostrar');
