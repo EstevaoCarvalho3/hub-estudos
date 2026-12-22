@@ -532,3 +532,17 @@ html:has(.tela-desenho[open]) { overflow: hidden; }
 .galeria b, .galeria small { display: block; font-size: 14px; }
 .galeria small { color: var(--suave); }
 @media print { .rabisco [data-abrir] { display: none; } }
+
+/* Topo da Evolução */
+.subida { margin-top: 14px; padding: 16px 18px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--superficie); max-width: 640px; }
+.subida p { margin: 0 0 10px; font-size: 1.15rem; line-height: 1.35; }
+.subida svg { display: block; width: 100%; height: auto; overflow: visible; touch-action: pan-y; }
+.subida text { fill: var(--suave); font-size: 13px; }
+.subida .total { fill: var(--texto); font-weight: 700; }
+.subida .area { fill: var(--certo); opacity: .14; }
+.subida .linha { fill: none; stroke: var(--certo); stroke-width: 2; stroke-linejoin: round; }
+.subida .base, .subida .mira { stroke: var(--linha); stroke-width: 1; }
+.subida .mira { stroke: var(--suave); }
+.subida circle { fill: var(--certo); stroke: var(--superficie); stroke-width: 2; }
+.subida small { color: var(--suave); }
+@media (max-width: 640px) { .numeros:has(.numero) { display: grid; grid-template-columns: 1fr 1fr; } }

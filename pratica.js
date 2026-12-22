@@ -995,6 +995,75 @@ function missoesHtml() {
     <p class="aviso">${feitas === 3 ? 'Tudo feito por hoje. Descansar também ajuda a fixar.' : 'Pouco tempo? Um exercício já mantém a sua sequência.'}</p></div>`;
 }
 
+/** Total de exercícios somado dia a dia, do primeiro dia até hoje. */
+function somaPorDia() {
+  const primeiro = Object.keys(estado.dias).filter((d) => exerciciosDoDia(estado.dias[d])).sort()[0];
+  const pontos = [];
+  let soma = 0;
+  for (let d = primeiro; d && d <= dataLocal(); d = somarDias(d, 1)) {
+    const hoje = exerciciosDoDia(estado.dias[d] || {});
+    soma += hoje;
+    pontos.push({ d, hoje, soma });
+  }
+  return pontos;
+}
+
+/** Abre a Evolução: o que a pessoa já sabe fazer e a linha que só sobe. */
+function subidaHtml(praticadas) {
+  const pontos = somaPorDia();
+  if (!pontos.length) {
+    return '';
+  }
+  const fim = pontos[pontos.length - 1];
+  const dias = pontos.length;
+  const tempo = dias === 1 ? 'Hoje' : dias < 14 ? `Em ${dias} dias` : `Em ${Math.floor(dias / 7)} semanas`;
+  const feitos = `${fim.soma} ${fim.soma === 1 ? 'exercício' : 'exercícios'}`;
+  const frase = praticadas ? `${tempo}, você praticou ${praticadas} ${praticadas === 1 ? 'habilidade nova' : 'habilidades novas'}.` : `${tempo}, você já fez ${feitos}.`;
+  if (dias < 3) {
+    return `<section class="subida"><p><b>${frase}</b></p></section>`;
+  }
+  const [w, h, topo] = [340, 120, 24];
+  const x = (k) => 6 + (k / (dias - 1)) * (w - 14);
+  const y = (n) => h - (n / fim.soma) * (h - topo);
+  const linha = pontos.map((p, k) => (k ? `H${x(k).toFixed(1)}V${y(p.soma).toFixed(1)}` : `M${x(0)} ${h}V${y(p.soma).toFixed(1)}`)).join('');
+  return `<section class="subida"><p><b>${frase}</b></p>
+    <svg viewBox="0 0 ${w} ${h + 24}" role="img" aria-label="Exercícios somados: de 0 em ${esc(formatarData(pontos[0].d))} a ${fim.soma} hoje.">
+      <path class="area" d="${linha}V${h}Z"/><path class="base" d="M0 ${h}H${w}"/><path class="linha" d="${linha}"/>
+      <path class="mira" d=""/><circle cx="${x(dias - 1)}" cy="${y(fim.soma)}" r="5"/>
+      <text x="${w}" y="13" text-anchor="end" class="total">${feitos}</text>
+      <text x="0" y="${h + 18}">${esc(formatarData(pontos[0].d))}</text><text x="${w}" y="${h + 18}" text-anchor="end">hoje</text></svg>
+    <small class="dia-da-subida" data-padrao="Cada degrau é um dia em que você praticou.">Cada degrau é um dia em que você praticou.</small></section>`;
+}
+
+/** Passar o dedo ou o mouse mostra o dia. */
+function ligarSubida() {
+  const svg = document.querySelector('.subida svg');
+  if (!svg) {
+    return;
+  }
+  const pontos = somaPorDia();
+  const legenda = document.querySelector('.dia-da-subida');
+  const [mira, bola] = [svg.querySelector('.mira'), svg.querySelector('circle')];
+  const [cx, cy] = [bola.getAttribute('cx'), bola.getAttribute('cy')];
+  svg.onpointermove = svg.onpointerdown = (e) => {
+    const r = svg.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * 340;
+    const k = Math.max(0, Math.min(pontos.length - 1, Math.round(((px - 6) / 326) * (pontos.length - 1))));
+    const p = pontos[k];
+    const mx = 6 + (k / (pontos.length - 1)) * 326;
+    mira.setAttribute('d', `M${mx} 24V120`);
+    bola.setAttribute('cx', mx);
+    bola.setAttribute('cy', 120 - (p.soma / pontos[pontos.length - 1].soma) * 96);
+    legenda.textContent = `${formatarData(p.d)}: ${p.hoje ? `+${p.hoje}` : 'folga'} · total ${p.soma}`;
+  };
+  svg.onpointerleave = () => {
+    mira.setAttribute('d', '');
+    bola.setAttribute('cx', cx);
+    bola.setAttribute('cy', cy);
+    legenda.textContent = legenda.dataset.padrao;
+  };
+}
+
 async function evolucaoHtml(t) {
   const indice = await indiceTrilha(t);
   const aulas = t.materiais.filter((m) => m.id.startsWith('modulo')).map((m) => ({ m, s: situacaoAula(t, m, indice) }));
@@ -1046,7 +1115,9 @@ function melhorAntesDepois(trilhas) {
       return antesDepoisHtml(par.antes[0], par.depois);
     }
   }
-  return '';
+  // sem exercício em par, vale o texto que a pessoa voltou para melhorar
+  const melhorado = criacoes().filter((x) => x.versoes.length > 1).sort((a, b) => (a.ultima.data < b.ultima.data ? 1 : -1))[0];
+  return melhorado ? `<h3>${esc(melhorado.titulo)}</h3>${antesDepoisHtml(melhorado.versoes[0], melhorado.ultima)}` : '';
 }
 
 /** Você contra você: os últimos 7 dias ao lado dos 7 anteriores. */

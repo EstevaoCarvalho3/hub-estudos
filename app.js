@@ -1459,22 +1459,22 @@ async function telaProgresso() {
   const iniciadas = await Promise.all(ativas.filter(trilhaIniciada).map(async (t) => ({ t, indice: await indiceTrilha(t) })));
   const antesDepois = melhorAntesDepois(iniciadas);
   const precisao = precisaoHtml();
+  const praticadas = iniciadas.reduce((s, { t, indice }) => s + t.materiais.filter((m) => m.id.startsWith('modulo') && situacaoAula(t, m, indice).nivel >= 2).length, 0);
   app.innerHTML = `<h1>Minha evolução</h1>
-    <p class="sub">Tudo aqui fica só neste navegador. Para usar em outro aparelho, baixe o backup e restaure lá.</p>
+    ${subidaHtml(praticadas)}
     <div class="numeros">
       <div class="numero"><b>${sequencia()}</b><span>${sequencia() === 1 ? 'dia seguido' : 'dias seguidos'}</span></div>
       <div class="numero"><b>${totais.ativos}</b><span>${totais.ativos === 1 ? 'dia estudado' : 'dias estudados'}</span></div>
-      <div class="numero"><b>${totais.pontos}</b><span>pontos no total</span></div>
-      ${totais.cartas ? `<div class="numero"><b>${totais.cartas}</b><span>${totais.cartas === 1 ? 'cartão revisado' : 'cartões revisados'}</span></div>` : ''}
       <div class="numero"><b>${totais.exercicios}</b><span>${totais.exercicios === 1 ? 'exercício feito' : 'exercícios feitos'}</span></div>
       <div class="numero"><b>${criacoes().length}</b><span>${criacoes().length === 1 ? 'criação sua' : 'criações suas'}</span></div>
     </div>
-    ${semanas ? `<h2>Você contra você</h2>${semanas}<div class="acoes"><button id="copiar-semana">Copiar para mandar ao meu parceiro de estudo</button></div>` : ''}
-    ${antesDepois ? `<h2>Seu antes e depois</h2><p class="aviso">O mesmo pedido, escrito por você em dois momentos do curso.</p><div class="pratica criar">${antesDepois}</div>` : ''}
     ${habilidades.length ? `<h2>O que eu já sei fazer</h2>${habilidades.join('')}` : '<h2>O que eu já sei fazer</h2><p class="aviso">Faça os exercícios da primeira aula e a sua lista começa aqui.</p>'}
+    ${antesDepois ? `<h2>Seu antes e depois</h2><p class="aviso">O mesmo exercício, escrito por você em dois momentos.</p><div class="pratica criar">${antesDepois}</div>` : ''}
+    ${semanas ? `<h2>Você contra você</h2>${semanas}<div class="acoes"><button id="copiar-semana">Copiar para mandar ao meu parceiro de estudo</button></div>` : ''}
     ${calendarioHtml()}
     ${marcosHtml(iniciadas)}
     ${precisao}
+    <p class="aviso">${totais.pontos} pontos no total${totais.cartas ? ` · ${totais.cartas} ${totais.cartas === 1 ? 'cartão revisado' : 'cartões revisados'}` : ''}</p>
     <h2>Seus dados</h2>
     <label for="nome">Seu nome, usado na saudação e no resultado copiado</label><br>
     <input type="text" id="nome" value="${esc(estado.nome)}" maxlength="60">
@@ -1483,8 +1483,10 @@ async function telaProgresso() {
       <h3>${esc(t.titulo)}</h3>${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} lidos</span><span>${n ? `Melhor: ${esc(n.total)}/${esc(n.de)}` : 'Sem simulado'}</span></div></a>`; }).join('')}</div>` : ''}
     ${linhas ? `<h2>Simulados entregues</h2><div class="hist-caixa"><table class="hist"><thead><tr><th>Data</th><th>Trilha</th><th>Nota</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>` : ''}
     <h2>Backup</h2>
+    <p class="aviso">Tudo aqui fica só neste navegador. Para usar em outro aparelho, baixe o backup e restaure lá.</p>
     <div class="acoes"><button id="exportar">Baixar backup</button><button id="restaurar">Restaurar backup</button><input type="file" id="importar" accept="application/json,.json" hidden></div>
     <p class="alerta" id="msg" role="status"></p>`;
+  ligarSubida();
   if (semanas) {
     document.getElementById('copiar-semana').onclick = (evento) => copiarTexto(textoDaSemana(semana), evento.currentTarget);
   }
