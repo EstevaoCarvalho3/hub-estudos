@@ -233,3 +233,9 @@ modelo: Se a densidade do líquido mudar, a conta do nível muda. Preciso confer
 confira: Usei uma característica da situação
 confira: Escrevi um limite da minha escolha
 ```
+
+### Em dupla
+
+Diga um valor de 4 a 20 mA e uma faixa, como 12 mA em um tanque de 0 a 10 m. O colega diz o nível. Nesse exemplo são 5 m, a metade da faixa.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

@@ -151,3 +151,9 @@ modelo: Vigas de madeira do telhado ficam em pé, não deitadas.
 confira: Expliquei com a altura, não só com "é mais forte"
 confira: Dei um exemplo real
 ```
+
+### Em dupla
+
+Diga um objeto, como uma régua, um elástico ou um giz. O colega diz como ele se comporta ao ser puxado: volta, estica de vez ou quebra.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

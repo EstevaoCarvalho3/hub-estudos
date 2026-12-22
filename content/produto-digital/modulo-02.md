@@ -119,6 +119,12 @@ confira: Os números dependem do que a pessoa faz, não só de visitas
 confira: Sei o que faço se a métrica norte cair
 ```
 
+### Em dupla
+
+Diga um número do seu produto, como "tivemos 500 cadastros". O colega pergunta: "e que decisão isso muda?". Se não houver resposta, troquem a métrica.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+
 ### Se quiser ir além
 
 1. Anote numa planilha, por pessoa, os dias em que ela usou o produto ou o protótipo.

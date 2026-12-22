@@ -155,3 +155,9 @@ modelo: A cabeça não tem emenda e a rosca não tem marca de corte.
 confira: Os processos estão em ordem
 confira: Dei uma pista visível, mesmo que não tenha certeza
 ```
+
+### Em dupla
+
+Peguem um objeto de metal. Cada um escreve em segredo como acha que ele foi feito. Comparem e defendam as respostas com pistas do objeto.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

@@ -120,3 +120,9 @@ confira: A descrição diz quando usar, não só o que é
 confira: Outra pessoa conseguiria seguir os passos
 confira: Escrevi um limite
 ```
+
+### Em dupla
+
+Diga uma necessidade, sem dizer a solução. O colega escolhe entre CLI, MCP, Skill, hook ou plugin e explica. Façam três cada um e confiram na tabela.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

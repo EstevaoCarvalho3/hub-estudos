@@ -129,3 +129,9 @@ modelo: Usar 20 minutos por dia: 1,2 × 0,33 × 30 ≈ 12 kWh, uns 6 kWh a menos
 confira: Converti watts em quilowatts
 confira: A economia tem um número
 ```
+
+### Em dupla
+
+Pegue uma conta de luz ou invente uma. Um explica o que é kWh. O outro calcula o gasto de um chuveiro de 5.500 W ligado por meia hora. São 2,75 kWh.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

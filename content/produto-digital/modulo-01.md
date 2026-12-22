@@ -102,6 +102,12 @@ confira: Nenhuma pergunta usa "você usaria" ou "você pagaria"
 confira: O critério para seguir tem um número
 ```
 
+### Em dupla
+
+Entreviste o colega por três minutos sobre um problema real dele. Não fale da sua ideia. No fim, ele diz qual pergunta tentou puxar a resposta para o seu lado.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+
 ### Se quiser ir além
 
 1. Converse com 5 pessoas que têm o problema, usando só perguntas sobre o passado.

@@ -124,3 +124,9 @@ modelo: Desligar o disjuntor, tirar da tomada sem encostar no trecho descascado 
 confira: Não confundi perigo com risco
 confira: Comecei por eliminar o risco
 ```
+
+### Em dupla
+
+Um diz os passos da desenergização e pula um de propósito. O outro descobre qual faltou e o que poderia acontecer. É só um jogo de memória, longe de qualquer instalação.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

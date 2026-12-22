@@ -119,3 +119,9 @@ modelo: Se romper o cabo de um instrumento, só ele sai da rede. Se romper a fib
 confira: Cada escolha tem um motivo
 confira: Falei do ponto fraco da minha rede
 ```
+
+### Em dupla
+
+Desenhe quatro pontos e ligue-os em uma topologia. O colega apaga uma ligação e diz quem ficou sem comunicação.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

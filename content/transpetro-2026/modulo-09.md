@@ -166,3 +166,9 @@ modelo: Porque: causa. Embora: concessão. Portanto: conclusão.
 confira: Não separei sujeito e verbo com vírgula
 confira: Usei pelo menos dois conectivos
 ```
+
+### Em dupla
+
+Escreva uma frase com um erro de crase, de concordância ou de vírgula. O colega acha o erro e explica a regra. Depois, troquem.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

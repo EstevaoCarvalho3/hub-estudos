@@ -157,3 +157,9 @@ modelo: 1.800 × 100 ÷ 300 = 600 rpm.
 confira: A polia ou engrenagem maior está na máquina
 confira: A conta fecha em 600 rpm
 ```
+
+### Em dupla
+
+Desenhe duas polias de tamanhos diferentes. O colega diz qual gira mais devagar e por quê. A resposta é a maior.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

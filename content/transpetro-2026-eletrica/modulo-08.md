@@ -139,3 +139,9 @@ modelo: Calculo o maior valor que garante nível alto e o menor que respeita a p
 confira: Expliquei os dois lados
 confira: A regra tem limite máximo e mínimo
 ```
+
+### Em dupla
+
+Invente uma regra para uma máquina, como "só liga com a porta fechada". O colega escreve a expressão lógica. Depois, você testa com a porta aberta.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

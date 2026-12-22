@@ -76,3 +76,9 @@ modelo: Definir prazo e responsável, porque isso é combinado entre pessoas.
 confira: Nenhum passo existe só porque parece moderno
 confira: Uma pessoa confere antes de algo sair do meu controle
 ```
+
+### Em dupla
+
+Descreva uma tarefa sua em uma frase. O colega diz qual dos cinco padrões usaria e por quê. Depois, troquem. Vale responder "nenhum, basta um pedido só".
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

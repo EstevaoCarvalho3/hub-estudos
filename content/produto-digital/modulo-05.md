@@ -109,6 +109,12 @@ confira: São no máximo três passos
 confira: A mensagem não culpa a pessoa
 ```
 
+### Em dupla
+
+Conte o primeiro dia de uma pessoa no seu produto. O colega levanta a mão no momento em que ele desistiria. O que você mudaria ali?
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+
 ### Se quiser ir além
 
 1. Peça a uma pessoa nova que use o seu produto, ou um desenho dele, sem ajuda. Anote onde ela trava.

@@ -242,3 +242,9 @@ modelo: 1.000 W: quem usa o valor de pico no lugar do eficaz.
 confira: A resposta errada vem de um erro comum, não de um chute
 confira: Resolvi a minha própria questão
 ```
+
+### Em dupla
+
+Desenhe um circuito com uma fonte e dois resistores. O colega diz se estão em série ou em paralelo e calcula a corrente. Depois, troquem os papéis.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

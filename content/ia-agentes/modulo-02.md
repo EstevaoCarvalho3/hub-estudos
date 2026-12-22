@@ -101,3 +101,9 @@ confira: A verificação tem resposta de sim ou não
 ```
 
 Use o seu pedido novo numa IA e veja se ele precisou de menos correções. Depois, volte e guarde uma versão melhor.
+
+### Em dupla
+
+Leia só o Objetivo do seu pedido. O colega diz tudo que ainda precisaria perguntar para fazer a tarefa. Confira se as outras quatro letras respondem.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

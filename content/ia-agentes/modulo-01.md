@@ -68,3 +68,9 @@ Valores da [página de modelos](https://platform.claude.com/docs/en/models/overv
 - **“O contexto não cabe”:** com 1M, raramente falta espaço. O problema passou a ser [pagar por contexto desnecessário](https://code.claude.com/docs/en/best-practices.md) e perder foco.
 
 </details>
+
+### Em dupla
+
+Escolha três termos da tabela e explique cada um sem olhar, com um exemplo do dia a dia. O colega repete com as palavras dele. Se ele trocar algum, expliquem de novo.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

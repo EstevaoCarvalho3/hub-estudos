@@ -138,3 +138,9 @@ modelo: Altura, diâmetro externo, espessura da parede e do fundo e tamanho da a
 confira: Fiz o desenho no papel
 confira: No 1º diedro, a superior ficou embaixo
 ```
+
+### Em dupla
+
+Desenhe as vistas frontal e superior de um objeto escondido. O colega adivinha o que é. Se errar, vejam juntos que linha faltou.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

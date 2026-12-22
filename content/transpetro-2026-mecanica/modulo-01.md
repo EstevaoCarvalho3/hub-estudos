@@ -167,3 +167,9 @@ modelo: Medir três vezes em posições diferentes e tirar a média.
 confira: A resolução é no máximo um décimo da tolerância
 confira: Pensei em repetir a medida
 ```
+
+### Em dupla
+
+Meçam o mesmo objeto com uma régua, sem mostrar o resultado. Comparem. Deu diferente? Expliquem por quê, usando as palavras precisão e exatidão.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

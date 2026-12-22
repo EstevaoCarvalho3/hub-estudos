@@ -101,6 +101,12 @@ confira: Há um convite só
 confira: Sei que número vou olhar
 ```
 
+### Em dupla
+
+Mostre a sua peça ao colega por cinco segundos e esconda. Ele diz para quem é e o que deve fazer. Se errar, a mensagem ainda não está clara.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+
 ### Se quiser ir além
 
 1. Publique a peça que você escreveu e anote o resultado.

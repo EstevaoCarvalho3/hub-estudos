@@ -208,3 +208,9 @@ modelo: 0,75: quem divide pela parte imaginária, 6 ÷ 8, em vez de dividir por 
 confira: A resposta errada vem de um erro comum, não de um chute
 confira: Resolvi a minha própria questão
 ```
+
+### Em dupla
+
+Um faz o papel do forno e diz a temperatura. O outro faz o papel do controlador e diz se aquece mais ou menos. Depois, digam quem foi o sensor e quem foi o atuador.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

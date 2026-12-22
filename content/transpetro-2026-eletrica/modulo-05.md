@@ -124,3 +124,9 @@ modelo: Com o circuito de força desligado e só o comando energizado, ligo K1 e
 confira: Expliquei o intertravamento
 confira: O teste mostra que os dois não ligam juntos
 ```
+
+### Em dupla
+
+Diga um perigo, como choque, sobrecarga ou curto. O colega escolhe a proteção e explica por quê. Só no papel: ninguém abre quadro nem painel.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

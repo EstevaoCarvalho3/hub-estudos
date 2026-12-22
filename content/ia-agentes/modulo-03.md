@@ -105,3 +105,9 @@ modelo: Uma imagem da tela com "Salvo" e o teste do cadastro passando.
 confira: Dá para saber se ele saiu do combinado
 confira: A prova não depende da palavra do agente
 ```
+
+### Em dupla
+
+O colega faz o papel de um agente que cumpre as ordens ao pé da letra. Você dá uma tarefa pequena, e ele procura um jeito de cumpri-la errado. Que limite faltou?
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

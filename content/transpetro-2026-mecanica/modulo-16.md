@@ -214,3 +214,9 @@ modelo: 1,10 × 0,90 = 0,99. E 200 × 0,99 = 198.
 confira: Resolvi por dois caminhos
 confira: Multipliquei os fatores em vez de somar porcentagens
 ```
+
+### Em dupla
+
+Invente um preço com dois aumentos seguidos de 10%. Antes de calcular, o colega diz se o total dá 20%. Confiram: dá 21%, e expliquem por quê.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

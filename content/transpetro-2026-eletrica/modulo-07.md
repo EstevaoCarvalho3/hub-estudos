@@ -153,3 +153,9 @@ modelo: A queda em volts ÷ tensão do circuito (127 ou 220 V) × 100 fica em at
 confira: Cada item pode ser respondido com sim ou não
 confira: Usei um número da aula
 ```
+
+### Em dupla
+
+Invente um circuito com a tensão e a queda em volts. O colega calcula a porcentagem e diz se passa de 4%. Façam dois cada um.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

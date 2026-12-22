@@ -153,3 +153,9 @@ modelo: Parar de usar se o freio falhar. Segurança vem antes do conserto.
 confira: A preventiva tem um intervalo
 confira: A preditiva depende de um sinal, não do calendário
 ```
+
+### Em dupla
+
+Diga as horas de operação, as falhas e as horas de reparo de uma máquina inventada. O colega calcula MTBF, MTTR e disponibilidade. Confiram juntos.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

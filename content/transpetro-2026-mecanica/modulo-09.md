@@ -155,3 +155,9 @@ modelo: O vapor nasce na caldeira. O trabalho sai da turbina.
 confira: Não disse que a turbina gera vapor
 confira: O ciclo termina onde começou
 ```
+
+### Em dupla
+
+Um conta os quatro tempos do motor, na ordem. O outro interrompe a cada tempo e pergunta: "e o que entra ou sai agora?".
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

@@ -137,3 +137,9 @@ modelo: Não mede a tenacidade. Para isso, seria preciso um ensaio destrutivo.
 confira: Comecei pelo visual
 confira: Cada ensaio procura algo diferente
 ```
+
+### Em dupla
+
+Descreva um defeito, como "trinca interna em uma solda". O colega escolhe o ensaio e diz um que não acharia esse defeito. Líquido penetrante, por exemplo, só vê o que está aberto na superfície.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

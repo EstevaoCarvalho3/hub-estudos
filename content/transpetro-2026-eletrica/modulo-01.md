@@ -134,3 +134,9 @@ modelo: 12 V. Engana quem esquece a queda na resistência interna.
 confira: Refiz a conta e bateu
 confira: A alternativa errada nasce de um erro comum
 ```
+
+### Em dupla
+
+Explique sem olhar por que uma tomada de 127 V chega a 180 V. O colega faz o papel de quem nunca ouviu falar em valor eficaz e pergunta tudo que não entender.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

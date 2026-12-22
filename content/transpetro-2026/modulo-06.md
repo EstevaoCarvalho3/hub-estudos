@@ -200,3 +200,9 @@ modelo: Linha cheia e fina do tubo ao PT-20. Linha tracejada, de sinal elétrico
 confira: Dá para desenhar só com o meu texto
 confira: O número da malha se repete
 ```
+
+### Em dupla
+
+Diga um tag, como FT ou PIC. O colega explica cada letra sem olhar a tabela. Façam cinco cada um e anotem os que deram dúvida.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

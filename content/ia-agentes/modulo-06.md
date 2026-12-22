@@ -75,3 +75,9 @@ confira: Mudei uma coisa só
 confira: Vou medir um número, não uma sensação
 confira: Já sei o que faço com cada resultado
 ```
+
+### Em dupla
+
+Um defende uma tendência da aula por um minuto. O outro só pergunta: "qual é a evidência?" e "o que faria você mudar de ideia?".
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

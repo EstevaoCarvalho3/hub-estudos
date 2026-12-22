@@ -228,3 +228,9 @@ modelo: A saída é a entrada vezes −Rf/Ri. Com 10 kΩ e 47 kΩ, 0,2 V vira �
 confira: Dá para desenhar só com o meu texto
 confira: Falei do terra
 ```
+
+### Em dupla
+
+Explique sem olhar por que a ponte de diodos perde duas quedas de tensão, e não uma. O colega segue o caminho da corrente com o dedo no desenho.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

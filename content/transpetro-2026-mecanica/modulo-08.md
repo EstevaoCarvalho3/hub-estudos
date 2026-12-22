@@ -137,3 +137,9 @@ modelo: Barulho de cascalho e vibração podem indicar cavitação.
 confira: A escorva vem antes de ligar
 confira: Não usei esse roteiro para bomba de deslocamento positivo
 ```
+
+### Em dupla
+
+Explique a diferença entre bomba centrífuga e de deslocamento positivo. O colega pergunta: "e qual delas pode partir com a descarga fechada?". Só a centrífuga.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

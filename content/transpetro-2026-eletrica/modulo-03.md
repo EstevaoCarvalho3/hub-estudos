@@ -115,3 +115,9 @@ modelo: Estrela tem um ponto no meio, que divide a tensão. Triângulo tem canto
 confira: Escrevi sem olhar a tabela
 confira: O truque ajuda a não trocar os dois
 ```
+
+### Em dupla
+
+Desenhe uma carga em estrela ou em triângulo sem dizer o nome. O colega diz qual é e onde entra o √3: na tensão ou na corrente.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

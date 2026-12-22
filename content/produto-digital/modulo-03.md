@@ -109,6 +109,12 @@ confira: O grátis é barato de manter
 confira: O preço tem um motivo além de "parece bom"
 ```
 
+### Em dupla
+
+Apresente a sua oferta em trinta segundos. O colega faz o papel de cliente e responde: o que eu ganho, quanto pago e por que não uso a opção grátis?
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+
 ### Se quiser ir além
 
 1. Pesquise o preço atual de três concorrentes e anote o que cada plano entrega.

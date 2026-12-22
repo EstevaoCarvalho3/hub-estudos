@@ -129,3 +129,9 @@ modelo: Para 400 W e rendimento de 0,9: 2.400 × 0,9 ÷ 400 = 5,4 h.
 confira: O motivo fala do tempo de transferência
 confira: Descontei o rendimento do inversor
 ```
+
+### Em dupla
+
+Diga o que você quer medir. O colega escolhe o instrumento e conta que erro seria perigoso. Só na conversa: ninguém mede nada energizado.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

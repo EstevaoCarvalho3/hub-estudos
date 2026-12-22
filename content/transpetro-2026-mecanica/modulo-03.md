@@ -135,3 +135,9 @@ modelo: 10 ÷ 2 = 5. A mão faz cerca de um quinto da força.
 confira: Medi os braços a partir do apoio
 confira: O número combina com o tipo de alavanca
 ```
+
+### Em dupla
+
+Um segura a porta perto da dobradiça, e o outro empurra de leve perto da maçaneta. Troquem de lugar. Expliquem com a palavra torque. Cuidado com os dedos.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

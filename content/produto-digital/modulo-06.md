@@ -98,6 +98,12 @@ confira: Todo dado tem uma finalidade
 confira: Uma pessoa leiga entende o aviso
 ```
 
+### Em dupla
+
+Leia a lista de dados que o seu produto pede. Para cada um, o colega pergunta: "para que você precisa disso?". Sem boa resposta, corte o dado.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+
 ### Se quiser ir além
 
 1. Mostre a sua lista de dados a alguém e tire o que a pessoa achar desnecessário.

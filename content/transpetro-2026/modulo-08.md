@@ -195,3 +195,9 @@ modelo: 9 dias: quem escolhe o caminho mais curto.
 confira: A resposta errada vem de um erro comum, não de um chute
 confira: Resolvi a minha própria questão
 ```
+
+### Em dupla
+
+Conte um caso de manutenção em uma frase, como "troquei porque deu seis meses". O colega diz se foi corretiva, preventiva ou preditiva. Nesse exemplo, foi preventiva.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

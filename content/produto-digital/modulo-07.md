@@ -116,6 +116,12 @@ confira: Escrevi o que não vou fazer
 
 Olhe o quadro **Veja o quanto você evoluiu**: é a sua ideia do primeiro módulo ao lado do seu plano.
 
+### Em dupla
+
+O colega tem poder para cortar uma coisa do seu plano. Ele escolhe e explica. Você defende ou aceita, em uma frase.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
+
 ### Se quiser ir além
 
 1. Liste 10 ideias de funções e dê nota RICE a cada uma.

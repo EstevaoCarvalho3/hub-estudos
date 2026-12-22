@@ -144,3 +144,9 @@ modelo: Aquecimento depois de engraxar pode ser excesso de graxa.
 confira: Expliquei óleo ou graxa
 confira: O intervalo vem do fabricante, não do chute
 ```
+
+### Em dupla
+
+Diga um rótulo, como SAE 5W-30 ou ISO VG 46. O colega explica cada parte sem olhar. Quem errar cria a próxima pergunta.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

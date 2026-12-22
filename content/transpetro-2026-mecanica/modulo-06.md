@@ -149,3 +149,9 @@ modelo: Se a caixa subir 1 m, a pressão aumenta cerca de 10 kPa em todos os pon
 confira: A previsão poderia ser testada
 confira: Usei o nome do princípio e o motivo
 ```
+
+### Em dupla
+
+Soprem entre duas folhas de papel penduradas lado a lado. Antes, cada um diz o que vai acontecer. Elas se aproximam. Expliquem com a pressão.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

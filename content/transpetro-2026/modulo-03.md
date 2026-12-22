@@ -190,3 +190,9 @@ modelo: Usar um valor já atualizado. Todos leem o estado anterior ao clock.
 confira: Cheguei de volta ao estado inicial
 confira: Usei só o estado anterior em cada linha
 ```
+
+### Em dupla
+
+Escreva uma expressão com duas entradas, como A · B'. O colega monta a tabela-verdade sem olhar a aula. Confiram linha por linha.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.

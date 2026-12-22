@@ -141,3 +141,9 @@ modelo: Cabo de compensação e compensação da junta de referência.
 confira: Usei um número da tabela
 confira: Descartei pelo menos uma opção na minha cabeça
 ```
+
+### Em dupla
+
+Diga uma situação, como "medir a vazão de óleo em um tubo". O colega escolhe o medidor e diz um que não serviria. Dica: o eletromagnético precisa de líquido condutor.
+
+Está sozinho? Faça os dois papéis em voz alta e só depois volte à aula para conferir.
