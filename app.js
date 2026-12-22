@@ -38,6 +38,7 @@ function salvar() {
     console.warn('Não foi possível salvar o progresso.', erro);
   }
   atualizarSelo();
+  conferirMarcos();
   if (aoSalvar) {
     aoSalvar();
   }
@@ -290,7 +291,7 @@ function progressoTrilha(t) {
 }
 
 function trilhaIniciada(t) {
-  return progressoTrilha(t).lidos > 0 || (estado.cartoes[t.id] || []).length > 0 || Object.keys(estado.srs[t.id] || {}).length > 0 || Object.keys(estado.inicioAula).some((x) => x.startsWith(`${t.id}/`)) || estado.tentativas.some((x) => x.trilha === t.id);
+  return progressoTrilha(t).lidos > 0 || (estado.cartoes[t.id] || []).length > 0 || Object.keys(estado.srs[t.id] || {}).length > 0 || [...Object.keys(estado.inicioAula), ...Object.keys(estado.praticas)].some((x) => x.startsWith(`${t.id}/`)) || estado.tentativas.some((x) => x.trilha === t.id);
 }
 
 function melhorNota(trilhaId, avaliacaoId) {
@@ -487,9 +488,26 @@ async function painelHoje(cat) {
     tarefas.push(...(await tarefasDaTrilha(t)).slice(0, k ? 1 : 4), ...(k ? [] : errosHtml));
   }
   const primeira = cat.trilhas.find((t) => t.id === 'analista-reforma') || cat.trilhas.find((t) => t.status === 'ativa');
-  const vazio = `<p><strong>Primeira vez aqui?</strong> Faça a primeira aula. Leva uns 10 minutos e você já escreve a sua primeira criação.</p>
+  const aberta = cat.trilhas.find((t) => t.id === atual && t.status === 'ativa');
+  const parou = aberta && aberta.materiais.find((m) => m.id === estado.ultima.material);
+  const vazio = parou ? `<p>Você abriu <strong>${esc(parou.titulo)}</strong>. Faça o primeiro exercício e a sua evolução começa a aparecer aqui.</p>
+    <p><a class="botao principal" href="#/trilha/${esc(aberta.id)}/ler/${esc(parou.id)}">Continuar de onde parou</a></p>` : `<p><strong>Primeira vez aqui?</strong> Faça a primeira aula. Leva uns 10 minutos e você já escreve a sua primeira criação.</p>
     <p><a class="botao principal" href="#/trilha/${esc(primeira.id)}/ler/${esc(primeira.materiais[0].id)}">Começar agora</a></p>
     <p class="aviso">Prefere outro assunto? Os cursos estão logo abaixo. Não precisa de cadastro: tudo fica salvo neste navegador.</p>`;
+  const ultimoDia = Object.keys(estado.dias).filter((d) => d < hoje && pontosDoDia(d)).sort().pop();
+  const voltando = !pontos && ultimoDia && ultimoDia < somarDias(hoje, -1);
+  if (voltando) {
+    // depois de uma pausa, o treino curto é o recomeço mais fácil
+    const treino = tarefas.findIndex((x) => x.includes('/treino"'));
+    if (treino > 0) {
+      tarefas.unshift(...tarefas.splice(treino, 1));
+    }
+  }
+  const estudados = Object.keys(estado.dias).filter(pontosDoDia).length;
+  const volta = !voltando ? '' : `<p class="volta">${seq ? `Sua folga guardou ${seq === 1 ? 'o seu dia' : `os seus ${seq} dias`}. Continue hoje.` : `Que bom ver você de novo. Você já estudou ${estudados} ${estudados === 1 ? 'dia' : 'dias'}, e tudo continua aqui.`}</p>`;
+  const ultimaCriacao = pontos ? null : criacoes().sort((a, b) => (a.ultima.data < b.ultima.data ? 1 : -1))[0];
+  const trecho = ultimaCriacao ? ultimaCriacao.ultima.campos[0].valor.replace(/\s+/g, ' ') : '';
+  const lembranca = !ultimaCriacao ? '' : `<p class="lembranca"><small>Da última vez, você escreveu</small>“${esc(trecho.length > 110 ? `${trecho.slice(0, 110).replace(/\s\S*$/, '')}…` : trecho)}” <a href="#/trilha/${esc(ultimaCriacao.trilha)}/ler/${esc(ultimaCriacao.chave.split('/').slice(1).join('/'))}">Rever</a></p>`;
   return `<section class="painel">
       <div class="painel-meta">
         <div class="anel" style="--pct:${pct}"><div><b>${pontos}</b><small>de ${estado.meta}</small></div></div>
@@ -507,6 +525,7 @@ async function painelHoje(cat) {
       </div>
       <div class="painel-tarefas">
         <h2>O que fazer agora</h2>
+        ${volta}${lembranca}
         ${tarefas.length ? `<div class="tarefas primeira">${tarefas[0]}</div>${tarefas.length > 1 ? `<details class="mais-tarefas"><summary>Prefiro outra coisa (${tarefas.length - 1})</summary><div class="tarefas">${tarefas.slice(1).join('')}</div></details>` : ''}` : vazio}
         <p class="aviso pontos-legenda">Fazer vale mais que ler: criação ${PONTOS.criacao} pontos, exercício ${PONTOS.pratica}, leitura ${PONTOS.leitura}, pergunta ${PONTOS.questao}, cartão ${PONTOS.carta}.</p>
         ${await resumoEvolucao(cat)}
@@ -631,7 +650,7 @@ async function telaTrilha(id) {
     ${acoes.length ? `<div class="acoes-rapidas cor-${esc(t.cor || 'azul')}">${acoes.join('')}</div>` : ''}
     ${projetosHtml(t)}
     ${p.lidos || Object.keys(estado.dias).length ? missoesHtml() : ''}
-    ${modulos.length ? `<h2>Módulos</h2><p class="aviso legenda-nivel">Três marcas por aula: começou, praticou tudo e domina (acertou de novo em outro dia, no treino).</p><div class="modulos cor-${esc(t.cor || 'azul')}">${modulos.map((m) => { const st = situacaoAula(t, m, indice); return `<a class="modulo ${st.nivel >= 2 ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
+    ${modulos.length ? `<h2>Módulos</h2><p class="aviso legenda-nivel">Três marcas por aula: começou, praticou tudo e domina (lembrou no treino em três dias diferentes).</p><div class="modulos cor-${esc(t.cor || 'azul')}">${modulos.map((m) => { const st = situacaoAula(t, m, indice); return `<a class="modulo ${st.nivel >= 2 ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
       <span class="num">${st.nivel >= 2 ? '✓' : esc(numeroModulo(m.titulo))}</span><span>${esc(subtituloModulo(m.titulo))}${seloNivel(st)}${st.feitos && st.faltam ? `<small>${st.feitos} de ${st.total} exercícios</small>` : ''}</span></a>`; }).join('')}</div>` : ''}
     ${apoio.length ? `<h2>Apoio</h2><div class="modulos cor-${esc(t.cor || 'azul')}">${apoio.map((m) => `<a class="modulo ${lido(m) ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
       <span class="num">${lido(m) ? '✓' : '•'}</span><span>${esc(m.titulo)}</span></a>`).join('')}</div>` : ''}
@@ -754,6 +773,11 @@ async function telaLeitura(id, materialId, praticaId) {
       registrar('leitura');
     }
     salvar();
+    const titulo = document.querySelector('#fim-aula h2');
+    if (titulo) {
+      titulo.tabIndex = -1;
+      titulo.focus({ preventScroll: true });
+    }
   };
   let desenhado = '';
   const desenharPassos = () => {
@@ -775,8 +799,20 @@ async function telaLeitura(id, materialId, praticaId) {
       fim.className = 'fim-aula pronta';
       fim.innerHTML = `<h2>${s.total && pronta ? 'Aula concluída' : 'Aula lida'}</h2>
         ${s.total && pronta && m.habilidade ? `<p class="conquista"><small>Você já sabe</small><strong>${esc(m.habilidade)}</strong></p>` : ''}
-        <p>${s.total ? `${s.feitos} de ${s.total} ${s.total === 1 ? 'exercício feito' : 'exercícios feitos'}${meu.length ? ` e ${meu.length} ${meu.length === 1 ? 'criação guardada' : 'criações guardadas'}` : ''}. ` : ''}Missões de hoje: ${feitosHoje} de 3.${s.total && pronta && s.nivel < 3 ? ' Amanhã, o treino vai conferir se ficou.' : ''}</p>${avisoDoProjeto(t, m.id)}
-        <div class="acoes">${prox ? `<a class="botao principal" href="#/trilha/${esc(id)}/ler/${esc(prox.id)}">Próxima aula</a>` : ''}<a class="botao" href="#/trilha/${esc(id)}">Voltar ao curso</a><button class="link" id="lido">Desmarcar</button></div>`;
+        <p>${s.total ? `${s.feitos} de ${s.total} ${s.total === 1 ? 'exercício feito' : 'exercícios feitos'}${meu.length ? ` e ${meu.length} ${meu.length === 1 ? 'criação guardada' : 'criações guardadas'}` : ''}. ` : ''}Missões de hoje: ${feitosHoje} de 3.${s.total && pronta && s.nivel < 3 && itensDaAula(t, m, indice).length ? ' Amanhã, o treino vai conferir se ficou.' : ''}</p>${prox && situacaoAula(t, prox, indice).total ? `<p class="aviso">A próxima é <b>${esc(subtituloModulo(prox.titulo))}</b>. Pode ser agora ou amanhã.</p>` : ''}${avisoDoProjeto(t, m.id)}
+        <div class="acoes">${prox ? `<a class="botao principal" href="#/trilha/${esc(id)}/ler/${esc(prox.id)}">Próxima aula</a>` : ''}<a class="botao" href="#/trilha/${esc(id)}">Voltar ao curso</a><button class="link" id="lido">Desmarcar</button></div>
+        <div class="acoes extras">${s.total && pronta ? '<button id="chamar">Chamar um amigo para esta aula</button>' : ''}${Object.values(estado.lidos).filter(Boolean).length === 1 ? '<button id="lembrar">Lembrar de mim todo dia nesta hora</button>' : ''}</div>`;
+      const chamar = document.getElementById('chamar');
+      if (chamar) {
+        chamar.onclick = (e) => copiarTexto(`Fiz a aula "${subtituloModulo(m.titulo)}". Falta você! Faça e me mostre o que criou:\n${enderecoDoHub(`trilha/${id}/ler/${m.id}`)}`, e.currentTarget);
+      }
+      const lembrar = document.getElementById('lembrar');
+      if (lembrar) {
+        lembrar.onclick = () => {
+          baixarArquivo('lembrete-de-estudo.ics', lembreteDiario(new Date().toTimeString().slice(0, 5), estado.combinado), 'text/calendar');
+          lembrar.textContent = 'Arquivo baixado. Abra para criar o aviso';
+        };
+      }
     } else {
       fim.className = 'fim-aula';
       fim.innerHTML = `${s.faltam ? `<p>${s.faltam === 1 ? 'Falta 1 exercício' : `Faltam ${s.faltam} exercícios`} nesta aula. É fazendo que fixa.</p>` : s.total ? '<p>Você fez todos os exercícios desta aula.</p>' : ''}
@@ -890,6 +926,7 @@ function registrarEntrega(id, a, prova, respostas) {
 }
 
 async function telaAvaliacao(id, avaliacaoId) {
+  clearInterval(cronometro);
   marcarNav('inicio');
   const t = await trilhaPorId(id);
   const a = t.avaliacoes.find((x) => x.id === avaliacaoId);
@@ -1273,7 +1310,7 @@ async function telaProgresso() {
   const totais = {
     pontos: dias.reduce((s, d) => s + (d.pontos || 0), 0),
     cartas: dias.reduce((s, d) => s + (d.cartas || 0), 0),
-    exercicios: dias.reduce((s, d) => s + (d.questoes || 0) + (d.praticas || 0), 0),
+    exercicios: dias.reduce((s, d) => s + exerciciosDoDia(d), 0),
     ativos: dias.filter((d) => d.pontos > 0).length,
   };
   const linhas = estado.tentativas.map((r, i) => ({ r, i })).reverse().map(({ r, i }) => `<tr>
@@ -1298,7 +1335,7 @@ async function telaProgresso() {
       <div class="numero"><b>${totais.pontos}</b><span>pontos no total</span></div>
       <div class="numero"><b>${totais.cartas}</b><span>cartões revisados</span></div>
       <div class="numero"><b>${totais.exercicios}</b><span>exercícios feitos</span></div>
-      <div class="numero"><b>${criacoes().length}</b><span>criações suas</span></div>
+      <div class="numero"><b>${criacoes().length}</b><span>${criacoes().length === 1 ? 'criação sua' : 'criações suas'}</span></div>
     </div>
     ${semanas ? `<h2>Você contra você</h2>${semanas}<div class="acoes"><button id="copiar-semana">Copiar para mandar ao meu parceiro de estudo</button></div>` : ''}
     ${antesDepois ? `<h2>Seu antes e depois</h2><p class="aviso">O mesmo pedido, escrito por você em dois momentos do curso.</p><div class="pratica criar">${antesDepois}</div>` : ''}
@@ -1315,19 +1352,14 @@ async function telaProgresso() {
     <h2>Simulados entregues</h2>
     ${linhas ? `<div class="hist-caixa"><table class="hist"><thead><tr><th>Data</th><th>Trilha</th><th>Nota</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>` :'<p class="aviso">Nenhum simulado entregue ainda.</p>'}
     <h2>Backup</h2>
-    <div class="acoes"><button id="exportar">Baixar backup</button><button id="restaurar">Restaurar backup</button><input type="file" id="importar" accept="application/json" hidden></div>
+    <div class="acoes"><button id="exportar">Baixar backup</button><button id="restaurar">Restaurar backup</button><input type="file" id="importar" accept="application/json,.json" hidden></div>
     <p class="alerta" id="msg" role="status"></p>`;
   if (semanas) {
     document.getElementById('copiar-semana').onclick = (evento) => copiarTexto(textoDaSemana(semana), evento.currentTarget);
   }
   document.getElementById('nome').oninput = (evento) => { estado.nome = evento.target.value; salvar(); };
   document.getElementById('exportar').onclick = () => {
-    const url = URL.createObjectURL(new Blob([JSON.stringify(estado, null, 2)], { type: 'application/json' }));
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'hub-estudos-backup.json';
-    link.click();
-    URL.revokeObjectURL(url);
+    baixarArquivo('hub-estudos-backup.json', JSON.stringify(estado, null, 2), 'application/json');
   };
   document.getElementById('restaurar').onclick = () => document.getElementById('importar').click();
   document.getElementById('importar').onchange = async (evento) => {
@@ -1341,6 +1373,10 @@ async function telaProgresso() {
       document.getElementById('trocar').onclick = () => {
         // campo que não existe no arquivo volta ao padrão, para não misturar dois progressos
         Object.assign(estado, estadoVazio(), dados);
+        // número é número: o arquivo pode ter sido alterado por fora
+        const numeros = (x) => Object.keys(x || {}).forEach((c) => { if (typeof x[c] !== 'object' && !['data', 'dia', 'trilha'].includes(c)) { x[c] = Number(x[c]) || 0; } });
+        [...Object.values(estado.dias), ...Object.values(estado.dominio), ...estado.treinos].forEach(numeros);
+        estado.meta = Number(estado.meta) || 30;
         salvar();
         telaProgresso();
       };
@@ -1365,6 +1401,7 @@ function alternarTema() {
 }
 
 let abrindo = false;
+let diaDaTela = '';
 let abrirDeNovo = false;
 
 /** Uma tela por vez: se a pessoa tocar em outro link no meio, abre só o último. */
@@ -1385,6 +1422,8 @@ async function rotear() {
 }
 
 async function abrirTela() {
+  diaDaTela = dataLocal();
+  ouvintesDeCriacao = [];
   clearInterval(cronometro);
   aoSalvar = null;
   aoAbrir = null;
@@ -1454,6 +1493,10 @@ document.addEventListener('visibilitychange', () => {
   if (salvo) {
     Object.assign(estado, JSON.parse(salvo));
     atualizarSelo();
+    // virou o dia com a aba aberta: metas e missões precisam zerar. Aula, treino e prova ficam como estão
+    if (diaDaTela !== dataLocal() && /^#?\/?(progresso\/?|trilha\/[^/]+\/?)?$/.test(window.location.hash)) {
+      rotear();
+    }
   }
 });
 window.addEventListener('hashchange', rotear);

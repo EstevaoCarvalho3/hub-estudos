@@ -45,8 +45,9 @@ function lerPratica(texto) {
 async function indiceTrilha(t) {
   if (!indices[t.id]) {
     const r = {};
+    let falhou = false;
     await Promise.all(t.materiais.map(async (m) => {
-      const texto = await buscar(`content/${t.id}/${m.arquivo}`, 'text').catch(() => '');
+      const texto = await buscar(`content/${t.id}/${m.arquivo}`, 'text').catch(() => { falhou = true; return ''; });
       const item = { questoes: [], praticas: [] };
       for (const b of texto.matchAll(/```(questao|pratica)\r?\n([\s\S]*?)```/g)) {
         if (b[1] === 'questao') {
@@ -57,10 +58,17 @@ async function indiceTrilha(t) {
       }
       r[m.id] = item;
     }));
+    // sem internet no meio do caminho: não guarda o índice pela metade, tenta de novo na próxima tela
+    if (falhou) {
+      return r;
+    }
     indices[t.id] = r;
   }
   return indices[t.id];
 }
+
+/** Criações da página aberta que esperam por outra. app.js esvazia a cada tela. */
+let ouvintesDeCriacao = [];
 
 /* ---------- Níveis ---------- */
 
@@ -75,7 +83,10 @@ function situacaoAula(t, m, indice) {
   const retidos = (estado.dominio[chave] || {}).certas || 0;
   // aula completa continua completa, mesmo que ela ganhe exercícios depois
   if (total && feitos === total && !estado.completas[chave]) {
-    estado.completas[chave] = dataLocal();
+    // quem completou antes de a data existir fica com a data do último exercício, não com a de hoje
+    const datas = ex.praticas.map((p) => estado.praticas[`${chave}/${p.id}`].feita).filter((d) => typeof d === 'string').sort();
+    const hoje = estado.dias[dataLocal()];
+    estado.completas[chave] = (hoje && hoje.pontos) || !datas.length ? dataLocal() : datas[datas.length - 1];
     salvar();
   }
   let nivel = 0;
@@ -316,8 +327,8 @@ function textoDaVersao(v) {
   return v.campos.map((c) => (v.campos.length > 1 ? `${c.rotulo}: ${c.valor}` : c.valor)).join('\n');
 }
 
-function camposHtml(campos) {
-  return campos.map((c) => `<p>${campos.length > 1 ? `<b>${esc(c.rotulo)}</b><br>` : ''}${esc(c.valor).replace(/\n/g, '<br>')}</p>`).join('');
+function camposHtml(campos, comRotulo = campos.length > 1) {
+  return campos.map((c) => `<p>${comRotulo ? `<b>${esc(c.rotulo)}</b><br>` : ''}${esc(c.valor).replace(/\n/g, '<br>')}</p>`).join('');
 }
 
 /** Lado a lado de dois textos da própria pessoa, com o que dá para medir. */
@@ -416,8 +427,10 @@ function montarCriar(caixa, p, t, m, chave) {
       marcarFeita(chave, { versoes, rascunho: undefined, tipo: 'criar', titulo: p.titulo, trilha: t.id, modulo: m.id });
       salvar();
       mostrar();
+      caixa.tabIndex = -1;
+      caixa.focus({ preventScroll: true });
       caixa.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      document.dispatchEvent(new CustomEvent('criou', { detail: chave }));
+      ouvintesDeCriacao.forEach((ouvir) => ouvir(chave));
     };
   };
 
@@ -467,14 +480,11 @@ function montarCriar(caixa, p, t, m, chave) {
   };
 
   // outra criação da mesma página pode ser a origem de um campo daqui
-  const aoCriar = (evento) => {
-    if (!caixa.isConnected) {
-      document.removeEventListener('criou', aoCriar);
-    } else if (!ultimaVersao(chave) && !reg().rascunho && p.campos.some((c) => `${t.id}/${c.puxar}` === evento.detail)) {
+  ouvintesDeCriacao.push((criada) => {
+    if (!ultimaVersao(chave) && !reg().rascunho && p.campos.some((c) => `${t.id}/${c.puxar}` === criada)) {
       editar();
     }
-  };
-  document.addEventListener('criou', aoCriar);
+  });
 
   if (ultimaVersao(chave) && !reg().rascunho) {
     mostrar();
@@ -522,6 +532,8 @@ function renderizarPraticas(raiz, t, m) {
           registrarTopico(t.id, m.id, certo);
           if (!certo) {
             guardarErro(`inline/${chave}-${k}`, { trilha: t.id, modulo: m.id, origem: m.titulo, ...itemComoQuestao(p, k) });
+          } else {
+            delete estado.erros[`inline/${chave}-${k}`];
           }
           salvar();
         },
@@ -627,10 +639,10 @@ async function telaTreino(id, desafio) {
     const d = estado.dominio[chave] || { certas: 0 };
     // só conta como "lembrou" se a primeira vez foi em outro dia
     const inicio = estado.inicioAula[chave];
-    if (certo && inicio && inicio < dataLocal()) {
-      d.certas += 1;
-    } else if (!certo) {
-      d.certas = Math.max(0, d.certas - 1);
+    // a primeira resposta do dia sobre cada aula é a que mostra se a pessoa lembrou
+    if (inicio && inicio < dataLocal() && d.dia !== dataLocal()) {
+      d.certas = Math.max(0, d.certas + (certo ? 1 : -1));
+      d.dia = dataLocal();
     }
     estado.dominio[chave] = d;
     registrarTopico(id, item.m.id, certo);
@@ -725,8 +737,8 @@ async function telaCriacoes() {
     <p class="sub">${lista.length} ${lista.length === 1 ? 'coisa que você criou' : 'coisas que você criou'}. Volte aqui para melhorar uma versão ou mostrar para alguém.</p>
     <div class="acoes"><button id="copiar-tudo">Copiar tudo</button><button id="baixar-tudo">Baixar em um arquivo</button></div>
     ${grupos.map(({ t, itens }, k) => `<details class="grupo-criacoes" ${k ? '' : 'open'}><summary><h2>${esc(t.titulo)}</h2><small>${itens.length} ${itens.length === 1 ? 'criação' : 'criações'}</small></summary><div class="criacoes cor-${esc(t.cor)}">${itens.map((x) => `<article class="criacao">
-      <span class="etiqueta">${esc(subtituloModulo(x.m.titulo))}</span><h3>${esc(x.titulo)}</h3>${camposHtml(x.ultima.campos.slice(0, 1))}
-      ${x.ultima.campos.length > 1 ? `<details><summary>Ver tudo</summary>${camposHtml(x.ultima.campos.slice(1))}</details>` : ''}
+      <span class="etiqueta">${esc(subtituloModulo(x.m.titulo))}</span><h3>${esc(x.titulo)}</h3>${camposHtml(x.ultima.campos.slice(0, 1), x.ultima.campos.length > 1)}
+      ${x.ultima.campos.length > 1 ? `<details><summary>Ver tudo</summary>${camposHtml(x.ultima.campos.slice(1), true)}</details>` : ''}
       ${x.versoes.length > 1 ? `<details><summary>Primeira e última versão</summary>${antesDepoisHtml(x.versoes[0], x.ultima)}</details>` : ''}
       <div class="meta"><span>${esc(formatarData(x.ultima.data))} · ${x.versoes.length} ${x.versoes.length === 1 ? 'versão' : 'versões'}</span><a href="#/trilha/${esc(t.id)}/ler/${esc(x.m.id)}/${esc(x.chave.split('/')[2])}">Abrir e melhorar</a></div></article>`).join('')}</div></details>`).join('')}`;
   const tudo = grupos.map(({ t, itens }) => `# ${t.titulo}\n\n${itens.map((x) => `## ${x.titulo}\n\n${x.ultima.campos.map((c) => `**${c.rotulo}**\n\n${c.valor}`).join('\n\n')}`).join('\n\n')}`).join('\n\n');
@@ -744,16 +756,21 @@ function resumoDaSemana(recuo = 0) {
     const d = estado.dias[somarDias(hoje, -k - recuo)];
     if (d && d.pontos) {
       r.dias += 1;
-      r.exercicios += (d.questoes || 0) + (d.praticas || 0);
+      r.exercicios += exerciciosDoDia(d);
       r.criacoes += d.criacoes || 0;
     }
   }
   return r;
 }
 
+/** Criar também é exercício: a conta é a mesma em todas as telas. */
+function exerciciosDoDia(d) {
+  return (d.questoes || 0) + (d.praticas || 0) + (d.criacoes || 0);
+}
+
 function missoes() {
   const d = estado.dias[dataLocal()] || {};
-  const exercicios = (d.questoes || 0) + (d.praticas || 0);
+  const exercicios = exerciciosDoDia(d);
   return [
     { feito: exercicios >= 3, texto: 'Responder 3 exercícios', placar: `${Math.min(3, exercicios)}/3` },
     { feito: Boolean((d.criacoes || 0) + (d.versoes || 0)), texto: 'Criar ou melhorar 1 coisa', placar: '0/1' },
@@ -799,9 +816,9 @@ async function resumoEvolucao(cat) {
   const praticadas = aulas.filter((x) => x.s.nivel >= 2);
   const novas = praticadas.filter((x) => estado.completas[`${x.t.id}/${x.m.id}`] >= inicio).length;
   const numeros = [
-    [praticadas.length, praticadas.length === 1 ? 'habilidade praticada' : 'habilidades praticadas', novas],
     [criacoes().length, criacoes().length === 1 ? 'coisa criada' : 'coisas criadas', criacoes().filter((x) => x.versoes[0].data >= inicio).length],
-    [total(['questoes', 'praticas']), total(['questoes', 'praticas']) === 1 ? 'exercício feito' : 'exercícios feitos', total(['questoes', 'praticas'], inicio)],
+    [total(['questoes', 'praticas', 'criacoes']), total(['questoes', 'praticas', 'criacoes']) === 1 ? 'exercício feito' : 'exercícios feitos', total(['questoes', 'praticas', 'criacoes'], inicio)],
+    [praticadas.length, praticadas.length === 1 ? 'habilidade praticada' : 'habilidades praticadas', novas],
   ];
   const perto = aulas.filter((x) => x.s.nivel === 1 && x.s.feitos && x.s.faltam).sort((a, b) => a.s.faltam - b.s.faltam || b.s.feitos - a.s.feitos)[0];
   return `<section class="resumo-evolucao"><h2>Sua evolução</h2>
@@ -832,7 +849,9 @@ function semanasHtml(agora) {
   }
   const subiu = linhas.filter(([, c]) => agora[c] > antes[c]).map(([nome]) => nome.toLowerCase());
   const lista = subiu.length > 1 ? `${subiu.slice(0, -1).join(', ')} e ${subiu[subiu.length - 1]}` : subiu[0];
-  const frase = !temAntes ? 'Esta é a sua primeira semana. Na próxima, a comparação aparece aqui.'
+  const inicio = somarDias(dataLocal(), -6);
+  const jaEstudava = Object.keys(estado.dias).some((d) => d < inicio && pontosDoDia(d));
+  const frase = !temAntes ? (jaEstudava ? 'Que bom que você voltou. A comparação recomeça agora.' : 'Esta é a sua primeira semana. Na próxima, a comparação aparece aqui.')
     : subiu.length ? `Você aumentou: ${lista}.`
       : linhas.every(([, c]) => agora[c] === antes[c]) ? 'Você manteve o ritmo da semana anterior.'
         : 'Semana mais leve que a anterior, e tudo bem. Um exercício hoje já conta.';
@@ -988,7 +1007,7 @@ function marcos(trilhas) {
   const dias = Object.values(estado.dias);
   const soma = (campo) => dias.reduce((s, d) => s + (d[campo] || 0), 0);
   const niveis = trilhas.flatMap(({ t, indice }) => t.materiais.filter((m) => m.id.startsWith('modulo')).map((m) => situacaoAula(t, m, indice).nivel));
-  const exercicios = soma('questoes') + soma('praticas');
+  const exercicios = dias.reduce((s, d) => s + exerciciosDoDia(d), 0);
   const feitas = criacoes().length;
   return [
     ['Fez o primeiro exercício', exercicios, 1],
@@ -1012,6 +1031,41 @@ function marcos(trilhas) {
     }
     return { texto, tem: Math.min(tem, precisa), precisa, feito: Boolean(estado.marcos[texto]), data: estado.marcos[texto] };
   });
+}
+
+let esperaMarcos = 0;
+
+/** Avisa na hora da conquista. Espera a pessoa parar de digitar e não interrompe o que ela faz. */
+function conferirMarcos() {
+  clearTimeout(esperaMarcos);
+  esperaMarcos = setTimeout(async () => {
+    const cat = await catalogo();
+    const trilhas = [];
+    for (const t of cat.trilhas.filter((x) => x.status === 'ativa' && trilhaIniciada(x))) {
+      trilhas.push({ t, indice: await indiceTrilha(t) });
+    }
+    const antes = Object.keys(estado.marcos);
+    marcos(trilhas);
+    const novos = Object.keys(estado.marcos).filter((x) => !antes.includes(x));
+    if (novos.length) {
+      salvar();
+      avisarMarco(novos);
+    }
+  }, 900);
+}
+
+function avisarMarco(novos) {
+  let faixa = document.getElementById('faixa-marco');
+  if (!faixa) {
+    faixa = document.createElement('div');
+    faixa.id = 'faixa-marco';
+    faixa.setAttribute('role', 'status');
+    document.body.append(faixa);
+  }
+  faixa.innerHTML = `<b>✓</b><span><small>Novo marco${novos.length > 1 ? ` e mais ${novos.length - 1}` : ''}</small>${esc(novos[novos.length - 1])}</span><a href="#/progresso">Ver</a>`;
+  faixa.className = 'aberta';
+  clearTimeout(faixa.espera);
+  faixa.espera = setTimeout(() => { faixa.className = ''; }, 7000);
 }
 
 function marcosHtml(trilhas) {

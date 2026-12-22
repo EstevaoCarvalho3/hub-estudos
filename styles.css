@@ -491,3 +491,17 @@ table.medidas td:last-child { font-weight: 700; }
 .tela-desenho > p { display: flex; justify-content: space-between; align-items: center; flex: none; margin: 0; }
 .tela-desenho > div { position: relative; flex: 1; min-height: 0; overflow: hidden; }
 .tela-desenho svg { position: absolute; top: 50%; left: 50%; }
+html:has(.tela-desenho[open]) { overflow: hidden; }
+
+/* Volta depois de uma pausa e lembrança da última criação */
+.volta { font-weight: 600; }
+.lembranca { padding: 10px 14px; border-left: 3px solid var(--destaque); background: var(--superficie-2); border-radius: 0 8px 8px 0; }
+.lembranca small { display: block; color: var(--suave); }
+.acoes.extras:empty { display: none; }
+
+/* Marco conquistado agora */
+#faixa-marco { position: fixed; z-index: 30; left: 50%; bottom: 18px; display: none; align-items: center; gap: 12px; width: max-content; max-width: calc(100vw - 32px); padding: 12px 18px; border: 1px solid var(--linha); border-radius: 12px; background: var(--superficie); color: var(--texto); box-shadow: 0 8px 28px rgba(0, 0, 0, .22); transform: translateX(-50%); }
+#faixa-marco.aberta { display: flex; }
+#faixa-marco small { display: block; color: var(--suave); }
+#faixa-marco b { color: var(--certo); font-size: 20px; }
+@media print { #faixa-marco { display: none; } }
