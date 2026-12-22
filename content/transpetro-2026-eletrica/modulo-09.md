@@ -2,6 +2,8 @@ Estas regras existem para quem mexe com eletricidade voltar para casa inteiro.
 
 Este módulo cobre os itens 6 e 10 do edital e valeu 3 questões em 2023. São questões de definição: leia o texto da NR-10 pelo menos uma vez.
 
+**Atenção:** esta aula segue o texto que vale até 31/05/2027. A [nova NR-10 (Portaria MTE 737/2026)](https://www.guiatrabalhista.com.br/legislacao/nr/nr10.htm) vale a partir de 01/06/2027 e muda a ordem da desenergização e a regra do prontuário. Em um próximo concurso, veja qual texto o edital pede.
+
 ### Perigo e risco
 
 Perigo é a fonte ou situação com potencial de causar dano. Risco é a combinação da probabilidade de o dano acontecer com a sua gravidade. A higiene ocupacional avalia agentes físicos, químicos e biológicos; a segurança do trabalho busca prevenir acidentes.

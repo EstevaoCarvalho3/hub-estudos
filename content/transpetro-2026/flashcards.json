@@ -129,7 +129,7 @@
  },
  {
   "frente": "Tag FCV",
-  "verso": "Válvula controladora de vazão"
+  "verso": "Válvula de controle de vazão autooperada. Se um controlador comanda a válvula, a sigla é FV."
  },
  {
   "frente": "P&ID",

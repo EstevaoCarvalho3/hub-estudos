@@ -26,7 +26,7 @@ A viscosidade é a propriedade mais importante de um óleo. O **índice de visco
 | AGMA | Engrenagens industriais | Graus numéricos com sufixos: EP (extrema pressão), S (sintético), Comp (composto) |
 | NLGI | Graxas | Consistência de 000 (fluida) a 6 (dura). A NLGI 2 é a mais usada |
 
-A API CJ-4 foi criada para os diesel com normas de emissão de 2007, com baixo teor de enxofre, fósforo e cinzas. A CK-4 a sucedeu em 2016.
+A API CJ-4 foi criada para os diesel com normas de emissão de 2007, com baixo teor de enxofre, fósforo e cinzas. A CK-4 a sucedeu em 2016. A próxima, [CL-4](https://www.motor.com/2026/04/api-cl-4-fb-4-diesel-oil-specs-released/), começa a ser licenciada em janeiro de 2027.
 
 ```questao
 Um óleo industrial ISO VG 220 tem, a 40 °C, viscosidade cinemática média de

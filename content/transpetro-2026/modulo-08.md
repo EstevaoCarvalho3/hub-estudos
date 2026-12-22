@@ -93,7 +93,7 @@ confira: Escolhi o mais longo, não o mais curto
 
 Prioridade de proteção: eliminar o risco, depois medidas coletivas (EPC), medidas administrativas e, por último, EPI.
 
-Desenergização pela NR-10, nesta ordem:
+Desenergização pela NR-10, nesta ordem (a [nova NR-10](https://www.guiatrabalhista.com.br/legislacao/nr/nr10.htm) muda a ordem a partir de 01/06/2027):
 
 1. Seccionamento.
 2. Impedimento de reenergização.

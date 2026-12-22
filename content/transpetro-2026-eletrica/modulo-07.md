@@ -55,7 +55,7 @@ Com a queda unitária q, em V/(A·km): ΔV = q × I × L.
 
 Exemplo: equipamento de 4.400 VA em 220 V puxa 20 A. Com limite de 4%, ΔV = 8,8 V. Com q = 11 V/(A·km), L = 8,8/(11 × 20) = 0,04 km = 40 m.
 
-O limite usual para circuitos terminais é de 4%.
+O limite para circuitos terminais é de 4%. Na instalação inteira, o total é de 5% a partir da entrega em baixa tensão, ou 7% com transformador ou gerador próprio.
 
 ```questao
 Um circuito de 220 V tem queda de tensão de 6,6 V até a carga. A queda percentual é

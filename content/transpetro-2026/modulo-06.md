@@ -65,7 +65,7 @@ Decifre sempre pela primeira letra:
 | PT-101 | Transmissor de pressão |
 | TIC-204 | Controlador indicador de temperatura |
 | FE-10 | Elemento de vazão, como a placa de orifício |
-| FCV-10 | Válvula controladora de vazão |
+| FCV-10 | Válvula de controle de vazão autooperada. A comandada por um controlador é FV |
 | PDT-5 | Transmissor de pressão diferencial |
 | LAH-30 | Alarme de nível alto |
 | PSV-7 | Válvula de segurança de pressão |
@@ -101,7 +101,7 @@ campo: Quem decide | Tag e função
 campo: Quem age | Tag e função
 modelo: TT-10: transmissor de temperatura.
 modelo: TIC-10: controlador indicador de temperatura.
-modelo: TCV-10 ou TV-10: válvula da malha de temperatura.
+modelo: TV-10: válvula da malha de temperatura.
 confira: Todas as tags começam com a letra da variável medida
 confira: O número é o mesmo na malha inteira
 ```

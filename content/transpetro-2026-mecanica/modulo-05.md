@@ -91,7 +91,7 @@ m = \frac{d_p}{z} \qquad p = \pi\,m \qquad d_e = m\,(z + 2) \qquad i = \frac{z_2
 | Coroa e sem-fim | Reversos (não se cruzam) | Grande redução em um estágio; pode ser irreversível |
 | Pinhão e cremalheira | — | Converte rotação em translação |
 
-Para engrenar, duas engrenagens precisam ter o **mesmo módulo** e o mesmo ângulo de pressão (em geral 20°). Engrenagens são fabricadas por fresamento (fresa módulo ou caracol), por renteamento e, para precisão, por retificação.
+Para engrenar, duas engrenagens precisam ter o **mesmo módulo** e o mesmo ângulo de pressão (em geral 20°). Engrenagens são fabricadas por fresamento (fresa módulo ou caracol), por entalhe (shaping) e, para precisão, por retificação.
 
 ```questao
 Um pinhão de 20 dentes gira a 1.500 rpm e aciona uma coroa de 60 dentes. A rotação da coroa é de
