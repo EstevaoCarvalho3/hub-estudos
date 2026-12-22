@@ -817,8 +817,22 @@ async function mandarRabisco(tracos, botao) {
   botao.textContent = 'Imagem baixada. Mande para seu amigo';
 }
 
-/** Traços ainda não guardados: trocar de aula e voltar não apaga o que a pessoa desenhou. */
+/** Traços ainda não guardados: trocar de aula, recarregar ou sair do navegador não apaga o desenho. */
 const folhasAbertas = {};
+try {
+  Object.entries(JSON.parse(sessionStorage.getItem('hub-estudos:folhas') || '{}')).forEach(([chave, tracos]) => {
+    if (Array.isArray(tracos) && tracos.every(Array.isArray)) {
+      folhasAbertas[chave] = tracos;
+    }
+  });
+} catch (erro) { /* sem acesso à memória da aba: a folha só vale até recarregar */ }
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') {
+    try {
+      sessionStorage.setItem('hub-estudos:folhas', JSON.stringify(folhasAbertas));
+    } catch (erro) { /* idem */ }
+  }
+});
 
 /** Depois de cada desenho da aula: esconder, desenhar o que lembra e comparar. É opcional e não conta nos passos da aula. */
 function prepararRabiscos(artigo, t, m, abrir) {
