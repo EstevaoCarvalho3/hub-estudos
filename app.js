@@ -640,6 +640,56 @@ async function telaTrilha(id) {
 
 /* ---------- Leitura ---------- */
 
+/** No celular, o desenho largo desliza para o lado. O botão mostra inteiro, deitado se a tela estiver em pé. */
+function prepararDesenhos(artigo) {
+  artigo.querySelectorAll('.desenho > svg').forEach((svg) => {
+    const trilho = document.createElement('div');
+    trilho.className = 'desenho-trilho';
+    svg.replaceWith(trilho);
+    trilho.append(svg);
+    const botao = document.createElement('button');
+    botao.type = 'button';
+    botao.className = 'ver-desenho';
+    botao.textContent = 'Ver o desenho inteiro';
+    botao.onclick = () => abrirDesenho(svg);
+    trilho.after(botao);
+  });
+}
+
+function abrirDesenho(svg) {
+  const tela = document.createElement('dialog');
+  tela.className = 'tela-desenho';
+  tela.setAttribute('aria-label', 'Desenho inteiro');
+  tela.innerHTML = '<p><span></span><button type="button">Fechar</button></p><div></div>';
+  const area = tela.querySelector('div');
+  const copia = svg.cloneNode(true);
+  area.append(copia);
+  document.body.append(tela);
+  const ajustar = () => {
+    const { width, height } = svg.viewBox.baseVal;
+    const largura = area.clientWidth;
+    const altura = area.clientHeight;
+    const deitado = altura > largura;
+    const w = deitado ? Math.min(altura, (largura * width) / height) : Math.min(largura, (altura * width) / height);
+    tela.querySelector('span').textContent = deitado ? 'Vire o celular para ler.' : '';
+    copia.style.width = `${w}px`;
+    copia.style.height = `${(w * height) / width}px`;
+    copia.style.transform = `translate(-50%, -50%)${deitado ? ' rotate(90deg)' : ''}`;
+  };
+  // sair da aula também fecha
+  const fechar = () => tela.close();
+  tela.onclose = () => {
+    window.removeEventListener('resize', ajustar);
+    window.removeEventListener('hashchange', fechar);
+    tela.remove();
+  };
+  tela.querySelector('button').onclick = fechar;
+  window.addEventListener('resize', ajustar);
+  window.addEventListener('hashchange', fechar);
+  tela.showModal();
+  ajustar();
+}
+
 async function telaLeitura(id, materialId, praticaId) {
   marcarNav('inicio');
   const t = await trilhaPorId(id);
@@ -676,6 +726,7 @@ async function telaLeitura(id, materialId, praticaId) {
   renderizarFormulas(artigo);
   renderizarQuestoes(artigo, t, m);
   renderizarPraticas(artigo, t, m);
+  prepararDesenhos(artigo);
   artigo.querySelectorAll('input[type=checkbox]:not([data-c])').forEach((caixa) => { caixa.disabled = true; });
   const sumario = document.getElementById('sumario');
   artigo.querySelectorAll('h3').forEach((h, k) => {
