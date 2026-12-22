@@ -19,6 +19,17 @@ Cobre o item 7 do edital. Em 2023 foram 3 questões: deformação específica, p
 
 Exemplo: uma barra de 2 m alonga 0,01 mm. ε = 0,01 / 2.000 = 5 × 10⁻⁶ = 5 µ.
 
+```pratica
+tipo: conta
+id: alongou
+titulo: A barra esticou. E agora?
+var: k = 1..3
+pedido: Uma barra de aço de 2 m alongou {k} mm. Use E = 200.000 MPa, que é o mesmo que 200 GPa.
+dica: Primeiro ε = ΔL ÷ L, com os dois em milímetros. Para ter µ, multiplique por 1.000.000. Depois, σ = E × ε.
+pergunta: Deformação específica | 500*k | {k} ÷ 2.000 × 1.000.000 = {500*k} µ | µ
+pergunta: Tensão na barra | 100*k | 200.000 × {500*k} ÷ 1.000.000 = {100*k} MPa | MPa
+```
+
 Coeficiente de segurança: n = tensão limite ÷ tensão admissível. Para materiais dúcteis, a tensão limite costuma ser o escoamento; para frágeis, a ruptura.
 
 Escoamento é o ponto em que a peça começa a deformar e não volta mais. Tensão é força espalhada em uma área: o salto fino marca o piso, e o tênis não.

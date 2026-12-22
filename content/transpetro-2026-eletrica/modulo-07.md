@@ -11,6 +11,18 @@ Quatro palavras para começar:
 - **Equipotencialização:** ligar as partes metálicas entre si, para não haver tensão perigosa entre elas.
 - **Eletrodo de aterramento:** o metal enterrado que faz contato com o solo, como uma haste.
 
+```pratica
+tipo: classificar
+id: quatro-palavras
+titulo: Qual das quatro palavras?
+pedido: Ligue cada situação à palavra certa, sem voltar ao texto.
+grupos: DR | Seccionamento | Equipotencialização | Eletrodo
+item: A corrente foi, mas não voltou inteira, e algo desligou sozinho | DR | Ele compara a ida com a volta.
+item: Desligar o circuito da fonte antes de mexer nele | Seccionamento | É separar da fonte.
+item: Ligar entre si o cano de metal e a estrutura metálica | Equipotencialização | Assim não aparece tensão perigosa entre os dois.
+item: Uma haste de metal enterrada no quintal | Eletrodo | É quem faz contato com o solo.
+```
+
 Agora, as regras:
 
 - Vale para instalações de baixa tensão: até 1.000 V em CA e 1.500 V em CC.
