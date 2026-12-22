@@ -150,7 +150,7 @@ campo: O objeto | Forma e material
 campo: Os processos | Em ordem
 campo: A pista | O que na peça mostra isso?
 modelo: Um parafuso de aço.
-modelo: Trefilação do arame, forjamento da cabeça e laminação da rosca.
+modelo: Trefilação do arame, forjamento da cabeça e laminação da rosca, que é formada por pressão, sem corte.
 modelo: A cabeça não tem emenda e a rosca não tem marca de corte.
 confira: Os processos estão em ordem
 confira: Dei uma pista visível, mesmo que não tenha certeza

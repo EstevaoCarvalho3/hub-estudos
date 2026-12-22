@@ -151,7 +151,7 @@ pedido: Um motor gira a 1.800 rpm e a máquina precisa de 600 rpm. Escolha como 
 campo: O tipo e o motivo | Correia, corrente ou engrenagem?
 campo: As medidas | Dentes ou diâmetros
 campo: A conferência | Faça a conta
-modelo: Correia em V, porque absorve choques e é simples.
+modelo: Correia em V, porque é a mais comum e a máquina não precisa de sincronismo exato.
 modelo: Polia motora de 100 mm e movida de 300 mm.
 modelo: 1.800 × 100 ÷ 300 = 600 rpm.
 confira: A polia ou engrenagem maior está na máquina

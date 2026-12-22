@@ -104,10 +104,11 @@ id: codigo
 unidade: %
 titulo: Quanto carbono tem?
 var: c = 10..60 passo 5
-pedido: Leia os aços SAE 10{c} e 41{c+5}.
+var: d = 30..50 passo 5
+pedido: Leia os aços SAE 10{c} e 41{d}.
 dica: Os dois últimos dígitos são centésimos de por cento.
 pergunta: Carbono do SAE 10{c} | c/100 | {c} ÷ 100 = {c/100}%
-pergunta: Carbono do SAE 41{c+5} | (c+5)/100 | {c+5} ÷ 100 = {(c+5)/100}%
+pergunta: Carbono do SAE 41{d} | d/100 | {d} ÷ 100 = {d/100}%
 ```
 
 ```pratica
@@ -168,7 +169,7 @@ campo: Material | Qual e por quê?
 campo: Tratamento | Qual, ou por que nenhum?
 modelo: Dente de engrenagem: desgaste na superfície e choques.
 modelo: Aço de baixo carbono, porque o núcleo continua tenaz.
-modelo: Cementação seguida de têmpera, para endurecer a superfície.
+modelo: Cementação e têmpera, para endurecer a superfície. Depois, revenimento, para reduzir a fragilidade.
 confira: O material combina com o esforço
 confira: O tratamento serve para esse material
 ```

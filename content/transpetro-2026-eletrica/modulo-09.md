@@ -48,7 +48,7 @@ D) liberar o serviço
 tipo: ordenar
 id: desenergizar
 titulo: Desenergização pela NR-10
-pedido: Toque nos passos na ordem da norma.
+pedido: Toque nos passos na ordem da NR-10 válida até 31/05/2027.
 passo: Seccionamento
 passo: Impedimento de reenergização
 passo: Constatação da ausência de tensão
@@ -120,7 +120,7 @@ campo: O risco | Probabilidade e gravidade
 campo: O controle | O coletivo vem antes do EPI
 modelo: Extensão com o fio descascado.
 modelo: Alguém encosta e leva um choque. É provável, porque fica no corredor, e pode ser grave.
-modelo: Tirar da tomada e de uso, e trocar. Só colocar um aviso não basta.
+modelo: Desligar o disjuntor, tirar da tomada sem encostar no trecho descascado e trocar a extensão. Só colocar um aviso não basta.
 confira: Não confundi perigo com risco
 confira: Comecei por eliminar o risco
 ```

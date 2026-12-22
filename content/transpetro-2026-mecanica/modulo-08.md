@@ -127,12 +127,12 @@ item: Proteger um sistema de líquido contra sobrepressão | Alívio | Abre em p
 tipo: criar
 id: bomba
 titulo: Escreva um roteiro de partida
-pedido: Escreva o roteiro de partida de uma bomba centrífuga para alguém novo. Tente de memória.
+pedido: Escreva o roteiro de partida de uma bomba centrífuga para alguém novo. Tente de memória. É treino no papel: na planta, vale o procedimento da empresa e o manual.
 campo: Antes de ligar | O que preparar?
 campo: Ao ligar | Em que ordem?
 campo: Sinal para parar | O que observar?
 modelo: Abrir totalmente a válvula de sucção, encher a carcaça e a sucção de líquido (escorva) e deixar a descarga fechada.
-modelo: Ligar, esperar a rotação e abrir a descarga aos poucos.
+modelo: Ligar, esperar a rotação e logo abrir a descarga aos poucos. Com ela fechada por muito tempo, a bomba esquenta.
 modelo: Barulho de cascalho e vibração podem indicar cavitação.
 confira: A escorva vem antes de ligar
 confira: Não usei esse roteiro para bomba de deslocamento positivo

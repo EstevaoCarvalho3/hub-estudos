@@ -52,7 +52,7 @@ id: medidas-enganosas
 titulo: Invente medidas que enganam
 pedido: Uma peça tem 10,00 mm. Invente três medições repetidas que sejam parecidas entre si, mas erradas.
 campo: Minhas três medidas | E o que elas mostram
-modelo: 10,21 mm, 10,20 mm e 10,21 mm. A repetibilidade é boa, mas a exatidão é ruim. Parece erro sistemático: vale calibrar o instrumento.
+modelo: 10,21 mm, 10,20 mm e 10,21 mm. A repetibilidade é boa, mas a exatidão é ruim. Parece erro sistemático: vale calibrar o instrumento e, se preciso, ajustar.
 confira: As três são parecidas entre si
 confira: Todas estão longe de 10,00 mm
 ```

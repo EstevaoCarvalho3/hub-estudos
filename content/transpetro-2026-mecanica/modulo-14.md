@@ -65,12 +65,12 @@ tipo: conta
 id: disponibilidade
 unidade: h
 titulo: Indicadores do mês
-var: n = 2..5
+var: n = 2..3
 var: r = 2..8 passo 2
-pedido: Em um mês, a máquina operou {n*100-n*r} h, falhou {n} vezes e ficou {n*r} h em reparo.
+pedido: Em um mês, a máquina operou {n*200-n*2*r} h, falhou {n} vezes e ficou {n*2*r} h em reparo.
 dica: MTBF divide as horas de operação pelas falhas. Disponibilidade divide a operação pelo tempo total.
-pergunta: MTBF | 100-r | {n*100-n*r} ÷ {n} = {100-r} h
-pergunta: Disponibilidade | 100-r | {n*100-n*r} ÷ {n*100} = {100-r}% | %
+pergunta: MTBF | 200-2*r | {n*200-n*2*r} ÷ {n} = {200-2*r} h
+pergunta: Disponibilidade | 100-r | {n*200-n*2*r} ÷ {n*200} = {100-r}% | %
 ```
 
 ```pratica

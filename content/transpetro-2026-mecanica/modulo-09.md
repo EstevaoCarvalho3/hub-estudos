@@ -24,7 +24,7 @@ pedido: Dê um exemplo de cozinha para cada jeito de o calor passar.
 campo: Condução | Pelo material
 campo: Convecção | Pelo fluido em movimento
 campo: Radiação | Por ondas
-modelo: O cabo da colher de metal esquenta dentro da panela.
+modelo: A ponta da colher de metal está na panela quente, e o cabo, do lado de fora, também esquenta.
 modelo: A água quente sobe e a fria desce na panela.
 modelo: Sinto o calor da brasa sem encostar nela.
 confira: Os três exemplos são diferentes
@@ -150,7 +150,7 @@ titulo: Conte a viagem da água
 pedido: Explique o ciclo Rankine como uma viagem, na ordem dos equipamentos.
 campo: A viagem | Bomba, caldeira, turbina e condensador
 campo: Onde nasce o trabalho | E onde nasce o vapor?
-modelo: A bomba empurra a água. A caldeira a transforma em vapor. O vapor gira a turbina. O condensador o faz voltar a ser água.
+modelo: A bomba empurra a água. A caldeira a transforma em vapor. O vapor gira a turbina. O condensador o faz voltar a ser água, que retorna à bomba.
 modelo: O vapor nasce na caldeira. O trabalho sai da turbina.
 confira: Não disse que a turbina gera vapor
 confira: O ciclo termina onde começou

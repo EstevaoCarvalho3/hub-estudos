@@ -106,7 +106,7 @@ Desenergização pela NR-10, nesta ordem (a [nova NR-10](https://www.guiatrabalh
 tipo: ordenar
 id: desenergizar
 titulo: Desenergização pela NR-10
-pedido: Toque nos passos na ordem da norma.
+pedido: Toque nos passos na ordem da NR-10 válida até 31/05/2027.
 passo: Seccionamento
 passo: Impedimento de reenergização
 passo: Constatação da ausência de tensão
@@ -166,7 +166,7 @@ var: o = 2..5
 var: m = 6..9
 var: x = 10..19
 var: r = 5..20 passo 5
-pedido: Uma atividade tem estimativas de {o} dias (otimista), {m} (mais provável) e {x} (pessimista). Um equipamento tem MTBF de {100-r} h e MTTR de {r} h.
+pedido: Uma atividade tem estimativas de {o} dias (otimista), {m} (mais provável) e {x} (pessimista). Um equipamento tem MTBF de {100-r} h e MTTR de {r} h. Arredonde a duração para duas casas.
 dica: No PERT, o valor mais provável pesa 4 e a soma é dividida por 6. Disponibilidade é MTBF ÷ (MTBF + MTTR).
 pergunta: Duração esperada | (o+4*m+x)/6 | ({o} + 4 × {m} + {x}) ÷ 6 = {(o+4*m+x)/6} dias
 pergunta: Disponibilidade | 100-r | {100-r} ÷ 100 = {100-r}% | %

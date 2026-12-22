@@ -20,7 +20,7 @@ pedido: Decida que tipo de choque cada situação pode causar.
 grupos: Contato direto | Contato indireto
 item: Encostar no fio descascado de uma extensão | Contato direto | A pessoa toca na parte que já é energizada.
 item: Tocar na geladeira que ficou energizada por um defeito | Contato indireto | A carcaça não deveria ter tensão.
-item: Enfiar um arame na tomada | Contato direto | O arame encosta na parte energizada.
+item: Enfiar um arame na tomada | Contato direto | O arame encosta na parte energizada. Nunca faça isso: pode matar.
 item: Encostar na carcaça de um motor com a isolação rompida | Contato indireto | O defeito levou a tensão até a carcaça.
 ```
 
@@ -85,7 +85,7 @@ unidade: V
 titulo: A queda de tensão passou do limite?
 var: i = 10..30 passo 5
 var: l = 20..60 passo 10
-pedido: Um circuito de 220 V alimenta {i} A a {l} m de distância. A queda unitária é de 10 V/(A·km).
+pedido: Um circuito de 220 V alimenta {i} A a {l} m de distância. A queda unitária é de 10 V/(A·km). Dê a porcentagem com duas casas depois da vírgula.
 dica: Troque metros por quilômetros: divida por 1.000. O limite usual do circuito terminal é 4%.
 pergunta: Queda em volts | 10*i*l/1000 | 10 × {i} × {l/1000} = {10*i*l/1000} V
 pergunta: Queda em porcentagem | 10*i*l/1000/220*100 | {10*i*l/1000} ÷ 220 × 100 = {10*i*l/1000/220*100}%. Compare com 4%. | %
@@ -149,7 +149,7 @@ campo: Condutores | Seção e cores
 campo: Queda de tensão | Que conta fazer?
 modelo: Há DR de 30 mA nas tomadas da cozinha.
 modelo: Tomadas com pelo menos 2,5 mm². Neutro azul-claro e PE verde-amarelo ou verde.
-modelo: A queda em volts ÷ 220 × 100 fica em até 4%?
+modelo: A queda em volts ÷ tensão do circuito (127 ou 220 V) × 100 fica em até 4%?
 confira: Cada item pode ser respondido com sim ou não
 confira: Usei um número da aula
 ```

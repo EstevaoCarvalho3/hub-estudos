@@ -172,7 +172,7 @@ id: inventar-transmissor
 titulo: Invente um transmissor
 pedido: Escolha a faixa de um tanque e o nível medido. Calcule a corrente que o transmissor de 4 a 20 mA envia.
 campo: Meu transmissor | Faixa, medida e corrente
-modelo: Tanque de 0 a 8 m, com 2 m de nível: 4 + 16 × 2 ÷ 8 = 8 mA.
+modelo: Tanque de 0 a 8 m, com 2 m de nível: 4 + 16 × 2 ÷ 8 = 8 mA. Vazio, ele envia 4 mA.
 confira: A corrente ficou entre 4 e 20 mA
 confira: Tanque vazio dá 4 mA, não zero
 ```

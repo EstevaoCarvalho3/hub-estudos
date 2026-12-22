@@ -78,7 +78,7 @@ id: explicar-pico
 titulo: 127 ou 180?
 pedido: Um amigo leu que a tomada de 127 V chega a 180 V. Ele achou que era defeito. Explique em até duas frases.
 campo: Minha explicação | Use pico e valor eficaz
-modelo: 180 V é o pico, o ponto mais alto da onda. 127 V é o valor eficaz, a tensão contínua que aqueceria igual: 180 ÷ 1,41 dá cerca de 127.
+modelo: Não é defeito: 180 V é o pico, o ponto mais alto da onda. 127 V é o valor eficaz, a tensão contínua que aqueceria igual: 180 ÷ 1,414 dá cerca de 127.
 confira: Usei as palavras pico e eficaz
 confira: Deixei claro que não é defeito
 ```

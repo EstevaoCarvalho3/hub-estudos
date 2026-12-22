@@ -104,7 +104,7 @@ D) 3 vezes a corrente de fase
 ```pratica
 tipo: criar
 id: explicar
-titulo: Explique de onde vem o √3
+titulo: Explique quando usar o √3
 pedido: Ensine a um amigo quando usar √3 na tensão e quando usar na corrente.
 campo: Na estrela | O que muda e o que fica igual?
 campo: No triângulo | O que muda e o que fica igual?

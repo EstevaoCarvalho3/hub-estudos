@@ -61,7 +61,7 @@ id: comparar-potencias
 titulo: Invente uma comparação
 pedido: Explique potência ativa, reativa e aparente com algo do dia a dia.
 campo: Minha comparação | É como...
-modelo: É como um copo de chope: o líquido é a potência ativa, a espuma é a reativa e o copo cheio é a aparente. É só uma ideia: na conta, elas formam um triângulo.
+modelo: É como um copo de chope: o líquido é a potência ativa, a parte que faz o trabalho; a espuma é a reativa e o copo cheio é a aparente. É só uma ideia: na conta, elas formam um triângulo.
 confira: Cada potência virou uma coisa
 confira: A ativa é a parte que faz o trabalho
 ```

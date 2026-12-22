@@ -134,7 +134,7 @@ A **análise de óleo** é ferramenta de manutenção preditiva: viscosidade, te
 tipo: criar
 id: plano
 titulo: Crie um plano de lubrificação
-pedido: Escolha uma máquina simples, real ou imaginada, e monte o plano.
+pedido: Escolha uma máquina simples, real ou imaginada, e monte o plano no papel. Não lubrifique máquina ligada: ela precisa estar parada e bloqueada.
 campo: Ponto e lubrificante | Óleo ou graxa? Por quê?
 campo: Método e frequência | Como e quando?
 campo: Sinal de problema | O que observar?

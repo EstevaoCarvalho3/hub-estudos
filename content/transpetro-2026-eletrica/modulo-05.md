@@ -114,7 +114,7 @@ Reversão de sentido: dois contatores trocam duas fases. Use intertravamento el�
 tipo: criar
 id: reversao
 titulo: Escreva uma reversão segura
-pedido: Descreva como inverter o giro de um motor trifásico sem causar um curto.
+pedido: Descreva como inverter o giro de um motor trifásico sem causar um curto. É treino no papel: não abra nem mexa em painel. Na vida real, só profissional autorizado faz esse teste.
 campo: O que troca | Como o sentido muda?
 campo: O que impede o acidente | Elétrico e mecânico
 campo: Como eu testaria | Um teste e o resultado
