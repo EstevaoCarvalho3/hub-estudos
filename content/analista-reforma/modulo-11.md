@@ -26,7 +26,7 @@
 | Quem administra | Receita Federal | Comitê Gestor do IBS | Receita Federal |
 | Substitui | PIS e Cofins | ICMS e ISS | Parte do papel do IPI |
 | Incide sobre | Quase tudo que é vendido | Quase tudo que é vendido | Itens listados em lei, uma vez só |
-| Em 2027 | 10,4% | 0,05% estadual + 0,05% municipal | A partir de 02/02/2027 |
+| A partir de 01/03/2027 | 10,4% | 0,05% estadual + 0,05% municipal | Conforme o produto |
 
 A alíquota de referência da CBS para 2027 foi fixada em 10,5% pela Resolução do Senado 61/2026. Com o redutor de 0,1 ponto, fica em 10,4%.
 
@@ -60,7 +60,7 @@ A alíquota do IBS é a do **estado** mais a do **município** de destino. Por i
 
 ### O Imposto Seletivo
 
-É conhecido como "imposto do pecado". Alcança, entre outros, cigarros, bebidas alcoólicas e açucaradas, veículos e apostas. As regras de 2027 estão na Lei 15.588/2026. Se o acordo do módulo 10 for aceito pelo STF, a cobrança também passa para 01/03/2027.
+É conhecido como "imposto do pecado". Alcança, entre outros, cigarros, bebidas alcoólicas e açucaradas, veículos e apostas. As regras de 2027 estão na Lei 15.588/2026. A cobrança também começa em 01/03/2027, pela decisão explicada no módulo 10.
 
 ```questao
 Quem administra o IBS?

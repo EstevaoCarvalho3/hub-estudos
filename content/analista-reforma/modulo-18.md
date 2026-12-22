@@ -41,7 +41,7 @@ C) A data em que o contador confere
 
 **Regra:** a CBS padrão de 2027 é de 10,4%.
 
-1. **Vigência:** operações de 2027. O início pode mudar de janeiro para março.
+1. **Vigência:** operações a partir de 01/03/2027. A data fica em cadastro, porque o Plenário do STF ainda vai votar.
 2. **Escopo:** empresas que pagam CBS fora do DAS, em itens tributados.
 3. **Dados:** data, valor e classificação do item.
 4. **Cálculo:** R$ 1.000 × 10,4% = R$ 104.
@@ -72,7 +72,7 @@ B) Repetir a do ano anterior sem avisar
 | Sem data nem formato | Acompanhar |
 
 ```questao
-Uma mudança foi anunciada, mas ainda depende de decisão do STF. Como tratar?
+Uma mudança foi anunciada, mas ainda depende de aprovação. Como tratar?
 *A) Registrar a fonte e a data, seguir a regra atual e se preparar para a mudança
 B) Implementar já como regra definitiva
 C) Ignorar até o último dia
@@ -87,7 +87,7 @@ pedido: Decida como tratar cada notícia.
 grupos: Fazer agora | Planejar | Deixar preparada | Acompanhar
 item: Regra publicada, vale em 30 dias para todos os clientes | Fazer agora | Publicada, próxima e com alcance grande.
 item: Regra publicada, mas só dois clientes usam | Planejar | É certa, mas pode esperar a vez.
-item: Mudança de data anunciada, à espera do STF | Deixar preparada | Siga a regra atual e anote o que destrava a mudança.
+item: Mudança de data anunciada, à espera de aprovação | Deixar preparada | Siga a regra atual e anote o que destrava a mudança.
 item: Ideia em discussão, sem data nem formato | Acompanhar | Ainda não há o que construir.
 ```
 

@@ -169,9 +169,9 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 
 .cartas { max-width: 620px; margin: 0 auto; }
 .carta { perspective: 1200px; width: 100%; min-height: 240px; border: 0; padding: 0; background: none; }
-.carta-interna { position: relative; width: 100%; min-height: 240px; transition: transform .45s ease; transform-style: preserve-3d; }
+.carta-interna { position: relative; display: grid; width: 100%; min-height: 240px; transition: transform .45s ease; transform-style: preserve-3d; }
 .carta.virada .carta-interna { transform: rotateY(180deg); }
-.face { position: absolute; inset: 0; display: grid; place-items: center; padding: 28px; border-radius: 18px; border: 1px solid var(--linha); background: var(--superficie); box-shadow: var(--sombra); backface-visibility: hidden; font-size: 1.25rem; text-align: center; }
+.face { grid-area: 1 / 1; min-width: 0; overflow-wrap: anywhere; display: grid; place-items: center; padding: 28px; border-radius: 18px; border: 1px solid var(--linha); background: var(--superficie); box-shadow: var(--sombra); backface-visibility: hidden; font-size: 1.25rem; text-align: center; }
 .face small { position: absolute; top: 14px; left: 18px; font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .08em; }
 .verso { transform: rotateY(180deg); border-top: 4px solid var(--trilha, var(--destaque)); }
 .cartas .barra-prog { margin: 12px 0; }
@@ -431,3 +431,8 @@ table.medidas td:last-child { font-weight: 700; }
   .documento section { border: 0; padding: 0; break-inside: avoid; }
   .documento section h2 i { display: none; }
 }
+.certeza { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; color: var(--suave); }
+.certeza button { padding: 6px 12px; }
+.certeza button[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); color: var(--superficie); opacity: 1; }
+.certeza-resumo { margin: 12px 0; padding: 12px 16px; background: var(--superficie); border: 1px solid var(--linha); border-radius: 12px; }
+.certeza-resumo p { margin: 4px 0; }

@@ -76,7 +76,7 @@ B) Porque só vale para exportação
 
 ### Prazo de pagamento em 2027
 
-De janeiro a outubro de 2027, a empresa paga um valor **estimado** até o último dia útil do mês seguinte e acerta o saldo depois. A regra muda o prazo, não o cálculo. Se a cobrança for adiada para março, falta saber como fica esse calendário.
+De janeiro a outubro de 2027, a empresa paga um valor **estimado** até o último dia útil do mês seguinte e acerta o saldo depois. A regra muda o prazo, não o cálculo. Esse calendário foi publicado antes de a cobrança passar para março. Até 22/12/2026, não achamos um calendário novo.
 
 ### Agora é com você
 

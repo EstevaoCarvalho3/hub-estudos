@@ -413,7 +413,7 @@ function montarCriar(caixa, p, t, m, chave) {
       ${p.confira.length ? `<fieldset class="confira"><legend>Confira o seu texto</legend>${p.confira.map((c, k) => `<label><input type="checkbox" data-c="${k}" ${v.marcados.includes(k) ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('')}<p class="aviso" data-placar></p></fieldset>` : ''}
       ${antes ? `<details class="evolucao" ${p.antes ? 'open' : ''}><summary>Veja o quanto você evoluiu</summary>${antesDepoisHtml(antes, v)}</details>` : ''}
       <div class="acoes"><button type="button" data-melhorar>Melhorar minha versão</button><button type="button" data-colega>Pedir revisão a um colega</button><button type="button" data-ia>Pedir revisão a uma IA</button><button type="button" data-copiar>Copiar</button></div>
-      <p class="aviso" data-aviso-colega></p>`;
+      <p class="aviso" data-aviso-colega role="status"></p>`;
     const placar = () => {
       const alvo = caixa.querySelector('[data-placar]');
       if (alvo) {
@@ -425,7 +425,12 @@ function montarCriar(caixa, p, t, m, chave) {
       x.onchange = () => {
         const k = Number(x.dataset.c);
         v.marcados = x.checked ? [...v.marcados, k] : v.marcados.filter((y) => y !== k);
-        ultimaVersao(chave).marcados = v.marcados;
+        const atual = ultimaVersao(chave);
+        if (JSON.stringify(atual.campos) !== JSON.stringify(v.campos)) { // outra aba guardou um texto novo
+          mostrar();
+          return;
+        }
+        atual.marcados = v.marcados;
         salvar();
         placar();
       };
@@ -598,6 +603,7 @@ async function telaTreino(id, desafio) {
   itens.forEach(({ m }) => { antes[m.id] = situacaoAula(t, m, indice).nivel; });
   const resultado = [];
   let i = 0;
+  let certeza = '';
   const responder = (item, certo) => {
     const chave = `${id}/${item.m.id}`;
     const d = estado.dominio[chave] || { certas: 0 };
@@ -616,7 +622,8 @@ async function telaTreino(id, desafio) {
     } else if (item.tipo === 'questao') {
       guardarErro(item.chave, { trilha: id, modulo: item.m.id, origem: item.m.titulo, ...item.q });
     }
-    resultado.push({ item, certo });
+    resultado.push({ item, certo, certeza });
+    app.querySelectorAll('[data-certeza]').forEach((b) => { b.disabled = true; });
     salvar();
     const seguir = document.getElementById('seguir');
     seguir.hidden = false;
@@ -632,15 +639,16 @@ async function telaTreino(id, desafio) {
       const anteriores = estado.treinos.filter((x) => x.trilha === id).slice(-6);
       const errados = [...new Map(resultado.filter((r) => !r.certo).map((r) => [r.item.m.id, r.item.m])).values()];
       const subiram = itens.map((x) => x.m).filter((m, k, l) => l.indexOf(m) === k && situacaoAula(t, m, indice).nivel > antes[m.id]);
-      const placar = desafio ? `<div class="numeros"><div class="numero"><b>${certas}/${itens.length}</b><span>você</span></div><div class="numero"><b>${desafio.certas}/${desafio.itens.length}</b><span>${esc(desafio.nome || 'seu colega')}</span></div></div>` : '';
+      const placar = desafio ? `<div class="numeros"><div class="numero"><b>${certas}/${itens.length}</b><span>você</span></div><div class="numero"><b>${desafio.certas}/${desafio.itens.length}</b><span>${esc(desafio.nome || 'seu colega')}</span></div></div>${itens.length < desafio.itens.length ? '<p class="aviso">Algumas perguntas do desafio mudaram depois que o link foi criado. Compare só por alto.</p>' : ''}` : '';
       app.innerHTML = `${voltar}<div class="cartas cor-${cor}"><h1>${desafio ? 'Desafio feito' : 'Treino feito'}</h1>${placar}
         <p class="sub">Você acertou ${certas} de ${itens.length}. ${certas === itens.length ? 'Está fixando bem.' : 'Errar aqui é bom: mostra o que rever.'}</p>
+        ${certezaHtml(resultado)}
         ${subiram.map((m) => `<p class="selo ok">Agora você domina: ${esc(subtituloModulo(m.titulo))}</p>`).join('')}
         ${anteriores.length > 1 ? `<h2>Seus últimos treinos</h2><div class="barras-treino">${anteriores.map((x) => `<div><i style="height:${Math.max(6, Math.round((x.certas / x.de) * 100))}%"></i><b>${x.certas}/${x.de}</b></div>`).join('')}</div>` : ''}
         ${errados.length ? `<h2>Vale rever</h2><div class="tarefas">${errados.map((m) => `<a class="tarefa" href="#/trilha/${esc(id)}/ler/${esc(m.id)}"><b>${esc(numeroModulo(m.titulo))}</b><span>${esc(subtituloModulo(m.titulo))}</span></a>`).join('')}</div>` : ''}
         <div class="acoes"><button class="principal" id="outro">Mais um treino</button><button id="desafiar">${desafio ? 'Copiar meu resultado' : 'Desafiar meu colega'}</button><a class="botao" href="#/trilha/${esc(id)}">Voltar ao curso</a></div><p class="aviso" id="aviso-desafio" role="status"></p></div>`;
       document.getElementById('desafiar').onclick = (e) => {
-        copiarTexto(desafio ? `Fiz o seu desafio de ${t.titulo}: acertei ${certas} de ${itens.length}. Você acertou ${desafio.certas}. ${errados.length ? `Quero rever: ${errados.map((m) => subtituloModulo(m.titulo)).join(', ')}.` : 'Qual o próximo?'}`
+        copiarTexto(desafio ? `Fiz o seu desafio de ${t.titulo}: acertei ${certas} de ${itens.length}. Você acertou ${desafio.certas} de ${desafio.itens.length}. ${errados.length ? `Quero rever: ${errados.map((m) => subtituloModulo(m.titulo)).join(', ')}.` : 'Qual o próximo?'}`
           : enderecoDoHub(`desafio/${paraCodigo({ n: estado.nome, t: id, i: itens.map((x) => x.chave), c: certas })}`), e.currentTarget);
         document.getElementById('aviso-desafio').textContent = desafio ? 'Resultado copiado. Cole na conversa com quem desafiou.' : 'Link copiado. Quem abrir responde às mesmas perguntas e vê o seu placar no fim.';
       };
@@ -649,8 +657,17 @@ async function telaTreino(id, desafio) {
     }
     const item = itens[i];
     app.innerHTML = `${voltar}<div class="cartas cor-${cor}"><div class="meta"><span>${desafio ? `Desafio de ${esc(desafio.nome || 'um colega')}` : 'Treino'} · ${i + 1} de ${itens.length}</span><span>${esc(subtituloModulo(item.m.titulo))}</span></div>
-      ${barra(Math.round((i / itens.length) * 100))}<div class="questao-inline" id="caixa"></div>
+      ${barra(Math.round((i / itens.length) * 100))}
+      <div class="certeza" role="group" aria-label="Antes de responder, diga se você tem certeza"><span>Antes de responder:</span><button type="button" data-certeza="sim" aria-pressed="false">Tenho certeza</button><button type="button" data-certeza="nao" aria-pressed="false">Estou em dúvida</button></div>
+      <div class="questao-inline" id="caixa"></div>
       <div class="acoes"><button class="principal" id="seguir" hidden>${i + 1 < itens.length ? 'Próxima →' : 'Ver resultado'}</button></div></div>`;
+    certeza = '';
+    app.querySelectorAll('[data-certeza]').forEach((b) => {
+      b.onclick = () => {
+        certeza = b.dataset.certeza;
+        app.querySelectorAll('[data-certeza]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      };
+    });
     const caixa = document.getElementById('caixa');
     if (item.tipo === 'conta') {
       caixa.className = 'pratica conta';
@@ -677,7 +694,7 @@ async function telaCriacoes() {
   const cat = await catalogo();
   const lista = criacoes();
   if (!lista.length) {
-    const t = cat.trilhas.find((x) => x.praticas);
+    const t = cat.trilhas.find((x) => x.id === 'analista-reforma') || cat.trilhas.find((x) => x.praticas);
     app.innerHTML = `<h1>Minhas criações</h1><p class="sub">Tudo que você escrever nos exercícios "Crie agora" fica guardado aqui: regras, critérios, tarefas completas. É a prova do que você já sabe fazer.</p>
       ${t ? `<p><a class="botao principal" href="#/trilha/${esc(t.id)}/ler/${esc(t.materiais[0].id)}">Criar a primeira</a></p>` : ''}`;
     return;
@@ -847,7 +864,7 @@ async function telaColega(codigo) {
     document.getElementById('depois').hidden = false;
     if (!contou) {
       contou = true;
-      registrar('pratica');
+      registrar('revisao');
       salvar();
     }
   };
@@ -890,7 +907,7 @@ function baixarArquivo(nome, texto, tipo) {
   link.href = url;
   link.download = nome;
   link.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
 }
 
 /** Cada marco nasce de algo que a pessoa fez, e mostra quanto falta para o próximo. */
@@ -911,19 +928,26 @@ function marcos(trilhas) {
     ['Lembrou depois: dominou uma habilidade', niveis.filter((n) => n >= 3).length, 1],
     ['Praticou 5 aulas inteiras', niveis.filter((n) => n >= 2).length, 5],
     ['Respondeu 100 exercícios', exercicios, 100],
-    ['Foi aprovado em uma avaliação final', estado.tentativas.filter((x) => x.aprovado).length, 1],
+    ['Passou na avaliação final de um curso', estado.tentativas.filter((x) => x.aprovado && trilhas.some(({ t }) => t.id === x.trilha && t.tipo === 'curso')).length, 1],
     ['Estudou em 30 dias diferentes', dias.filter((d) => d.pontos > 0).length, 30],
     ['Criou 20 coisas', feitas, 20],
     ['Dominou 10 habilidades', niveis.filter((n) => n >= 3).length, 10],
-  ].map(([texto, tem, precisa]) => ({ texto, tem: Math.min(tem, precisa), precisa, feito: tem >= precisa }));
+  ].map(([texto, tem, precisa]) => {
+    // marco conquistado não some, mesmo que o nível de uma aula caia depois
+    if (tem >= precisa && !estado.marcos[texto]) {
+      estado.marcos[texto] = dataLocal();
+    }
+    return { texto, tem: Math.min(tem, precisa), precisa, feito: Boolean(estado.marcos[texto]), data: estado.marcos[texto] };
+  });
 }
 
 function marcosHtml(trilhas) {
   const lista = marcos(trilhas);
+  salvar();
   const feitos = lista.filter((x) => x.feito);
   const proximos = lista.filter((x) => !x.feito).slice(0, 3);
   return `<h2>Marcos <small>${feitos.length} de ${lista.length}</small></h2><div class="missoes marcos">
-    ${feitos.length ? `<ul>${feitos.map((x) => `<li class="feito"><i>✓</i><span>${x.texto}</span></li>`).join('')}</ul>` : ''}
+    ${feitos.length ? `<ul>${feitos.map((x) => `<li class="feito"><i>✓</i><span>${x.texto}</span><small>${formatarData(x.data)}</small></li>`).join('')}</ul>` : ''}
     ${proximos.length ? `<h3>${feitos.length ? 'Os próximos' : 'Comece por estes'}</h3><ul>${proximos.map((x) => `<li><i></i><span>${x.texto}</span><small>${x.tem}/${x.precisa}</small></li>`).join('')}</ul>` : ''}</div>`;
 }
 
@@ -1006,4 +1030,30 @@ async function telaProjeto(id, projetoId) {
     document.getElementById('baixar-projeto').onclick = () => baixarArquivo(`projeto-${projeto.id}.md`, texto, 'text/markdown');
     document.getElementById('imprimir').onclick = () => window.print();
   }
+}
+
+/* ---------- Certeza ---------- */
+
+/** Errar com certeza é o achado mais valioso do treino: é o que a pessoa não sabia que não sabia. */
+function certezaHtml(resultado) {
+  const surpresas = resultado.filter((r) => r.certeza === 'sim' && !r.certo);
+  const sorte = resultado.filter((r) => r.certeza === 'nao' && r.certo).length;
+  const firmes = resultado.filter((r) => r.certeza === 'sim' && r.certo).length;
+  if (!surpresas.length && !sorte && !firmes) {
+    return '';
+  }
+  const aulas = [...new Set(surpresas.map((r) => subtituloModulo(r.item.m.titulo)))];
+  return `<div class="certeza-resumo">${surpresas.length ? `<p><strong>Comece por aqui:</strong> você tinha certeza e errou ${surpresas.length === 1 ? '1 vez' : `${surpresas.length} vezes`}, em ${esc(aulas.join(' e em '))}.</p>` : ''}
+    ${firmes ? `<p>Acertou com certeza: ${firmes}. Isso você já sabe.</p>` : ''}
+    ${sorte ? `<p>Acertou em dúvida: ${sorte}. Vale treinar mais uma vez.</p>` : ''}</div>`;
+}
+
+/** O resumo mostra o que foi feito e onde travou: assim a conversa é sobre o estudo, não sobre presença. */
+function textoDaSemana(semana) {
+  const desde = somarDias(dataLocal(), -6);
+  const novas = criacoes().filter((x) => x.ultima.data >= desde).map((x) => x.titulo);
+  const travas = [...new Set(Object.values(estado.erros).map((e) => e.origem).filter(Boolean).map(subtituloModulo))].slice(0, 2);
+  return [`Minha semana de estudo${estado.nome ? ` (${estado.nome})` : ''}: ${semana.dias} de 7 dias, ${semana.exercicios} ${semana.exercicios === 1 ? 'exercício' : 'exercícios'}.`,
+    novas.length ? `Criei: ${novas.slice(0, 4).join('; ')}${novas.length > 4 ? ` e mais ${novas.length - 4}` : ''}.` : '',
+    travas.length ? `Ainda erro em: ${travas.join('; ')}. Você me explica?` : 'O que você criou esta semana?'].filter(Boolean).join('\n');
 }

@@ -4,7 +4,7 @@ const CHAVE = 'hub-estudos:v1';
 const CHAVE_TEMA = 'hub-estudos:tema';
 const INTERVALOS = [0, 1, 3, 7, 16, 35];
 const NOVAS_POR_DIA = 10;
-const PONTOS = { carta: 1, questao: 2, leitura: 5, pratica: 5, versao: 5, criacao: 10 };
+const PONTOS = { carta: 1, questao: 2, leitura: 5, pratica: 5, versao: 5, criacao: 10, cartao: 5, revisao: 5 };
 const TIPOS = [
   { id: 'curso', titulo: 'Cursos', descricao: 'Trilhas livres para aprender um assunto do zero.' },
   { id: 'concurso', titulo: 'Concursos', descricao: 'Preparação para provas, com simulados no formato da banca.' },
@@ -17,7 +17,7 @@ let aoSalvar = null;
 let aoAbrir = null;
 
 function estadoVazio() {
-  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], cartoes: {}, combinado: '', meta: 30, ultima: null };
+  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], cartoes: {}, marcos: {}, combinado: '', meta: 30, ultima: null };
 }
 
 function carregarEstado() {
@@ -46,7 +46,7 @@ function salvar() {
 function esc(texto) {
   const div = document.createElement('div');
   div.textContent = String(texto ?? '');
-  return div.innerHTML;
+  return div.innerHTML.replace(/"/g, '&quot;');
 }
 
 async function buscar(caminho, tipo = 'json') {
@@ -54,7 +54,16 @@ async function buscar(caminho, tipo = 'json') {
     return cache[caminho];
   }
   // confere com o servidor: depois de uma atualização, ninguém fica com o texto antigo
-  const resposta = await fetch(caminho, { cache: 'no-cache' });
+  const freio = new AbortController();
+  const limite = setTimeout(() => freio.abort(), 20000);
+  let resposta;
+  try {
+    resposta = await fetch(caminho, { cache: 'no-cache', signal: freio.signal });
+  } catch (erro) {
+    throw new Error('A internet falhou ou está lenta. Confira a conexão e tente de novo.');
+  } finally {
+    clearTimeout(limite);
+  }
   if (!resposta.ok) {
     throw new Error(`Falha ao carregar ${caminho}`);
   }
@@ -101,7 +110,7 @@ function diaDeHoje() {
 
 function registrar(tipo, quantidade = 1) {
   const dia = diaDeHoje();
-  const campo = { carta: 'cartas', questao: 'questoes', leitura: 'leituras', pratica: 'praticas', versao: 'versoes', criacao: 'criacoes' }[tipo];
+  const campo = { carta: 'cartas', questao: 'questoes', leitura: 'leituras', pratica: 'praticas', versao: 'versoes', criacao: 'criacoes', cartao: 'cartoesCriados', revisao: 'revisoes' }[tipo];
   dia[campo] = (dia[campo] || 0) + quantidade;
   dia.pontos += PONTOS[tipo] * quantidade;
 }
@@ -194,12 +203,20 @@ async function cartoesDaTrilha(t) {
   return [...meus, ...await buscar(`content/${t.id}/${t.flashcards}`)];
 }
 
+/** O que está sendo escrito sobrevive quando o cartão da tela é virado. */
+let rascunhoCartao = { aberto: false, frente: '', verso: '' };
+
 function montarNovoCartao(id, todas, aoCriar) {
   const alvo = document.getElementById('novo-cartao');
-  alvo.innerHTML = `<details class="novo-cartao"><summary>Criar um cartão meu</summary><form>
-      <label class="campo"><b>Pergunta</b><textarea rows="2" id="cartao-frente" placeholder="O que você quer lembrar daqui a um mês?"></textarea></label>
-      <label class="campo"><b>Resposta, com as suas palavras</b><textarea rows="2" id="cartao-verso" placeholder="Curta: uma ou duas frases"></textarea></label>
+  alvo.innerHTML = `<details class="novo-cartao"${rascunhoCartao.aberto ? ' open' : ''}><summary>Criar um cartão meu</summary><form>
+      <label class="campo"><b>Pergunta</b><textarea rows="2" id="cartao-frente" maxlength="200" placeholder="O que você quer lembrar daqui a um mês?">${esc(rascunhoCartao.frente)}</textarea></label>
+      <label class="campo"><b>Resposta, com as suas palavras</b><textarea rows="2" id="cartao-verso" maxlength="300" placeholder="Curta: uma ou duas frases">${esc(rascunhoCartao.verso)}</textarea></label>
       <p class="ruim" id="cartao-falta" role="status"></p><div class="acoes"><button class="principal">Guardar cartão</button></div></form></details>`;
+  const lembrar = () => {
+    rascunhoCartao = { aberto: alvo.querySelector('details').open, frente: document.getElementById('cartao-frente').value, verso: document.getElementById('cartao-verso').value };
+  };
+  alvo.querySelector('details').ontoggle = lembrar;
+  alvo.querySelector('form').oninput = lembrar;
   alvo.querySelector('form').onsubmit = (evento) => {
     evento.preventDefault();
     const frente = document.getElementById('cartao-frente').value.trim();
@@ -210,8 +227,9 @@ function montarNovoCartao(id, todas, aoCriar) {
       return;
     }
     estado.cartoes[id] = [...(estado.cartoes[id] || []), { frente, verso }];
-    registrar('pratica');
+    registrar('cartao');
     salvar();
+    rascunhoCartao = { aberto: false, frente: '', verso: '' };
     aoCriar({ frente, verso, meu: true });
   };
 }
@@ -223,7 +241,9 @@ function filaDeHoje(id, todas) {
   const devidas = todas.filter((c) => srs[c.frente] && srs[c.frente].proxima <= hoje);
   const ineditas = todas.filter((c) => !srs[c.frente]);
   const liberadas = NOVAS_POR_DIA + (dia.extras[id] || 0) - (dia.novas[id] || 0);
-  return { devidas, novas: ineditas.slice(0, Math.max(0, liberadas)), ineditas: ineditas.length };
+  // o limite diário vale para os cartões do curso, não para os que a pessoa criou
+  const novas = [...ineditas.filter((c) => c.meu), ...ineditas.filter((c) => !c.meu).slice(0, Math.max(0, liberadas))];
+  return { devidas, novas, ineditas: ineditas.length };
 }
 
 function proximoIntervalo(caixaAtual, nota) {
@@ -270,7 +290,7 @@ function progressoTrilha(t) {
 }
 
 function trilhaIniciada(t) {
-  return progressoTrilha(t).lidos > 0 || Object.keys(estado.srs[t.id] || {}).length > 0 || Object.keys(estado.inicioAula).some((x) => x.startsWith(`${t.id}/`)) || estado.tentativas.some((x) => x.trilha === t.id);
+  return progressoTrilha(t).lidos > 0 || (estado.cartoes[t.id] || []).length > 0 || Object.keys(estado.srs[t.id] || {}).length > 0 || Object.keys(estado.inicioAula).some((x) => x.startsWith(`${t.id}/`)) || estado.tentativas.some((x) => x.trilha === t.id);
 }
 
 function melhorNota(trilhaId, avaliacaoId) {
@@ -869,6 +889,7 @@ async function telaAvaliacao(id, avaliacaoId) {
   app.onchange = (evento) => {
     if (evento.target.matches('input[type=radio]')) {
       rascunho.respostas[evento.target.name.slice(1)] = evento.target.value;
+      estado.rascunhos[chave] = rascunho; // outra aba pode ter trocado o estado
       salvar();
       document.getElementById('mapa').innerHTML = mapaHtml(prova, rascunho.respostas, false);
       ligarMapa();
@@ -986,6 +1007,11 @@ async function telaRevisar(filtro) {
       }
       const chave = fila[i];
       const e = estado.erros[chave];
+      if (!e) { // resolvida em outra aba
+        fila.splice(i, 1);
+        desenhar();
+        return;
+      }
       const t = trilha(e.trilha);
       app.innerHTML = `<div class="cartas cor-${esc(t.cor)}"><div class="meta"><span>Questão ${i + 1} de ${fila.length}</span><span>${acertos} acertos</span></div>
         ${barra(Math.round((i / fila.length) * 100))}
@@ -1170,7 +1196,7 @@ async function telaFlashcards(id, modo) {
     if (!document.getElementById('virar') || evento.target.matches('input, select, textarea')) {
       return;
     }
-    if ((evento.key === ' ' || evento.key === 'Enter') && !virada && !evento.target.closest('a, button')) {
+    if ((evento.key === ' ' || evento.key === 'Enter') && !virada && !evento.target.closest('a, button, summary')) {
       evento.preventDefault();
       virada = true;
       desenhar();
@@ -1238,7 +1264,7 @@ async function telaProgresso() {
     <h2>Backup</h2>
     <div class="acoes"><button id="exportar">Baixar backup</button><button id="restaurar">Restaurar backup</button><input type="file" id="importar" accept="application/json" hidden></div>
     <p class="alerta" id="msg" role="status"></p>`;
-  document.getElementById('copiar-semana').onclick = (evento) => copiarTexto(`Minha semana de estudo${estado.nome ? ` (${estado.nome})` : ''}: ${semana.dias} de 7 dias, ${semana.exercicios} exercícios e ${semana.criacoes} ${semana.criacoes === 1 ? 'criação' : 'criações'}. E a sua?`, evento.currentTarget);
+  document.getElementById('copiar-semana').onclick = (evento) => copiarTexto(textoDaSemana(semana), evento.currentTarget);
   document.getElementById('nome').oninput = (evento) => { estado.nome = evento.target.value; salvar(); };
   document.getElementById('exportar').onclick = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(estado, null, 2)], { type: 'application/json' }));
@@ -1293,11 +1319,14 @@ async function rotear() {
     return;
   }
   abrindo = true;
-  do {
-    abrirDeNovo = false;
-    await abrirTela();
-  } while (abrirDeNovo);
-  abrindo = false;
+  try {
+    do {
+      abrirDeNovo = false;
+      await abrirTela();
+    } while (abrirDeNovo);
+  } finally {
+    abrindo = false;
+  }
 }
 
 async function abrirTela() {
@@ -1310,8 +1339,9 @@ async function abrirTela() {
     window.removeEventListener('scroll', aoRolar);
     aoRolar = null;
   }
-  const p = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean).map(decodeURIComponent);
+  const p = window.location.hash.replace(/^#\/?/, '').split('/').filter(Boolean);
   try {
+    p.forEach((x, k) => { p[k] = decodeURIComponent(x); });
     if (p.length === 0) {
       await telaInicio();
     } else if (p[0] === 'progresso') {
@@ -1342,7 +1372,7 @@ async function abrirTela() {
       throw new Error('Página não encontrada.');
     }
   } catch (erro) {
-    app.innerHTML = `<h1>Não foi possível abrir</h1><p>${esc(erro.message)}</p><p><a href="#/">Voltar ao início</a></p>`;
+    app.innerHTML = `<h1>Não foi possível abrir</h1><p>${esc(erro instanceof URIError ? 'Este endereço está incompleto.' : erro.message)}</p><p><a href="#/">Voltar ao início</a></p>`;
   }
   window.scrollTo(0, 0);
   app.focus({ preventScroll: true });
@@ -1360,6 +1390,14 @@ if (pular) {
 window.addEventListener('storage', (evento) => {
   if (evento.key === CHAVE && evento.newValue) {
     Object.assign(estado, JSON.parse(evento.newValue));
+    atualizarSelo();
+  }
+});
+// aba que ficou parada no celular: ao voltar, relê o que foi salvo
+document.addEventListener('visibilitychange', () => {
+  const salvo = document.visibilityState === 'visible' && localStorage.getItem(CHAVE);
+  if (salvo) {
+    Object.assign(estado, JSON.parse(salvo));
     atualizarSelo();
   }
 });

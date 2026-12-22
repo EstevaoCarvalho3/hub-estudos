@@ -61,4 +61,4 @@ Terminou um treino? Use **Desafiar meu colega**: o link leva às mesmas pergunta
 
 ### Aviso
 
-A parte de impostos retrata as regras lidas em fontes oficiais até **21/12/2026**, e elas ainda estão mudando. É material de estudo, não orientação contábil ou jurídica.
+A parte de impostos retrata as regras conferidas até **22/12/2026**, e elas ainda estão mudando. É material de estudo, não orientação contábil ou jurídica.

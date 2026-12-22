@@ -1,4 +1,4 @@
-Conteúdo escrito em dezembro de 2026. As regras tributárias foram conferidas em fontes oficiais até 21/12/2026. A Loja Aurora e seus números são fictícios.
+Conteúdo escrito em dezembro de 2026. As regras tributárias foram conferidas até 22/12/2026, em fontes oficiais sempre que possível. A Loja Aurora e seus números são fictícios.
 
 ### Leis e normas
 
@@ -16,7 +16,9 @@ Artigos da LC 214 mais usados aqui: 11 (local da operação), 31 a 35 (split pay
 
 - [Receita Federal: cronograma dos documentos fiscais](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma)
 - [Receita Federal: prazo de pagamento de janeiro a outubro de 2027](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/dezembro/receita-federal-e-comite-gestor-ampliam-prazo-para-pagar-cbs-e-ibs-de-janeiro-a-outubro-de-2027)
-- [Comitê Gestor do IBS: proposta de adiamento para 01/03/2027](https://cgibs.gov.br/mni)
+- [AGU: acordo homologado adia o início da reforma](https://www.gov.br/agu/pt-br/comunicacao/noticias/ministro-toffoli-homologa-acordo-e-adia-inicio-da-reforma-tributaria-1)
+- [Agência Brasil: cobrança passa para março](https://agenciabrasil.ebc.com.br/economia/noticia/2026-12/toffoli-homologa-acordo-que-adia-reforma-tributaria-em-dois-meses)
+- [Agência Brasil: a decisão vale, e o Plenário ainda vai votar](https://agenciabrasil.ebc.com.br/justica/noticia/2026-12/dino-pede-destaque-e-stf-levara-reforma-tributaria-ao-plenario-fisico)
 - [Receita Federal: testes do split payment](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/comunicado-5)
 - [Receita Federal: prazos do Simples para 2027](https://www.gov.br/receitafederal/pt-br/assuntos/noticias/2026/setembro/simples-nacional-2027-entenda-os-novos-prazos-e-faca-sua-escolha-com-consciencia-e-tranquilidade)
 - [Portal da NF-e: notas técnicas](https://www.nfe.fazenda.gov.br/portal/listaConteudo.aspx?tipoConteudo=04BIflQt1aY%3D)

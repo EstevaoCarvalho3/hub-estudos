@@ -35,7 +35,7 @@ Hoje cada governo cobra do seu jeito, com regras próprias, e parte do imposto f
 | Período | O que acontece |
 | --- | --- |
 | 2026 | Teste: CBS de 0,9% e IBS de 0,1% aparecem na nota |
-| 2027 e 2028 | CBS cobrada de verdade, fim de PIS e Cofins, começo do Imposto Seletivo. IBS simbólico de 0,1% |
+| Março de 2027 a 2028 | CBS cobrada de verdade, fim de PIS e Cofins, começo do Imposto Seletivo. IBS simbólico de 0,1% |
 | 2029 a 2032 | ICMS e ISS diminuem a cada ano e o IBS cresce |
 | 2033 | ICMS e ISS acabam |
 
@@ -59,16 +59,23 @@ passo: ICMS e ISS acabam
 dica: 2026, 2027, 2029 a 2032 e 2033.
 ```
 
-### Atenção: a data de 2027 ainda pode mudar
+### Atenção: a data de 2027 mudou
 
-Pela regra atual, a cobrança da CBS começa em **01/01/2027**. Em 19/12/2026, o Comitê Gestor do IBS, a Fazenda e a AGU anunciaram que vão propor ao STF um acordo para adiar a cobrança para **01/03/2027**. Até 21/12/2026 não havia notícia oficial de aprovação. Enquanto o STF não aceitar, vale janeiro.
+A lei previa a cobrança da CBS a partir de 01/01/2027. Em **21/12/2026**, um ministro do STF aceitou um acordo entre o governo e entidades empresariais. A cobrança da CBS, do IBS de 0,1% e do Imposto Seletivo passou para **01/03/2027**.
+
+| Período | O que vale |
+| --- | --- |
+| Janeiro e fevereiro de 2027 | Continuam os impostos de hoje, como PIS, Cofins, IPI, ICMS e ISS |
+| A partir de 01/03/2027 | Começa a cobrança da CBS, do IBS de 0,1% e do Imposto Seletivo |
+
+A decisão já vale, mas o Plenário do STF ainda vai votar se a mantém. Em 22/12/2026, essa votação não tinha data. O adiamento é da **cobrança**: ele não dispensa a empresa de preencher a nota.
 
 ```questao
-Em 21/12/2026, qual era a data oficial para o início da cobrança da CBS?
-A) 01/03/2027, porque o acordo já foi anunciado
-B) 01/01/2033
-*C) 01/01/2027, porque o adiamento ainda dependia do STF
-> Anúncio não é regra em vigor. Um analista registra os dois fatos e trabalha com o que vale.
+Hoje a decisão do STF vale, mas o Plenário ainda vai votar. Como o sistema deve guardar a data de início?
+A) Escrita no código, porque a decisão já saiu
+*B) Em um cadastro com data de vigência, fácil de mudar
+C) Em janeiro, até o Plenário votar
+> A data em vigor é 01/03/2027. Como ela ainda pode mudar, trocar um cadastro é mais seguro que alterar o programa.
 ```
 
 ### O que isso faz com um sistema
@@ -94,9 +101,9 @@ id: explicar
 titulo: Explique para o dono da loja
 pedido: Ele perguntou: "O que é essa reforma? Já estou pagando?" Responda em até quatro frases, sem sigla sem explicação.
 campo: Minha explicação | Como se fosse uma conversa
-modelo: Cinco impostos sobre venda vão virar três, aos poucos, até 2033. Em 2026 é um teste: a CBS, que é federal, e o IBS, que é de estados e municípios, aparecem na nota, mas quem está em dia não paga. Pela regra de hoje, a cobrança da CBS começa em janeiro de 2027. Há uma proposta para passar para março, que ainda depende do Supremo Tribunal Federal (STF), a corte mais alta do país.
+modelo: Cinco impostos sobre venda vão virar três, aos poucos, até 2033. Em 2026 é um teste: a CBS, que é federal, e o IBS, que é de estados e municípios, aparecem na nota, mas quem está em dia não paga. A cobrança começa em março de 2027. Essa data saiu de uma decisão do Supremo Tribunal Federal (STF), a corte mais alta do país, que ainda será votada por todos os ministros.
 confira: Expliquei cada sigla que usei
-confira: Falei o que vale hoje e separei do que é só proposta
+confira: Falei o que vale hoje e avisei o que ainda pode mudar
 confira: Respondi se ele já está pagando
 livre: sim
 ```
