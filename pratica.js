@@ -718,13 +718,17 @@ async function telaCriacoes() {
     return;
   }
   const grupos = cat.trilhas.map((t) => ({ t, itens: t.materiais.flatMap((m) => lista.filter((x) => x.trilha === t.id && x.modulo === m.id).map((x) => ({ ...x, m }))) })).filter((g) => g.itens.length);
+  // a trilha em que a pessoa criou por último vem primeiro e já aberta
+  const recente = (g) => g.itens.reduce((d, x) => (x.ultima.data > d ? x.ultima.data : d), '') + (estado.ultima && estado.ultima.trilha === g.t.id ? '~' : '');
+  grupos.sort((a, b) => (recente(b) > recente(a) ? 1 : -1));
   app.innerHTML = `<h1>Minhas criações</h1>
     <p class="sub">${lista.length} ${lista.length === 1 ? 'coisa que você criou' : 'coisas que você criou'}. Volte aqui para melhorar uma versão ou mostrar para alguém.</p>
     <div class="acoes"><button id="copiar-tudo">Copiar tudo</button><button id="baixar-tudo">Baixar em um arquivo</button></div>
-    ${grupos.map(({ t, itens }) => `<h2>${esc(t.titulo)}</h2><div class="criacoes cor-${esc(t.cor)}">${itens.map((x) => `<article class="criacao">
-      <span class="etiqueta">${esc(subtituloModulo(x.m.titulo))}</span><h3>${esc(x.titulo)}</h3>${camposHtml(x.ultima.campos)}
+    ${grupos.map(({ t, itens }, k) => `<details class="grupo-criacoes" ${k ? '' : 'open'}><summary><h2>${esc(t.titulo)}</h2><small>${itens.length} ${itens.length === 1 ? 'criação' : 'criações'}</small></summary><div class="criacoes cor-${esc(t.cor)}">${itens.map((x) => `<article class="criacao">
+      <span class="etiqueta">${esc(subtituloModulo(x.m.titulo))}</span><h3>${esc(x.titulo)}</h3>${camposHtml(x.ultima.campos.slice(0, 1))}
+      ${x.ultima.campos.length > 1 ? `<details><summary>Ver tudo</summary>${camposHtml(x.ultima.campos.slice(1))}</details>` : ''}
       ${x.versoes.length > 1 ? `<details><summary>Primeira e última versão</summary>${antesDepoisHtml(x.versoes[0], x.ultima)}</details>` : ''}
-      <div class="meta"><span>${esc(formatarData(x.ultima.data))} · ${x.versoes.length} ${x.versoes.length === 1 ? 'versão' : 'versões'}</span><a href="#/trilha/${esc(t.id)}/ler/${esc(x.m.id)}/${esc(x.chave.split('/')[2])}">Abrir e melhorar</a></div></article>`).join('')}</div>`).join('')}`;
+      <div class="meta"><span>${esc(formatarData(x.ultima.data))} · ${x.versoes.length} ${x.versoes.length === 1 ? 'versão' : 'versões'}</span><a href="#/trilha/${esc(t.id)}/ler/${esc(x.m.id)}/${esc(x.chave.split('/')[2])}">Abrir e melhorar</a></div></article>`).join('')}</div></details>`).join('')}`;
   const tudo = grupos.map(({ t, itens }) => `# ${t.titulo}\n\n${itens.map((x) => `## ${x.titulo}\n\n${x.ultima.campos.map((c) => `**${c.rotulo}**\n\n${c.valor}`).join('\n\n')}`).join('\n\n')}`).join('\n\n');
   document.getElementById('copiar-tudo').onclick = (e) => copiarTexto(tudo, e.currentTarget);
   document.getElementById('baixar-tudo').onclick = () => baixarArquivo('minhas-criacoes.md', tudo, 'text/markdown');

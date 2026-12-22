@@ -11,6 +11,17 @@
 
 Cada item do backlog deve dizer **para quem**, **o quê** e **para quê**. Um formato comum é a história de usuário: "Como aluno, quero ver quantos cartões tenho hoje, para saber quanto tempo vou gastar".
 
+```pratica
+tipo: criar
+id: historia
+titulo: Escreva uma história de usuário
+pedido: Um aluno desiste da aula porque não sabe quanto tempo ela leva. Transforme isso em uma história de usuário.
+campo: A história | Como..., quero..., para...
+modelo: Como aluno com pouco tempo, quero ver quantos minutos faltam na aula, para decidir se começo agora.
+confira: Diz para quem é
+confira: Diz para quê, não só o quê
+```
+
 ### Priorização com RICE
 
 O método RICE, popularizado pela Intercom, dá uma nota para comparar ideias:

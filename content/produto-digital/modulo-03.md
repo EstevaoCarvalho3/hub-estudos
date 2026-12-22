@@ -30,6 +30,19 @@ O plano grátis tem dois trabalhos: mostrar o valor e criar o desejo pelo resto.
 
 Evite deixar grátis justamente o que tem custo variável alto, como chamadas de IA. Coloque cota nelas.
 
+```pratica
+tipo: criar
+id: gratis-ou-pago
+titulo: Onde você põe a linha?
+pedido: Pense em um aplicativo de treinos. Decida uma coisa grátis e uma paga.
+campo: Grátis | O quê e por quê
+campo: Pago | O quê e por quê
+modelo: Três treinos prontos por semana. Mostram o valor e custam quase nada para manter.
+modelo: Um plano montado por um professor, porque o tempo dele tem custo.
+confira: O grátis é barato de manter
+confira: O pago entrega algo a mais, não só tira um incômodo
+```
+
 ### Como pensar o preço
 
 | Ponto de partida | Pergunta |

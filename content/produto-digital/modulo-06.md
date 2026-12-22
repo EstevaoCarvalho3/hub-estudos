@@ -40,6 +40,17 @@ D) precisa pagar uma multa de 10%
 > O direito de arrependimento vale por 7 dias em compras fora do estabelecimento comercial, sem precisar justificar.
 ```
 
+```pratica
+tipo: criar
+id: aviso-renovacao
+titulo: O aviso antes do pagamento
+pedido: Uma assinatura custa R$ 20 por mês e se renova sozinha. Escreva o aviso que aparece antes de a pessoa pagar.
+campo: O aviso | Curto e sem letra miúda
+modelo: R$ 20 por mês. Renova sozinho todo dia 10. Você cancela quando quiser, em Conta > Cancelar. Se desistir em até 7 dias, devolvemos o valor.
+confira: Diz o preço e a renovação
+confira: Diz como cancelar
+```
+
 ### Direito autoral
 
 A [Lei de Direitos Autorais (Lei 9.610/1998)](https://www.planalto.gov.br/ccivil_03/leis/l9610.htm) protege textos, apostilas, vídeos e imagens.

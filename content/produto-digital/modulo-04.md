@@ -62,6 +62,21 @@ pergunta: CAC | g/20 | CAC: {g} ÷ 20 = R$ {g/20}
 
 Um teste A/B mostra duas versões a grupos diferentes e compara o resultado. Mude **uma coisa por vez**: o título, a imagem ou o preço. Com poucos visitantes, as diferenças podem ser sorte. Antes de concluir, espere ter algumas centenas de pessoas em cada versão.
 
+```pratica
+tipo: criar
+id: inventar-ab
+titulo: Monte um teste A/B
+pedido: Você vai convidar pessoas para um treino de matemática. Escreva dois títulos e diga como escolher o melhor.
+campo: Título A | O primeiro
+campo: Título B | O segundo
+campo: Como decido | Que número você compara?
+modelo: Estude matemática com a gente
+modelo: Resolva 3 questões em 5 minutos
+modelo: A taxa de cliques de cada um, depois de algumas centenas de pessoas em cada versão.
+confira: Só o título mudou
+confira: Decido por um número, não por gosto
+```
+
 ### Indicação
 
 Quem estuda para concurso costuma estudar com colegas. Uma indicação funciona melhor quando beneficia os dois lados: por exemplo, uma semana do plano completo para quem indica e para quem chega. Só ligue a indicação quando a retenção estiver boa; caso contrário, você só traz mais gente para sair.

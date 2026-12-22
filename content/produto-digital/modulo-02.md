@@ -8,6 +8,17 @@
 | Visualizações de página | Uma pessoa perdida gera muitas | Pessoas que completaram a primeira sessão de estudo |
 | Seguidores | Não estudam nem pagam | Visitantes que viraram usuários |
 
+```pratica
+tipo: criar
+id: trocar-vaidade
+titulo: Troque o número que engana
+pedido: Um aplicativo de receitas comemora 10 mil downloads. Escreva um número que mostre se ele é útil de verdade.
+campo: O número novo | Quem fez o quê, em quanto tempo
+modelo: Quantas pessoas cozinharam pelo menos uma receita nesta semana.
+confira: O número fala de uso, não de visita
+confira: Ele pode diminuir se o produto piorar
+```
+
 ### O funil AARRR
 
 Dave McClure organizou as métricas de uma startup em cinco etapas, apelidadas de "métricas pirata" pela sigla:

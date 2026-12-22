@@ -44,6 +44,23 @@ item: Ver que acertou algo que errou ontem | Recompensa | Mostra progresso real.
 item: Guardar um texto que a pessoa escreveu | Investimento | O produto passa a valer mais para ela.
 ```
 
+```pratica
+tipo: criar
+id: inventar-gancho
+titulo: Desenhe um gancho
+pedido: Alguém quer criar o hábito de ler 10 minutos por dia. Preencha as quatro etapas.
+campo: Gatilho | O que lembra?
+campo: Ação | O menor passo
+campo: Recompensa | O que dá gosto?
+campo: Investimento | O que fica guardado?
+modelo: O livro em cima do travesseiro.
+modelo: Ler uma página.
+modelo: Descobrir o que acontece depois e marcar o dia.
+modelo: Uma frase anotada de cada leitura.
+confira: A ação cabe em um dia ruim
+confira: O investimento faz a pessoa querer voltar
+```
+
 ### Gamificação com cuidado
 
 Sequência de dias, pontos e metas funcionam porque dão sensação de progresso. Mas há riscos:
