@@ -736,11 +736,12 @@ async function telaCriacoes() {
 
 /* ---------- Evolução ---------- */
 
-function resumoDaSemana() {
+/** Soma de 7 dias. `recuo` 7 é a semana anterior. */
+function resumoDaSemana(recuo = 0) {
   const hoje = dataLocal();
   const r = { dias: 0, exercicios: 0, criacoes: 0 };
   for (let k = 0; k < 7; k += 1) {
-    const d = estado.dias[somarDias(hoje, -k)];
+    const d = estado.dias[somarDias(hoje, -k - recuo)];
     if (d && d.pontos) {
       r.dias += 1;
       r.exercicios += (d.questoes || 0) + (d.praticas || 0);
@@ -773,10 +774,12 @@ async function evolucaoHtml(t) {
   const conta = (n) => aulas.filter((x) => x.s.nivel >= n).length;
   const linha = ({ m, s }) => `<li class="n${s.nivel}"><a href="#/trilha/${esc(t.id)}/ler/${esc(m.id)}">${esc(m.habilidade || subtituloModulo(m.titulo))}${proximoPasso(s) ? `<small>${proximoPasso(s)}</small>` : ''}</a>${seloNivel(s)}</li>`;
   // o que já foi conquistado aparece primeiro; o resto fica recolhido
-  const comecadas = aulas.filter((x) => x.s.nivel).sort((a, b) => b.s.nivel - a.s.nivel);
+  const comecadas = aulas.filter((x) => x.s.nivel).sort((a, b) => b.s.nivel - a.s.nivel || a.s.faltam - b.s.faltam);
   const futuras = aulas.filter((x) => !x.s.nivel);
+  const mostrar = comecadas.length > 6 ? 5 : comecadas.length;
   return `<div class="habilidades cor-${esc(t.cor || 'azul')}"><div class="meta"><span>${conta(2)} de ${aulas.length} praticadas</span><span>${conta(3)} ${conta(3) === 1 ? 'dominada' : 'dominadas'}</span></div>
-    ${comecadas.length ? `<ul>${comecadas.map(linha).join('')}</ul>` : ''}
+    ${comecadas.length ? `<ul>${comecadas.slice(0, mostrar).map(linha).join('')}</ul>` : ''}
+    ${comecadas.length > mostrar ? `<details><summary>Ver mais ${comecadas.length - mostrar} em andamento</summary><ul>${comecadas.slice(mostrar).map(linha).join('')}</ul></details>` : ''}
     ${futuras.length ? `<details><summary>${futuras.length === 1 ? 'Falta 1 habilidade' : `Faltam ${futuras.length} habilidades`}</summary><ul>${futuras.map(linha).join('')}</ul></details>` : '<p class="selo ok">Você já começou todas.</p>'}</div>`;
 }
 
@@ -817,6 +820,27 @@ function melhorAntesDepois(trilhas) {
     }
   }
   return '';
+}
+
+/** Você contra você: os últimos 7 dias ao lado dos 7 anteriores. */
+function semanasHtml(agora) {
+  const antes = resumoDaSemana(7);
+  const linhas = [['Dias estudados', 'dias'], ['Exercícios', 'exercicios'], ['Criações', 'criacoes']];
+  const temAntes = linhas.some(([, c]) => antes[c]);
+  if (!temAntes && !linhas.some(([, c]) => agora[c])) {
+    return '';
+  }
+  const subiu = linhas.filter(([, c]) => agora[c] > antes[c]).map(([nome]) => nome.toLowerCase());
+  const lista = subiu.length > 1 ? `${subiu.slice(0, -1).join(', ')} e ${subiu[subiu.length - 1]}` : subiu[0];
+  const frase = !temAntes ? 'Esta é a sua primeira semana. Na próxima, a comparação aparece aqui.'
+    : subiu.length ? `Você aumentou: ${lista}.`
+      : linhas.every(([, c]) => agora[c] === antes[c]) ? 'Você manteve o ritmo da semana anterior.'
+        : 'Semana mais leve que a anterior, e tudo bem. Um exercício hoje já conta.';
+  return `<div class="semanas"><p><b>${frase}</b></p>${linhas.map(([nome, c]) => {
+    const maior = Math.max(agora[c], antes[c], 1);
+    const barraDe = (n, classe, rotulo) => `<div class="${classe}"><small>${rotulo}</small><span class="trilho"><i style="width:${Math.round((n / maior) * 100)}%"></i></span><b>${n}</b></div>`;
+    return `<section><h3>${nome}${temAntes && agora[c] > antes[c] ? ` <em>+${agora[c] - antes[c]}</em>` : ''}</h3>${barraDe(agora[c], 'agora', 'Últimos 7 dias')}${temAntes ? barraDe(antes[c], 'antes', '7 dias antes') : ''}</section>`;
+  }).join('')}</div>`;
 }
 
 function precisaoHtml() {

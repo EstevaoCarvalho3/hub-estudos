@@ -465,3 +465,19 @@ table.medidas td:last-child { font-weight: 700; }
 .grupo-criacoes > summary::before { content: "▸"; color: var(--suave); }
 .grupo-criacoes[open] > summary::before { content: "▾"; }
 .grupo-criacoes > .criacoes { margin-top: 16px; }
+.grupo-criacoes > summary h3 { margin: 0; }
+.grupo-criacoes > .habilidades { margin-top: 12px; }
+
+/* Você contra você: esta semana e a anterior */
+.semanas { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); padding: 16px 18px; }
+.semanas > p { margin: 0 0 6px; }
+.semanas section { padding: 12px 0; border-top: 1px solid var(--linha); }
+.semanas h3 { margin: 0 0 6px; font-size: 1rem; }
+.semanas h3 em { font-style: normal; color: var(--certo); }
+.semanas section > div { display: grid; grid-template-columns: 105px 1fr 40px; align-items: center; gap: 10px; padding: 3px 0; }
+.semanas section small { color: var(--suave); }
+.semanas .trilho { height: 10px; border-radius: 99px; background: var(--fundo); overflow: hidden; }
+.semanas .trilho i { display: block; height: 100%; border-radius: 99px; background: var(--certo); }
+.semanas .antes .trilho i { background: var(--suave); opacity: .5; }
+.semanas .antes b { color: var(--suave); font-weight: 400; }
+.semanas section b { text-align: right; }

@@ -1220,19 +1220,22 @@ async function telaProgresso() {
   const nomeTrilha = (id) => (cat.trilhas.find((t) => t.id === id) || {}).titulo || id;
   const dias = Object.values(estado.dias);
   const totais = {
-    pontos: dias.reduce((s, d) => s + d.pontos, 0),
-    cartas: dias.reduce((s, d) => s + d.cartas, 0),
-    exercicios: dias.reduce((s, d) => s + d.questoes + (d.praticas || 0), 0),
+    pontos: dias.reduce((s, d) => s + (d.pontos || 0), 0),
+    cartas: dias.reduce((s, d) => s + (d.cartas || 0), 0),
+    exercicios: dias.reduce((s, d) => s + (d.questoes || 0) + (d.praticas || 0), 0),
     ativos: dias.filter((d) => d.pontos > 0).length,
   };
   const linhas = estado.tentativas.map((r, i) => ({ r, i })).reverse().map(({ r, i }) => `<tr>
     <td>${esc(new Date(r.data).toLocaleDateString('pt-BR'))}</td><td>${esc(nomeTrilha(r.trilha))}</td>
     <td><span class="${r.aprovado ? 'ok' : 'ruim'}">${esc(r.total)}/${esc(r.de)}</span></td><td><a href="#/resultado/${i}">ver correção</a></td></tr>`).join('');
   const habilidades = [];
-  for (const t of ativas.filter(trilhaIniciada)) {
-    habilidades.push(`<h3>${esc(t.titulo)}</h3>${await evolucaoHtml(t)}`);
+  const ultima = (estado.ultima || {}).trilha;
+  const emOrdem = ativas.filter(trilhaIniciada).sort((a, b) => (b.id === ultima) - (a.id === ultima));
+  for (const t of emOrdem) {
+    habilidades.push(`<details class="grupo-criacoes" ${habilidades.length ? '' : 'open'}><summary><h3>${esc(t.titulo)}</h3></summary>${await evolucaoHtml(t)}</details>`);
   }
   const semana = resumoDaSemana();
+  const semanas = semanasHtml(semana);
   const iniciadas = await Promise.all(ativas.filter(trilhaIniciada).map(async (t) => ({ t, indice: await indiceTrilha(t) })));
   const antesDepois = melhorAntesDepois(iniciadas);
   const precisao = precisaoHtml();
@@ -1246,14 +1249,12 @@ async function telaProgresso() {
       <div class="numero"><b>${totais.exercicios}</b><span>exercícios feitos</span></div>
       <div class="numero"><b>${criacoes().length}</b><span>criações suas</span></div>
     </div>
+    ${semanas ? `<h2>Você contra você</h2>${semanas}<div class="acoes"><button id="copiar-semana">Copiar para mandar ao meu parceiro de estudo</button></div>` : ''}
+    ${antesDepois ? `<h2>Seu antes e depois</h2><p class="aviso">O mesmo pedido, escrito por você em dois momentos do curso.</p><div class="pratica criar">${antesDepois}</div>` : ''}
     ${habilidades.length ? `<h2>O que eu já sei fazer</h2>${habilidades.join('')}` : '<h2>O que eu já sei fazer</h2><p class="aviso">Faça os exercícios da primeira aula e a sua lista começa aqui.</p>'}
     ${calendarioHtml()}
     ${marcosHtml(iniciadas)}
-    ${antesDepois ? `<h2>Seu antes e depois</h2><p class="aviso">O mesmo pedido, escrito por você em dois momentos do curso.</p><div class="pratica criar">${antesDepois}</div>` : ''}
     ${precisao}
-    <h2>Minha semana</h2>
-    <p>${semana.dias} ${semana.dias === 1 ? 'dia estudado' : 'dias estudados'}, ${semana.exercicios} exercícios e ${semana.criacoes} ${semana.criacoes === 1 ? 'criação' : 'criações'} nos últimos 7 dias.</p>
-    <div class="acoes"><button id="copiar-semana">Copiar para mandar ao meu parceiro de estudo</button></div>
     <h2>Seus dados</h2>
     <label for="nome">Seu nome, usado na saudação e no resultado copiado</label><br>
     <input type="text" id="nome" value="${esc(estado.nome)}" maxlength="60">
@@ -1265,7 +1266,9 @@ async function telaProgresso() {
     <h2>Backup</h2>
     <div class="acoes"><button id="exportar">Baixar backup</button><button id="restaurar">Restaurar backup</button><input type="file" id="importar" accept="application/json" hidden></div>
     <p class="alerta" id="msg" role="status"></p>`;
-  document.getElementById('copiar-semana').onclick = (evento) => copiarTexto(textoDaSemana(semana), evento.currentTarget);
+  if (semanas) {
+    document.getElementById('copiar-semana').onclick = (evento) => copiarTexto(textoDaSemana(semana), evento.currentTarget);
+  }
   document.getElementById('nome').oninput = (evento) => { estado.nome = evento.target.value; salvar(); };
   document.getElementById('exportar').onclick = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(estado, null, 2)], { type: 'application/json' }));
