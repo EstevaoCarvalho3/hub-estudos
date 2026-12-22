@@ -413,3 +413,21 @@ table.medidas td:last-child { font-weight: 700; }
 .calendario .f2 { background: color-mix(in srgb, var(--certo) 65%, var(--superficie)); border-color: transparent; }
 .calendario .f3, .legenda-calendario .f3 { background: var(--certo); border-color: transparent; }
 .calendario .hoje { outline: 2px solid var(--destaque); outline-offset: 1px; }
+
+.projeto-cartao { display: grid; gap: 8px; margin: 16px 0; padding: 14px 18px; background: var(--superficie); border: 1px solid var(--linha); border-left: 4px solid var(--trilha, var(--destaque)); border-radius: var(--raio); color: var(--texto); text-decoration: none; }
+.projeto-cartao:hover { border-color: var(--trilha, var(--destaque)); }
+.projeto-cartao small { display: block; color: var(--suave); }
+.pecas { display: flex; gap: 5px; }
+.pecas i { flex: 1; height: 10px; border-radius: 5px; background: var(--superficie-2); border: 1px solid var(--linha); }
+.pecas i.pronta { background: var(--certo); border-color: transparent; }
+.documento { max-width: 720px; margin: 0 auto; }
+.documento section { margin: 14px 0; padding: 14px 18px; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); }
+.documento section.vazia { background: none; border-style: dashed; }
+.documento section h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font-size: 1.1rem; }
+.documento section h2 i { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--linha); font-style: normal; font-size: 13px; }
+.documento section:not(.vazia) h2 i { background: var(--certo); border-color: var(--certo); color: var(--superficie); }
+@media print {
+  .topo, .rodape, .pular, .voltar, .acoes, .so-tela, .barra-prog, .documento .aviso, .documento .vazia { display: none !important; }
+  .documento section { border: 0; padding: 0; break-inside: avoid; }
+  .documento section h2 i { display: none; }
+}

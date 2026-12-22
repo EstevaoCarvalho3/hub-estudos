@@ -953,3 +953,57 @@ function calendarioHtml(semanas = 12) {
     <div class="calendario" role="img" aria-label="${ativos} dias com estudo nas últimas ${semanas} semanas">${datas.map((d) => `<i class="f${forca(d)}${d === hoje ? ' hoje' : ''}" title="${formatarData(d)}: ${pontos(d)} pontos"></i>`).join('')}</div>
     <p class="aviso legenda-calendario"><i class="f0"></i> sem estudo <i class="f1"></i> estudou <i class="f3"></i> meta cumprida</p>`;
 }
+
+/* ---------- Projeto do curso ---------- */
+
+function pecasDoProjeto(t, projeto) {
+  return projeto.pecas.map((x) => {
+    const [modulo, pratica] = x.pratica.split('/');
+    return { ...x, modulo: t.materiais.find((m) => m.id === modulo), link: `#/trilha/${t.id}/ler/${modulo}/${pratica}`, versao: ultimaVersao(`${t.id}/${x.pratica}`) };
+  });
+}
+
+/** Convite curto, para a página do curso. */
+function projetosHtml(t) {
+  return (t.projetos || []).map((projeto) => {
+    const pecas = pecasDoProjeto(t, projeto);
+    const prontas = pecas.filter((x) => x.versao).length;
+    return `<a class="projeto-cartao cor-${esc(t.cor || 'azul')}" href="#/trilha/${esc(t.id)}/projeto/${esc(projeto.id)}"><span><small>Seu projeto</small><strong>${esc(projeto.titulo)}</strong></span>
+      <span class="pecas" aria-hidden="true">${pecas.map((x) => `<i class="${x.versao ? 'pronta' : ''}"></i>`).join('')}</span><span class="aviso">${prontas} de ${pecas.length} peças prontas</span></a>`;
+  }).join('');
+}
+
+/** A peça que acabou de entrar no projeto, para o fim da aula. */
+function avisoDoProjeto(t, moduloId) {
+  const projeto = (t.projetos || []).find((x) => x.pecas.some((y) => y.pratica.startsWith(`${moduloId}/`)));
+  if (!projeto) {
+    return '';
+  }
+  const pecas = pecasDoProjeto(t, projeto);
+  const prontas = pecas.filter((x) => x.versao).length;
+  return prontas ? `<p>Seu projeto cresceu: <a href="#/trilha/${esc(t.id)}/projeto/${esc(projeto.id)}">${esc(projeto.titulo)}</a>, ${prontas} de ${pecas.length} peças.</p>` : '';
+}
+
+async function telaProjeto(id, projetoId) {
+  marcarNav('inicio');
+  const t = await trilhaPorId(id);
+  const projeto = (t.projetos || []).find((x) => x.id === projetoId);
+  if (!projeto) {
+    throw new Error('Projeto não encontrado.');
+  }
+  const pecas = pecasDoProjeto(t, projeto);
+  const prontas = pecas.filter((x) => x.versao);
+  const proxima = pecas.find((x) => !x.versao);
+  app.innerHTML = `<a class="voltar" href="#/trilha/${esc(id)}">← ${esc(t.titulo)}</a>
+    <div class="documento cor-${esc(t.cor || 'azul')}"><span class="etiqueta">Seu projeto</span><h1>${esc(projeto.titulo)}</h1><p class="sub">${esc(projeto.para)}</p>
+      ${barra(Math.round((prontas.length / pecas.length) * 100))}<p class="aviso">${prontas.length} de ${pecas.length} peças prontas. ${proxima ? 'Cada peça nasce em uma aula e aparece aqui sozinha.' : 'Projeto completo. Mostre para alguém.'}</p>
+      ${prontas.length ? '<div class="acoes"><button id="copiar-projeto">Copiar</button><button id="baixar-projeto">Baixar em um arquivo</button><button id="imprimir">Imprimir ou salvar em PDF</button></div>' : ''}
+      ${pecas.map((x, k) => `<section class="${x.versao ? '' : 'vazia'}"><h2><i>${x.versao ? '✓' : k + 1}</i>${esc(x.nome)}</h2>
+        ${x.versao ? `${camposHtml(x.versao.campos)}<p class="so-tela"><a href="${esc(x.link)}">Melhorar esta parte</a></p>` : `<p class="aviso">${x === proxima ? `<a class="botao principal" href="${esc(x.link)}">Criar esta peça</a>` : `Nasce em: ${esc(subtituloModulo(x.modulo.titulo))}`}</p>`}</section>`).join('')}</div>`;
+  if (prontas.length) {
+    const texto = `# ${projeto.titulo}\n\n${prontas.map((x) => `## ${x.nome}\n\n${x.versao.campos.map((c) => (x.versao.campos.length > 1 ? `**${c.rotulo}**\n\n${c.valor}` : c.valor)).join('\n\n')}`).join('\n\n')}\n`;
+    document.getElementById('copiar-projeto').onclick = (e) => copiarTexto(texto, e.currentTarget);
+    document.getElementById('baixar-projeto').onclick = () => baixarArquivo(`projeto-${projeto.id}.md`, texto, 'text/markdown');
+    document.getElementById('imprimir').onclick = () => window.print();
+  }
+}

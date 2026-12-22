@@ -46,6 +46,10 @@ for trilha in json.loads((CONTEUDO / 'catalogo.json').read_text(encoding='utf-8'
                 p = partes(item)
                 if len(p) != 3 or p[1] not in partes(d['grupos'][0]):
                     erros.append(f'{nome}: item com grupo inválido: {item[:50]}')
+    for projeto in trilha.get('projetos', []):
+        for peca in projeto['pecas']:
+            if praticas.get(peca['pratica'], {}).get('tipo') != ['criar']:
+                erros.append(f"{trilha['id']}: projeto aponta para criação que não existe: {peca['pratica']}")
     for nome, d in praticas.items():
         puxados = [partes(c)[2] for c in d.get('campo', []) if c.count('|') == 2]
         for ref in d.get('antes', []) + puxados:

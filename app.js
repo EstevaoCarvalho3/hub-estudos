@@ -608,6 +608,7 @@ async function telaTrilha(id) {
       ${t.status === 'ativa' ? `${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} materiais lidos</span><span>${exercicios.total ? `${exercicios.feitos} de ${exercicios.total} exercícios` : `${p.pct}%`}</span></div>` : '<p class="aviso">Esta trilha ainda não tem conteúdo.</p>'}
     </section>
     ${acoes.length ? `<div class="acoes-rapidas cor-${esc(t.cor || 'azul')}">${acoes.join('')}</div>` : ''}
+    ${projetosHtml(t)}
     ${p.lidos || Object.keys(estado.dias).length ? missoesHtml() : ''}
     ${modulos.length ? `<h2>Módulos</h2><p class="aviso legenda-nivel">Três marcas por aula: começou, praticou tudo, e domina (acertou de novo em outro dia, no treino).</p><div class="modulos cor-${esc(t.cor || 'azul')}">${modulos.map((m) => { const st = situacaoAula(t, m, indice); return `<a class="modulo ${st.nivel >= 2 ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
       <span class="num">${st.nivel >= 2 ? '✓' : esc(numeroModulo(m.titulo))}</span><span>${esc(subtituloModulo(m.titulo))}${seloNivel(st)}${st.feitos && st.faltam ? `<small>${st.feitos} de ${st.total} exercícios</small>` : ''}</span></a>`; }).join('')}</div>` : ''}
@@ -702,7 +703,7 @@ async function telaLeitura(id, materialId, praticaId) {
       fim.className = 'fim-aula pronta';
       fim.innerHTML = `<h2>${s.total && pronta ? 'Aula concluída' : 'Aula lida'}</h2>
         ${s.total && pronta && m.habilidade ? `<p class="conquista"><small>Você já sabe</small><strong>${esc(m.habilidade)}</strong></p>` : ''}
-        <p>${s.total ? `${s.feitos} de ${s.total} ${s.total === 1 ? 'exercício feito' : 'exercícios feitos'}${meu.length ? ` e ${meu.length} ${meu.length === 1 ? 'criação guardada' : 'criações guardadas'}` : ''}. ` : ''}Missões de hoje: ${feitosHoje} de 3.${s.total && pronta && s.nivel < 3 ? ' Amanhã, o treino vai conferir se ficou.' : ''}</p>
+        <p>${s.total ? `${s.feitos} de ${s.total} ${s.total === 1 ? 'exercício feito' : 'exercícios feitos'}${meu.length ? ` e ${meu.length} ${meu.length === 1 ? 'criação guardada' : 'criações guardadas'}` : ''}. ` : ''}Missões de hoje: ${feitosHoje} de 3.${s.total && pronta && s.nivel < 3 ? ' Amanhã, o treino vai conferir se ficou.' : ''}</p>${avisoDoProjeto(t, m.id)}
         <div class="acoes">${prox ? `<a class="botao principal" href="#/trilha/${esc(id)}/ler/${esc(prox.id)}">Próxima aula</a>` : ''}<a class="botao" href="#/trilha/${esc(id)}">Voltar ao curso</a><button class="link" id="lido">Desmarcar</button></div>`;
     } else {
       fim.className = 'fim-aula';
@@ -1321,6 +1322,8 @@ async function abrirTela() {
       await telaResultado(p[1]);
     } else if (p[0] === 'trilha' && p[2] === 'ler') {
       await telaLeitura(p[1], p[3], p[4]);
+    } else if (p[0] === 'trilha' && p[2] === 'projeto') {
+      await telaProjeto(p[1], p[3]);
     } else if (p[0] === 'trilha' && p[2] === 'treino') {
       await telaTreino(p[1]);
     } else if (p[0] === 'desafio') {

@@ -384,7 +384,40 @@
    "avaliacoes": [],
    "flashcards": "flashcards.json",
    "tipo": "curso",
-   "praticas": true
+   "praticas": true,
+   "projetos": [
+    {
+     "id": "fluxo",
+     "titulo": "Seu jeito de trabalhar com IA",
+     "para": "Um guia seu, para usar no trabalho de verdade.",
+     "pecas": [
+      {
+       "pratica": "modulo-01/pedido-hoje",
+       "nome": "Como você pedia no começo"
+      },
+      {
+       "pratica": "modulo-02/ocrve",
+       "nome": "O pedido com OCRVE"
+      },
+      {
+       "pratica": "modulo-03/plano",
+       "nome": "O plano antes de executar"
+      },
+      {
+       "pratica": "modulo-04/fluxo",
+       "nome": "O seu fluxo"
+      },
+      {
+       "pratica": "modulo-05/skill",
+       "nome": "A sua skill"
+      },
+      {
+       "pratica": "modulo-06/experimento",
+       "nome": "O seu experimento"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "produto-digital",
@@ -457,7 +490,44 @@
     }
    ],
    "flashcards": "flashcards.json",
-   "praticas": true
+   "praticas": true,
+   "projetos": [
+    {
+     "id": "produto",
+     "titulo": "O plano do seu produto",
+     "para": "Da ideia ao plano de uma página, para mostrar a alguém.",
+     "pecas": [
+      {
+       "pratica": "modulo-01/problema",
+       "nome": "O problema"
+      },
+      {
+       "pratica": "modulo-02/metricas",
+       "nome": "Os três números"
+      },
+      {
+       "pratica": "modulo-03/oferta",
+       "nome": "A oferta"
+      },
+      {
+       "pratica": "modulo-04/post",
+       "nome": "A peça que traz a primeira pessoa"
+      },
+      {
+       "pratica": "modulo-05/primeiro-dia",
+       "nome": "O primeiro dia e a volta"
+      },
+      {
+       "pratica": "modulo-06/dados",
+       "nome": "Os dados que você coleta"
+      },
+      {
+       "pratica": "modulo-07/plano",
+       "nome": "O plano de uma página"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "analista-reforma",
@@ -597,7 +667,83 @@
      "arquivo": "avaliacao.json"
     }
    ],
-   "flashcards": "flashcards.json"
+   "flashcards": "flashcards.json",
+   "projetos": [
+    {
+     "id": "desconto",
+     "titulo": "O desconto da Loja Aurora",
+     "para": "A tarefa pronta para entregar a uma IA ou a um programador.",
+     "pecas": [
+      {
+       "pratica": "comece-aqui/ponto-de-partida",
+       "nome": "Como você pediu no começo"
+      },
+      {
+       "pratica": "modulo-01/tres-perguntas",
+       "nome": "O que é, quando não vale e como provar"
+      },
+      {
+       "pratica": "modulo-03/regra",
+       "nome": "A regra"
+      },
+      {
+       "pratica": "modulo-04/excecoes",
+       "nome": "As exceções"
+      },
+      {
+       "pratica": "modulo-05/criterios",
+       "nome": "Os critérios de aceite"
+      },
+      {
+       "pratica": "modulo-06/card",
+       "nome": "A tarefa completa"
+      }
+     ]
+    },
+    {
+     "id": "reforma",
+     "titulo": "A Loja Aurora na reforma tributária",
+     "para": "As regras e as provas que o sistema da loja precisa ter.",
+     "pecas": [
+      {
+       "pratica": "modulo-10/explicar",
+       "nome": "A explicação para o dono"
+      },
+      {
+       "pratica": "modulo-11/cupom",
+       "nome": "O texto do cupom"
+      },
+      {
+       "pratica": "modulo-12/regra-credito",
+       "nome": "A regra do crédito"
+      },
+      {
+       "pratica": "modulo-13/criterio-baixa",
+       "nome": "A prova da baixa"
+      },
+      {
+       "pratica": "modulo-14/sem-classificacao",
+       "nome": "O produto sem classificação"
+      },
+      {
+       "pratica": "modulo-15/historico",
+       "nome": "O histórico da escolha"
+      },
+      {
+       "pratica": "modulo-16/minha-venda",
+       "nome": "Uma venda com destino certo"
+      },
+      {
+       "pratica": "modulo-17/validar",
+       "nome": "A conferência antes de enviar"
+      },
+      {
+       "pratica": "modulo-18/card-final",
+       "nome": "A tarefa final"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "zeny-erp",
