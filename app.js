@@ -262,8 +262,8 @@ function filaDeHoje(id, todas) {
   const hoje = dataLocal();
   const dia = diaDeHoje();
   const devidas = todas.filter((c) => srs[c.frente] && srs[c.frente].proxima <= hoje);
-  // cartão do curso só entra depois que a pessoa começou a aula dele: antes disso não há o que lembrar
-  const visto = (c) => c.meu || !c.modulo || estado.cartasLivres[id] || estado.lidos[`${id}/${c.modulo}`] || estado.inicioAula[`${id}/${c.modulo}`];
+  // cartão do curso só entra depois que a pessoa terminou a aula dele: antes disso não há o que lembrar
+  const visto = (c) => c.meu || !c.modulo || estado.cartasLivres[id] || estado.lidos[`${id}/${c.modulo}`] || estado.completas[`${id}/${c.modulo}`];
   const semVer = todas.filter((c) => !srs[c.frente]);
   const ineditas = semVer.filter(visto);
   const liberadas = NOVAS_POR_DIA + (dia.extras[id] || 0) - (dia.novas[id] || 0);
@@ -370,7 +370,9 @@ function marcarNav(nome) {
 
 function proximoModulo(t, indice) {
   const comecou = t.materiais.some((m) => m.id.startsWith('modulo') && estado.lidos[`${t.id}/${m.id}`]);
-  const modulos = t.materiais.filter((m) => m.id.startsWith('modulo') || indice[m.id].praticas.length || (m.id === 'comece-aqui' && !comecou));
+  const primeiro = t.materiais.findIndex((m) => m.id.startsWith('modulo'));
+  // quem já concluiu um módulo não é mandado de volta para a abertura do curso
+  const modulos = t.materiais.filter((m, k) => m.id.startsWith('modulo') || (!(comecou && k < primeiro) && (indice[m.id].praticas.length || m.id === 'comece-aqui')));
   // quem parou no meio de uma aula continua nela
   const aberta = (estado.ultima || {}).trilha === t.id && modulos.find((m) => m.id === estado.ultima.material);
   if (aberta && !estado.lidos[`${t.id}/${aberta.id}`] && situacaoAula(t, aberta, indice).feitos) {
@@ -561,7 +563,7 @@ async function painelHoje(cat) {
         <div class="anel" style="--pct:${pct}"><div><b>${pontos}</b><small>de ${estado.meta}</small></div></div>
         <div class="painel-texto">
           <h2>Hoje</h2>
-          <p>${pct >= 100 ? 'Meta do dia cumprida. Tudo o que vier agora é bônus.' : `Faltam ${Math.max(0, estado.meta - pontos)} pontos para a meta.`}</p>
+          <p>${pct >= 100 ? 'Meta do dia cumprida. Tudo o que vier agora é bônus.' : estado.meta - pontos === 1 ? 'Falta 1 ponto para a meta.' : `Faltam ${Math.max(0, estado.meta - pontos)} pontos para a meta.`}</p>
           <p class="sequencia">${seq ? `🔥 ${seq} ${seq === 1 ? 'dia seguido' : 'dias seguidos'}` : 'Faça um exercício e comece uma sequência'}</p>
           <p class="aviso folga">Um exercício já conta o dia. Uma folga por semana não quebra a sequência.</p>
           <label class="aviso" for="meta">Meta diária
@@ -685,7 +687,7 @@ async function telaTrilha(id) {
     acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/ler/${esc(proximo.id)}"><strong>${p.lidos ? 'Continuar estudando' : 'Começar'}</strong><span>${esc(proximo.titulo)}</span></a>`);
   }
   if ((await itensDeTreino(t)).length) {
-    acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/treino"><strong>Treino de 5 minutos</strong><span>6 exercícios das aulas que você já viu</span></a>`);
+    acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/treino"><strong>Treino de 5 minutos</strong><span>6 exercícios do que você já estudou</span></a>`);
   }
   const nCriacoes = criacoes(id).length;
   if (nCriacoes) {
@@ -1099,7 +1101,7 @@ async function telaAvaliacao(id, avaliacaoId) {
       return;
     }
     const faltam = prova.questoes.length - Object.keys(rascunho.respostas).length;
-    if (faltam > 0 && !window.confirm(`Faltam ${faltam} questões. Entregar mesmo assim?`)) {
+    if (faltam > 0 && !window.confirm(`${faltam === 1 ? 'Falta 1 questão' : `Faltam ${faltam} questões`}. Entregar mesmo assim?`)) {
       return;
     }
     const nota = calcularNota(prova, rascunho.respostas);
@@ -1333,7 +1335,7 @@ async function telaFlashcards(id, modo) {
   };
   const desenhar = () => {
     const est = estatisticasCartas(id, todas);
-    const chips = `<div class="chips"><span>${est.novas} novos</span><span>${est.aprendendo} aprendendo</span><span class="ok">${est.dominadas} dominados</span></div>`;
+    const chips = `<div class="chips"><span>${est.novas} ${est.novas === 1 ? 'novo' : 'novos'}</span><span>${est.aprendendo} aprendendo</span><span class="ok">${est.dominadas} ${est.dominadas === 1 ? 'dominado' : 'dominados'}</span></div>`;
     if (!fila.length) {
       const srs = srsTrilha(id);
       const futuras = Object.values(srs).map((x) => x.proxima).filter((d) => d > dataLocal()).sort();
@@ -1342,8 +1344,8 @@ async function telaFlashcards(id, modo) {
         <div class="cartas cor-${cor}"><h1>${feitas ? 'Sessão de hoje concluída' : 'Nada para revisar agora'}</h1>
         <p class="sub">${feitas ? `Você revisou ${feitas} ${feitas === 1 ? 'cartão' : 'cartões'}. ` : ''}${futuras.length ? `A próxima revisão é em ${esc(formatarData(futuras[0]))}.` : ''} Cada cartão volta no momento em que você estaria quase esquecendo.</p>
         ${chips}${barra(Math.round((est.dominadas / todas.length) * 100))}
-        ${guardadas ? `<p class="aviso">${guardadas === 1 ? '1 cartão espera' : `${guardadas} cartões esperam`} você começar a aula do assunto. <button class="link" id="liberar">Quero todos agora</button></p>` : ''}
-        <div class="acoes">${restam ? `<button class="principal" id="mais">Aprender mais ${Math.min(NOVAS_POR_DIA, restam)} novos</button>` : ''}<a class="botao" href="#/trilha/${esc(id)}/flashcards/todos">Ver todos os cartões</a></div><div id="novo-cartao"></div></div>`;
+        ${guardadas ? `<p class="aviso">${guardadas === 1 ? '1 cartão espera' : `${guardadas} cartões esperam`} você terminar a aula do assunto. <button class="link" id="liberar">Quero todos agora</button></p>` : ''}
+        <div class="acoes">${restam ? `<button class="principal" id="mais">Aprender mais ${restam === 1 ? '1 novo' : `${Math.min(NOVAS_POR_DIA, restam)} novos`}</button>` : ''}<a class="botao" href="#/trilha/${esc(id)}/flashcards/todos">Ver todos os cartões</a></div><div id="novo-cartao"></div></div>`;
       montarNovoCartao(id, todas, criado);
       const liberar = document.getElementById('liberar');
       if (liberar) {
@@ -1367,11 +1369,12 @@ async function telaFlashcards(id, modo) {
     const c = fila[0];
     const srs = srsTrilha(id);
     const caixa = srs[c.frente] ? srs[c.frente].caixa : 0;
+    const ineditos = fila.filter((x) => !srs[x.frente]).length;
     const opcoes = [['errei', 'Errei', '1'], ['dificil', 'Difícil', '2'], ['facil', 'Fácil', '3']];
     app.innerHTML = `<a class="voltar" href="#/trilha/${esc(id)}">← ${esc(t.titulo)}</a>
       <div class="cartas cor-${cor}">
         <h1>Flashcards de hoje</h1>
-        <div class="meta"><span>Faltam ${fila.length}${ineditas && novas.length ? ` · ${fila.filter((x) => !srs[x.frente]).length} novos` : ''}</span><span>${feitas} revisados</span></div>
+        <div class="meta"><span>${fila.length === 1 ? 'Falta 1' : `Faltam ${fila.length}`}${ineditas && novas.length ? ` · ${ineditos === 1 ? '1 novo' : `${ineditos} novos`}` : ''}</span><span>${feitas} ${feitas === 1 ? 'revisado' : 'revisados'}</span></div>
         ${chips}
         <button class="carta ${virada ? 'virada' : ''}" id="virar">
           <span class="carta-interna"><span class="face" aria-hidden="${virada}">${c.meu ? '<em class="nova">Seu cartão</em>' : caixa ? '' : '<em class="nova">Novo</em>'}<small>Pergunta</small>${esc(c.frente)}</span><span class="face verso" aria-hidden="${!virada}"><small>Resposta</small>${esc(c.verso)}</span></span>

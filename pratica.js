@@ -581,12 +581,13 @@ function misturarAlternativas(q) {
 function itensDaAula(t, m, indice) {
   const chave = `${t.id}/${m.id}`;
   const itens = [];
-  indice[m.id].questoes.forEach((q, k) => itens.push({ m, tipo: 'questao', chave: `inline/${chave}/${k + 1}`, q }));
+  indice[m.id].questoes.forEach((q, k) => itens.push({ m, tipo: 'questao', chave: `inline/${chave}/${k + 1}`, q, feito: Boolean(estado.inline[`${chave}/${k + 1}`]) }));
   indice[m.id].praticas.forEach((p) => {
+    const feito = Boolean((estado.praticas[`${chave}/${p.id}`] || {}).feita);
     if (p.tipo === 'conta') {
-      itens.push({ m, tipo: 'conta', chave: `inline/${chave}/${p.id}`, p });
+      itens.push({ m, tipo: 'conta', chave: `inline/${chave}/${p.id}`, p, feito });
     } else if (p.tipo === 'classificar') {
-      p.itens.forEach((_, k) => itens.push({ m, tipo: 'questao', chave: `inline/${chave}/${p.id}-${k}`, q: itemComoQuestao(p, k) }));
+      p.itens.forEach((_, k) => itens.push({ m, tipo: 'questao', chave: `inline/${chave}/${p.id}-${k}`, q: itemComoQuestao(p, k), feito }));
     }
   });
   return itens;
@@ -601,7 +602,8 @@ async function itensDeTreino(t, quantos = 6) {
     if (!s.nivel || !s.total) {
       return;
     }
-    const itens = itensDaAula(t, m, indice);
+    // aula pela metade: só entra o que a pessoa já praticou, nunca o que ela ainda não leu
+    const itens = itensDaAula(t, m, indice).filter((x) => x.feito || s.lido || s.nivel >= 2);
     const prioridade = (x) => (estado.erros[x.chave] ? 0 : 1);
     baldes.push({ ordem: s.retidos + Math.random(), itens: embaralhar(itens).sort((a, b) => prioridade(a) - prioridade(b)) });
   });
@@ -634,7 +636,7 @@ async function telaTreino(id, desafio) {
   const cor = esc(t.cor || 'azul');
   const voltar = `<a class="voltar" href="#/trilha/${esc(id)}">← ${esc(t.titulo)}</a>`;
   if (!itens.length) {
-    app.innerHTML = `${voltar}<h1>Treino de 5 minutos</h1><p class="sub">O treino mistura exercícios das aulas que você já começou. Faça a primeira aula e ele aparece aqui.</p>
+    app.innerHTML = `${voltar}<h1>Treino de 5 minutos</h1><p class="sub">O treino mistura exercícios que você já fez com os das aulas que você terminou. Faça a primeira aula e ele aparece aqui.</p>
       <p><a class="botao principal" href="#/trilha/${esc(id)}">Escolher uma aula</a></p>`;
     return;
   }
