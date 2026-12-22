@@ -46,6 +46,17 @@ D) 0,1 mm
 
 A incerteza declarada no certificado de calibração é definida por dois parâmetros: o **intervalo de incerteza** (por exemplo, ± 0,02 mm) e a **probabilidade de abrangência** (normalmente 95%, com fator k ≈ 2).
 
+```pratica
+tipo: criar
+id: medidas-enganosas
+titulo: Invente medidas que enganam
+pedido: Uma peça tem 10,00 mm. Invente três medições repetidas que sejam parecidas entre si, mas erradas.
+campo: Minhas três medidas | E o que elas mostram
+modelo: 10,21 mm, 10,20 mm e 10,21 mm. A repetibilidade é boa, mas a exatidão é ruim. Parece erro sistemático: vale calibrar o instrumento.
+confira: As três são parecidas entre si
+confira: Todas estão longe de 10,00 mm
+```
+
 ### Sistema Internacional de Unidades
 
 As sete unidades de base são metro, quilograma, segundo, ampere, kelvin, mol e candela. As derivadas que mais caem: newton (N = kg·m/s²), pascal (Pa = N/m²), joule (J = N·m), watt (W = J/s), hertz (Hz = 1/s) e radiano.

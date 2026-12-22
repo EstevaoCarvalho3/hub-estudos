@@ -65,6 +65,18 @@ item: Ferro fundido cinzento | Frágil | É um exemplo clássico.
 item: Aço de baixo carbono | Dúctil | Escoa e afina antes de romper.
 ```
 
+```pratica
+tipo: criar
+id: ductil-em-casa
+titulo: Dúctil e frágil perto de você
+pedido: Olhe em volta. Ache um objeto que entorta antes de quebrar e outro que quebra sem avisar. Não precisa quebrar nada.
+campo: Dúctil | Objeto e motivo
+campo: Frágil | Objeto e motivo
+modelo: Clipe de metal: entorta bastante antes de quebrar.
+modelo: Copo de vidro: quebra quase sem se deformar.
+confira: O motivo fala de deformação, não de força
+```
+
 ### Flexão
 
 ```latex

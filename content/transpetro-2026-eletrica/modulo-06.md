@@ -45,6 +45,17 @@ item: A corrente de um cabo sem abrir o circuito | Alicate amperímetro | Abraç
 - **TC (transformador de corrente):** reproduz a corrente do primário no secundário, isolado e em proporção conhecida, em geral 5 A ou 1 A. Nunca abra o secundário com o primário energizado: surge tensão perigosa.
 - **TP (transformador de potencial):** reproduz a tensão, em geral 115 V no secundário. Nunca coloque o secundário em curto.
 
+```pratica
+tipo: criar
+id: aviso-tc
+titulo: Escreva o aviso do painel
+pedido: Um painel tem um TC em funcionamento. Escreva o aviso que ficaria ao lado dele.
+campo: O aviso | O que não fazer e por quê
+modelo: Perigo: não abra o secundário deste TC com o circuito ligado. Surge tensão perigosa.
+confira: Diz o que não fazer
+confira: Diz o que acontece se fizer
+```
+
 ### Grandezas e SI
 
 Unidades de base: metro, quilograma, segundo, ampere, kelvin, mol e candela. Derivadas elétricas: volt, ohm, watt, joule, coulomb, farad, henry, tesla e weber. Símbolos não têm plural nem ponto.

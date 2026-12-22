@@ -38,6 +38,17 @@ E) 220 SUS
 > O número ISO VG é a viscosidade cinemática média em centistokes a 40 °C.
 ```
 
+```pratica
+tipo: criar
+id: ler-rotulo
+titulo: Leia o rótulo para um amigo
+pedido: No frasco está escrito "SAE 5W-30". Explique o que os dois números dizem.
+campo: Minha explicação | Um número de cada vez
+modelo: 5W é o comportamento no frio: quanto menor, mais fácil o óleo circula na partida. 30 é a viscosidade a quente, a 100 °C.
+confira: Falei do frio e do quente
+confira: Não disse que o número é a temperatura
+```
+
 ### Aditivos
 
 | Aditivo | Função |

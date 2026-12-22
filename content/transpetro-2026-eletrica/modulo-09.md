@@ -55,6 +55,17 @@ passo: Proteção dos elementos energizados na zona controlada
 passo: Sinalização de impedimento de reenergização
 ```
 
+```pratica
+tipo: criar
+id: responder-novato
+titulo: Responda ao apressado
+pedido: Alguém quer pular a constatação da ausência de tensão: "Já desliguei a chave, está seguro." Escreva a sua resposta.
+campo: Minha resposta | Curta e com o motivo
+modelo: A chave pode ser a errada, ou o fio pode receber energia de outro circuito. Só a medição mostra que não há tensão. Ninguém começa antes dela.
+confira: Dei um motivo concreto
+confira: A medição continua obrigatória
+```
+
 ### Documentação e pessoas
 
 - **Prontuário de Instalações Elétricas:** obrigatório para carga instalada acima de 75 kW. A prova de 2023 escreveu 75 kVA e manteve o prontuário como resposta.

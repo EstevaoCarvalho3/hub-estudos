@@ -79,6 +79,17 @@ pergunta: Queda em volts | 10*i*l/1000 | 10 × {i} × {l/1000} = {10*i*l/1000} V
 pergunta: Queda em porcentagem | 10*i*l/1000/220*100 | {10*i*l/1000} ÷ 220 × 100 = {10*i*l/1000/220*100}%. Compare com 4%. | %
 ```
 
+```pratica
+tipo: criar
+id: inventar-queda
+titulo: Invente um circuito e dê o veredito
+pedido: Escolha uma tensão e uma queda em volts. Calcule a porcentagem e diga se passa de 4%.
+campo: Meu circuito | Tensão, queda, porcentagem e veredito
+modelo: Circuito de 127 V com queda de 6 V: 6 ÷ 127 ≈ 4,7%. Passou de 4%. Um fio mais grosso diminui a queda.
+confira: Dividi a queda pela tensão da rede
+confira: Dei o veredito
+```
+
 ### Neutro rompido
 
 Com o neutro do alimentador rompido e cargas mal distribuídas entre as fases, o ponto neutro se desloca. A fase com menos carga sofre sobretensão, que pode queimar equipamentos.

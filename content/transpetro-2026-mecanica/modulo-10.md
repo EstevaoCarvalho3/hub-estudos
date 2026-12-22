@@ -98,6 +98,17 @@ pergunta: Carbono do SAE 10{c} | c/100 | {c} ÷ 100 = {c/100}%
 pergunta: Carbono do SAE 41{c+5} | (c+5)/100 | {c+5} ÷ 100 = {(c+5)/100}%
 ```
 
+```pratica
+tipo: criar
+id: inventar-codigo
+titulo: Traduza um aço
+pedido: Escolha um código da tabela, complete com o carbono e explique para quem nunca viu.
+campo: Meu aço | Código, família e carbono
+modelo: SAE 4130: aço com cromo e molibdênio e 0,30% de carbono.
+confira: Os dois primeiros números viraram a família
+confira: Os dois últimos viraram o carbono
+```
+
 ### Aços inoxidáveis e ferros fundidos
 
 O aço é inoxidável a partir de cerca de 10,5% de cromo, que forma uma camada passiva.

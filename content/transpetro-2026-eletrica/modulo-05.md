@@ -37,6 +37,18 @@ item: Um motor trabalha um pouco acima da corrente nominal por muito tempo | Rel
 item: Dois fios se encostam e causam um curto na tomada | Disjuntor | A parte magnética atua rápido.
 ```
 
+```pratica
+tipo: criar
+id: quem-protege-quem
+titulo: Quem protege a pessoa e quem protege o fio?
+pedido: Uma lavanderia tem tomadas perto da água. Escolha os dois dispositivos e diga por quê.
+campo: Protege a pessoa | Dispositivo e motivo
+campo: Protege o fio | Dispositivo e motivo
+modelo: DR de 30 mA: ele percebe a corrente que foge para a terra e desliga.
+modelo: Disjuntor termomagnético: ele desliga na sobrecarga e no curto-circuito.
+confira: Não usei o mesmo dispositivo para os dois papéis
+```
+
 ### Partida de motores
 
 | Método | Tensão no motor | Corrente e torque de partida | Requisito |

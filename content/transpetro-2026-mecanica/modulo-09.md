@@ -16,6 +16,21 @@ Q = m\,c\,\Delta T \qquad Q_{latente} = m\,L
 | Convecção | Por fluido em movimento | Ar soprado num radiador |
 | Radiação | Por ondas eletromagnéticas, sem meio | Chama da caldeira aquecendo os tubos |
 
+```pratica
+tipo: criar
+id: calor-na-cozinha
+titulo: Ache os três na cozinha
+pedido: Dê um exemplo de cozinha para cada jeito de o calor passar.
+campo: Condução | Pelo material
+campo: Convecção | Pelo fluido em movimento
+campo: Radiação | Por ondas
+modelo: O cabo da colher de metal esquenta dentro da panela.
+modelo: A água quente sobe e a fria desce na panela.
+modelo: Sinto o calor da brasa sem encostar nela.
+confira: Os três exemplos são diferentes
+confira: Na convecção, algo se move
+```
+
 ### Trocadores de calor
 
 ```latex

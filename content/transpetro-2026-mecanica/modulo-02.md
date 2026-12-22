@@ -17,6 +17,17 @@ p_{absoluta} = p_{manométrica} + p_{atmosférica} \qquad \Delta p = \rho\, g\, 
 
 Vacuômetro mede abaixo da atmosférica; manovacuômetro mede acima e abaixo.
 
+```pratica
+tipo: criar
+id: pressao-pneu
+titulo: A pressão do pneu
+pedido: O manômetro do posto mostra 2 bar. Um amigo diz que essa é toda a pressão dentro do pneu. Explique. Considere a atmosfera com 1 bar.
+campo: Minha explicação | Manométrica e absoluta
+modelo: 2 bar é a pressão manométrica, o que passa da atmosfera. A absoluta soma a atmosfera: 2 + 1 = 3 bar.
+confira: Usei as palavras manométrica e absoluta
+confira: A conta soma a pressão atmosférica
+```
+
 ### Temperatura
 
 | Sensor | Como funciona | Destaque |

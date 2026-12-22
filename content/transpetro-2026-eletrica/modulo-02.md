@@ -55,6 +55,17 @@ pergunta: Potência aparente antes do banco | 5*k | √({4*k}² + {3*k}²) = {5*
 pergunta: Reativo visto pela rede com o banco | 2*k | {3*k} − {k} = {2*k} kvar | kvar
 ```
 
+```pratica
+tipo: criar
+id: comparar-potencias
+titulo: Invente uma comparação
+pedido: Explique potência ativa, reativa e aparente com algo do dia a dia.
+campo: Minha comparação | É como...
+modelo: É como um copo de chope: o líquido é a potência ativa, a espuma é a reativa e o copo cheio é a aparente. É só uma ideia: na conta, elas formam um triângulo.
+confira: Cada potência virou uma coisa
+confira: A ativa é a parte que faz o trabalho
+```
+
 ### Energia
 
 1 kWh = 1.000 W × 3.600 s = 3,6 × 10⁶ J.

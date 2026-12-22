@@ -37,6 +37,19 @@ D) O filtro de retorno
 
 O ar comprimido passa por compressor, resfriador, secador, reservatório e, antes do uso, pela **unidade de conservação FRL**: filtro, regulador de pressão e lubrificador. A pressão de trabalho típica é de cerca de 6 bar. Por ser compressível, o ar dá velocidade e limpeza, mas pouca precisão de posição e força limitada.
 
+```pratica
+tipo: criar
+id: ar-ou-oleo
+titulo: Ar ou óleo?
+pedido: Escolha o sistema para cada trabalho e diga por quê.
+campo: Levantar um carro na oficina | Hidráulica ou pneumática?
+campo: Soprar e empurrar embalagens leves | Hidráulica ou pneumática?
+modelo: Hidráulica: o óleo quase não se comprime e trabalha com pressão alta, então dá muita força com controle.
+modelo: Pneumática: o ar é rápido e limpo, e a força necessária é pequena.
+confira: Um motivo fala de força
+confira: O outro fala de velocidade ou limpeza
+```
+
 ### Bombas
 
 | Tipo | Como funciona | Cuidados |

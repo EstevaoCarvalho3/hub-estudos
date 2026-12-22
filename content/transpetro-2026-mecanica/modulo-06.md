@@ -36,6 +36,17 @@ E) 8 kPa
 > p = ρ g h = 800 × 10 × 5 = 40.000 Pa = 40 kPa.
 ```
 
+```pratica
+tipo: criar
+id: inventar-tanque
+titulo: Invente um tanque
+pedido: Escolha um líquido e uma altura. Calcule a pressão manométrica no fundo, com g = 10 m/s². A água tem 1.000 kg/m³.
+campo: Meu tanque | Líquido, altura e pressão
+modelo: 3 m de água: 1.000 × 10 × 3 = 30.000 Pa, ou 30 kPa.
+confira: Usei a altura em metros
+confira: Não precisei da largura do tanque
+```
+
 ### Continuidade
 
 ```latex

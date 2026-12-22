@@ -60,6 +60,17 @@ No movimento circular:
 
 Exemplo: um carro acelera a 0,5 m/s² e a roda tem raio de 0,25 m. A aceleração angular da roda é α = a/r = 0,5/0,25 = 2 rad/s². Atenção: a prova pode dar o **diâmetro**; divida por 2 antes.
 
+```pratica
+tipo: criar
+id: inventar-movimento
+titulo: Invente um movimento
+pedido: Escolha a velocidade inicial, a aceleração e o tempo. Calcule a velocidade final.
+campo: Minha conta | Com unidades
+modelo: Uma moto a 5 m/s acelera a 2 m/s² por 4 s: 5 + 2 × 4 = 13 m/s.
+confira: Escrevi as unidades
+confira: A aceleração multiplica o tempo
+```
+
 ### Dinâmica, trabalho e energia
 
 ```latex

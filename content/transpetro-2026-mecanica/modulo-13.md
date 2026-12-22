@@ -68,6 +68,17 @@ pergunta: Cota do primeiro lado | m*k | {m} × {k} = {m*k} mm
 pergunta: Tamanho do outro lado no papel | 30 | {k*30} ÷ {k} = 30 mm
 ```
 
+```pratica
+tipo: criar
+id: escala-real
+titulo: Do objeto para o papel
+pedido: Meça um objeto retangular. Diga com que tamanho ele fica no papel na escala 1:2 e que número vai na cota.
+campo: Meu objeto | Medida real, medida no papel e cota
+modelo: Uma caixa de 120 mm por 80 mm fica com 60 mm por 40 mm no papel. A cota continua 120 e 80.
+confira: No papel, ficou com a metade
+confira: A cota mostra a medida real
+```
+
 ### Perspectivas
 
 | Perspectiva | Eixos | Uso |

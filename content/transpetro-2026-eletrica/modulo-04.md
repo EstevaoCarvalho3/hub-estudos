@@ -55,6 +55,17 @@ item: Diminui com aço-silício de grão orientado no núcleo | Histerese | Esse
 item: Cresce com o quadrado da corrente | Cobre | É o efeito Joule: R × I².
 ```
 
+```pratica
+tipo: criar
+id: inventar-trafo
+titulo: Projete um transformador no papel
+pedido: Escolha a tensão de entrada e a de saída. Com 1.000 espiras na entrada, quantas precisa na saída?
+campo: Meu transformador | Tensões e espiras
+modelo: De 220 V para 11 V: 1.000 × 11 ÷ 220 = 50 espiras na saída.
+confira: A proporção das espiras é igual à das tensões
+confira: Se a tensão diminuiu, as espiras também diminuíram
+```
+
 ### Motor de indução trifásico
 
 ```latex

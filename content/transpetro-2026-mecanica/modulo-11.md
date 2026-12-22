@@ -66,6 +66,18 @@ E) Brinell
 > Vickers usa pirâmide de diamante com 136° entre faces. O Rockwell C usa cone de diamante, e o Brinell, esfera.
 ```
 
+```pratica
+tipo: criar
+id: escolher-dureza
+titulo: Que ensaio de dureza você pediria?
+pedido: Escolha o método para cada peça e diga por quê.
+campo: Bloco de ferro fundido | Método e motivo
+campo: Sola de borracha | Método e motivo
+modelo: Brinell: a marca é grande e pega uma área maior de um material heterogêneo.
+modelo: Shore A: é o método feito para borrachas.
+confira: O motivo combina com o material
+```
+
 ### Outros ensaios destrutivos
 
 | Ensaio | O que avalia |

@@ -49,6 +49,17 @@ dica: P = √3 × VL × IL × FP. Divida por 1.000 para ter kW.
 pergunta: Potência ativa | 1.73*380*i*0.8/1000 | 1,73 × 380 × {i} × 0,80 ÷ 1.000 = {1.73*380*i*0.8/1000} kW
 ```
 
+```pratica
+tipo: criar
+id: inventar-carga
+titulo: Invente uma carga trifásica
+pedido: A rede é de 380 V. Escolha uma corrente de linha e um fator de potência e calcule a potência ativa. Use √3 ≈ 1,73.
+campo: Minha conta | Corrente, fator de potência e P
+modelo: 10 A e fator de potência 0,8: P = 1,73 × 380 × 10 × 0,8 ≈ 5.259 W.
+confira: Usei a tensão e a corrente de linha
+confira: O fator de potência ficou entre 0 e 1
+```
+
 ### Relações que caem como pegadinha
 
 - Duas cargas, uma em Δ e outra em Y, puxando a mesma corrente de linha: a corrente de fase do Δ é IL/√3 e a do Y é IL. A razão Δ/Y é √3/3.

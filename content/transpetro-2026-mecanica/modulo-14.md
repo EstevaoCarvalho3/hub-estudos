@@ -73,6 +73,17 @@ pergunta: MTBF | 100-r | {n*100-n*r} ÷ {n} = {100-r} h
 pergunta: Disponibilidade | 100-r | {n*100-n*r} ÷ {n*100} = {100-r}% | %
 ```
 
+```pratica
+tipo: criar
+id: inventar-indicadores
+titulo: Invente um mês de máquina
+pedido: Escolha as horas de operação, o número de falhas e as horas de reparo. Calcule MTBF, MTTR e disponibilidade.
+campo: Meu mês | Os dados e os três resultados
+modelo: Operou 190 h, falhou 2 vezes e ficou 10 h em reparo. MTBF = 95 h. MTTR = 5 h. Disponibilidade = 95 ÷ 100 = 95%.
+confira: MTBF usa as horas de operação, e MTTR, as de reparo
+confira: A disponibilidade ficou abaixo de 100%
+```
+
 ### Segurança, meio ambiente e saúde
 
 | NR | Tema |

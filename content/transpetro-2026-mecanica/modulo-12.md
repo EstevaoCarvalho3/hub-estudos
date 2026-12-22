@@ -80,6 +80,18 @@ item: Vareta com revestimento que forma escória | Eletrodo revestido | É vers�
 item: Arco coberto por fluxo granulado | Arco submerso | Tem alta deposição.
 ```
 
+```pratica
+tipo: criar
+id: escolher-solda
+titulo: Escolha o processo de solda
+pedido: Diga que processo você usaria em cada trabalho e por quê. É treino no papel.
+campo: Conserto simples em um portão de aço | Processo e motivo
+campo: Passe de raiz em uma tubulação | Processo e motivo
+modelo: Eletrodo revestido: é barato e versátil, e o próprio revestimento protege a solda.
+modelo: TIG: dá alta qualidade, com eletrodo que não se consome e argônio.
+confira: Cada motivo usa uma marca do processo
+```
+
 ### Juntas, chanfros e símbolos
 
 Juntas: de topo, em ângulo (T), sobreposta, de canto e de aresta. Chanfros: em V, meio-V, X, U, J e K, conforme a espessura e o acesso.

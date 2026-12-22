@@ -65,6 +65,16 @@ i = \frac{n_1}{n_2} = \frac{d_2}{d_1}
 
 Correia em V não deve tocar o fundo do canal. Em conjuntos com várias correias, troque todas juntas.
 
+```pratica
+tipo: criar
+id: escolher-correia
+titulo: Escolha a correia
+pedido: Uma máquina tem dois eixos que precisam girar sempre no mesmo ritmo. Escolha a correia e convença o dono da oficina.
+campo: Minha escolha | Qual e por quê
+modelo: Correia sincronizada: os dentes não deixam escorregar, então os dois eixos mantêm o ritmo.
+confira: O motivo fala de escorregamento
+```
+
 ### Engrenagens
 
 ```latex

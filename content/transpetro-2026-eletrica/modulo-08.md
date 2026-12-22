@@ -38,6 +38,19 @@ Aqui, · é E, + é OU e ' é NÃO. NAND é o E com a saída invertida, e NOR é
 
 Para ler um diagrama lógico, escreva a saída de cada porta, da entrada para a saída, e só então simplifique. NAND e NOR são portas universais.
 
+```pratica
+tipo: criar
+id: inventar-logica
+titulo: Escreva a lógica de uma máquina
+pedido: Uma prensa só liga com a porta fechada (P) e o botão apertado (B), e nunca com a emergência acionada (M). É treino de lógica, não projeto de segurança.
+campo: A regra em palavras | Use E, OU e NÃO
+campo: A expressão | Use ·, + e '
+modelo: Liga se a porta está fechada E o botão está apertado E a emergência NÃO está acionada.
+modelo: L = P · B · M'
+confira: As três condições precisam valer juntas
+confira: A emergência aparece com NÃO
+```
+
 ### Entrada digital de CLP com pull-up
 
 CLP é o controlador lógico programável, o computador que comanda máquinas. O resistor de pull-up liga a entrada do CLP ao positivo da fonte, e a chave liga a entrada ao 0 V. Com a chave aberta, a entrada fica em nível alto. Com a chave fechada, toda a tensão da fonte cai no resistor. Com a chave aberta, o resistor forma um divisor com a resistência interna da entrada. Ele precisa ser pequeno o bastante para garantir nível alto e grande o bastante para não aquecer com a chave fechada.
