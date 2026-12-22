@@ -60,7 +60,7 @@ item: Só entrega com pagamento | Regra | É o caso geral.
 ```
 ````
 
-Depois de mexer em exercícios, rode `python -X utf8 ferramentas/validar.py`.
+Depois de mexer em exercícios, rode `python -X utf8 ferramentas/validar.py`. Ele também confere se o número de exercícios no `resumo` do catálogo está certo.
 
 Em `conta`, o valor é em reais. Para outra unidade, use `unidade: V` ou um quarto trecho em `pergunta`. `ordenar` usa uma linha `passo:` para cada etapa, na ordem certa. Em `criar`, `antes: modulo/id` mostra o antes e depois, e `livre: sim` desliga o aviso de palavra vaga. No catálogo, `habilidade` diz o que a pessoa sai sabendo da aula.
 
@@ -68,7 +68,7 @@ O que a pessoa escreve fica em **Criações**. Cada aula tem três marcas: come�
 
 O hub pode ser instalado no celular (`manifest.webmanifest`) e guarda uma cópia do que já foi aberto para uso sem internet (`sw.js`, rede primeiro).
 
-Questões erradas, no simulado ou no teste rápido, vão para o caderno de erros (Revisar). Cada flashcard tem o campo `modulo` (opcional): ele só entra na fila depois que a pessoa começa aquela aula. Os flashcards usam repetição espaçada: Errei volta na mesma sessão, Difícil e Fácil marcam a próxima revisão.
+Questões erradas, no simulado ou no teste rápido, vão para o caderno de erros (Revisar). Cada flashcard tem o campo `modulo` (opcional): ele só entra na fila depois que a pessoa termina aquela aula. Os flashcards usam repetição espaçada: Errei volta na mesma sessão, Difícil e Fácil marcam a próxima revisão.
 
 ## Testar localmente
 

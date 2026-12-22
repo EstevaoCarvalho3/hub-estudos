@@ -17,7 +17,7 @@ let aoSalvar = null;
 let aoAbrir = null;
 
 function estadoVazio() {
-  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], cartoes: {}, marcos: {}, completas: {}, cartasLivres: {}, desenhos: {}, combinado: '', meta: 30, ultima: null };
+  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], cartoes: {}, marcos: {}, completas: {}, cartasLivres: {}, desenhos: {}, mostrados: {}, combinado: '', meta: 30, ultima: null };
 }
 
 function carregarEstado() {
@@ -378,6 +378,10 @@ function proximoModulo(t, indice) {
   if (aberta && !estado.lidos[`${t.id}/${aberta.id}`] && situacaoAula(t, aberta, indice).feitos) {
     return aberta;
   }
+  const pelaMetade = modulos.find((m) => !estado.lidos[`${t.id}/${m.id}`] && situacaoAula(t, m, indice).feitos);
+  if (pelaMetade) {
+    return pelaMetade;
+  }
   // quem já concluiu uma aula antes dos exercícios existirem não volta para ela à força
   return modulos.find((m) => !estado.lidos[`${t.id}/${m.id}`]) || modulos.find((m) => situacaoAula(t, m, indice).nivel < 2 && situacaoAula(t, m, indice).total) || null;
 }
@@ -477,17 +481,14 @@ async function tarefasDaTrilha(t) {
     const legenda = s.total && !s.faltam ? 'Exercícios feitos. Falta só concluir a aula' : s.feitos ? `Continue de onde parou · ${s.faltam} ${s.faltam === 1 ? 'exercício' : 'exercícios'}` : `Próxima aula${s.total ? ` · ${s.total} ${s.total === 1 ? 'exercício' : 'exercícios'}` : ''}`;
     tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/ler/${esc(prox.id)}${s.feitos && s.faltam ? '/continuar' : ''}"><b>${esc(numeroModulo(prox.titulo))}</b><span>${esc(subtituloModulo(prox.titulo))}<small>${legenda}</small></span></a>`);
   }
-  // terminou as aulas: o próximo passo é a avaliação, ou mostrar o projeto quando o curso não tem uma
+  // terminou as aulas: o próximo passo é a avaliação
   if (!prox) {
     const prova = t.avaliacoes.find((a) => !estado.tentativas.some((r) => r.trilha === t.id && r.avaliacao === a.id));
-    const projeto = (t.projetos || [])[0];
     if (prova) {
       tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/avaliacao/${esc(prova.id)}"><b>★</b><span>${esc(prova.titulo)}<small>Você terminou as aulas. Veja o que você já aprendeu</small></span></a>`);
-    } else if (projeto && !t.avaliacoes.length) {
-      tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/projeto/${esc(projeto.id)}"><b>★</b><span>Mostre o seu projeto a alguém<small>${esc(projeto.titulo)}</small></span></a>`);
     }
   }
-  if ((await itensDeTreino(t)).length) {
+  if ((await itensDeTreino(t)).length >= MINIMO_DO_TREINO) {
     tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/treino"><b>5'</b><span>Treino rápido, com o que você já viu<small>${esc(t.titulo)}</small></span></a>`);
   }
   const velha = criacaoParaMelhorar(t.id, indice);
@@ -504,6 +505,11 @@ async function tarefasDaTrilha(t) {
     if (total) {
       tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/flashcards"><b>${total}</b><span>Cartões para hoje<small>${esc(t.titulo)}</small></span></a>`);
     }
+  }
+  // curso sem avaliação termina mostrando o projeto; sai da lista quando a pessoa copia, baixa ou imprime
+  const projeto = (t.projetos || [])[0];
+  if (!prox && projeto && !t.avaliacoes.length && !estado.mostrados[`${t.id}/${projeto.id}`]) {
+    tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/projeto/${esc(projeto.id)}"><b>★</b><span>Mostre o seu projeto a alguém<small>${esc(projeto.titulo)}</small></span></a>`);
   }
   return tarefas;
 }
@@ -696,8 +702,9 @@ async function telaTrilha(id) {
   if (proximo) {
     acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/ler/${esc(proximo.id)}"><strong>${p.lidos ? 'Continuar estudando' : 'Começar'}</strong><span>${esc(proximo.titulo)}</span></a>`);
   }
-  if ((await itensDeTreino(t)).length) {
-    acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/treino"><strong>Treino de 5 minutos</strong><span>6 exercícios do que você já estudou</span></a>`);
+  const paraTreinar = (await itensDeTreino(t)).length;
+  if (paraTreinar >= MINIMO_DO_TREINO) {
+    acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/treino"><strong>Treino de 5 minutos</strong><span>${paraTreinar} exercícios do que você já estudou</span></a>`);
   }
   const nCriacoes = criacoes(id).length;
   if (nCriacoes) {

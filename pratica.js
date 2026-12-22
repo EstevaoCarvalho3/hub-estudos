@@ -593,6 +593,9 @@ function itensDaAula(t, m, indice) {
   return itens;
 }
 
+/** Com menos que isso, o treino só repetiria a pergunta que a pessoa acabou de responder. */
+const MINIMO_DO_TREINO = 3;
+
 async function itensDeTreino(t, quantos = 6) {
   const indice = await indiceTrilha(t);
   const baldes = [];
@@ -1454,9 +1457,10 @@ async function telaProjeto(id, projetoId) {
         ${x.versao ? `${camposHtml(x.versao.campos)}<p class="so-tela"><a href="${esc(x.link)}">Melhorar esta parte</a></p>` : `<p class="aviso">${x === proxima ? `<a class="botao principal" href="${esc(x.link)}">Criar esta peça</a>` : `Nasce em: ${esc(subtituloModulo(x.modulo.titulo))}`}</p>`}</section>`).join('')}</div>`;
   if (prontas.length) {
     const texto = `# ${projeto.titulo}\n\n${prontas.map((x) => `## ${x.nome}\n\n${x.versao.campos.map((c) => (x.versao.campos.length > 1 ? `**${c.rotulo}**\n\n${c.valor}` : c.valor)).join('\n\n')}`).join('\n\n')}\n`;
-    document.getElementById('copiar-projeto').onclick = (e) => copiarTexto(texto, e.currentTarget);
-    document.getElementById('baixar-projeto').onclick = () => baixarArquivo(`projeto-${projeto.id}.md`, texto, 'text/markdown');
-    document.getElementById('imprimir').onclick = () => window.print();
+    const mostrou = () => { estado.mostrados[`${id}/${projeto.id}`] = dataLocal(); salvar(); };
+    document.getElementById('copiar-projeto').onclick = (e) => { copiarTexto(texto, e.currentTarget); mostrou(); };
+    document.getElementById('baixar-projeto').onclick = () => { baixarArquivo(`projeto-${projeto.id}.md`, texto, 'text/markdown'); mostrou(); };
+    document.getElementById('imprimir').onclick = () => { mostrou(); window.print(); };
   }
 }
 
