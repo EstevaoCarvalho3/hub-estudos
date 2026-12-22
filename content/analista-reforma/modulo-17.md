@@ -79,10 +79,15 @@ confira: Meu colega entenderia sem abrir a tabela
 | Nota | Campos novos exigidos a partir de |
 | --- | --- |
 | NF-e e NFC-e, regime normal | 03/08/2026 |
-| NFS-e, serviços em geral | 01/10/2026 |
+| NFS-e, serviços em geral, regime normal | 01/10/2026 |
+| NFS-e, serviços em geral, Simples | 01/01/2027 |
 | Parte das NFS-e, como locação e condomínio | 01/01/2027 |
 | NF-e e NFC-e do Simples | 01/03/2027 |
 | NFS-e de licenciamento de software e streaming | 01/03/2027 |
+
+Fontes: [cronograma da Receita](https://www.gov.br/receitafederal/pt-br/acesso-a-informacao/acoes-e-programas/reforma-tributaria-do-consumo/orientacoes-da-reforma-tributaria/cronograma), atualizado em 19/11/2026, e [Ato Conjunto nº 7/2026](https://normasinternet2.receita.fazenda.gov.br/api/consulta-externa/ato/154548/visao/original).
+
+**Cobrar e informar são datas diferentes.** A decisão do STF de 21/12/2026 adiou o começo da cobrança para março. Até 22/12/2026, não achamos ato oficial mudando as datas desta tabela. Confira o cronograma antes de usar uma data no trabalho.
 
 ### Aceita não quer dizer certa
 
