@@ -8,6 +8,8 @@ O SIS leva o processo a um estado seguro quando as proteções normais falham. E
 
 O SIL é a classificação de redução de risco de uma FIS, de 1 a 4. Quanto maior, mais rigoroso. SIL não mede resistência física, complexidade nem frequência de manutenção.
 
+PFD é a chance de a proteção falhar bem na hora em que é chamada, como um extintor que não funciona no incêndio. 10⁻² é 1 falha em 100 chamadas, e 10⁻³ é 1 em 1.000. O fator de redução é o inverso: PFD de 1 em 100 reduz o risco 100 vezes.
+
 | SIL | PFD média | Fator de redução de risco |
 | --- | --- | --- |
 | 1 | 10⁻² a 10⁻¹ | 10 a 100 |

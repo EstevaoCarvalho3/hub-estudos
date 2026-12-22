@@ -35,6 +35,12 @@ V_c = \frac{\pi\, D\, n}{1000} \quad (V_c \text{ em m/min, } D \text{ em mm, } n
 
 Exemplo: peça de 40 mm a 800 rpm. Vc = 3,14 × 40 × 800 / 1000 ≈ 100 m/min.
 
+Para achar a rotação, use a fórmula ao contrário: n = 1.000 × Vc ÷ (π × D). Exemplo: barra de 25 mm a 60 m/min, com π = 3.
+
+1. Em cima: 1.000 × 60 = 60.000.
+2. Embaixo: 3 × 25 = 75.
+3. n = 60.000 ÷ 75 = 800 rpm.
+
 | Processo | Movimento principal | Usos |
 | --- | --- | --- |
 | Torneamento | A peça gira | Superfícies cilíndricas, cônicas, roscas, faceamento |

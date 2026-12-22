@@ -51,6 +51,12 @@ MTBF = \frac{\text{tempo de operação}}{\text{número de falhas}} \qquad MTTR =
 
 Exemplo: no mês, o equipamento ficou 150 h disponível e 50 h em manutenção. D = 150 / 200 = 0,75.
 
+Outro exemplo: a máquina operou 300 h, falhou 3 vezes e ficou 15 h em reparo.
+
+1. MTBF: 300 ÷ 3 = 100 h.
+2. MTTR: 15 ÷ 3 = 5 h.
+3. D = 100 ÷ 105 ≈ 0,95, ou 95%.
+
 Na vibração, 1× é um pico por volta do eixo e 2×, dois picos por volta. Radial é na direção do raio; axial, ao longo do eixo.
 
 | Na vibração | Sinal típico |

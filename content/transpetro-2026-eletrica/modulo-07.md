@@ -4,6 +4,15 @@ Este módulo cobre os itens 8 e 10.1 do edital e valeu 7 questões em 2023. A ba
 
 ### NBR 5410 em pontos
 
+Quatro palavras para começar:
+
+- **DR:** compara a corrente que vai com a que volta, como quem confere o troco. Se falta corrente, ela está fugindo, e ele desliga.
+- **Seccionamento:** desligar, separar o circuito da fonte.
+- **Equipotencialização:** ligar as partes metálicas entre si, para não haver tensão perigosa entre elas.
+- **Eletrodo de aterramento:** o metal enterrado que faz contato com o solo, como uma haste.
+
+Agora, as regras:
+
 - Vale para instalações de baixa tensão: até 1.000 V em CA e 1.500 V em CC.
 - Proteção contra choque tem duas frentes. Contato direto é tocar no fio energizado: evita-se com isolação, barreiras e invólucros. Contato indireto é tocar em uma carcaça que ficou energizada por defeito: evita-se com seccionamento automático e equipotencialização. As duas são obrigatórias.
 - Condutores que escoam corrente de falta, como o de proteção, precisam suportá-la sem aquecimento excessivo.

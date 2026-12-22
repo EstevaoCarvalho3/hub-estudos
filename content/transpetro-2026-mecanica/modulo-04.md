@@ -21,6 +21,14 @@ Exemplo: uma barra de 2 m alonga 0,01 mm. ε = 0,01 / 2.000 = 5 × 10⁻⁶ = 5 
 
 Coeficiente de segurança: n = tensão limite ÷ tensão admissível. Para materiais dúcteis, a tensão limite costuma ser o escoamento; para frágeis, a ruptura.
 
+Escoamento é o ponto em que a peça começa a deformar e não volta mais. Tensão é força espalhada em uma área: o salto fino marca o piso, e o tênis não.
+
+Exemplo: 12 kN em uma seção de 80 mm², com escoamento de 300 MPa.
+
+1. 12 kN = 12.000 N.
+2. Tensão: 12.000 ÷ 80 = 150 MPa.
+3. Segurança: 300 ÷ 150 = 2. A peça aguenta o dobro antes de escoar.
+
 ```questao
 Um tirante de aço com seção de 100 mm² suporta 20 kN. A tensão normal é de
 A) 2.000 MPa

@@ -4,6 +4,10 @@ Cobre os itens 16, 17 e 22 do edital. Em 2023 caíram 2 questões (diagramas ten
 
 ### Diagrama ferro-carbono
 
+Aço é ferro com um pouco de carbono. Pense em um bolo: mudar a receita ou o forno muda o resultado. No aço, mudam o carbono e o jeito de esfriar.
+
+Três nomes para começar: **ferrita** é a parte mole, **cementita** é a parte dura e quebradiça, e **perlita** são camadas finas das duas. Eutetoide é o aço com 0,77% de carbono. Hipo é abaixo disso, e hiper é acima.
+
 | Faixa de carbono | Material |
 | --- | --- |
 | Até cerca de 2,11% | Aço |

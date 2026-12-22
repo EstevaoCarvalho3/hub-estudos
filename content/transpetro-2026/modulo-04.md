@@ -141,6 +141,19 @@ Massa é medida por célula de carga, balança ou Coriolis. Densidade: ρ = m/V,
 
 ### Sinal 4–20 mA
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 250" role="img" aria-label="Um tanque de 0 a 10 metros ao lado de uma régua de 4 a 20 miliampères. Vazio dá 4, metade dá 12 e cheio dá 20.">
+<g fill="currentColor" font-size="14">
+<rect x="50" y="125" width="100" height="85" fill="#1f63c4" opacity=".35"/>
+<path d="M50 40V210H150V40" fill="none" stroke="currentColor" stroke-width="3"/>
+<line x1="50" y1="125" x2="230" y2="125" stroke="#e8590c" stroke-width="2.5" stroke-dasharray="6 4"/>
+<text x="42" y="46" text-anchor="end">10 m</text><text x="42" y="130" text-anchor="end">5 m</text><text x="42" y="214" text-anchor="end">0 m</text>
+<line x1="240" y1="40" x2="240" y2="210" stroke="currentColor" stroke-width="3"/>
+<g stroke="currentColor" stroke-width="3"><line x1="232" y1="40" x2="248" y2="40"/><line x1="232" y1="125" x2="248" y2="125"/><line x1="232" y1="210" x2="248" y2="210"/></g>
+<text x="256" y="46">20 mA</text><text x="256" y="131" font-weight="700">12 mA</text><text x="256" y="215">4 mA</text>
+<text x="100" y="24" text-anchor="middle" font-weight="700">Tanque</text><text x="244" y="24" text-anchor="middle" font-weight="700">Sinal</text>
+<text x="170" y="240" text-anchor="middle" font-size="13">Vazio dá 4, não zero.</text>
+</g></svg><figcaption>Meio tanque, meio caminho entre 4 e 20: 12 mA.</figcaption></figure>
+
 O padrão de campo usa 4 mA em 0% e 20 mA em 100%. O zero vivo permite detectar fio rompido, porque 0 mA não é um valor válido. O equivalente pneumático é de 3 a 15 psi.
 
 ```latex

@@ -98,6 +98,12 @@ No **furo-base**, o furo é sempre H (afastamento inferior zero) e o eixo varia.
 
 Folga máxima = furo máximo − eixo mínimo. Interferência máxima = eixo máximo − furo mínimo. Essas medidas costumam vir em micrômetros: 1 µm = 0,001 mm.
 
+Exemplo: furo de 30,000 a 30,025 mm e eixo de 29,960 a 29,980 mm.
+
+1. Folga máxima, maior furo e menor eixo: 30,025 − 29,960 = 0,065 mm.
+2. Folga mínima, menor furo e maior eixo: 30,000 − 29,980 = 0,020 mm.
+3. Em micrômetros: 65 µm e 20 µm.
+
 ```questao
 Um furo mede 20,000 a 20,021 mm e o eixo, 19,980 a 19,993 mm. A folga máxima é de
 A) 0,007 mm

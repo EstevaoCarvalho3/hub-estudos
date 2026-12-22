@@ -4,7 +4,7 @@ Este módulo cobre os itens 2.4 e 2.6 do edital e valeu 3 questões em 2023: Kar
 
 ### Bases numéricas
 
-Cada posição binária vale uma potência de 2. Cada dígito hexadecimal equivale a 4 bits.
+Cada posição binária vale uma potência de 2. Cada dígito hexadecimal equivale a 4 bits. Depois do 9, ele usa letras: A = 10, B = 11, C = 12, D = 13, E = 14 e F = 15.
 
 Exemplo: 1011₂ = 8 + 2 + 1 = 11. E 2F₁₆ = 0010 1111₂ = 47.
 
@@ -69,6 +69,10 @@ A + A'B = A + B \qquad A + AB = A \qquad (A \cdot B)' = A' + B' \qquad (A + B)' 
 ```
 
 ### Mapa de Karnaugh
+
+O mapa serve para jogar fora o que não muda o resultado. "Tomo café com açúcar" ou "tomo café sem açúcar" é só "tomo café". Em lógica: A·B + A·B' = A.
+
+Mintermo é uma combinação das entradas em que a saída vale 1. Σm(0, 2) quer dizer: a saída é 1 nas combinações 0 e 2. O número é o binário das entradas: 2 é 0010.
 
 Use sempre a ordem 00, 01, 11, 10 nas linhas e colunas. Assim, células vizinhas mudam um só bit.
 

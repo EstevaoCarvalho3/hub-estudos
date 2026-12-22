@@ -6,6 +6,8 @@ Cobre os itens 11 e 18 do edital. Em 2023 caíram 3 questões: tolerância de ba
 
 Projeção ortogonal é desenhar a peça vista de frente, de cima e de lado. O diedro é a regra que diz onde cada vista fica na folha.
 
+No 1º diedro, imagine uma caixa deitada na folha, com a frente virada para você. Tombe a caixa para a direita: aparece o lado esquerdo. Volte e tombe para baixo: aparece a parte de cima. Por isso, a vista esquerda fica à direita, e a superior, embaixo.
+
 | | 1º diedro | 3º diedro |
 | --- | --- | --- |
 | Onde se usa | Brasil (ABNT), Europa, ISO | Estados Unidos |

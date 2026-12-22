@@ -720,7 +720,7 @@ async function telaTrilha(id) {
 
 /** No celular, o desenho largo desliza para o lado. O botão mostra inteiro, deitado se a tela estiver em pé. */
 function prepararDesenhos(artigo) {
-  artigo.querySelectorAll('.desenho > svg').forEach((svg) => {
+  artigo.querySelectorAll('.desenho:not(.compacto) > svg').forEach((svg) => {
     const trilho = document.createElement('div');
     trilho.className = 'desenho-trilho';
     svg.replaceWith(trilho);

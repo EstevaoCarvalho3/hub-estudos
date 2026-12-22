@@ -85,7 +85,9 @@ Comparação rápida: o TJB é controlado por corrente e o MOSFET por tensão. E
 
 ### Amplificador operacional ideal
 
-Use duas regras na realimentação negativa: tensão igual nas duas entradas e corrente zero nas entradas.
+O amplificador operacional (amp-op) aumenta sinais. Realimentação negativa é levar parte da saída de volta à entrada inversora (−), para o circuito se corrigir. É como regular o chuveiro: você sente a água e ajusta a torneira.
+
+Com ela, use duas regras: tensão igual nas duas entradas e corrente zero nas entradas.
 
 **Ve** é a entrada e **Vs**, a saída. **Rf** é o resistor que traz a saída de volta. **Ri** é o resistor por onde o sinal entra.
 
@@ -100,6 +102,12 @@ Use duas regras na realimentação negativa: tensão igual nas duas entradas e c
 | Comparador | Satura em ±Vsat | Sem realimentação negativa |
 
 Exemplo: inversor com Ri = 10 kΩ, Rf = 47 kΩ e Ve = 0,2 V dá Vs = −0,94 V.
+
+Exemplo de não inversor com Ri = 10 kΩ, Rf = 25 kΩ e Ve = 2 V:
+
+1. Rf ÷ Ri = 25 ÷ 10 = 2,5.
+2. Ganho: 1 + 2,5 = 3,5.
+3. Vs = 3,5 × 2 = 7 V.
 
 No diferencial, R1 liga a entrada inversora, R2 realimenta, R3 liga a entrada não inversora e R4 vai ao terra. Com a outra fonte zerada, a fonte da entrada inversora vê R1. A fonte da não inversora vê R3 + R4.
 

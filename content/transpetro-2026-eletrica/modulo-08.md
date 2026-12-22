@@ -53,11 +53,16 @@ confira: A emergência aparece com NÃO
 
 ### Entrada digital de CLP com pull-up
 
-CLP é o controlador lógico programável, o computador que comanda máquinas. O resistor de pull-up liga a entrada do CLP ao positivo da fonte, e a chave liga a entrada ao 0 V. Com a chave aberta, a entrada fica em nível alto. Com a chave fechada, toda a tensão da fonte cai no resistor. Com a chave aberta, o resistor forma um divisor com a resistência interna da entrada. Ele precisa ser pequeno o bastante para garantir nível alto e grande o bastante para não aquecer com a chave fechada.
+CLP é o controlador lógico programável, o computador que comanda máquinas.
+
+O resistor de pull-up é como a mola de uma porta: sem ninguém mexer, a entrada volta sempre para o nível alto. Ele liga a entrada ao positivo da fonte. A chave liga a entrada ao 0 V.
+
+- **Chave aberta:** a entrada fica em nível alto. A tensão se divide entre o resistor e a resistência interna da entrada. Se o resistor for grande demais, sobra pouca tensão na entrada.
+- **Chave fechada:** a entrada vai a 0 V e toda a tensão da fonte cai no resistor. Se ele for pequeno demais, esquenta.
 
 Exemplo: 12 V, entrada com 4 kΩ, nível alto a partir de 9 V e no máximo 0,2 W no resistor.
 
-1. Nível alto: 12 × 4/(4 + R) ≥ 9, então R ≤ 1,33 kΩ.
+1. Nível alto, com R em kΩ: 12 × 4/(4 + R) ≥ 9. Então 4 + R ≤ 48/9 = 5,33 e R ≤ 1,33 kΩ.
 2. Potência com a chave fechada: 12²/R ≤ 0,2, então R ≥ 720 Ω.
 3. Um resistor de 1 kΩ atende às duas condições.
 
@@ -101,9 +106,13 @@ item: O nível fica sempre um pouco abaixo do desejado | Integral | É erro em r
 
 ### Ganho crítico (Routh-Hurwitz)
 
+Ganho é a força com que o controle reage. Quem gira demais a torneira do chuveiro faz a água ir de quente a fria sem parar. O ganho crítico, K, é o ponto em que esse vaivém não diminui nem aumenta.
+
+Na prova, basta olhar os números que acompanham s² e s.
+
 Para uma malha fechada com polinômio s³ + a·s² + b·s + K, o sistema fica no limite de estabilidade quando K = a·b. Nesse ponto surgem polos imaginários puros em ±j√b, e a saída oscila com amplitude constante.
 
-Exemplo: s³ + 10s² + 20s + K oscila com K = 200, na frequência de √20 ≈ 4,5 rad/s.
+Exemplo: em s³ + 10s² + 20s + K, a = 10 e b = 20. Então K = 10 × 20 = 200, e a saída oscila na frequência de √20 ≈ 4,5 rad/s.
 
 ```pratica
 tipo: conta

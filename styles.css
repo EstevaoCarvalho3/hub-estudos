@@ -514,3 +514,4 @@ html:has(.tela-desenho[open]) { overflow: hidden; }
 .como-funciona b, .como-funciona small { display: block; }
 .como-funciona small { color: var(--suave); }
 @media (min-width: 720px) { .como-funciona { grid-template-columns: repeat(3, 1fr); } }
+.desenho.compacto svg { min-width: 0; max-width: 420px; }

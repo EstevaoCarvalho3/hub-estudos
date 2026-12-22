@@ -6,6 +6,14 @@ Este módulo cobre os itens 1.1 a 1.8 do edital e valeu 14 questões em 2023. Do
 
 Tensão (V) é energia por carga. Corrente (A) é carga por tempo. Resistência (Ω) é oposição à corrente.
 
+Pense em água no cano: a tensão é a pressão, a corrente é a vazão e a resistência é o aperto do cano.
+
+Antes da conta, troque os prefixos: k é vezes 1.000 e m é dividido por 1.000. Exemplo com 2 kΩ e 3 mA:
+
+1. 2 kΩ = 2.000 Ω e 3 mA = 0,003 A.
+2. P = R × I² = 2.000 × 0,003 × 0,003.
+3. P = 0,018 W = 18 mW.
+
 ```latex
 V = R \cdot I \qquad P = V I = R I^2 = \frac{V^2}{R} \qquad E = P \cdot t
 ```
@@ -28,6 +36,10 @@ D) 5 W
 ```
 
 ### Componentes
+
+O capacitor é como uma caixa-d'água: enche, guarda e para de receber. O indutor é como uma roda pesada: demora a pegar velocidade e demora a parar.
+
+CC é corrente contínua. Regime permanente é quando tudo já se acomodou. Circuito aberto é caminho cortado, sem corrente. Curto-circuito é caminho livre, sem resistência.
 
 | Componente | Série | Paralelo | Em CC, regime permanente | Energia |
 | --- | --- | --- | --- | --- |
@@ -80,6 +92,12 @@ Exemplo: fonte de 12 V, 6 Ω em série e 3 Ω em derivação, seguidos de 2 Ω e
 
 A máxima transferência de potência ocorre com RL = Rth. Neste exemplo, RL = 4 Ω recebe P = Vth² / (4·Rth) = 1 W.
 
+O sinal ∥ quer dizer "em paralelo". Exemplo passo a passo: fonte de 20 V, 5 Ω em série e 20 Ω entre os terminais.
+
+1. Os 20 V se dividem entre os dois resistores. Vth = 20 × 20 ÷ (5 + 20) = 16 V.
+2. A fonte vira curto. Rth = 5 × 20 ÷ (5 + 20) = 4 Ω.
+3. Potência máxima: 16² ÷ (4 × 4) = 256 ÷ 16 = 16 W.
+
 ```pratica
 tipo: criar
 id: thevenin
@@ -121,7 +139,13 @@ X_L = \omega L \qquad X_C = \frac{1}{\omega C} \qquad Z = R + j(X_L - X_C)
 
 No paralelo, some admitâncias: Y = 1/R + jωC − j/(ωL).
 
-Exemplo: R = 5 Ω, L = 10 mH e C = 300 µF em paralelo, com ω = 1000 rad/s. Y = 0,2 + j0,3 − j0,1 = 0,2 + j0,2 S. Logo Z = 1/Y = 2,5 − j2,5 Ω.
+Exemplo: R = 5 Ω, L = 10 mH e C = 300 µF em paralelo, com ω = 1000 rad/s. Y = 0,2 + j0,3 − j0,1 = 0,2 + j0,2 S.
+
+Admitância (Y) é o inverso da impedância: Z = 1/Y. Para inverter:
+
+1. Troque o sinal da parte com j: 0,2 − j0,2.
+2. Some os quadrados: 0,2² + 0,2² = 0,08.
+3. Divida: Z = (0,2 − j0,2) ÷ 0,08 = 2,5 − j2,5 Ω.
 
 Exemplo de corrente: v(t) = 100 sen(ωt) sobre Z = 10 + j10 Ω. |Z| = 10√2 e o ângulo é +45°. Então i(t) = 5√2 sen(ωt − 45°). A corrente atrasa porque a carga é indutiva.
 
@@ -161,6 +185,14 @@ Exemplo: 1 mH em série com dois capacitores de 2 mF em série (C = 1 mF). LC = 
 | Fator de potência | FP = P / S = R / \|Z\| | adimensional |
 
 Correção do fator de potência: Qc = P·(tan φ1 − tan φ2).
+
+**Qc** é o reativo que o capacitor precisa fornecer. **φ1** é o ângulo antes, e **φ2**, o depois.
+
+Exemplo do triângulo com P = 1.200 W e Q = 500 var:
+
+1. Quadrados: 1.440.000 + 250.000 = 1.690.000.
+2. Raiz: S = 1.300 VA.
+3. FP = 1.200 ÷ 1.300 ≈ 0,92.
 
 Exemplo: v = 100 cos(200t) V e i = 4 cos(200t − 60°) A. Como os valores são de pico, P = ½ × 100 × 4 × cos 60° = 100 W. Já S = 200 VA.
 

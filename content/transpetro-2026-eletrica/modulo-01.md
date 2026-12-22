@@ -15,6 +15,14 @@ V = R I \qquad P = V I = R I^2 = \frac{V^2}{R} \qquad R = \frac{\rho L}{A}
 - **Lei dos Nós:** a soma das correntes que entram em um nó é igual à soma das que saem.
 - **Lei das Malhas:** a soma das tensões em um laço fechado é zero.
 
+Série é uma fila com um caixa depois do outro: a dificuldade soma. Paralelo é abrir outro caixa ao lado: a fila anda mais fácil.
+
+Exemplo: dois resistores de 20 Ω em paralelo, em série com um de 5 Ω, sob 30 V.
+
+1. Paralelo de dois iguais: 20 ÷ 2 = 10 Ω.
+2. Soma com o que está em série: 10 + 5 = 15 Ω.
+3. Corrente: 30 ÷ 15 = 2 A.
+
 Exemplo nodal: fonte de 100 V ligada ao nó por 10 Ω, com dois resistores de 10 Ω do nó ao terra. **V** é a tensão do nó. Entra (100 − V)/10 e saem duas correntes de V/10. Então (100 − V)/10 = 2V/10, ou seja, 100 − V = 2V e V = 33,3 V.
 
 ```questao

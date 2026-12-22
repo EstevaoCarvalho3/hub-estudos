@@ -12,6 +12,14 @@ O corpo de prova padronizado é puxado até romper. Dele saem:
 
 **L** é o comprimento e **A**, a área da seção. O zero indica o valor inicial e o f, o final.
 
+Puxe um chiclete: ele fica mais comprido (alongamento) e mais fino no meio (estricção).
+
+Exemplo: o comprimento vai de 50 para 60 mm e a área, de 80 para 60 mm².
+
+1. Alongamento: (60 − 50) ÷ 50 = 0,20 = 20%.
+2. Estricção: (80 − 60) ÷ 80 = 0,25 = 25%.
+3. Nas duas contas, divida pelo valor inicial.
+
 | Propriedade | O que mede |
 | --- | --- |
 | Limite de escoamento | Tensão em que começa a deformação permanente |

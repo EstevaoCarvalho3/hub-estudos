@@ -20,6 +20,12 @@ O braço d é a distância **perpendicular** entre a linha de ação da força e
 
 Na alavanca, F × braço da força = P × braço da carga. Quanto maior o braço da força, menor a força necessária.
 
+Aqui, **P** é o peso da carga. Exemplo: carga de 400 N a 0,2 m do apoio e força a 0,8 m do apoio.
+
+1. Lado da carga: 400 × 0,2 = 80 N·m.
+2. Lado da força: F × 0,8 = 80.
+3. F = 80 ÷ 0,8 = 100 N.
+
 Quando cada polia móvel fica presa ao cabo da anterior, cada uma divide a força por 2: com n polias móveis, F = P/2ⁿ. Se as n polias móveis ficam no mesmo bloco, F = P/(2n).
 
 ```questao
@@ -84,6 +90,12 @@ E_c = \frac{m v^2}{2} \qquad E_p = m\,g\,h \qquad \text{Potência} = \frac{W}{t}
 **m** é a massa, **g** a gravidade e **h** a altura. **μ** é o coeficiente de atrito e **N**, a força que aperta as superfícies. **W** é o trabalho, **d** a distância e **θ** o ângulo entre a força e o movimento. **T** é o torque: força vezes braço, em N·m.
 
 O trabalho da força resultante é igual à variação da energia cinética. Exemplo: um carrinho de 100 kg parte do repouso puxado por 50 N, sem atrito, por 4 m. W = 50 × 4 = 200 J = 100 × v²/2, então v = 2 m/s = 7,2 km/h. Para passar de m/s para km/h, multiplique por 3,6.
+
+Exemplo de motor: torque de 20 N·m a 600 rpm, com π = 3.
+
+1. Voltas por segundo: 600 ÷ 60 = 10.
+2. ω = 2 × 3 × 10 = 60 rad/s.
+3. Potência: 20 × 60 = 1.200 W.
 
 ```questao
 Um motor entrega torque de 100 N·m a 300 rpm. Usando π = 3, a potência é de
