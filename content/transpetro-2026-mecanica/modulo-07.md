@@ -13,6 +13,18 @@ Lubrificar reduz atrito e desgaste, retira calor, limpa, protege contra corrosã
 | Hidrodinâmico | Película completa separa as superfícies. Mancais de deslizamento em regime |
 | Elasto-hidrodinâmico | Película finíssima sob pressão altíssima. Rolamentos e dentes de engrenagens |
 
+```pratica
+tipo: classificar
+id: regimes
+titulo: Qual regime de lubrificação?
+pedido: Imagine o óleo entre as peças. A película é fina, some ou separa tudo?
+grupos: Limite | Hidrodinâmico | Elasto-hidrodinâmico
+item: Motor parado há dias, no primeiro giro da partida | Limite | A película ainda não se formou, e as rugosidades se tocam.
+item: Eixo girando em velocidade normal em um mancal de deslizamento | Hidrodinâmico | O giro forma uma película completa, que separa as superfícies.
+item: Esferas de um rolamento carregado | Elasto-hidrodinâmico | O contato é pequeno, e a pressão fica altíssima.
+item: Dentes de duas engrenagens se empurrando | Elasto-hidrodinâmico | O contato é uma linha fina, com pressão muito alta.
+```
+
 ### Viscosidade e classificações
 
 A viscosidade é a propriedade mais importante de um óleo. O **índice de viscosidade (IV)** mostra quanto ela varia com a temperatura: quanto maior o IV, menor a variação.

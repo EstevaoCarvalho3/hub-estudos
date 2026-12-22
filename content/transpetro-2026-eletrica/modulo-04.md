@@ -16,6 +16,18 @@ F = B I L \,\text{sen}\,\theta \qquad e = -N\frac{d\Phi}{dt} \qquad \Phi = B A
 
 Exemplo: condutor de 0,5 m no eixo y, 20 A no sentido +y, campo de 0,8 T entrando na página (−z). F = 0,8 × 20 × 0,5 = 8 N. Pelo produto vetorial, ŷ × (−ẑ) = −x̂: a força aponta para −x.
 
+```pratica
+tipo: conta
+id: forca-fio
+titulo: Que força o fio sente?
+var: i = 10..50 passo 10
+var: l = 1..4
+pedido: Um fio reto de {l} m leva {i} A. Ele cruza em ângulo reto um campo de 0,5 T. Calcule a força no fio e o que acontece com o dobro da corrente.
+dica: Em ângulo reto, o seno vale 1. Então F = B × I × L.
+pergunta: Força | 0.5*i*l | 0,5 × {i} × {l} = {0.5*i*l} N | N
+pergunta: Força com o dobro da corrente | i*l | A força também dobra: {i*l} N | N
+```
+
 ### Transformadores
 
 ```latex

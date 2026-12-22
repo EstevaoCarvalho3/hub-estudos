@@ -9,6 +9,17 @@ Cobre o item 8 do edital. Em 2023 não teve questão isolada, mas nas provas de 
 - **Acoplamentos rígidos** exigem alinhamento perfeito; **flexíveis** (de garras com elastômero, de engrenagens, de grade) toleram pequenos desalinhamentos e amortecem choques.
 - O alinhamento entre motor e máquina é feito com relógio comparador ou laser. Desalinhamento é uma das principais causas de falha de rolamentos e selos.
 
+```pratica
+tipo: classificar
+id: unir
+titulo: Qual peça resolve?
+pedido: Escolha o elemento certo para cada necessidade.
+grupos: Chaveta | Acoplamento flexível | Eixo
+item: Fazer a polia girar junto com a árvore | Chaveta | Ela transmite o torque entre a árvore e o cubo.
+item: Ligar motor e bomba com um pequeno desalinhamento | Acoplamento flexível | Ele tolera o desvio e amortece choques.
+item: Só apoiar uma roda, sem transmitir torque | Eixo | Quem transmite torque se chama árvore.
+```
+
 ### Mancais e rolamentos
 
 | Tipo | Carga | Uso típico |

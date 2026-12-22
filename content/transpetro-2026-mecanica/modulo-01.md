@@ -72,6 +72,18 @@ As sete unidades de base são metro, quilograma, segundo, ampere, kelvin, mol e 
 
 Exemplo: 1.200 rpm × 2π/60 = 40π rad/s ≈ 125,7 rad/s. Se a questão mandar usar π = 3, fica 120 rad/s. Em hertz, 1.200 rpm são 20 Hz.
 
+```pratica
+tipo: conta
+id: converter
+titulo: Converta duas medidas
+var: r = 600..3600 passo 600
+var: p = 2..9
+pedido: A placa de uma bomba informa {r} rpm e pressão de {p} bar. Converta as duas medidas.
+dica: Um minuto tem 60 segundos. Um bar vale 100 kPa.
+pergunta: Rotação em hertz | r/60 | {r} ÷ 60 = {r/60} voltas por segundo | Hz
+pergunta: Pressão em quilopascal | p*100 | {p} × 100 = {p*100} kPa | kPa
+```
+
 ### Ajustes e tolerâncias
 
 A tolerância é a diferença entre a dimensão máxima e a mínima permitidas. Pelo sistema ISO (no Brasil, NBR 6158), uma letra indica a posição da tolerância e um número indica a qualidade (IT): letra maiúscula para furo, minúscula para eixo.

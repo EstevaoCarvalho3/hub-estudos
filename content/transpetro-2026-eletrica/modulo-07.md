@@ -12,6 +12,18 @@ Este módulo cobre os itens 8 e 10.1 do edital e valeu 7 questões em 2023. A ba
 - Seções mínimas de cobre: 1,5 mm² para iluminação e 2,5 mm² para tomadas.
 - Cores: neutro azul-claro; proteção (PE) verde-amarela ou verde.
 
+```pratica
+tipo: classificar
+id: casa-segura
+titulo: Direto ou indireto?
+pedido: Decida que tipo de choque cada situação pode causar.
+grupos: Contato direto | Contato indireto
+item: Encostar no fio descascado de uma extensão | Contato direto | A pessoa toca na parte que já é energizada.
+item: Tocar na geladeira que ficou energizada por um defeito | Contato indireto | A carcaça não deveria ter tensão.
+item: Enfiar um arame na tomada | Contato direto | O arame encosta na parte energizada.
+item: Encostar na carcaça de um motor com a isolação rompida | Contato indireto | O defeito levou a tensão até a carcaça.
+```
+
 ### Esquemas de aterramento
 
 Massa é a parte metálica que não deveria ter tensão, como a carcaça da geladeira. A primeira letra fala da fonte: **T** é aterrada, **I** é isolada. A segunda fala das massas: **T** é aterrada em eletrodo próprio, **N** é ligada ao aterramento da fonte. Depois, **S** é separado e **C** é combinado.

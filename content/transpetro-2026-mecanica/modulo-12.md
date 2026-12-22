@@ -14,6 +14,19 @@ Cobre os itens 13 e 20 do edital. Em 2023 caíram 4 questões: velocidade de cor
 
 A quente (acima da temperatura de recristalização) exige menos força. A frio encrua o material: aumenta a dureza e a resistência e reduz a ductilidade.
 
+```pratica
+tipo: classificar
+id: como-foi-feito
+titulo: Como isto foi feito?
+pedido: Olhe para o objeto e descubra o processo.
+grupos: Laminação | Forjamento | Trefilação | Extrusão | Estampagem
+item: Fio de cobre, puxado por um furo | Trefilação | O material é puxado pela fieira.
+item: Perfil de alumínio da janela, empurrado por uma matriz | Extrusão | O material é empurrado pela matriz.
+item: Gancho de guindaste, moldado a golpes | Forjamento | Os golpes orientam as fibras e aumentam a resistência.
+item: Porta do carro, feita de chapa | Estampagem | A chapa é cortada, dobrada e embutida.
+item: Trilho de trem, passado entre cilindros | Laminação | Os cilindros dão a forma ao longo do comprimento.
+```
+
 ### Usinagem
 
 ```latex

@@ -24,6 +24,18 @@ CCC e CFC são dois jeitos de os átomos se arrumarem: cúbica de corpo centrado
 
 A transformação eutetoide ocorre a 727 °C: no resfriamento lento, a austenita vira perlita.
 
+```pratica
+tipo: classificar
+id: carbono
+titulo: Leia o carbono
+pedido: Olhe a porcentagem de carbono e diga o que é o material.
+grupos: Aço hipoeutetoide | Aço hipereutetoide | Ferro fundido
+item: 0,20% de carbono | Aço hipoeutetoide | Fica abaixo de 0,77%: ferrita e perlita.
+item: 1,0% de carbono | Aço hipereutetoide | Fica entre 0,77% e 2,11%: perlita e cementita.
+item: 3,5% de carbono | Ferro fundido | Passa de 2,11%.
+item: 0,45% de carbono | Aço hipoeutetoide | Também fica abaixo de 0,77%.
+```
+
 ### Tratamentos térmicos
 
 Tenacidade é a capacidade de absorver energia antes de quebrar. É o contrário de fragilidade.

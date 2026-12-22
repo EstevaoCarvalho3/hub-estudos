@@ -23,6 +23,18 @@ Fonte: [anúncio da especificação](https://blog.modelcontextprotocol.io/posts/
 
 </details>
 
+```pratica
+tipo: classificar
+id: primitivas
+titulo: Tool, resource ou prompt?
+pedido: Decida o que cada item é para o agente.
+grupos: Tool | Resource | Prompt
+item: Criar um evento no calendário | Tool | O agente executa uma ação.
+item: O texto do manual do produto | Resource | É um dado que serve de contexto.
+item: Um roteiro pronto para resumir reuniões | Prompt | O servidor oferece o modelo da instrução.
+item: Buscar as vendas de ontem | Tool | Buscar também é uma ação.
+```
+
 ### Como as ferramentas pesam no contexto
 
 No Claude Code, as definições de MCP ficam [adiadas por padrão](https://code.claude.com/docs/en/costs.md). Somente nomes e instruções entram no início, e cada ferramenta é carregada ao ser usada. Isso explica as ferramentas “deferred” que aparecem nas sessões.
