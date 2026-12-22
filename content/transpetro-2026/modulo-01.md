@@ -89,6 +89,17 @@ Exemplo: 240 V no primário, relação 4:1 e carga de 6 Ω. O secundário tem 60
 
 ```pratica
 tipo: conta
+id: trafo
+titulo: O que a fonte enxerga?
+var: a = 2..5
+pedido: Um transformador ideal recebe 120 V no primário e tem relação {a}:1. No secundário há uma carga de 8 Ω.
+dica: A tensão é dividida por a. A impedância vista no primário é multiplicada por a².
+pergunta: Tensão no secundário | 120/a | 120 ÷ {a} = {120/a} V | V
+pergunta: Impedância vista no primário | a*a*8 | {a}² × 8 = {a*a*8} Ω | Ω
+```
+
+```pratica
+tipo: conta
 id: ohm
 unidade: V
 titulo: Dois resistores em série
@@ -245,6 +256,17 @@ pergunta: Fator de potência | 0.6 | FP = {300*k} ÷ {500*k} = 0,6 | (sem unidad
 
 Exemplo: bateria de 12 V com r = 2 Ω e carga de 4 Ω. I = 12 / 6 = 2 A. Na carga, P = 4 × 2² = 16 W. A tensão nos terminais cai para 8 V.
 
+```pratica
+tipo: conta
+id: bateria
+titulo: Quanto chega à carga?
+var: i = 3..6
+pedido: Uma bateria de {6*i} V tem resistência interna de 2 Ω e alimenta uma carga de 4 Ω.
+dica: As duas resistências ficam em série: 2 + 4 = 6 Ω. A corrente é a mesma nas duas.
+pergunta: Corrente | i | {6*i} ÷ 6 = {i} A | A
+pergunta: Tensão que chega à carga | 4*i | 4 × {i} = {4*i} V. Os outros {2*i} V ficam dentro da bateria. | V
+```
+
 ### Resposta no tempo
 
 ```latex
@@ -281,6 +303,18 @@ Exemplo: 1 kΩ e 1 µF dão ωc = 1000 rad/s e fc ≈ 159 Hz. Ganho em decibéis
 - **Proteção:** disjuntor protege contra sobrecarga e curto. DR protege contra choque e fuga; o de 30 mA é o de proteção de pessoas.
 - **Diagramas:** o multifilar mostra todos os condutores, o unifilar simplifica e o funcional mostra a lógica.
 - **Motor CC:** a força contraeletromotriz vale E = Ke·ω. Portanto Ke se expressa em V/(rad/s).
+
+```pratica
+tipo: classificar
+id: protecao
+titulo: Disjuntor ou DR?
+pedido: Diga qual proteção foi feita para cada situação.
+grupos: Disjuntor | DR
+item: Muitos aparelhos ligados juntos passam do limite do cabo | Disjuntor | É sobrecarga.
+item: Uma pessoa toca em uma carcaça energizada, e a corrente vai para o terra por ela | DR | Parte da corrente que saiu não volta pelos condutores do circuito.
+item: Fase e neutro se encostam | Disjuntor | É curto-circuito.
+item: A isolação gasta deixa uma corrente pequena escapar para o terra | DR | É fuga. Para o disjuntor, essa corrente é pequena demais.
+```
 
 ### Armadilhas de prova
 

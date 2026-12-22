@@ -51,6 +51,18 @@ pergunta: Tensão que sobra no resistor | 12-2*n | 12 − {n} × 2 = {12-2*n} V 
 pergunta: Resistor | (12-2*n)/0.02 | {12-2*n} ÷ 0,02 = {(12-2*n)/0.02} Ω | Ω
 ```
 
+```pratica
+tipo: conta
+id: zener
+unidade: mA
+titulo: Quanto sobra no Zener?
+var: e = 18..27 passo 3
+pedido: Um regulador recebe {e} V. O Zener é de 9 V, o resistor é de 300 Ω e a carga consome 10 mA.
+dica: O resistor fica com o que sobra da entrada: {e} − 9. A corrente dele se divide entre a carga e o Zener.
+pergunta: Corrente no resistor | (e-9)*10/3 | ({e} − 9) ÷ 300 = {(e-9)*10/3} mA
+pergunta: Corrente no Zener | (e-9)*10/3-10 | {(e-9)*10/3} − 10 = {(e-9)*10/3-10} mA
+```
+
 ### Transistor bipolar (TJB)
 
 ```latex
@@ -202,6 +214,8 @@ item: Costuma ser usado para disparar o TRIAC | DIAC | Dá um disparo firme no g
 
 ### Conversores e nobreaks
 
+A razão cíclica (D) é a parte do tempo em que a chave fica ligada. D = 0,75 quer dizer ligada em 75% do tempo.
+
 | Conversor | Ganho ideal, com razão cíclica D | Como reconhecer o esquema |
 | --- | --- | --- |
 | Buck (abaixador) | Vs = D·Ve | Chave em série, diodo ao terra, indutor em série com a saída |
@@ -226,6 +240,18 @@ item: Chave em série e indutor em série com a saída | Buck | Abaixa a tensão
 item: Indutor na entrada e diodo em série até a saída | Boost | Eleva a tensão: Vs = Ve ÷ (1 − D).
 item: Indutor ao terra e saída com polaridade invertida | Buck-boost | O sinal negativo é a marca dele.
 item: 24 V na entrada e 60 V na saída, com a mesma polaridade | Boost | A saída subiu sem inverter.
+```
+
+```pratica
+tipo: conta
+id: razao-ciclica
+unidade: V
+titulo: Mesma chave, duas saídas
+var: v = 8..24 passo 8
+pedido: A entrada é de {v} V e a razão cíclica é D = 0,75. Calcule a saída ideal nos dois conversores.
+dica: Buck: D × Ve. Boost: Ve ÷ (1 − D). Aqui, 1 − D = 0,25.
+pergunta: Saída do buck | v*0.75 | 0,75 × {v} = {v*0.75} V: abaixou
+pergunta: Saída do boost | v*4 | {v} ÷ 0,25 = {v*4} V: elevou
 ```
 
 ### Leitura de esquemas
