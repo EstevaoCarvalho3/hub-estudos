@@ -1,5 +1,34 @@
 **MCP conecta o agente a sistemas externos; Skill ensina o agente a executar um procedimento.** Os dois viraram padrões abertos sob a [Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), da Linux Foundation, junto com `AGENTS.md`.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 300" role="img" aria-label="Em cima, um robô com um cabo encaixado em uma tomada, chamada MCP, que leva a um calendário. Embaixo, o mesmo robô lê um cartão de receita com três passos, chamado skill.">
+<g fill="currentColor" font-size="14">
+<text x="160" y="24" text-anchor="middle" font-weight="700">MCP: a tomada</text>
+<path d="M22 68h44v34h-44z" fill="#1f63c4" opacity="0.35"/><path d="M22 68h44v34h-44zM44 68v-9M36 94h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="56" r="3.5" fill="currentColor"/><circle cx="35" cy="82" r="3" fill="currentColor"/><circle cx="53" cy="82" r="3" fill="currentColor"/>
+<text x="44" y="126" text-anchor="middle" font-size="13">agente</text>
+<path d="M66 84C90 84 84 104 106 104S118 84 128 84" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="128" y="70" width="22" height="28" rx="4" fill="currentColor"/>
+<path d="M150 78H166M150 90H166" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="172" y="56" width="36" height="56" rx="6" fill="none" stroke="#e8590c" stroke-width="4"/>
+<circle cx="186" cy="78" r="3.5" fill="currentColor"/>
+<circle cx="186" cy="90" r="3.5" fill="currentColor"/>
+<path d="M210 84H250" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M254 58h56v16h-56z" fill="#1f63c4" opacity="0.6"/>
+<path d="M254 58h56v52h-56zM254 74h56M268 50v14M296 50v14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="currentColor"><rect x="263" y="82" width="6" height="6"/><rect x="263" y="96" width="6" height="6"/><rect x="279" y="82" width="6" height="6"/><rect x="279" y="96" width="6" height="6"/><rect x="295" y="82" width="6" height="6"/><rect x="295" y="96" width="6" height="6"/></g>
+<text x="282" y="130" text-anchor="middle" font-size="13">calendário</text>
+<path d="M20 148H320" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".4"/>
+<text x="160" y="176" text-anchor="middle" font-weight="700">Skill: a receita</text>
+<path d="M22 218h44v34h-44z" fill="#1f63c4" opacity="0.35"/><path d="M22 218h44v34h-44zM44 218v-9M36 244h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="44" cy="206" r="3.5" fill="currentColor"/><circle cx="35" cy="232" r="3" fill="currentColor"/><circle cx="53" cy="232" r="3" fill="currentColor"/>
+<text x="44" y="276" text-anchor="middle" font-size="13">agente</text>
+<path d="M78 234H122" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="2 7"/>
+<text x="100" y="222" text-anchor="middle" font-size="13">lê</text>
+<path d="M138 190h166v98h-166z" fill="#1f63c4" opacity="0.15"/>
+<rect x="138" y="190" width="166" height="98" rx="6" fill="none" stroke="#e8590c" stroke-width="4"/>
+<text x="154" y="216">1. Ler o texto</text>
+<text x="154" y="244">2. Corrigir erros</text>
+<text x="154" y="272">3. Mostrar</text>
+</g></svg><figcaption>MCP liga a outro sistema. Skill ensina o passo a passo.</figcaption></figure>
+
 ### Primitivas do MCP
 
 MCP é como uma tomada padrão: o mesmo encaixe serve para vários aparelhos. O **servidor MCP** é o programa que liga o agente a um sistema, como o seu calendário.

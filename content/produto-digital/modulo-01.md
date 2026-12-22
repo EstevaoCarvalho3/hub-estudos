@@ -13,6 +13,27 @@ livre: sim
 
 Uma ideia de produto tem três apostas escondidas. Separe cada uma e teste a mais arriscada primeiro.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 290" role="img" aria-label="A ideia é uma caixa sobre uma mesa de três pernas: problema, solução e negócio. A perna do negócio está rachada, com o aviso teste esta primeiro.">
+<g fill="currentColor" font-size="14">
+<path d="M132 18h76v44h-76z" fill="#1f63c4" opacity="0.35"/>
+<path d="M132 18h76v44h-76z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="170" y="45" text-anchor="middle" font-weight="700">Ideia</text>
+<rect x="24" y="62" width="292" height="12" rx="3" fill="currentColor"/>
+<path d="M50 76V166M70 76V166M160 76V166M180 76V166" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 76h20v90h-20zM160 76h20v90h-20z" fill="#1f63c4" opacity="0.35"/>
+<path d="M270 76V110L277 119L283 109L290 118V76M278 166V124L285 133L291 123L298 132V166" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20 168H320" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="60" y="192" text-anchor="middle" font-weight="700">Problema</text>
+<text x="170" y="192" text-anchor="middle" font-weight="700">Solução</text>
+<text x="280" y="192" text-anchor="middle" font-weight="700">Negócio</text>
+<text x="60" y="212" text-anchor="middle" font-size="13">a dor existe?</text>
+<text x="170" y="212" text-anchor="middle" font-size="13">resolve melhor?</text>
+<text x="280" y="212" text-anchor="middle" font-size="13">alguém paga?</text>
+<path d="M280 246V226" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M273 231L280 224L287 231" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="320" y="266" text-anchor="end" font-size="13">Neste exemplo, teste esta primeiro</text>
+</g></svg><figcaption>Se uma perna falha, tudo cai. Teste a mais arriscada primeiro.</figcaption></figure>
+
 | Aposta | Pergunta | Como testar barato |
 | --- | --- | --- |
 | Problema | Essa dor existe e é frequente? | Conversas com pessoas do público |

@@ -6,6 +6,28 @@ Este módulo cobre os itens 2.1, 2.2, 2.3 e 2.5 do edital e valeu 5 questões em
 
 O diodo de silício conduz a partir de cerca de 0,7 V em polarização direta. O Zener trabalha reversamente e fixa a tensão em Vz. O LED tem queda maior, em geral de 1,8 V a 3,3 V.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 222" role="img" aria-label="Ponte de quatro diodos com a fonte alternada no meio e a carga à direita. A corrente sai da fonte, passa por um diodo, pela carga e por um segundo diodo antes de voltar. Cada diodo tira 0,7 volt.">
+<g fill="currentColor" font-size="14">
+<g transform="translate(0 -24)">
+<path d="M150 40L230 120M150 200L70 120" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M125 120H70L150 40H305V95M305 145V200H150L230 120H175" fill="none" stroke="#e8590c" stroke-width="3.5"/>
+<circle cx="150" cy="120" r="24" fill="#1f63c4" fill-opacity=".35" stroke="currentColor" stroke-width="2.5"/>
+<path d="M137 120q6.5 -14 13 0t13 0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<g transform="translate(110 80) rotate(-45)"><path d="M-10 -10L9 0L-10 10Z" fill="#e8590c"/><path d="M9 -11V11" stroke="#e8590c" stroke-width="3.5"/></g>
+<g transform="translate(190 160) rotate(-45)"><path d="M-10 -10L9 0L-10 10Z" fill="#e8590c"/><path d="M9 -11V11" stroke="#e8590c" stroke-width="3.5"/></g>
+<g transform="translate(190 80) rotate(-135)"><path d="M-10 -10L9 0L-10 10Z" fill="currentColor"/><path d="M9 -11V11" stroke="currentColor" stroke-width="3.5"/></g>
+<g transform="translate(110 160) rotate(-135)"><path d="M-10 -10L9 0L-10 10Z" fill="currentColor"/><path d="M9 -11V11" stroke="currentColor" stroke-width="3.5"/></g>
+<rect x="294" y="96" width="22" height="48" fill="#1f63c4" fill-opacity=".35" stroke="currentColor" stroke-width="2.5"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(240 40) rotate(0)" fill="#e8590c"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(230 200) rotate(180)" fill="#e8590c"/>
+<text x="94" y="68" text-anchor="end" font-weight="700">0,7 V</text>
+<text x="208" y="182" font-weight="700">0,7 V</text>
+<text x="286" y="125" text-anchor="end">Carga</text>
+<text x="150" y="88" text-anchor="middle">Fonte</text>
+<text x="170" y="234" text-anchor="middle" font-size="13">Na outra metade da onda, agem os outros 2.</text>
+</g>
+</g></svg><figcaption>A corrente sempre passa por 2 diodos: perde 1,4&nbsp;V.</figcaption></figure>
+
 | Retificador | Tensão média ideal | Frequência de ondulação | Diodos conduzindo por vez |
 | --- | --- | --- | --- |
 | Meia onda | Vp / π | f | 1 |

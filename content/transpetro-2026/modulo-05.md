@@ -15,6 +15,30 @@ Malha aberta age sem medir o resultado. Malha fechada mede a saída, compara com
 
 Cadeia da malha: sensor e transmissor, controlador, elemento final e processo.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 290" role="img" aria-label="Um forno em malha fechada. O sensor mede 170 graus e avisa o controlador. Ele compara com os 180 desejados, acha um erro de 10 graus e manda a resistência aquecer mais.">
+<g fill="currentColor" font-size="14">
+<text x="170" y="20" text-anchor="middle" font-weight="700">Controlador</text>
+<rect x="100" y="30" width="140" height="58" rx="6" fill="#1f63c4" fill-opacity=".35" stroke="currentColor" stroke-width="2.5"/>
+<text x="170" y="54" text-anchor="middle">SP: 180 °C</text>
+<text x="170" y="76" text-anchor="middle" font-weight="700">Erro: +10 °C</text>
+<rect x="85" y="138" width="170" height="112" rx="6" fill="none" stroke="currentColor" stroke-width="3"/>
+<rect x="97" y="150" width="146" height="88" rx="4" fill="#1f63c4" fill-opacity=".25"/>
+<path d="M118 205H182M124 205L128 190H172L176 205" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M128 190q22 -22 44 0" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M108 226l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9l8 9l8 -9" fill="none" stroke="#e8590c" stroke-width="3"/>
+<path d="M216 170H290V59H252" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="213" cy="170" r="6"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(249 59) rotate(180)" fill="currentColor"/>
+<path d="M100 59H45V222H98" fill="none" stroke="#e8590c" stroke-width="3"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(101 222) rotate(0)" fill="#e8590c"/>
+<text x="298" y="112">PV:</text>
+<text x="298" y="130">170</text>
+<text x="298" y="148">°C</text>
+<text x="37" y="132" text-anchor="end">MV</text>
+<text x="262" y="190">Sensor</text>
+<text x="170" y="274" text-anchor="middle">Resistência: aquece mais</text>
+</g></svg><figcaption>Mede, compara, corrige e mede de novo: a malha se fecha.</figcaption></figure>
+
 Ação reversa: se a PV sobe, a saída desce. Ação direta: se a PV sobe, a saída sobe.
 
 ```pratica

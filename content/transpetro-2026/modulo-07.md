@@ -4,6 +4,48 @@ Este módulo cobre os itens 6.2 e 6.3 do edital e valeu 3 questões em 2023. A p
 
 ### Topologias
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 266" role="img" aria-label="Cinco topologias. Em laranja, o ponto fraco: o cabo comum no barramento, o nó central na estrela, qualquer trecho no anel simples e o nó do topo na árvore. A malha não tem ponto fraco único.">
+<g fill="currentColor" font-size="14">
+<text x="57" y="22" text-anchor="middle" font-weight="700">Barramento</text>
+<path d="M30 80V56M57 80V104M84 80V56" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M10 80H104" fill="none" stroke="#e8590c" stroke-width="4.5"/>
+<circle cx="30" cy="52" r="7" fill="currentColor"/>
+<circle cx="84" cy="52" r="7" fill="currentColor"/>
+<circle cx="57" cy="108" r="7" fill="currentColor"/>
+<text x="170" y="22" text-anchor="middle" font-weight="700">Estrela</text>
+<path d="M170 80L170,42M170 80L206.1,68.3M170 80L192.3,110.7M170 80L147.7,110.7M170 80L133.9,68.3" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="170" cy="42" r="7" fill="currentColor"/>
+<circle cx="206.1" cy="68.3" r="7" fill="currentColor"/>
+<circle cx="192.3" cy="110.7" r="7" fill="currentColor"/>
+<circle cx="147.7" cy="110.7" r="7" fill="currentColor"/>
+<circle cx="133.9" cy="68.3" r="7" fill="currentColor"/>
+<circle cx="170" cy="80" r="10" fill="#e8590c"/>
+<text x="283" y="22" text-anchor="middle" font-weight="700">Anel</text>
+<path d="M319.1,68.3L305.3,110.7L260.7,110.7L246.9,68.3L283,42" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M283,42L319.1,68.3" fill="none" stroke="#e8590c" stroke-width="4.5"/>
+<circle cx="283" cy="42" r="7" fill="currentColor"/>
+<circle cx="319.1" cy="68.3" r="7" fill="currentColor"/>
+<circle cx="305.3" cy="110.7" r="7" fill="currentColor"/>
+<circle cx="260.7" cy="110.7" r="7" fill="currentColor"/>
+<circle cx="246.9" cy="68.3" r="7" fill="currentColor"/>
+<text x="90" y="154" text-anchor="middle" font-weight="700">Árvore</text>
+<path d="M90 178L55 212M90 178L125 212M55 212L38 246M55 212L72 246M125 212L108 246M125 212L142 246" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<circle cx="55" cy="212" r="7" fill="currentColor"/>
+<circle cx="125" cy="212" r="7" fill="currentColor"/>
+<circle cx="38" cy="246" r="7" fill="currentColor"/>
+<circle cx="72" cy="246" r="7" fill="currentColor"/>
+<circle cx="108" cy="246" r="7" fill="currentColor"/>
+<circle cx="142" cy="246" r="7" fill="currentColor"/>
+<circle cx="90" cy="178" r="10" fill="#e8590c"/>
+<text x="245" y="154" text-anchor="middle" font-weight="700">Malha</text>
+<path d="M245,173L284.9,202M245,173L269.7,249M245,173L220.3,249M245,173L205.1,202M284.9,202L269.7,249M284.9,202L220.3,249M284.9,202L205.1,202M269.7,249L220.3,249M269.7,249L205.1,202M220.3,249L205.1,202" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="245" cy="173" r="7" fill="currentColor"/>
+<circle cx="284.9" cy="202" r="7" fill="currentColor"/>
+<circle cx="269.7" cy="249" r="7" fill="currentColor"/>
+<circle cx="220.3" cy="249" r="7" fill="currentColor"/>
+<circle cx="205.1" cy="202" r="7" fill="currentColor"/>
+</g></svg><figcaption>Laranja: onde uma falha pesa mais. A malha tem outros caminhos.</figcaption></figure>
+
 | Topologia | Ligação | Vantagem | Fraqueza |
 | --- | --- | --- | --- |
 | Barramento | Todos em um cabo | Pouco cabo | Falha no tronco derruba a rede |

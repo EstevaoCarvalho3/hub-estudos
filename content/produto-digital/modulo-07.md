@@ -39,6 +39,16 @@ O método RICE, popularizado pela Intercom, dá uma nota para comparar ideias:
 
 Exemplo: uma função alcança 100 pessoas, impacto 2, confiança 80% e esforço de 2 semanas. RICE = 100 × 2 × 0,8 ÷ 2 = 80.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 310" role="img" aria-label="Uma barra de chocolate vale 160 pontos: 100 pessoas vezes 2 vezes 80 por cento. Dividida por 2 semanas, cada pedaço vale 80. Dividida por 4 semanas, cada pedaço vale 40.">
+<g fill="currentColor" font-size="14">
+<text x="170" y="22" text-anchor="middle" font-weight="700">100 pessoas × 2 × 80% = 160 pontos</text>
+<path d="M20 34h300v34h-300z" fill="#1f63c4" opacity="0.4"/><path d="M20 34h300v34h-300zM20 51h300M57.5 34v34M95 34v34M132.5 34v34M170 34v34M207.5 34v34M245 34v34M282.5 34v34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20" y="106" font-weight="700">Esforço de 2 semanas: RICE 80</text>
+<rect x="20" y="116" width="144" height="34" fill="#e8590c" opacity="0.75"/><path d="M20 116h144v34h-144zM20 133h144M56.0 116v34M92.0 116v34M128.0 116v34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="92" y="168" text-anchor="middle" font-size="13" font-weight="700">semana 1</text><rect x="176" y="116" width="144" height="34" fill="#1f63c4" opacity="0.4"/><path d="M176 116h144v34h-144zM176 133h144M212.0 116v34M248.0 116v34M284.0 116v34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="248" y="168" text-anchor="middle" font-size="13">semana 2</text>
+<text x="20" y="212" font-weight="700">Se fossem 4 semanas: RICE 40</text>
+<rect x="20" y="222" width="66" height="34" fill="#e8590c" opacity="0.75"/><path d="M20 222h66v34h-66zM20 239h66M53.0 222v34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="53" y="274" text-anchor="middle" font-size="13" font-weight="700">semana 1</text><rect x="98" y="222" width="66" height="34" fill="#1f63c4" opacity="0.4"/><path d="M98 222h66v34h-66zM98 239h66M131.0 222v34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="131" y="274" text-anchor="middle" font-size="13">semana 2</text><rect x="176" y="222" width="66" height="34" fill="#1f63c4" opacity="0.4"/><path d="M176 222h66v34h-66zM176 239h66M209.0 222v34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="209" y="274" text-anchor="middle" font-size="13">semana 3</text><rect x="254" y="222" width="66" height="34" fill="#1f63c4" opacity="0.4"/><path d="M254 222h66v34h-66zM254 239h66M287.0 222v34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="287" y="274" text-anchor="middle" font-size="13">semana 4</text>
+</g></svg><figcaption>A nota é um pedaço: mais esforço, pedaço menor.</figcaption></figure>
+
 ```questao
 Uma ideia alcança 200 pessoas, tem impacto 1, confiança 50% e esforço de 4 semanas. A nota RICE é
 A) 100

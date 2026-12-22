@@ -113,6 +113,36 @@ item: Vende-se peças usadas | Errada | Peças são vendidas: vendem-se peças.
 
 Crase é a junção da preposição a com o artigo a. Teste trocando por um nome masculino: se aparecer "ao", há crase.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 226" role="img" aria-label="Três encaixes. A preposição a com o artigo a vira à: chegou à conclusão. A preposição a com o artigo o vira ao: chegou ao resultado. Antes de verbo não há artigo e fica só a: começou a estudar.">
+<g fill="currentColor" font-size="14">
+<text x="44" y="20" text-anchor="middle" font-size="13">preposição</text>
+<text x="110" y="20" text-anchor="middle" font-size="13">artigo</text>
+<path d="M14 32H74V46a8 8 0 1 1 0 16V76H14Z" fill="#1f63c4" fill-opacity=".35" stroke="#e8590c" stroke-width="2.5"/>
+<path d="M78 32H138V76H78V64a10 10 0 1 0 0 -20Z" fill="#1f63c4" fill-opacity=".15" stroke="#e8590c" stroke-width="2.5"/>
+<text x="42" y="61" text-anchor="middle" font-weight="700" font-size="22">a</text>
+<text x="114" y="61" text-anchor="middle" font-weight="700" font-size="22">a</text>
+<text x="149" y="60" text-anchor="middle" font-size="18">=</text>
+<text x="181" y="61" text-anchor="middle" font-weight="700" font-size="24">à</text>
+<circle cx="181" cy="54" r="19" fill="none" stroke="#e8590c" stroke-width="3"/>
+<text x="212" y="50">chegou</text>
+<text x="212" y="68">à conclusão</text>
+<path d="M14 98H74V112a8 8 0 1 1 0 16V142H14Z" fill="#1f63c4" fill-opacity=".35" stroke="currentColor" stroke-width="2.5"/>
+<path d="M78 98H138V142H78V130a10 10 0 1 0 0 -20Z" fill="#1f63c4" fill-opacity=".15" stroke="currentColor" stroke-width="2.5"/>
+<text x="42" y="127" text-anchor="middle" font-weight="700" font-size="22">a</text>
+<text x="114" y="127" text-anchor="middle" font-weight="700" font-size="22">o</text>
+<text x="149" y="126" text-anchor="middle" font-size="18">=</text>
+<text x="181" y="127" text-anchor="middle" font-weight="700" font-size="24">ao</text>
+<text x="212" y="116">chegou</text>
+<text x="212" y="134">ao resultado</text>
+<path d="M14 164H74V178a8 8 0 1 1 0 16V208H14Z" fill="#1f63c4" fill-opacity=".35" stroke="currentColor" stroke-width="2.5"/>
+<path d="M78 164H138V208H78V196a10 10 0 1 0 0 -20Z" fill="none" stroke-dasharray="5 4" stroke="currentColor" stroke-width="2.5"/>
+<text x="42" y="193" text-anchor="middle" font-weight="700" font-size="22">a</text>
+<text x="149" y="192" text-anchor="middle" font-size="18">=</text>
+<text x="181" y="193" text-anchor="middle" font-weight="700" font-size="24">a</text>
+<text x="212" y="182">começou</text>
+<text x="212" y="200">a estudar</text>
+</g></svg><figcaption>Crase só aparece quando dois “a” se encontram.</figcaption></figure>
+
 - **Vai:** antes de nome feminino que aceita artigo, como "chegou à conclusão".
 - **Vai:** em locuções femininas, como à medida que e à noite.
 - **Não vai:** antes de verbo, de pronome como "ela" ou "esta", ou de masculino.

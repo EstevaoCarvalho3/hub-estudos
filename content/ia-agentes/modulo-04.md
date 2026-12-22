@@ -2,6 +2,32 @@
 
 ### Cinco padrões para decorar
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 318" role="img" aria-label="Três caminhos. No encadeamento, três etapas em fila. No roteamento, a carta segue só um de três caminhos. Na paralelização, três caminhos são percorridos ao mesmo tempo e se juntam.">
+<g fill="currentColor" font-size="14">
+<text x="14" y="22" font-weight="700">Encadeamento</text>
+<rect x="14" y="46" width="28" height="20" rx="2" fill="#1f63c4" opacity=".35"/><path d="M14 46h28v20h-28zL28 59L42 46" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 56H93M127 56H163M197 56H233M267 56H316" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M311 49L318 56L311 63" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="110" cy="56" r="15" fill="none" stroke="#e8590c" stroke-width="3"/>
+<circle cx="180" cy="56" r="15" fill="none" stroke="#e8590c" stroke-width="3"/>
+<circle cx="250" cy="56" r="15" fill="none" stroke="#e8590c" stroke-width="3"/>
+<text x="14" y="116" font-weight="700">Roteamento</text>
+<rect x="14" y="150" width="28" height="20" rx="2" fill="#1f63c4" opacity=".35"/><path d="M14 150h28v20h-28zL28 163L42 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 160C160 160 150 136 184 136H232M130 160C160 160 150 184 184 184H232" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<path d="M50 160H232" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M229 153L236 160L229 167" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="246" y="141">dúvida</text>
+<text x="246" y="165" font-weight="700">erro</text>
+<text x="246" y="189">pedido</text>
+<text x="14" y="226" font-weight="700">Paralelização</text>
+<rect x="14" y="262" width="28" height="20" rx="2" fill="#1f63c4" opacity=".35"/><path d="M14 262h28v20h-28zL28 275L42 262" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M50 272H92M92 272C122 272 112 246 142 246H208C238 246 228 272 258 272M92 272H258M92 272C122 272 112 298 142 298H208C238 298 228 272 258 272H310" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M311 265L318 272L311 279" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="110" y="61" text-anchor="middle">1</text>
+<text x="180" y="61" text-anchor="middle">2</text>
+<text x="250" y="61" text-anchor="middle">3</text>
+</g></svg><figcaption>Três dos cinco: em fila, por um caminho só, todos juntos.</figcaption></figure>
+
 | Padrão | Como funciona | Exemplo no seu trabalho |
 | --- | --- | --- |
 | Encadeamento | A saída de um passo alimenta o próximo | Card → diagnóstico → rascunho de resposta |

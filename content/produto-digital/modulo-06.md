@@ -4,6 +4,32 @@
 
 A [Lei Geral de Proteção de Dados (Lei 13.709/2018)](https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm) vale para quem trata dados de pessoas no Brasil, inclusive sites pequenos.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 290" role="img" aria-label="Um cofre com cadeado guarda o e-mail, usado para entrar, e o progresso, usado para mostrar a evolução. Fora dele, riscados, ficam o telefone e o endereço, sem uso.">
+<g fill="currentColor" font-size="14">
+<text x="100" y="26" text-anchor="middle" font-weight="700">Peça e proteja</text>
+<text x="100" y="46" text-anchor="middle" font-size="13">tem uso claro</text>
+<path d="M20 58h160v204h-160z" fill="#1f63c4" opacity="0.15"/>
+<rect x="20" y="58" width="160" height="204" rx="8" fill="none" stroke="currentColor" stroke-width="4"/>
+<path d="M76 78h48v32h-48z" fill="#1f63c4" opacity="0.5"/>
+<path d="M76 78h48v32h-48zL100 98L124 78" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="132" text-anchor="middle">e-mail: entrar</text>
+<path d="M80 172h10v14h-10zM95 162h10v24h-10zM110 152h10v34h-10z" fill="#1f63c4" opacity="0.7"/>
+<path d="M72 146v40h56" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="210" text-anchor="middle">progresso:</text>
+<text x="100" y="229" text-anchor="middle">ver a evolução</text>
+<rect x="87" y="252" width="26" height="22" rx="3" fill="currentColor"/>
+<path d="M92 252v-5a8 8 0 0 1 16 0v5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="26" text-anchor="middle" font-weight="700">Não peça</text>
+<rect x="247" y="70" width="30" height="52" rx="5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M258 114h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234 70L290 122" fill="none" stroke="#e8590c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="145" text-anchor="middle">telefone</text>
+<path d="M236 192L262 168L288 192M243 188V218H281V188M257 218v-14h10v14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M234 168L290 220" fill="none" stroke="#e8590c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="262" y="241" text-anchor="middle">endereço</text>
+<text x="262" y="46" text-anchor="middle" font-size="13">sem uso aqui</text>
+</g></svg><figcaption>Sem uso claro, não peça o dado.</figcaption></figure>
+
 | Conceito | O que significa na prática |
 | --- | --- |
 | Dado pessoal | Qualquer informação que identifique alguém: nome, e-mail, histórico de estudos ligado a uma conta |

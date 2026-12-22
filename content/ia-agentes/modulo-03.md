@@ -2,6 +2,32 @@
 
 A qualidade depende desse ciclo terminar com uma checagem real. Sem verificação, o agente para quando o trabalho [parece pronto](https://code.claude.com/docs/en/best-practices.md).
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 300" role="img" aria-label="Um robô, o modelo, fica no centro de um ciclo: faz, olha, decide. Uma cerca, o harness, envolve tudo com instruções, ferramentas e limites. A saída da cerca é um portão chamado teste, que leva a pronto.">
+<g fill="currentColor" font-size="14">
+<text x="148" y="24" text-anchor="middle" font-weight="700">Harness: a cerca</text>
+<path d="M272 126V51H16V261H272V186" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 44v14M34 254v14M72 44v14M72 254v14M110 44v14M110 254v14M148 44v14M148 254v14M186 44v14M186 254v14M224 44v14M224 254v14M262 44v14M262 254v14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="28" y="82">instruções</text>
+<text x="260" y="82" text-anchor="end">ferramentas</text>
+<text x="28" y="244">limites</text>
+<path d="M114 140h44v34h-44z" fill="#1f63c4" opacity="0.35"/><path d="M114 140h44v34h-44zM136 140v-9M128 166h16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="136" cy="128" r="3.5" fill="currentColor"/><circle cx="127" cy="154" r="3" fill="currentColor"/><circle cx="145" cy="154" r="3" fill="currentColor"/>
+<text x="136" y="193" text-anchor="middle" font-size="13">modelo</text>
+<path d="M116 104A58 58 0 0 0 82 178" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M106 102L117 104L113 115" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M160 104A58 58 0 0 1 189 134" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M190 122L190 136L177 132" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M184 188A58 58 0 0 1 100 201" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M100 214L99 200L112 201" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="138" y="106" text-anchor="middle" font-weight="700">faz</text>
+<text x="204" y="163" text-anchor="middle" font-weight="700">olha</text>
+<text x="70" y="205" text-anchor="middle" font-weight="700">decide</text>
+<path d="M228 158H318" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M313 151L320 158L313 165" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M272 126L298 112" fill="none" stroke="#e8590c" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="306" y="100" text-anchor="middle" font-weight="700">teste</text>
+<text x="309" y="184" text-anchor="middle" font-weight="700">pronto</text>
+</g></svg><figcaption>O agente repete o ciclo e só sai quando passa no teste.</figcaption></figure>
+
 ### Palavras que você vai encontrar
 
 | Palavra | Em português simples |

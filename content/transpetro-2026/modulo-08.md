@@ -54,6 +54,40 @@ Exemplo: A(3) precede B(5) e C(2). B precede E(4). C precede D(6). E e D precede
 
 O caminho crítico é A–B–E–F, com 13 dias. A atividade D tem folga de 1 dia.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 234" role="img" aria-label="Atividades em escala de dias. A dura 3. Em cima, B com 5 e E com 4. Embaixo, C com 2, D com 6 e 1 dia de folga. No fim, F com 1. O caminho de cima é o crítico e soma 13 dias.">
+<g fill="currentColor" font-size="14">
+<text x="170" y="22" text-anchor="middle" font-weight="700">Caminho crítico: A–B–E–F</text>
+<rect x="22" y="38" width="65" height="112" rx="3" fill="#1f63c4" fill-opacity=".3" stroke="#e8590c" stroke-width="3.5"/>
+<text x="54.5" y="91" text-anchor="middle" font-weight="700">A</text>
+<text x="54.5" y="109" text-anchor="middle">3</text>
+<rect x="91" y="38" width="111" height="50" rx="3" fill="#1f63c4" fill-opacity=".3" stroke="#e8590c" stroke-width="3.5"/>
+<text x="146.5" y="60" text-anchor="middle" font-weight="700">B</text>
+<text x="146.5" y="78" text-anchor="middle">5</text>
+<rect x="206" y="38" width="88" height="50" rx="3" fill="#1f63c4" fill-opacity=".3" stroke="#e8590c" stroke-width="3.5"/>
+<text x="250" y="60" text-anchor="middle" font-weight="700">E</text>
+<text x="250" y="78" text-anchor="middle">4</text>
+<rect x="298" y="38" width="19" height="112" rx="3" fill="#1f63c4" fill-opacity=".3" stroke="#e8590c" stroke-width="3.5"/>
+<text x="307.5" y="91" text-anchor="middle" font-weight="700">F</text>
+<text x="307.5" y="109" text-anchor="middle">1</text>
+<rect x="91" y="100" width="42" height="50" rx="3" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2"/>
+<text x="112" y="122" text-anchor="middle" font-weight="700">C</text>
+<text x="112" y="140" text-anchor="middle">2</text>
+<rect x="137" y="100" width="134" height="50" rx="3" fill="#1f63c4" fill-opacity=".3" stroke="currentColor" stroke-width="2"/>
+<text x="204" y="122" text-anchor="middle" font-weight="700">D</text>
+<text x="204" y="140" text-anchor="middle">6</text>
+<rect x="275" y="100" width="19" height="50" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/>
+<path d="M284.5 153V160" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="284.5" y="174" text-anchor="middle">folga: 1</text>
+<path d="M20 190H319" fill="none" stroke="currentColor" stroke-width="2"/>
+<path d="M20 185V195M89 185V195M204 185V195M296 185V195M319 185V195" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="20" y="212" text-anchor="middle">0</text>
+<text x="89" y="212" text-anchor="middle">3</text>
+<text x="204" y="212" text-anchor="middle">8</text>
+<text x="296" y="212" text-anchor="middle">12</text>
+<text x="319" y="212" text-anchor="middle">13</text>
+<text x="146.5" y="226" text-anchor="middle">dias</text>
+</g></svg><figcaption>O caminho mais longo manda no prazo: 13 dias.</figcaption></figure>
+
 ```questao
 No PERT, uma atividade tem estimativas otimista de 4, mais provável de 6 e pessimista de 14 dias. A duração esperada é
 A) 6 dias

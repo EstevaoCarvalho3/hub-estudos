@@ -43,6 +43,30 @@ A primeira letra diz a variável medida. As seguintes dizem a função. O númer
 
 Leia um antes de ver a tabela: em **PT-101**, P é pressão, T é transmissor e 101 é o número da malha.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 222" role="img" aria-label="Um tubo com um instrumento ligado a ele. O círculo traz P, T e 101. P é pressão, o que mede; T é transmissor, o que faz; 101 é o número da malha.">
+<g fill="currentColor" font-size="14">
+<g transform="translate(0 -24)">
+<rect x="20" y="196" width="300" height="36" fill="#1f63c4" fill-opacity=".35"/>
+<path d="M20 196H320M20 232H320" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M70 214H120" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(122 214) rotate(0)" fill="currentColor"/>
+<text x="205" y="219" text-anchor="middle">Tubo</text>
+<path d="M170 196V144" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="170" cy="92" r="52" fill="none" stroke="currentColor" stroke-width="3"/>
+<text x="155" y="92" text-anchor="middle" font-weight="700" font-size="32">P</text>
+<text x="186" y="92" text-anchor="middle" font-weight="700" font-size="32">T</text>
+<text x="170" y="122" text-anchor="middle" font-size="22">101</text>
+<path d="M84 80H141" fill="none" stroke="#e8590c" stroke-width="3"/>
+<path d="M200 80H242" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M194 115H242" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<text x="76" y="78" text-anchor="end" font-weight="700">Pressão</text>
+<text x="76" y="96" text-anchor="end" font-size="13">o que mede</text>
+<text x="248" y="78" font-weight="700">Transmissor</text>
+<text x="248" y="95" font-size="13">o que faz</text>
+<text x="248" y="120">nº da malha</text>
+</g>
+</g></svg><figcaption>Primeira letra: o que mede. Segunda: o que faz.</figcaption></figure>
+
 Não decore tudo de uma vez. Comece por P, T, L e F: pressão, temperatura, nível e vazão.
 
 | Letra | Como primeira letra | Como letra seguinte |

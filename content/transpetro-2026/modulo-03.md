@@ -38,6 +38,38 @@ pergunta: Hexadecimal {h}F | 16*h+15 | {h} × 16 + 15 = {16*h+15}
 
 Aqui, · é E, + é OU e ' é NÃO.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 302" role="img" aria-label="Duas ligações com as mesmas chaves: A fechada, valendo 1, e B aberta, valendo 0. Na porta E, em série, a lâmpada fica apagada. Na porta OU, em paralelo, a corrente passa por A e a lâmpada acende.">
+<g fill="currentColor" font-size="14">
+<text x="20" y="20" font-weight="700">Porta E: chaves em série</text>
+<path d="M45 86V66H175M210 66H295V79M295 107V126H45V98" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M175 66L206 48" fill="none" stroke="currentColor" stroke-width="3"/>
+<circle cx="95" cy="66" r="4" fill="currentColor"/>
+<circle cx="130" cy="66" r="4" fill="currentColor"/>
+<circle cx="175" cy="66" r="4" fill="currentColor"/>
+<circle cx="210" cy="66" r="4" fill="currentColor"/>
+<path d="M29 86H61" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M36 98H54" fill="none" stroke="currentColor" stroke-width="5"/>
+<circle cx="295" cy="93" r="14" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M285 83L305 103M305 83L285 103" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="112" y="52" text-anchor="middle">A = 1</text>
+<text x="190" y="40" text-anchor="middle">B = 0</text>
+<text x="272" y="98" text-anchor="end">Apagada</text>
+<text x="20" y="158" font-weight="700">Porta OU: chaves em paralelo</text>
+<path d="M95 198V244H140M175 244H220V198" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<path d="M140 244L171 226" fill="none" stroke="currentColor" stroke-width="3"/>
+<circle cx="140" cy="244" r="4" fill="currentColor"/>
+<circle cx="175" cy="244" r="4" fill="currentColor"/>
+<path d="M45 230V198H295V225M295 253V286H45V242" fill="none" stroke="#e8590c" stroke-width="3.5"/>
+<circle cx="140" cy="198" r="4" fill="#e8590c"/>
+<circle cx="175" cy="198" r="4" fill="#e8590c"/>
+<path d="M29 230H61" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M36 242H54" fill="none" stroke="currentColor" stroke-width="5"/>
+<circle cx="295" cy="239" r="14" fill="#e8590c" fill-opacity=".35" stroke="#e8590c" stroke-width="2.5"/>
+<path d="M285 229L305 249M305 229L285 249" fill="none" stroke="#e8590c" stroke-width="2"/>
+<path d="M278.5 229.5L271.6 225.5M276.0 239.0L268.0 239.0M278.5 248.5L271.6 252.5M311.5 248.5L318.4 252.5M314.0 239.0L322.0 239.0M311.5 229.5L318.4 225.5" fill="none" stroke="#e8590c" stroke-width="2.5"/>
+<text x="157" y="186" text-anchor="middle">A = 1</text>
+<text x="157" y="219" text-anchor="middle">B = 0</text>
+<text x="266" y="274" text-anchor="end" font-weight="700">Acesa</text>
+</g></svg><figcaption>Mesmas chaves: na E a lâmpada apaga, na OU ela acende.</figcaption></figure>
+
 | Porta | Expressão | Saída 1 quando |
 | --- | --- | --- |
 | AND | A·B | Todas as entradas são 1 |

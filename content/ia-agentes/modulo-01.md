@@ -1,5 +1,24 @@
 **Um LLM prevê a continuação mais provável de um texto. Ele só conhece o treinamento e o que está no contexto.** Tudo fora disso precisa vir de uma ferramenta, ou ele pode inventar com confiança.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 235" role="img" aria-label="A frase O céu está termina em um espaço vazio. Três palavras disputam o espaço: azul com 70 por cento, nublado com 25 e verde com 1. A palavra azul sobe para o espaço.">
+<g fill="currentColor" font-size="14">
+<text x="38" y="45" font-size="18" font-weight="700">O céu está</text>
+<rect x="142" y="22" width="86" height="34" rx="6" fill="none" stroke="#e8590c" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="185" y="45" text-anchor="middle" font-size="18" font-weight="700">?</text>
+<path d="M306 112H322V39H240" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M245 32L238 39L245 46" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="84" y="117" text-anchor="end" font-weight="700">azul</text>
+<text x="84" y="157" text-anchor="end">nublado</text>
+<text x="84" y="197" text-anchor="end">verde</text>
+<rect x="94" y="100" width="154" height="24" rx="3" fill="#e8590c"/>
+<rect x="94" y="140" width="55" height="24" rx="3" fill="#1f63c4" opacity=".5"/>
+<rect x="94" y="180" width="3" height="24" fill="#1f63c4" opacity=".5"/>
+<text x="256" y="117" font-weight="700">70%</text>
+<text x="157" y="157">25%</text>
+<text x="105" y="197">1%</text>
+<text x="170" y="227" text-anchor="middle" font-size="13">Chances de exemplo</text>
+</g></svg><figcaption>Ele aposta no mais provável. Não confere se é verdade.</figcaption></figure>
+
 - **LLM** é a sigla em inglês para "grande modelo de linguagem": o programa por trás de assistentes como o ChatGPT e o Claude.
 - **Treinamento** é a fase em que ele aprendeu com uma enorme quantidade de textos.
 - **Contexto** é o que ele recebe agora: a sua mensagem, a conversa e os arquivos que você enviou.

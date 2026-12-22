@@ -12,6 +12,30 @@
 
 **Verificação** é o teste, com resposta de sim ou não. **Evidência** é o que a IA mostra para você conferir esse teste.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 270" role="img" aria-label="Uma nota de compras com três preços e a soma de 142 reais é a evidência. Ao lado, o teste pergunta se a soma cabe em 150 reais, e a resposta é sim: é a verificação.">
+<g fill="currentColor" font-size="14">
+<path d="M24 44H168V238L156 228L144 238L132 228L120 238L108 228L96 238L84 228L72 238L60 228L48 238L36 228L24 238Z" fill="#1f63c4" opacity="0.18"/>
+<path d="M24 44H168V238L156 228L144 238L132 228L120 238L108 228L96 238L84 228L72 238L60 228L48 238L36 228L24 238Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="28" text-anchor="middle" font-weight="700">Evidência (exemplo)</text>
+<text x="38" y="76">Massa</text>
+<text x="154" y="76" text-anchor="end">R$ 22</text>
+<text x="38" y="106">Frango</text>
+<text x="154" y="106" text-anchor="end">R$ 68</text>
+<text x="38" y="136">Legumes</text>
+<text x="154" y="136" text-anchor="end">R$ 52</text>
+<path d="M38 152H154" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="38" y="182" font-weight="700">Soma</text>
+<text x="154" y="182" text-anchor="end" font-weight="700">R$ 142</text>
+<path d="M178 177H204" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M199 170L206 177L199 184" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="28" text-anchor="middle" font-weight="700">Verificação</text>
+<text x="268" y="76" text-anchor="middle">Cabe em</text>
+<text x="268" y="97" text-anchor="middle">R$ 150?</text>
+<circle cx="268" cy="177" r="38" fill="none" stroke="#e8590c" stroke-width="4"/>
+<path d="M250 178L263 192L288 163" fill="none" stroke="#e8590c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="268" y="242" text-anchor="middle" font-weight="700">Sim</text>
+</g></svg><figcaption>A evidência mostra a conta. A verificação diz sim ou não.</figcaption></figure>
+
 A sigla é um recurso de memorização desta trilha, não um padrão oficial.
 
 <details><summary>Para quem já escreve instruções para agentes: o que mudou nos modelos atuais</summary>

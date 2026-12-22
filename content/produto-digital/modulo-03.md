@@ -53,6 +53,27 @@ confira: O pago entrega algo a mais, não só tira um incômodo
 
 O preço ideal fica entre o custo (piso) e o valor percebido (teto). A concorrência mostra onde o cliente espera que ele esteja.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 290" role="img" aria-label="Uma sala: o piso é o custo, 5 reais, e o teto é o valor percebido, 60 reais. A etiqueta do preço, 20 reais, fica entre os dois, perto da concorrência, 30 reais.">
+<g fill="currentColor" font-size="14">
+<path d="M110 52H320V233.5H110Z" fill="#1f63c4" opacity="0.15"/>
+<path d="M34 35.5V250" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34 250h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="48" y="255" font-size="13">0</text>
+<path d="M34 184h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="48" y="189" font-size="13">20</text>
+<path d="M34 118h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="48" y="123" font-size="13">40</text>
+<path d="M34 52h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="48" y="57" font-size="13">60</text>
+<path d="M110 52H320M110 233.5H320" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="215" y="40" text-anchor="middle" font-weight="700">Teto: valor, R$ 60</text>
+<text x="215" y="257.5" text-anchor="middle" font-weight="700">Piso: custo, R$ 5</text>
+<path d="M110 151H128" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M128 151H140M290 151H320" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="215" y="156" text-anchor="middle" font-size="13">concorrência, R$ 30</text>
+<path d="M110 184H136" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M136 184L152 168H288V200H152Z" fill="none" stroke="#e8590c" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="156" cy="184" r="3.5" fill="currentColor"/>
+<text x="224" y="189" text-anchor="middle" font-weight="700">Preço, R$ 20</text>
+<text x="14" y="20" font-size="13">R$ (exemplo)</text>
+</g></svg><figcaption>Cobre acima do custo e abaixo do valor percebido.</figcaption></figure>
+
 Algumas práticas conhecidas:
 
 - **Plano anual com desconto:** melhora o caixa e reduz cancelamento. É comum oferecer o equivalente a dois meses grátis.

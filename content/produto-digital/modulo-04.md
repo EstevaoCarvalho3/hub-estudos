@@ -38,6 +38,39 @@ Para estudos, o caminho natural é ensinar de graça uma parte do que o produto 
 
 Exemplo: R$ 200 em anúncios geram 400 cliques. O CPC é R$ 0,50. Se 2% dos visitantes assinam, são 8 clientes, e o CAC é R$ 25.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 300" role="img" aria-label="Duas notas de 100 reais viram 400 pontinhos, um por clique. Só 8 pontinhos são laranja: os clientes. Cada clique custou 50 centavos e cada cliente, 25 reais.">
+<g fill="currentColor" font-size="14">
+<path d="M96 18h64v32h-64zM180 18h64v32h-64z" fill="#1f63c4" opacity="0.35"/>
+<path d="M96 18h64v32h-64zM180 18h64v32h-64z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="128" y="39" text-anchor="middle" font-size="13">R$ 100</text>
+<text x="212" y="39" text-anchor="middle" font-size="13">R$ 100</text>
+<path d="M170 56V72" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M163 67L170 74L177 67" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="24" y="95" font-weight="700">400 cliques</text>
+<text x="317" y="95" text-anchor="end">R$ 0,50 cada</text>
+<path d="M24 108H317M24 115.5H317M24 123H317M24 130.5H317M24 138H317M24 145.5H317M24 153H317M24 160.5H317M24 168H317M24 175.5H317" fill="none" stroke="#1f63c4" opacity=".6" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 7.5"/>
+<circle cx="144" cy="175.5" r="3.4" fill="#e8590c"/>
+<circle cx="151.5" cy="175.5" r="3.4" fill="#e8590c"/>
+<circle cx="159" cy="175.5" r="3.4" fill="#e8590c"/>
+<circle cx="166.5" cy="175.5" r="3.4" fill="#e8590c"/>
+<circle cx="174" cy="175.5" r="3.4" fill="#e8590c"/>
+<circle cx="181.5" cy="175.5" r="3.4" fill="#e8590c"/>
+<circle cx="189" cy="175.5" r="3.4" fill="#e8590c"/>
+<circle cx="196.5" cy="175.5" r="3.4" fill="#e8590c"/>
+<path d="M170 188V206" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M163 201L170 208L177 201" fill="none" stroke="#e8590c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="72" cy="225" r="5" fill="#e8590c"/><path d="M64 244a8 11 0 0 1 16 0z" fill="#e8590c"/>
+<circle cx="100" cy="225" r="5" fill="#e8590c"/><path d="M92 244a8 11 0 0 1 16 0z" fill="#e8590c"/>
+<circle cx="128" cy="225" r="5" fill="#e8590c"/><path d="M120 244a8 11 0 0 1 16 0z" fill="#e8590c"/>
+<circle cx="156" cy="225" r="5" fill="#e8590c"/><path d="M148 244a8 11 0 0 1 16 0z" fill="#e8590c"/>
+<circle cx="184" cy="225" r="5" fill="#e8590c"/><path d="M176 244a8 11 0 0 1 16 0z" fill="#e8590c"/>
+<circle cx="212" cy="225" r="5" fill="#e8590c"/><path d="M204 244a8 11 0 0 1 16 0z" fill="#e8590c"/>
+<circle cx="240" cy="225" r="5" fill="#e8590c"/><path d="M232 244a8 11 0 0 1 16 0z" fill="#e8590c"/>
+<circle cx="268" cy="225" r="5" fill="#e8590c"/><path d="M260 244a8 11 0 0 1 16 0z" fill="#e8590c"/>
+<text x="24" y="272" font-weight="700">8 clientes</text>
+<text x="317" y="272" text-anchor="end" font-weight="700">R$ 25 cada</text>
+</g></svg><figcaption>Muitos clicam, poucos assinam. Por isso o cliente custa mais.</figcaption></figure>
+
 ```questao
 Uma campanha gasta R$ 300, gera 600 cliques, e 3% dos visitantes assinam. O CAC é de
 A) R$ 0,50

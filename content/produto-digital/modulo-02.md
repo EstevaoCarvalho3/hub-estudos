@@ -37,6 +37,22 @@ Trabalhe na etapa mais fraca. Não adianta trazer mais gente (aquisição) se qu
 
 **Coorte** é um grupo de pessoas que começou no mesmo período. Em vez de olhar "usuários ativos hoje", você acompanha cada grupo separadamente: dos que entraram na semana 1, quantos voltaram na semana 2, 3, 4?
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 260" role="img" aria-label="Gráfico de quantas pessoas voltam a cada semana. As duas linhas começam em 100 por cento e caem. Uma fica reta: um grupo fiel ficou. A outra segue até quase zero.">
+<g fill="currentColor" font-size="14">
+<path d="M56.0 45.0L63.5 69.4L71.0 88.7L78.5 103.9L86.0 115.8L93.5 125.3L101.0 132.7L108.5 138.6L116.0 143.2L123.5 146.9L131.0 149.8L138.5 152.0L146.0 153.8L153.5 155.2L161.0 156.3L168.5 157.2L176.0 157.9L183.5 158.5L191.0 158.9L198.5 159.2L206.0 159.5L213.5 159.7L221.0 159.9L228.5 160.0L236.0 160.1L243.5 160.2L251.0 160.3L258.5 160.3L266.0 160.4L273.5 160.4L281.0 160.4L288.5 160.4L296.0 160.4L296 210L56 210Z" fill="#1f63c4" opacity="0.2"/>
+<path d="M56 36V210H310" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M56.0 45.0L63.5 68.7L71.0 89.0L78.5 106.4L86.0 121.2L93.5 134.0L101.0 144.9L108.5 154.2L116.0 162.3L123.5 169.1L131.0 175.0L138.5 180.0L146.0 184.3L153.5 188.0L161.0 191.2L168.5 193.9L176.0 196.2L183.5 198.2L191.0 199.9L198.5 201.3L206.0 202.6L213.5 203.6L221.0 204.5L228.5 205.3L236.0 206.0L243.5 206.6L251.0 207.1L258.5 207.5L266.0 207.8L273.5 208.2L281.0 208.4L288.5 208.6L296.0 208.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<path d="M56.0 45.0L63.5 69.4L71.0 88.7L78.5 103.9L86.0 115.8L93.5 125.3L101.0 132.7L108.5 138.6L116.0 143.2L123.5 146.9L131.0 149.8L138.5 152.0L146.0 153.8L153.5 155.2L161.0 156.3L168.5 157.2L176.0 157.9L183.5 158.5L191.0 158.9L198.5 159.2L206.0 159.5L213.5 159.7L221.0 159.9L228.5 160.0L236.0 160.1L243.5 160.2L251.0 160.3L258.5 160.3L266.0 160.4L273.5 160.4L281.0 160.4L288.5 160.4L296.0 160.4" fill="none" stroke="#e8590c" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="50" text-anchor="end">100%</text>
+<text x="48" y="215" text-anchor="end">0%</text>
+<text x="56" y="22" font-weight="700">Quem voltou (exemplo)</text>
+<text x="176" y="142" font-size="13" font-weight="700">Fica reta: grupo fiel</text>
+<text x="190" y="186" font-size="13">Some: ninguém fica</text>
+<text x="56" y="232" text-anchor="middle">início</text>
+<text x="176" y="232" text-anchor="middle">semana 4</text>
+<text x="292" y="232" text-anchor="middle">semana 8</text>
+</g></svg><figcaption>Cair é normal. O bom sinal é a linha ficar reta.</figcaption></figure>
+
 - **D1, D7 e D30:** a porcentagem que voltou 1, 7 e 30 dias depois do primeiro uso.
 - **Curva de retenção:** sempre cai no começo. O que importa é ela **achatar** em algum ponto, sinal de que um grupo fiel ficou.
 - **Churn:** a porcentagem de assinantes que cancela em um período. Se 10% cancelam no mês, 90% ficaram: os dois sempre somam 100%.

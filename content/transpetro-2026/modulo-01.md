@@ -37,6 +37,38 @@ D) 5 W
 
 ### Componentes
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 312" role="img" aria-label="Dois circuitos com fonte de 12 volts e resistores de 2 e 4 ohms. Em série passam 2 ampères pelos dois, que ficam com 4 e 8 volts. Em paralelo, os 9 ampères da fonte se dividem em 6 e 3, e cada resistor recebe 12 volts.">
+<g fill="currentColor" font-size="14">
+<text x="20" y="20" font-weight="700">Em série</text>
+<path d="M60 86V60H109M161 60H199M251 60H300V125H60V98" fill="none" stroke="#e8590c" stroke-width="2.5"/>
+<path d="M44 86H76" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M51 98H69" fill="none" stroke="currentColor" stroke-width="5"/>
+<text x="38" y="97" text-anchor="end">12 V</text>
+<rect x="110" y="49" width="50" height="22" fill="#1f63c4" fill-opacity=".35" stroke="currentColor" stroke-width="2.5"/>
+<text x="135" y="42" text-anchor="middle">2 Ω</text>
+<text x="135" y="90" text-anchor="middle" font-weight="700">4 V</text>
+<rect x="200" y="49" width="50" height="22" fill="#1f63c4" fill-opacity=".35" stroke="currentColor" stroke-width="2.5"/>
+<text x="225" y="42" text-anchor="middle">4 Ω</text>
+<text x="225" y="90" text-anchor="middle" font-weight="700">8 V</text>
+<path d="M-7 -7L7 0L-7 7Z" transform="translate(180 125) rotate(180)" fill="#e8590c"/>
+<text x="180" y="146" text-anchor="middle" font-weight="700">2 A</text>
+<text x="20" y="172" font-weight="700">Em paralelo</text>
+<path d="M60 232V200H164.5" fill="none" stroke="#e8590c" stroke-width="9"/>
+<path d="M60 244V282H164.5" fill="none" stroke="#e8590c" stroke-width="9"/>
+<path d="M160 200V217M160 265V282" fill="none" stroke="#e8590c" stroke-width="6"/>
+<path d="M160 200H255V217M255 265V282H160" fill="none" stroke="#e8590c" stroke-width="3"/>
+<path d="M44 232H76" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M51 244H69" fill="none" stroke="currentColor" stroke-width="5"/>
+<text x="38" y="243" text-anchor="end">12 V</text>
+<rect x="149" y="218" width="22" height="46" fill="#1f63c4" fill-opacity=".35" stroke="currentColor" stroke-width="2.5"/>
+<text x="178" y="237">2 Ω</text>
+<text x="178" y="256" font-weight="700">6 A</text>
+<rect x="244" y="218" width="22" height="46" fill="#1f63c4" fill-opacity=".35" stroke="currentColor" stroke-width="2.5"/>
+<text x="273" y="237">4 Ω</text>
+<text x="273" y="256" font-weight="700">3 A</text>
+<text x="110" y="224" text-anchor="middle" font-weight="700">9 A</text>
+<path d="M-11 -11L11 0L-11 11Z" transform="translate(112 200) rotate(0)" fill="#e8590c"/>
+<text x="200" y="307" text-anchor="middle">12 V em cada resistor</text>
+</g></svg><figcaption>Em série, a tensão se divide. Em paralelo, a corrente se divide.</figcaption></figure>
+
 O capacitor é como uma caixa-d'água: enche, guarda e para de receber. O indutor é como uma roda pesada: demora a pegar velocidade e demora a parar.
 
 CC é corrente contínua. Regime permanente é quando tudo já se acomodou. Circuito aberto é caminho cortado, sem corrente. Curto-circuito é caminho livre, sem resistência.
