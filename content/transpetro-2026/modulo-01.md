@@ -122,6 +122,17 @@ Exemplo nodal: uma fonte de 20 V liga-se ao nó por 4 Ω, um resistor de 4 Ω va
 \frac{20 - V}{4} + 2 = \frac{V}{4} \;\Rightarrow\; 7 = \frac{V}{2} \;\Rightarrow\; V = 14\ \text{V}
 ```
 
+```pratica
+tipo: conta
+id: nodal
+titulo: Agora mude a fonte
+var: k = 6..9
+pedido: O circuito é o mesmo do exemplo: dois resistores de 4 Ω e 2 A injetados no nó. Só a fonte mudou, agora ela tem {4*k} V.
+dica: Troque os 20 V do exemplo por {4*k} V e isole V. Depois, a corrente que desce ao terra é V ÷ 4.
+pergunta: Tensão no nó | 2*k+4 | ({4*k} − V) ÷ 4 + 2 = V ÷ 4. Então {4*k} + 8 = 2V, e V = {2*k+4} V | V
+pergunta: Corrente que desce ao terra | (2*k+4)/4 | {2*k+4} ÷ 4 = {(2*k+4)/4} A | A
+```
+
 Thévenin troca a rede por uma fonte Vth em série com Rth. Siga quatro passos:
 
 1. Retire a carga e calcule a tensão entre os terminais: esse valor é Vth.

@@ -155,6 +155,18 @@ Exemplo de não inversor com Ri = 10 kΩ, Rf = 25 kΩ e Ve = 2 V:
 2. Ganho: 1 + 2,5 = 3,5.
 3. Vs = 3,5 × 2 = 7 V.
 
+```pratica
+tipo: conta
+id: ganhos
+titulo: Os mesmos resistores, dois circuitos
+var: a = 2..6
+pedido: Você tem Ri = 10 kΩ e Rf = {10*a} kΩ. Monte primeiro um inversor e depois um não inversor, com Ve = 2 V.
+dica: No inversor, o ganho é Rf ÷ Ri com sinal de menos. No não inversor, some 1 a Rf ÷ Ri.
+pergunta: Ganho do inversor, sem o sinal de menos | a | {10*a} ÷ 10 = {a}. Com o sinal, o ganho é −{a} | vezes
+pergunta: Ganho do não inversor | 1+a | 1 + {a} = {1+a} | vezes
+pergunta: Saída do não inversor | (1+a)*2 | {1+a} × 2 = {(1+a)*2} V | V
+```
+
 No diferencial, R1 liga a entrada inversora, R2 realimenta, R3 liga a entrada não inversora e R4 vai ao terra. Com a outra fonte zerada, a fonte da entrada inversora vê R1. A fonte da não inversora vê R3 + R4.
 
 Produto ganho-banda: se GBW = 1 MHz e o ganho é 20, a banda é 50 kHz.

@@ -18,6 +18,18 @@ Antes da tabela, três ajudas:
 <text x="122" y="231" font-size="13">5 acertos a mais</text>
 </g></svg><figcaption>São 5 acertos a mais em 25 tarefas.</figcaption></figure>
 
+```pratica
+tipo: conta
+id: ler-numero
+titulo: O que esse número quer dizer?
+var: a = 9..13
+pedido: Você testou um pedido em 20 casos. Antes, a IA acertava {a}. Depois da mudança, ela acertou {a+3}.
+dica: Divida os acertos por 20 e multiplique por 100.
+pergunta: Acertos antes | a*5 | {a} ÷ 20 × 100 = {a*5}% | %
+pergunta: Acertos depois | (a+3)*5 | {a+3} ÷ 20 × 100 = {(a+3)*5}% | %
+pergunta: Quantos casos a mais ela acertou | 3 | {a+3} − {a} = 3. Parece muito em porcentagem, mas são só 3 casos | casos
+```
+
 Leia uma linha por vez. Escolha só uma tendência para testar.
 
 | Tendência | O que observar | Evidência | O que fazer |
