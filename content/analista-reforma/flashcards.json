@@ -1,0 +1,166 @@
+[
+ {
+  "frente": "As três perguntas antes de entregar uma tarefa",
+  "verso": "O que acontece? Quando não acontece? Como eu provo?"
+ },
+ {
+  "frente": "As quatro peças de uma regra",
+  "verso": "Quando, se, então, senão"
+ },
+ {
+  "frente": "Critério de aceite",
+  "verso": "Frase que responde passou ou não passou, com cenário, ação e resultado"
+ },
+ {
+  "frente": "Formato de um critério",
+  "verso": "Dado o cenário, quando a ação, então o resultado"
+ },
+ {
+  "frente": "Idempotência",
+  "verso": "Repetir a mesma ação não duplica o resultado"
+ },
+ {
+  "frente": "Partes de uma exceção completa",
+  "verso": "Quando acontece, o que o sistema faz, o que a pessoa vê"
+ },
+ {
+  "frente": "Fora do escopo",
+  "verso": "O que não deve ser alterado naquela tarefa"
+ },
+ {
+  "frente": "Bom título de tarefa",
+  "verso": "Verbo + resultado que a pessoa vai ver"
+ },
+ {
+  "frente": "Partes de uma devolução",
+  "verso": "Cenário, esperado, observado, versão e prova"
+ },
+ {
+  "frente": "Prova de uma versão antiga",
+  "verso": "Não serve para aprovar a versão atual"
+ },
+ {
+  "frente": "Revisor sem contexto",
+  "verso": "Lê só a tarefa e o resultado, e acha o que ficou subentendido"
+ },
+ {
+  "frente": "Homologação",
+  "verso": "Cópia do sistema usada só para testar"
+ },
+ {
+  "frente": "MCP",
+  "verso": "Padrão aberto para ligar a IA a ferramentas"
+ },
+ {
+  "frente": "Skill",
+  "verso": "Instruções guardadas para um tipo de trabalho"
+ },
+ {
+  "frente": "Agente",
+  "verso": "IA que executa várias etapas usando ferramentas"
+ },
+ {
+  "frente": "O freio de um loop",
+  "verso": "O critério de aceite"
+ },
+ {
+  "frente": "Injeção de prompt",
+  "verso": "Texto lido pela IA que tenta dar ordens a ela"
+ },
+ {
+  "frente": "Ownership",
+  "verso": "Quem constrói também responde pelo que está no ar"
+ },
+ {
+  "frente": "Spec-driven",
+  "verso": "A especificação vem primeiro e guia o plano, as tarefas e o código"
+ },
+ {
+  "frente": "CBS",
+  "verso": "Tributo federal que substitui PIS e Cofins"
+ },
+ {
+  "frente": "IBS",
+  "verso": "Imposto de estados e municípios que substitui ICMS e ISS"
+ },
+ {
+  "frente": "Imposto Seletivo",
+  "verso": "Tributo sobre itens que fazem mal à saúde ou ao meio ambiente"
+ },
+ {
+  "frente": "Alíquotas de teste em 2026",
+  "verso": "CBS de 0,9% e IBS de 0,1%"
+ },
+ {
+  "frente": "CBS padrão em 2027",
+  "verso": "10,4%: referência de 10,5% menos 0,1 ponto"
+ },
+ {
+  "frente": "Quando ICMS e ISS acabam",
+  "verso": "2033"
+ },
+ {
+  "frente": "Imposto por fora",
+  "verso": "Não entra na própria base: 100 + 10% = 110"
+ },
+ {
+  "frente": "Quem administra o IBS",
+  "verso": "O Comitê Gestor do IBS"
+ },
+ {
+  "frente": "Débito e crédito",
+  "verso": "Débito é o imposto das vendas; crédito é o das compras"
+ },
+ {
+  "frente": "Quanto a empresa recolhe",
+  "verso": "Débito menos crédito"
+ },
+ {
+  "frente": "Split payment",
+  "verso": "O imposto é separado no momento do pagamento"
+ },
+ {
+  "frente": "Redução de 60%",
+  "verso": "Paga 40% da alíquota padrão"
+ },
+ {
+  "frente": "Três degraus de redução",
+  "verso": "30%, 60% e 100%"
+ },
+ {
+  "frente": "Cashback da reforma",
+  "verso": "Devolução de parte do imposto a famílias de baixa renda do CadÚnico"
+ },
+ {
+  "frente": "A escolha do Simples",
+  "verso": "Pagar CBS e IBS dentro do DAS ou por fora"
+ },
+ {
+  "frente": "Princípio do destino",
+  "verso": "O imposto vai para o lugar do consumo"
+ },
+ {
+  "frente": "IBS de produto físico",
+  "verso": "Vai para o local da entrega"
+ },
+ {
+  "frente": "IBS de serviço ligado a imóvel",
+  "verso": "Vai para o local do imóvel"
+ },
+ {
+  "frente": "CST",
+  "verso": "Três dígitos que dizem a situação tributária geral"
+ },
+ {
+  "frente": "cClassTrib",
+  "verso": "Seis dígitos que dizem a regra exata e a redução"
+ },
+ {
+  "frente": "Os sete filtros da lei",
+  "verso": "Vigência, escopo, dados, cálculo, exceções, documento e evidência"
+ },
+ {
+  "frente": "Falta a alíquota do ano",
+  "verso": "Bloquear e avisar; nunca calcular com zero"
+ }
+]
