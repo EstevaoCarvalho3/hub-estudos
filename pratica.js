@@ -1021,6 +1021,7 @@ function marcos(trilhas) {
     ['Praticou 5 aulas inteiras', niveis.filter((n) => n >= 2).length, 5],
     ['Respondeu 100 exercícios', exercicios, 100],
     ['Passou na avaliação final de um curso', estado.tentativas.filter((x) => x.aprovado && trilhas.some(({ t }) => t.id === x.trilha && t.tipo === 'curso')).length, 1],
+    ['Completou um projeto', trilhas.filter(({ t }) => (t.projetos || []).some((x) => pecasDoProjeto(t, x).every((y) => y.versao))).length, 1],
     ['Estudou em 30 dias diferentes', dias.filter((d) => d.pontos > 0).length, 30],
     ['Criou 20 coisas', feitas, 20],
     ['Dominou 10 habilidades', niveis.filter((n) => n >= 3).length, 10],

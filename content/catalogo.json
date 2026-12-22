@@ -92,9 +92,42 @@
    "flashcards": "flashcards.json",
    "area": "Concursos",
    "cor": "azul",
-   "resumo": "Ênfase 9 · 78 exercícios · prova realizada em 06/12/2026",
+   "resumo": "Ênfase 9 · 78 exercícios · um caderno seu · prova realizada em 06/12/2026",
    "tipo": "concurso",
-   "praticas": true
+   "praticas": true,
+   "projetos": [
+    {
+     "id": "caderno",
+     "titulo": "A automação de um tanque",
+     "para": "Um caderno técnico seu: do sensor ao plano da obra.",
+     "pecas": [
+      {
+       "pratica": "modulo-04/sensor",
+       "nome": "O sensor de nível"
+      },
+      {
+       "pratica": "modulo-06/malha",
+       "nome": "A malha com os nomes certos"
+      },
+      {
+       "pratica": "modulo-03/logica",
+       "nome": "Uma regra em lógica digital"
+      },
+      {
+       "pratica": "modulo-05/selo",
+       "nome": "A partida do motor"
+      },
+      {
+       "pratica": "modulo-07/rede",
+       "nome": "A rede dos instrumentos"
+      },
+      {
+       "pratica": "modulo-08/projeto",
+       "nome": "O plano das atividades"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "transpetro-2026-eletrica",
@@ -102,7 +135,7 @@
    "descricao": "Processo seletivo de nível médio, Ênfase 8, banca Cesgranrio. A prova foi em 06/12/2026; o conteúdo continua útil para treinar.",
    "area": "Concursos",
    "cor": "ambar",
-   "resumo": "Ênfase 8 · 72 exercícios · prova realizada em 06/12/2026",
+   "resumo": "Ênfase 8 · 72 exercícios · um caderno seu · prova realizada em 06/12/2026",
    "status": "ativa",
    "materiais": [
     {
@@ -196,7 +229,44 @@
    ],
    "flashcards": "flashcards.json",
    "tipo": "concurso",
-   "praticas": true
+   "praticas": true,
+   "projetos": [
+    {
+     "id": "caderno",
+     "titulo": "O caderno elétrico de uma oficina",
+     "para": "Um caderno técnico seu: do consumo à segurança.",
+     "pecas": [
+      {
+       "pratica": "modulo-02/conta-casa",
+       "nome": "O consumo de um aparelho"
+      },
+      {
+       "pratica": "modulo-04/diagnostico",
+       "nome": "O motor certo"
+      },
+      {
+       "pratica": "modulo-05/reversao",
+       "nome": "A reversão segura"
+      },
+      {
+       "pratica": "modulo-06/nobreak",
+       "nome": "O no-break"
+      },
+      {
+       "pratica": "modulo-07/inspecao",
+       "nome": "A lista de inspeção"
+      },
+      {
+       "pratica": "modulo-08/inventar-logica",
+       "nome": "A lógica da máquina"
+      },
+      {
+       "pratica": "modulo-09/responder-novato",
+       "nome": "A resposta a quem tem pressa"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "transpetro-2026-mecanica",
@@ -206,7 +276,7 @@
    "status": "ativa",
    "titulo": "Transpetro 2026 — Manutenção Mecânica",
    "descricao": "Processo seletivo de nível médio, Ênfase 11, banca Cesgranrio. A prova foi em 06/12/2026; o conteúdo continua útil para treinar.",
-   "resumo": "Ênfase 11 · 107 exercícios · prova realizada em 06/12/2026",
+   "resumo": "Ênfase 11 · 107 exercícios · um caderno seu · prova realizada em 06/12/2026",
    "materiais": [
     {
      "id": "resumo",
@@ -328,7 +398,44 @@
     }
    ],
    "flashcards": "flashcards.json",
-   "praticas": true
+   "praticas": true,
+   "projetos": [
+    {
+     "id": "caderno",
+     "titulo": "O caderno de uma máquina",
+     "para": "Um caderno técnico seu: da transmissão à manutenção.",
+     "pecas": [
+      {
+       "pratica": "modulo-05/transmissao",
+       "nome": "A transmissão"
+      },
+      {
+       "pratica": "modulo-10/peca",
+       "nome": "O material e o tratamento"
+      },
+      {
+       "pratica": "modulo-12/fabricar",
+       "nome": "Como a peça é feita"
+      },
+      {
+       "pratica": "modulo-07/plano",
+       "nome": "A lubrificação"
+      },
+      {
+       "pratica": "modulo-08/bomba",
+       "nome": "A partida da bomba"
+      },
+      {
+       "pratica": "modulo-11/inspecao",
+       "nome": "A inspeção da solda"
+      },
+      {
+       "pratica": "modulo-14/plano",
+       "nome": "O plano de manutenção"
+      }
+     ]
+    }
+   ]
   },
   {
    "id": "ia-agentes",
