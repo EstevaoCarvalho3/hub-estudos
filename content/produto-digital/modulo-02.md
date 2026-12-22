@@ -12,7 +12,7 @@
 
 Dave McClure organizou as métricas de uma startup em cinco etapas, apelidadas de "métricas pirata" pela sigla:
 
-| Etapa | Pergunta | Exemplo no Hub |
+| Etapa | Pergunta | Exemplo num site de estudos |
 | --- | --- | --- |
 | Aquisição | As pessoas chegam? | Visitas vindas de um vídeo ou indicação |
 | Ativação | Tiveram uma boa primeira experiência? | Responderam o primeiro teste rápido e revisaram cartões no primeiro dia |
@@ -28,7 +28,7 @@ Trabalhe na etapa mais fraca. Não adianta trazer mais gente (aquisição) se qu
 
 - **D1, D7 e D30:** a porcentagem que voltou 1, 7 e 30 dias depois do primeiro uso.
 - **Curva de retenção:** sempre cai no começo. O que importa é ela **achatar** em algum ponto, sinal de que um grupo fiel ficou.
-- **Churn:** a porcentagem de assinantes que cancela em um período. É o inverso da retenção de quem paga.
+- **Churn:** a porcentagem de assinantes que cancela em um período. Se 10% cancelam no mês, 90% ficaram: os dois sempre somam 100%.
 
 ```questao
 Uma curva de retenção cai nas primeiras semanas e depois fica estável em 25%. Isso indica que
@@ -45,12 +45,12 @@ D) a métrica está errada, porque retenção nunca cai
 | --- | --- | --- |
 | MRR | Receita recorrente mensal | Assinantes × preço mensal |
 | Churn | Taxa de cancelamento mensal | Cancelados no mês ÷ assinantes no início do mês |
-| LTV | Quanto um cliente rende ao longo da vida | Preço mensal ÷ churn mensal |
+| LTV | Quanto um cliente paga, no total, enquanto fica (sem descontar custos) | Preço mensal ÷ churn mensal |
 | CAC | Custo para conquistar um cliente pagante | Gasto com marketing ÷ novos clientes |
 
 Exemplo: assinatura de R$ 15 por mês com churn de 10% ao mês. O cliente fica, em média, 1 ÷ 0,10 = 10 meses, e o LTV é R$ 150. Se cada cliente custa R$ 30 em anúncios, a relação LTV/CAC é 5.
 
-Uma regra prática comum é manter **LTV/CAC de pelo menos 3**. Abaixo disso, o marketing come o lucro. Muito acima pode indicar que você está investindo pouco em crescer.
+Uma referência muito citada, que varia por setor, é manter **LTV/CAC de pelo menos 3**. Abaixo disso, pode sobrar pouco para pagar os outros custos. Muito acima pode indicar que você está investindo pouco em crescer.
 
 ```questao
 Um app cobra R$ 20 por mês e tem churn mensal de 5%. Pela conta simplificada, o LTV é
@@ -98,10 +98,12 @@ titulo: Os três números do seu produto
 pedido: Defina os números que você olharia toda semana.
 campo: Usuário ativado é quem | O que a pessoa fez no primeiro dia?
 campo: Minha métrica norte | O número que mostra valor entregue
-campo: Se ela cair, eu | A decisão que esse número muda
+campo: Se a métrica norte cair, eu | A decisão que esse número muda
+campo: Quantos voltam | De cada 10 pessoas, quantas quero ver de novo em 7 dias?
 modelo: Respondeu 3 questões e criou 1 texto no primeiro dia.
 modelo: Dias de estudo por pessoa, por semana.
 modelo: Converso com 3 pessoas que pararam antes de criar função nova.
+modelo: 4 de cada 10 pessoas voltam 7 dias depois do primeiro uso.
 confira: Os números dependem do que a pessoa faz, não só de visitas
 confira: Sei que decisão cada número muda
 ```

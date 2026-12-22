@@ -14,11 +14,11 @@ No freemium, só uma pequena parte dos usuários costuma pagar. Taxas de convers
 
 ```questao
 Por que, no modelo freemium, é importante que o plano grátis seja barato de manter?
-A) Porque o plano grátis precisa dar lucro sozinho
-*B) Porque a maioria dos usuários nunca paga, e o custo deles é coberto pela minoria que assina
-C) Porque a lei proíbe planos grátis caros
-D) Porque usuários grátis não usam o produto
-> Com conversões na faixa de poucos por cento, cada assinante paga o custo de dezenas de usuários grátis.
+A) Porque o plano grátis precisa dar lucro antes de existir um pago
+B) Porque quem usa de graça gasta mais recursos do que quem assina
+*C) Porque poucos pagam, e eles cobrem o custo de quem usa de graça
+D) Porque o preço do plano pago é calculado a partir do plano grátis
+> Se 2% a 5% pagam, cada assinante cobre o custo de cerca de 19 a 49 pessoas que usam de graça.
 ```
 
 ### O que deixar grátis
@@ -48,12 +48,12 @@ Algumas práticas conhecidas:
 - **Teste de preço:** antes de decidir, ofereça dois preços a grupos diferentes ou pergunte "quanto é caro demais" e "quanto é barato demais" para achar a faixa aceitável.
 
 ```questao
-Um curso cobra R$ 19,90 por mês ou R$ 199 por ano. O plano anual equivale a cerca de
-A) 12 meses pelo preço de 12
-*B) 12 meses pelo preço de 10, ou seja, 2 meses grátis
-C) 6 meses grátis
-D) um aumento de preço
-> 12 × R$ 19,90 = R$ 238,80. R$ 199 é cerca de 10 meses de mensalidade.
+Um curso cobra R$ 19,90 por mês ou R$ 199 por ano. O plano anual equivale a pagar
+A) 12 meses, sem desconto
+*B) 10 meses e ganhar 2
+C) 11 meses e ganhar 1
+D) 9 meses e ganhar 3
+> R$ 199 ÷ R$ 19,90 = 10 mensalidades. Doze meses avulsos custariam R$ 238,80.
 ```
 
 ```pratica

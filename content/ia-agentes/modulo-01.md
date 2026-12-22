@@ -1,16 +1,21 @@
 **Um LLM prevê a continuação mais provável de um texto. Ele só conhece o treinamento e o que está no contexto.** Tudo fora disso precisa vir de uma ferramenta, ou ele pode inventar com confiança.
 
+- **LLM** é a sigla em inglês para "grande modelo de linguagem": o programa por trás de assistentes como o ChatGPT e o Claude.
+- **Treinamento** é a fase em que ele aprendeu com uma enorme quantidade de textos.
+- **Contexto** é o que ele recebe agora: a sua mensagem, a conversa e os arquivos que você enviou.
+- **Ferramenta** é algo que ele pode acionar, como uma busca na internet.
+
 | Termo | O que é | Por que importa para você |
 | --- | --- | --- |
 | Token | Unidade de texto processada | Define custo e tamanho do contexto |
-| Janela de contexto | Tudo que o modelo vê na requisição | [Os modelos atuais têm 1M de tokens](https://platform.claude.com/docs/en/models/overview), cerca de 555 mil palavras |
+| Janela de contexto | Tudo que o modelo consegue ver de uma vez: seu pedido, a conversa e os arquivos | [Os modelos atuais da Anthropic têm 1 milhão de tokens](https://platform.claude.com/docs/en/models/overview), cerca de 555 mil palavras |
 | Esforço (`effort`) | Quanto o modelo pensa e verifica | Principal controle de qualidade, tempo e gasto |
-| Pensamento adaptativo | O modelo decide quanto pensar | Substitui o orçamento fixo de tokens |
+| Pensamento adaptativo | O modelo decide quanto pensar | Pergunta fácil sai rápido; pergunta difícil recebe mais tempo |
 | Cache de prompt | Reaproveita o início repetido da conversa | [Dura cerca de 1 hora em assinatura e 5 minutos em API](https://code.claude.com/docs/en/best-practices.md) |
-| Corte de conhecimento | Data limite do treinamento | Entre junho e outubro de 2026 nos modelos atuais. Para novidades, pesquise |
-| Embedding | Vetor que representa significado | Base da busca semântica |
+| Corte de conhecimento | Data limite do treinamento | Entre junho e outubro de 2026 nos modelos atuais da Anthropic. Para novidades, pesquise |
+| Embedding | Lista de números que representa o significado de um texto | Permite achar textos parecidos mesmo com palavras diferentes |
 | RAG | Buscar informação e entregar ao modelo | Parecido com consultar a documentação de um sistema antes de responder |
-| Alucinação | Resposta plausível e falsa | Sempre confira rotina, campo e parâmetro no código ou na base |
+| Alucinação | Resposta plausível e falsa | Confira nomes, datas, números e leis numa fonte confiável |
 
 ```questao
 Um LLM afirma com segurança um fato que não estava no treinamento nem no contexto, e o fato é falso. Isso se chama

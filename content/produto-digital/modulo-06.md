@@ -15,11 +15,11 @@ A [Lei Geral de Proteção de Dados (Lei 13.709/2018)](https://www.planalto.gov.
 A ANPD, órgão que fiscaliza a lei, publicou a Resolução CD/ANPD nº 2/2022 com regras simplificadas para agentes de pequeno porte, como microempresas e startups. Mesmo assim, é preciso ter uma política de privacidade clara e um canal para o titular falar com você.
 
 ```questao
-Pela LGPD, um site de estudos que pede CPF no cadastro sem precisar dele para nenhuma função fere principalmente o princípio da
-A) transparência
-*B) necessidade
-C) livre acesso
-D) qualidade dos dados
+Pela LGPD, um site de estudos que pede CPF no cadastro sem precisar dele para nenhuma função fere principalmente a regra de
+A) garantir a segurança dos dados guardados
+*B) coletar só o necessário para a finalidade
+C) atender ao pedido de correção dos dados
+D) atender ao pedido de exclusão dos dados
 > O princípio da necessidade limita a coleta ao mínimo indispensável para a finalidade informada.
 ```
 
@@ -29,7 +29,7 @@ O [Código de Defesa do Consumidor](https://www.planalto.gov.br/ccivil_03/leis/l
 
 - **Direito de arrependimento (art. 49):** em compras feitas fora do estabelecimento, como pela internet, o consumidor pode desistir em até 7 dias e receber o dinheiro de volta.
 - **Informação clara:** preço, o que está incluído, renovação automática e forma de cancelar precisam estar visíveis antes da compra.
-- **Cancelamento:** deve ser tão fácil quanto assinar.
+- **Cancelamento:** uma boa regra é que seja tão fácil quanto assinar.
 
 ```questao
 Uma pessoa assina um curso online e, 5 dias depois, desiste. Pelo art. 49 do CDC,
@@ -62,13 +62,13 @@ pedido: É um exercício de estudo, não orientação jurídica.
 grupos: Dados pessoais | Consumidor | Direito autoral
 item: Pedir a data de nascimento sem usar para nada | Dados pessoais | Fere a necessidade: colete só o que tem finalidade.
 item: Esconder o botão de cancelar a assinatura | Consumidor | A forma de cancelar precisa estar clara.
-item: Copiar trechos de uma apostila e citar o autor | Direito autoral | Citar não autoriza copiar.
+item: Copiar capítulos inteiros de uma apostila e citar o autor | Direito autoral | Citar não autoriza copiar.
 item: Cobrar a renovação sem avisar antes da compra | Consumidor | A renovação automática precisa estar visível.
 ```
 
 ### Formalização
 
-Para cobrar, você vai precisar emitir nota e pagar impostos. Os caminhos mais comuns são MEI e microempresa no Simples Nacional. O MEI tem limite de faturamento anual e uma lista de atividades permitidas, que mudam ao longo do tempo. Confira os valores atuais no Portal do Empreendedor e valide com um contador se a sua atividade se encaixa.
+Para cobrar com regularidade, você vai precisar formalizar o negócio, pagar impostos e saber quando emitir nota. As regras de nota do MEI estão mudando para 2027: confira antes de vender. Os caminhos mais comuns são MEI e microempresa no Simples Nacional. O MEI tem limite de faturamento anual e uma lista de atividades permitidas, que mudam ao longo do tempo. Confira os valores atuais no Portal do Empreendedor e valide com um contador se a sua atividade se encaixa.
 
 ### Agora é com você
 

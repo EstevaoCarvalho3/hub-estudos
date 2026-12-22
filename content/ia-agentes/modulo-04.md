@@ -26,7 +26,7 @@
 - Não paralelize partes que tocam os mesmos arquivos.
 - [Subagente não é mais inteligente](https://code.claude.com/docs/en/best-practices.md): ele traz paralelismo ou olhar independente, ao custo de tokens.
 - [Equipes de agentes são caras](https://code.claude.com/docs/en/costs.md): cerca de 7 vezes mais tokens em modo Plan.
-- Prefira poucas passagens de bastão. Um levantamento cita [falhas frequentes acima de quatro handoffs](https://marmelab.com/blog/2026/09/24/the-state-of-ai-harness-engineering-2026.html), mas essa é uma fonte secundária.
+- Prefira poucas passagens de bastão. Um levantamento cita [falhas frequentes acima de quatro passagens (handoffs)](https://marmelab.com/blog/2026/09/24/the-state-of-ai-harness-engineering-2026.html), mas essa é uma fonte secundária.
 
 ```pratica
 tipo: classificar
@@ -59,9 +59,9 @@ confira: Uma pessoa confere antes de algo sair do meu controle
 
 ```questao
 A orientação da Anthropic para montar workflows de agentes é
-A) começar sempre com vários agentes em paralelo
-*B) usar a solução mais simples e só adicionar complexidade quando ela melhora o resultado de forma demonstrável
-C) evitar ferramentas externas
-D) usar sempre um orquestrador
+A) dividir a tarefa entre vários agentes e juntar as respostas no fim
+B) colocar um agente coordenador antes de definir os passos
+C) montar o fluxo completo e cortar etapas quando o custo subir
+*D) começar pelo mais simples e só crescer quando o ganho for medido
 > Mais agentes e mais passos custam mais e erram de formas novas. Só vale quando o ganho é medido.
 ```

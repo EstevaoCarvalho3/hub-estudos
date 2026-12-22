@@ -63,7 +63,7 @@ Um item com alíquota zero continua aparecendo na nota, com o código que explic
 
 ### Cashback
 
-Famílias inscritas no CadÚnico, o cadastro do governo para programas sociais, com renda de até meio salário mínimo por pessoa recebem parte do imposto de volta. Em contas como energia, água e gás de cozinha, a devolução prevista é de 100% da CBS e 20% do IBS. Nos demais casos, a regra geral é de 20% de cada um. A lei prevê o início em 2027 para a CBS e em 2029 para o IBS.
+Famílias inscritas no CadÚnico, o cadastro do governo para programas sociais, com renda de até meio salário mínimo por pessoa recebem parte do imposto de volta. Em contas como energia, água e gás de cozinha, a devolução prevista é de 100% da CBS e 20% do IBS. Nos demais casos, a regra geral é de 20% de cada um. A lei prevê o início em janeiro de 2027 para a CBS e em 2029 para o IBS. Como a cobrança da CBS passou para março, falta confirmar a data da primeira devolução. Até 22/12/2026, não achamos esse aviso.
 
 ```pratica
 tipo: conta

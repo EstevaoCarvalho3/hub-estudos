@@ -1,4 +1,4 @@
-Pesquisa feita em 31/10/2026. Os links ao longo do texto indicam a origem de cada informação.
+Pesquisa feita em 31/10/2026; preços dos modelos revistos em 22/12/2026. Os links ao longo do texto indicam a origem de cada informação.
 
 | Tema | Fonte |
 | --- | --- |

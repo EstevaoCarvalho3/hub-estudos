@@ -1,4 +1,4 @@
-**A maioria dos produtos fracassa porque ninguém precisava deles, não porque foram mal construídos.** Validar é descobrir, gastando pouco, se o problema existe, se dói e se alguém pagaria para resolvê-lo.
+**Um produto pode ser muito bem construído e fracassar mesmo assim, porque ninguém precisava dele.** Validar é descobrir, gastando pouco, se o problema existe, se dói e se alguém pagaria para resolvê-lo.
 
 ```pratica
 tipo: criar

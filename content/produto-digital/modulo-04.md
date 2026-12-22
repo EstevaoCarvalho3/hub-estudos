@@ -6,17 +6,17 @@ O livro *Traction*, de Gabriel Weinberg e Justin Mares, lista 19 canais de aquis
 
 | Canal | Custo | Velocidade | Bom para |
 | --- | --- | --- | --- |
-| Conteúdo e SEO | Tempo | Lento, mas acumula | Pessoas que pesquisam "como estudar para X" |
+| Conteúdo e SEO (aparecer bem na busca do Google) | Tempo | Lento, mas acumula | Pessoas que pesquisam "como estudar para X" |
 | Vídeos curtos | Tempo | Médio | Mostrar o produto em uso e dicas rápidas |
 | Comunidades | Tempo | Médio | Grupos e fóruns de concurseiros, com ajuda genuína |
 | Indicação | Recompensa | Cresce com a base | Quando os usuários já gostam do produto |
-| Anúncios pagos | Dinheiro | Rápido | Testar mensagens e escalar o que já converte |
+| Anúncios pagos | Dinheiro | Rápido | Testar mensagens e investir mais no que já traz clientes |
 | Parcerias | Negociação | Variável | Professores, canais e grupos que já têm o público |
 
 ```questao
 Pelo método Bullseye, o que fazer depois de listar ideias para vários canais?
-A) Investir igualmente em todos ao mesmo tempo
-*B) Testar os mais promissores com pouco dinheiro e concentrar esforço no que funcionar
+A) Dividir o dinheiro por igual e manter todos por um ano
+*B) Testar alguns com pouco dinheiro e focar no que funcionar
 C) Escolher o canal que os concorrentes usam e ignorar os outros
 D) Começar sempre por anúncios pagos
 > O método é um funil: muitas ideias, poucos testes baratos e foco total no canal vencedor.
@@ -30,7 +30,7 @@ Para estudos, o caminho natural é ensinar de graça uma parte do que o produto 
 
 | Sigla | Significado | O que mede |
 | --- | --- | --- |
-| CPM | Custo por mil impressões | Quanto custa aparecer |
+| CPM | Custo por mil impressões (cada vez que o anúncio aparece) | Quanto custa aparecer |
 | CTR | Taxa de cliques | Cliques ÷ impressões: se a mensagem chama atenção |
 | CPC | Custo por clique | Gasto ÷ cliques |
 | Taxa de conversão | Conversões ÷ visitantes | Se a página convence |

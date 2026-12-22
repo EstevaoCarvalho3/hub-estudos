@@ -3,6 +3,20 @@
 
 A qualidade depende desse ciclo terminar com uma checagem real. Sem verificação, o agente para quando o trabalho [parece pronto](https://code.claude.com/docs/en/best-practices.md).
 
+### Palavras que você vai encontrar
+
+| Palavra | Em português simples |
+| --- | --- |
+| Ciclo | O agente faz algo, olha o resultado e decide o próximo passo, até terminar |
+| Harness | Tudo que cerca o modelo: instruções, ferramentas, limites e testes |
+| Subagente | Um ajudante que faz uma parte da tarefa e devolve só o resumo |
+| Hook | Um comando que roda sozinho quando algo acontece, como um alarme |
+| Sandbox | Uma área cercada, onde um erro não atinge o resto do computador |
+| VM | Um computador simulado, que roda dentro de outro |
+| Worktree | Uma segunda cópia da pasta do projeto, para duas tarefas não se misturarem |
+| PR | Um pedido para alguém revisar uma mudança antes de ela valer |
+| Claude Code e Devin | Dois agentes que escrevem e testam programas |
+
 ### Partes do harness
 
 | Parte | Função | No Claude | No Devin |
@@ -15,7 +29,7 @@ A qualidade depende desse ciclo terminar com uma checagem real. Sem verificaçã
 | Ambiente | Rodar e testar | Sua máquina | Sua máquina ou VM |
 | Verificação | Provar resultado | Testes, `/code-review`, `/goal` | Testes, Devin Review |
 
-### Comandos para decorar
+<details><summary>Para quem já usa Claude Code ou Devin: tabela de comandos</summary>
 
 | Quero | Claude Code | Devin CLI |
 | --- | --- | --- |
@@ -25,7 +39,7 @@ A qualidade depende desse ciclo terminar com uma checagem real. Sem verificaçã
 | Mudar esforço | `/effort` | Depende do modelo escolhido |
 | Planejar antes | Modo Plan, `Ctrl+Shift+M` no app | `/plan` |
 | Perguntar sem editar | `/btw` para conversa lateral | `/ask` |
-| Ver contexto | `/context` | Não encontrei equivalente documentado |
+| Ver contexto | `/context` | Sem equivalente na documentação consultada |
 | Ver consumo | `/usage` | **Usage & limits** na web |
 | Retomar | `/resume` | `/resume` ou `devin -c` |
 | Trabalhar até uma condição | [`/goal`](https://code.claude.com/docs/en/goal.md) | Critério no pedido |
@@ -34,6 +48,8 @@ A qualidade depende desse ciclo terminar com uma checagem real. Sem verificaçã
 | Rever como você trabalha | `/insights` | Session Insights |
 
 Confira no menu `/` do app, porque nem todo comando do terminal aparece no Desktop. Fontes: [Claude Code](https://code.claude.com/docs/en/costs.md), [app Desktop](https://code.claude.com/docs/en/desktop.md) e [Devin CLI](https://docs.devin.ai/cli/essential-commands.md).
+
+</details>
 
 ### Três ritmos de autonomia
 
@@ -72,9 +88,9 @@ confira: A prova não depende da palavra do agente
 
 ```questao
 Pela fórmula Agente = Modelo + Harness, o harness é
-A) o modelo de linguagem em si
-*B) tudo em volta do modelo que o torna confiável, como instruções, ferramentas, controles e verificação
-C) apenas a interface de chat
-D) o conjunto de dados de treinamento
+A) o modelo de linguagem treinado para prever a continuação do texto
+B) a tela de conversa em que a pessoa digita os pedidos ao agente
+*C) o que envolve o modelo: instruções, ferramentas, limites e checagem
+D) o conjunto de textos que o modelo leu durante o treinamento
 > O modelo raciocina; o harness dá contexto, ferramentas, limites e um jeito de checar o resultado.
 ```

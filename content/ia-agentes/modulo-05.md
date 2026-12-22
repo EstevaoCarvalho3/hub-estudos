@@ -9,7 +9,7 @@
 | Resource | Dado usado como contexto | Conteúdo de um documento |
 | Prompt | Modelo de instrução do servidor | Fluxo padronizado de ticket |
 
-### O que mudou em 28/07/2026
+<details><summary>Para quem cria servidores MCP: o que mudou em 28/07/2026</summary>
 
 | Mudança | Significado prático |
 | --- | --- |
@@ -20,7 +20,9 @@
 | Extensões formais | Tasks e MCP Apps ficam fora do núcleo |
 | Descontinuações | Roots, Sampling, Logging e HTTP+SSE com janela até cerca de julho de 2027 |
 
-Fonte: [anúncio da especificação](https://blog.modelcontextprotocol.io/posts/2026-07-28/). Para você, que usa servidores prontos, o impacto direto é pequeno. Ele importa se você criar um servidor próprio.
+Fonte: [anúncio da especificação](https://blog.modelcontextprotocol.io/posts/2026-07-28/). Para quem usa servidores prontos, o impacto direto é pequeno. Ele importa se você criar um servidor próprio.
+
+</details>
 
 ### Como as ferramentas pesam no contexto
 
@@ -35,6 +37,13 @@ Uma skill é uma pasta com `SKILL.md`, seguindo um [formato aberto](https://agen
 3. **Execução:** segue as instruções e usa scripts ou referências.
 
 ### Qual escolher
+
+- **CLI:** programa que se usa digitando comandos, sem botões. O `git`, que guarda versões de arquivos, é um exemplo.
+- **MCP:** ponte para um sistema de fora, como calendário ou e-mail.
+- **Skill:** passo a passo escrito, que o agente lê quando precisa.
+- **Hook:** comando que roda sozinho em certo momento. Não depende de o agente lembrar.
+- **`deny`:** regra que proíbe uma ação.
+- **Plugin:** pacote que junta skills, hooks e conexões para instalar de uma vez.
 
 | Necessidade | Escolha | Exemplo |
 | --- | --- | --- |
@@ -83,9 +92,9 @@ confira: Escrevi um limite
 
 ```questao
 Qual frase descreve a diferença entre MCP e Skill?
-A) Os dois são a mesma coisa com nomes diferentes
-*B) MCP conecta o agente a sistemas externos; Skill ensina o agente a executar um procedimento
-C) Skill conecta sistemas e MCP guarda memória
-D) MCP só funciona com um fornecedor de IA
+*A) MCP liga o agente a outros sistemas; Skill ensina um passo a passo
+B) MCP ensina um passo a passo; Skill liga o agente a outros sistemas
+C) MCP guarda a memória do agente; Skill bloqueia ações perigosas
+D) MCP define regras permanentes; Skill executa comandos no terminal
 > MCP é a ponte para sistemas como e-mail ou planilhas. Skill é um procedimento empacotado, carregado quando a tarefa pede.
 ```

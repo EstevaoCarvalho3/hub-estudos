@@ -19,14 +19,6 @@
 - O METR alerta que esse dado é fraco, porque muitos se recusaram a trabalhar sem IA.
 - Em [pesquisa de 2026](https://metr.org/blog/2026-05-11-ai-usage-survey/), a mediana relatou 1,4 a 2 vezes mais valor no trabalho. O dado é autodeclarado, e o METR pede cautela.
 
-**Lição prática:** meça o seu ganho. Compare tempo até o PR, retrabalho e cards concluídos antes e depois de cada ajuste.
-
-### Como acompanhar sem perder tempo
-
-- Toda semana: leia o [What's new do Claude Code](https://code.claude.com/docs/en/whats-new/index.md) e o [changelog da CLI do Devin](https://docs.devin.ai/cli/changelog/stable.md).
-- Todo mês: rode `/doctor prompt-audit` e remova regras antigas.
-- A cada novo modelo: refaça a tabela de modelo e esforço.
-
 ```pratica
 tipo: classificar
 id: evidencia
@@ -38,6 +30,14 @@ item: Quem vende a ferramenta diz que ela dobra a produtividade | Só um sinal |
 item: As pessoas acham que ficaram mais rápidas | Só um sinal | É autodeclarado. Sensação e medida podem divergir.
 item: Tarefas sorteadas entre fazer com IA e sem IA, com o tempo medido | Evidência mais forte | O sorteio torna a comparação mais justa.
 ```
+
+**Lição prática:** meça o seu ganho. Compare tempo até o PR, retrabalho e cards concluídos antes e depois de cada ajuste.
+
+### Como acompanhar sem perder tempo
+
+- Toda semana: leia a página de novidades da ferramenta que você usa, como a do [Claude Code](https://code.claude.com/docs/en/whats-new/index.md) ou a do [Devin](https://docs.devin.ai/cli/changelog/stable.md).
+- Todo mês: releia suas instruções salvas e apague as que não servem mais.
+- A cada novo modelo: repita dois ou três pedidos que você já fez e compare as respostas.
 
 ```pratica
 tipo: criar
@@ -59,9 +59,9 @@ confira: Já sei o que faço com cada resultado
 
 ```questao
 Segundo este módulo, a tendência mais útil no uso de agentes é
-A) escrever instruções cada vez mais longas
-*B) trocar instrução longa por contexto mínimo, verificação e controle real
-C) aprovar manualmente cada ação
-D) evitar testes automatizados
-> Estudos recentes indicam que arquivos de instrução longos podem piorar e encarecer o resultado. Verificação e controle dão o sinal de que funcionou.
+A) escrever instruções mais completas, cobrindo todos os casos possíveis
+B) usar vários agentes em paralelo, para comparar as respostas deles
+*C) dar só o contexto necessário, com verificação e controle de verdade
+D) aprovar cada ação à mão, para que nada passe sem ser conferido
+> No estudo citado na aula, os arquivos de contexto, em geral, não melhoraram o sucesso e custaram mais. A verificação é o que mostra se funcionou.
 ```

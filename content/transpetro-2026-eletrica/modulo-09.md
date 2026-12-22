@@ -15,10 +15,10 @@ As vestimentas de trabalho devem considerar condutibilidade, inflamabilidade e i
 
 ```questao
 Pela NR-10, quando as medidas de proteção coletiva forem tecnicamente inviáveis ou insuficientes, devem ser adotados
-A) apenas sinalização de advertência
+A) avisos e placas de advertência no local
 *B) equipamentos de proteção individual específicos
-C) somente o trabalho em dupla
-D) procedimentos verbais de liberação
+C) trabalhos sempre em dupla, sem outra medida
+D) liberações verbais dadas pelo encarregado
 > A proteção coletiva vem primeiro. O EPI específico e adequado à atividade entra quando ela não basta.
 ```
 

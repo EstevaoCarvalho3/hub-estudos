@@ -4,15 +4,17 @@
 
 | Letra | Significa | Exemplo |
 | --- | --- | --- |
-| **O** | Objetivo | Corrigir a rejeição do cadastro quando o endereço passa do limite de caracteres |
-| **C** | Contexto | Chamado nº 12, mensagem de erro e tabela `clientes` |
-| **R** | Restrições | Não alterar o limite exigido pelo órgão fiscal nem responder ao cliente |
-| **V** | Verificação | Teste nomeado passa e o log mostra o motivo |
-| **E** | Evidência | Mostrar comando, saída e `arquivo:linha` |
+| **O** | Objetivo | Montar um cardápio de jantar para cinco dias |
+| **C** | Contexto | Somos quatro pessoas, e a lista do que há na despensa está abaixo |
+| **R** | Restrições | Não usar amendoim nem passar de R$ 150 |
+| **V** | Verificação | A soma das compras fica em R$ 150 ou menos |
+| **E** | Evidência | Mostrar o preço de cada item e a soma |
+
+**Verificação** é o teste, com resposta de sim ou não. **Evidência** é o que a IA mostra para você conferir esse teste.
 
 A sigla é um recurso de memorização desta trilha, não um padrão oficial.
 
-### O que fazer com modelos atuais
+<details><summary>Para quem já escreve instruções para agentes: o que mudou nos modelos atuais</summary>
 
 | Antes | Agora | Fonte |
 | --- | --- | --- |
@@ -21,7 +23,9 @@ A sigla é um recurso de memorização desta trilha, não um padrão oficial.
 | IMPORTANT em regra ignorada | Encurtar o arquivo ou transformar em hook | [Claude Code](https://code.claude.com/docs/en/best-practices.md) |
 | Carregar tudo no início | Passar referências e buscar quando precisar | [Contexto](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) |
 | Pedir “tudo pronto” | Dar um verificador que responda passou ou falhou | [Claude Code](https://code.claude.com/docs/en/best-practices.md) |
-| Revisor caça tudo | Pedir só lacunas de correção e `skip style` | [Claude Code](https://code.claude.com/docs/en/best-practices.md) |
+| Revisor caça tudo | Pedir só erros de verdade, sem comentários de estilo | [Claude Code](https://code.claude.com/docs/en/best-practices.md) |
+
+</details>
 
 ### Quatro técnicas de contexto
 
@@ -33,11 +37,11 @@ A sigla é um recurso de memorização desta trilha, não um padrão oficial.
 ### Exemplo
 
 ```text
-Objetivo: descobrir por que o pedido do chamado nº 12 não foi importado.
-Contexto: leia o chamado, os comentários públicos e a documentação do sistema.
-Restrições: somente leitura; não escreva no gerenciador de tarefas nem no banco.
-Verificação: cada hipótese precisa de um log ou trecho de código.
-Evidência: responda com fato, inferência e próximo passo.
+Objetivo: descobrir por que a soma da planilha de gastos de novembro está errada.
+Contexto: a planilha está anexada. O extrato do banco mostra R$ 1.840.
+Restrições: não altere nenhum valor; só aponte o problema.
+Verificação: com a correção sugerida, o total dá R$ 1.840.
+Evidência: mostre a linha com erro, o valor atual e o valor certo.
 ```
 
 ```pratica

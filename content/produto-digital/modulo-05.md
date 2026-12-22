@@ -86,7 +86,7 @@ campo: Mensagem para quem sumiu | Útil e específica
 modelo: Uma pergunta: "O que você quer aprender?"
 modelo: Responde três questões, sem criar conta.
 modelo: Vê o que já sabe e o que falta, com o próximo passo pronto.
-modelo: "Faltam 2 exercícios para terminar a aula de crédito. Leva 5 minutos."
+modelo: "Faltam 2 exercícios para terminar a aula de porcentagem. Leva 5 minutos."
 confira: Não peço cadastro antes de mostrar valor
 confira: São no máximo três passos
 confira: A mensagem não culpa a pessoa

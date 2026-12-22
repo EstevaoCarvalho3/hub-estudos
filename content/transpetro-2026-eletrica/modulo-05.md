@@ -14,10 +14,10 @@ Coordenação pela NBR 5410: Ib ≤ In ≤ Iz e I2 ≤ 1,45·Iz. Ib é a corrent
 
 ```questao
 O dispositivo DR (diferencial residual) protege principalmente contra
-A) sobrecarga do motor
-B) curto-circuito entre fases
+A) aquecimento dos cabos por excesso de carga ligada
+B) curto-circuito entre duas fases da instalação
 *C) choque elétrico por fuga de corrente para a terra
-D) subtensão da rede
+D) queda de tensão quando um motor grande parte
 > O DR compara a corrente que vai com a que volta. A diferença indica fuga para a terra, muitas vezes por uma pessoa.
 ```
 

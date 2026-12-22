@@ -42,11 +42,11 @@
    "modulo": "modulo-01",
    "enunciado": "Um amigo diz que \"com certeza usaria\" o seu app. Segundo o The Mom Test, isso é",
    "alternativas": {
-    "A": "um compromisso de compra",
-    "B": "uma métrica de retenção",
+    "A": "um compromisso de que ele vai comprar",
+    "B": "uma prova de que o problema é frequente",
     "C": "um elogio, que não comprova comportamento",
-    "D": "um teste A/B",
-    "E": "um sinal forte de demanda"
+    "D": "um critério de sucesso já atingido",
+    "E": "um sinal forte de que há demanda"
    },
    "resposta": "C",
    "explicacao": "Sinais fortes são ações, como já ter pago por algo parecido ou pedir para testar. Opiniões sobre o futuro são gentilezas."
@@ -133,9 +133,9 @@
    "enunciado": "Quando faz sentido ligar um programa de indicação?",
    "alternativas": {
     "A": "Antes do lançamento, para crescer rápido",
-    "B": "Nunca em produtos de estudo",
-    "C": "Quando o churn estiver acima de 50%",
-    "D": "Só depois de anunciar na TV",
+    "B": "Quando muita gente se cadastra e some",
+    "C": "Quando o churn está subindo no mês",
+    "D": "Assim que os anúncios ficarem caros",
     "E": "Quando a retenção já está boa"
    },
    "resposta": "E",
@@ -162,11 +162,11 @@
    "modulo": "modulo-05",
    "enunciado": "Qual cuidado reduz o desânimo causado por perder a sequência de dias?",
    "alternativas": {
-    "A": "Mandar mais notificações",
+    "A": "Mandar mais lembretes ao longo do dia",
     "B": "Oferecer meta ajustável ou dia de folga",
-    "C": "Zerar todos os pontos",
-    "D": "Criar um ranking público",
-    "E": "Esconder a sequência"
+    "C": "Zerar os pontos para todos recomeçarem",
+    "D": "Criar um ranking para motivar o grupo",
+    "E": "Dar pontos em dobro a quem não falhou"
    },
    "resposta": "B",
    "explicacao": "Metas ajustáveis e folgas mantêm a motivação sem punir quem teve um dia ruim."
@@ -192,14 +192,14 @@
    "modulo": "modulo-06",
    "enunciado": "Sobre uma apostila comercial de cursinho encontrada numa pasta pública, é correto afirmar que",
    "alternativas": {
-    "A": "continua protegida por direito autoral, e citar não autoriza copiar",
-    "B": "pode ser publicada se a fonte for citada",
-    "C": "virou domínio público ao ser compartilhada",
-    "D": "pode ser vendida se for gratuita na pasta",
-    "E": "pode ser usada desde que em PDF"
+    "A": "continua protegida, e citar a fonte não autoriza copiar",
+    "B": "pode ser publicada inteira, se a fonte for citada",
+    "C": "virou domínio público quando foi compartilhada",
+    "D": "pode ser usada no seu site, se ele for gratuito",
+    "E": "pode ser copiada, se você não cobrar por ela"
    },
    "resposta": "A",
-   "explicacao": "Estar acessível não tira a proteção. Citar é boa prática, mas não substitui autorização."
+   "explicacao": "Estar acessível não tira a proteção. Citar é obrigatório, mas não substitui a autorização."
   },
   {
    "n": 13,
@@ -222,11 +222,11 @@
    "modulo": "modulo-07",
    "enunciado": "O que torna um objetivo de fase verificável?",
    "alternativas": {
-    "A": "Ter muitas funções",
-    "B": "Ter um prazo de um ano",
-    "C": "Dizer o que precisa ser verdade, com número e prazo",
-    "D": "Ser aprovado pelos amigos",
-    "E": "Ser ambicioso"
+    "A": "Ter uma lista completa de funções a entregar",
+    "B": "Ter um tema que a equipe inteira aprove",
+    "C": "Ter um número e um prazo que dê para conferir",
+    "D": "Ter uma meta maior que a da fase anterior",
+    "E": "Ter uma nota RICE maior que a das outras ideias"
    },
    "resposta": "C",
    "explicacao": "Exemplo: \"5 amigos estudam pelo menos 3 dias por semana durante 2 semanas\". Dá para checar se aconteceu."

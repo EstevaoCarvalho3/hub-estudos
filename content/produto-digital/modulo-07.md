@@ -7,7 +7,7 @@
 | Visão | Aonde queremos chegar? | Fazer até quem odeia estudar ter vontade de aprender |
 | Objetivo da fase | O que precisa ser verdade ao fim desta etapa? | Amigos voltam sozinhos por duas semanas |
 | Iniciativas | O que pode mover esse objetivo? | Meta diária, revisão espaçada, caderno de erros |
-| Backlog | Tarefas concretas, em ordem | "Mostrar a próxima revisão no fim da sessão" |
+| Backlog (lista de tarefas) | Tarefas concretas, em ordem | "Mostrar a próxima revisão no fim da sessão" |
 
 Cada item do backlog deve dizer **para quem**, **o quê** e **para quê**. Um formato comum é a história de usuário: "Como aluno, quero ver quantos cartões tenho hoje, para saber quanto tempo vou gastar".
 
@@ -24,7 +24,7 @@ O método RICE, popularizado pela Intercom, dá uma nota para comparar ideias:
 | Alcance | Quantas pessoas afeta em um período? | Número de pessoas |
 | Impacto | Quanto muda para cada uma? | 3 enorme, 2 alto, 1 médio, 0,5 baixo |
 | Confiança | Quão seguro você está das estimativas? | 100%, 80%, 50% |
-| Esforço | Quanto trabalho exige? | Pessoa-semana |
+| Esforço | Quanto trabalho exige? | Semanas de trabalho de uma pessoa |
 
 Exemplo: uma função alcança 100 pessoas, impacto 2, confiança 80% e esforço de 2 semanas. RICE = 100 × 2 × 0,8 ÷ 2 = 80.
 
@@ -44,10 +44,10 @@ unidade: pontos
 titulo: Qual ideia vem primeiro?
 var: a = 100..400 passo 100
 var: b = 50..200 passo 50
-pedido: A ideia A alcança {a} pessoas, com impacto 1, confiança 50% e esforço de 2 semanas. A ideia B alcança {b} pessoas, com impacto 2, confiança 80% e esforço de 1 semana.
+pedido: A ideia A alcança {a} pessoas, com impacto 1, confiança 50% e esforço de 2 semanas. A ideia B alcança {b} pessoas, com impacto 1, confiança 80% e esforço de 2 semanas. Calcule as duas notas e veja qual vem primeiro.
 dica: Alcance × impacto × confiança ÷ esforço. Use 0,5 para 50% e 0,8 para 80%.
 pergunta: RICE da ideia A | a*0.5/2 | A: {a} × 1 × 0,5 ÷ 2 = {a*0.5/2}
-pergunta: RICE da ideia B | b*2*0.8 | B: {b} × 2 × 0,8 ÷ 1 = {b*2*0.8}. A nota maior vem primeiro.
+pergunta: RICE da ideia B | b*0.8/2 | B: {b} × 1 × 0,8 ÷ 2 = {b*0.8/2}. A nota maior vem primeiro.
 ```
 
 ### MoSCoW para cortar escopo
@@ -71,10 +71,10 @@ Registre cada decisão com o motivo. Daqui a três meses, você vai querer lembr
 
 ```questao
 Na técnica MoSCoW, um item marcado como "Won't have" significa que
-A) ele foi rejeitado para sempre
-*B) ficou de fora desta versão por decisão consciente
-C) é obrigatório na próxima semana
-D) depende de aprovação do cliente
+A) foi descartado e não volta em versões futuras
+B) pode entrar nesta versão, se sobrar tempo
+*C) fica fora desta versão, por escolha consciente
+D) é importante, mas a versão sobrevive sem ele
 > "Won't have (this time)" deixa claro o que não entra agora, sem descartar a ideia no futuro.
 ```
 

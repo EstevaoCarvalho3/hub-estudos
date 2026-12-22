@@ -60,11 +60,11 @@ O 1045 é carbono comum com 0,45% de C. O 4140 é cromo-molibdênio com 0,40% de
 
 ```questao
 Sobre os aços SAE 1020 e 4320, é correto afirmar que
-A) ambos são ferros fundidos
-B) o primeiro é ligado e o segundo é carbono comum
-C) ambos têm 2% de carbono
+A) ambos são ferros fundidos, e o segundo tem mais carbono que o primeiro
+B) o primeiro é aço ligado, o segundo é carbono comum, e ambos têm cerca de 0,20% de carbono
+C) o primeiro é aço carbono comum, o segundo é ligado, e ambos têm cerca de 2% de carbono
 *D) o primeiro é aço carbono comum, o segundo é ligado, e ambos têm cerca de 0,20% de carbono
-E) o segundo tem 3,2% de carbono
+E) o primeiro tem 0,10% de carbono, e o segundo, cerca de 0,43%
 > Os dois últimos dígitos dão o carbono: 20 = 0,20%. O 10 indica carbono comum; o 43, aço ligado com Ni, Cr e Mo.
 ```
 
