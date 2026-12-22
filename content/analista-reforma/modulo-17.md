@@ -33,6 +33,17 @@
 - **NFC-e:** venda no balcão para o consumidor.
 - **NFS-e:** prestação de serviço.
 
+```pratica
+tipo: classificar
+id: qual-nota
+titulo: Que nota sai aqui?
+pedido: Escolha o tipo de nota de cada situação.
+grupos: NF-e | NFC-e | NFS-e
+item: A loja vende 50 cadeiras para um hotel e entrega | NF-e | Venda de produto entre empresas, com entrega.
+item: Um cliente compra um caderno no balcão | NFC-e | Venda ao consumidor, na hora.
+item: A loja cobra pela montagem de um móvel | NFS-e | É prestação de serviço.
+```
+
 ### Os dois códigos que mandam
 
 | Código | O que diz | Exemplo |
@@ -75,6 +86,24 @@ C) Parar de emitir notas
 ### Uma nota antiga precisa ter explicação
 
 As tabelas oficiais mudam várias vezes por ano. Guarde na nota a classificação e a **versão da tabela** usada. Sem isso, ninguém explica daqui a dois anos por que o imposto saiu daquele jeito.
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: validar
+titulo: A conferência antes de enviar
+pedido: Escreva o que o sistema confere em cada item antes de enviar a nota e a mensagem quando algo falta.
+campo: O que ele confere | Liste os dados
+campo: Mensagem quando falta algo | Diga qual item e o que fazer
+campo: O que fica guardado | Para explicar a nota daqui a dois anos
+modelo: Data da operação, valor e descontos, classificação do produto, estado e município de destino e regime da empresa naquela data.
+modelo: "Item 3, Cadeira: falta a classificação fiscal. Complete o cadastro do produto e tente de novo."
+modelo: A classificação, a alíquota usada, a data e a versão da tabela.
+confira: A lista tem data, destino e classificação
+confira: A mensagem diz o item e o próximo passo
+confira: Guardei a versão da tabela
+```
 
 ### Em dupla
 

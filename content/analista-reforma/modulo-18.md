@@ -79,6 +79,70 @@ C) Ignorar até o último dia
 > Você não aposta na notícia nem é pego de surpresa por ela.
 ```
 
+```pratica
+tipo: classificar
+id: prioridade
+titulo: O que vem primeiro?
+pedido: Decida como tratar cada notícia.
+grupos: Fazer agora | Planejar | Deixar preparada | Acompanhar
+item: Regra publicada, vale em 30 dias para todos os clientes | Fazer agora | Publicada, próxima e com alcance grande.
+item: Regra publicada, mas só dois clientes usam | Planejar | É certa, mas pode esperar a vez.
+item: Mudança de data anunciada, à espera do STF | Deixar preparada | Siga a regra atual e anote o que destrava a mudança.
+item: Ideia em discussão, sem data nem formato | Acompanhar | Ainda não há o que construir.
+```
+
+### Agora é com você: o projeto final
+
+```pratica
+tipo: criar
+id: filtros
+titulo: Uma regra da lei pelos sete filtros
+pedido: Escolha uma regra dos módulos 10 a 17 e passe pelos sete filtros. Se travar, use uma destas: item com redução de 60%, destino de serviço em imóvel ou opção do Simples por semestre.
+campo: A regra e a fonte | O que a lei diz e onde está
+campo: 1. Vigência | Desde quando?
+campo: 2. Escopo | Para quem e para quê?
+campo: 3. Dados | O que preciso ter?
+campo: 4. Cálculo | Um exemplo com números
+campo: 5. Exceções | E se faltar um dado?
+campo: 6. Documento | Onde aparece na nota?
+campo: 7. Evidência | O que fica gravado?
+modelo: Alguns itens têm redução de 60% na alíquota. LC 214, artigos 125 a 128.
+modelo: Operações feitas a partir do início da cobrança. Usar a data da operação.
+modelo: Produtos que estão nas listas da lei. Não vale para todo alimento.
+modelo: Classificação do produto, valor, data e alíquota padrão.
+modelo: Com padrão de 25% (exemplo), a alíquota fica 10%. Item de R$ 50: imposto de R$ 5.
+modelo: Sem classificação, bloquear e dizer qual produto falta. Nunca supor a redução.
+modelo: CST 200 e o cClassTrib da regra, no bloco IBSCBS do item.
+modelo: Classificação, alíquota, data e versão da tabela.
+confira: Citei a fonte
+confira: O exemplo tem números e a conta fecha
+confira: Falta de dado bloqueia, não vira zero
+```
+
+```pratica
+tipo: criar
+id: card-final
+titulo: A tarefa final
+pedido: Transforme a sua regra em uma tarefa que outra pessoa, ou uma IA, consiga fazer sem perguntar nada.
+campo: Título | Verbo + resultado
+campo: Problema | O que acontece se ninguém fizer?
+campo: O que fazer | A regra, já decidida | modulo-18/filtros
+campo: Critérios de aceite | Dois: um em que vale e um em que não
+campo: Fora do escopo | O que não mexer?
+campo: Testes | Quais dados?
+modelo: Aplicar a redução de 60% nos itens classificados
+modelo: Sem a redução, o cliente paga mais imposto do que deve e a nota sai errada.
+modelo: Ao emitir a nota, se o item tem classificação com redução de 60%, usar 40% da alíquota padrão da data. Senão, usar a alíquota padrão. Sem classificação, bloquear.
+modelo: Item de R$ 50 com redução, padrão de 25%: imposto de R$ 5. Item de R$ 50 sem redução: imposto de R$ 12,50.
+modelo: Cashback, itens com alíquota zero e regimes especiais.
+modelo: Um produto com redução, um sem e um sem classificação.
+confira: Uma pessoa que não fez o curso conseguiria testar
+confira: Escrevi o que fica fora
+confira: Cada critério tem números
+```
+
+Compare esta tarefa com o que você escreveu em **Comece aqui**. As duas estão em **Criações**.
+
 ### Em dupla: o desafio final
 
 Escolham uma regra dos módulos 10 a 17. Um passa a regra pelos sete filtros. O outro escreve a tarefa completa do módulo 6 a partir do resultado. Depois, façam o papel de revisor sem contexto e procurem o que faltou.

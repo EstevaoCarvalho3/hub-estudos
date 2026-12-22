@@ -33,6 +33,18 @@ C) Porque o Simples vai acabar
 > O cliente empresa desconta o crédito. Quanto maior o crédito, mais atraente a compra.
 ```
 
+```pratica
+tipo: classificar
+id: tendencia
+titulo: Quem tem mais motivo para estudar a opção por fora?
+pedido: Todas são empresas do Simples. É uma tendência para conversar com o contador, não uma recomendação.
+grupos: Tende a ficar no DAS | Vale estudar por fora
+item: Papelaria que vende para moradores do bairro | Tende a ficar no DAS | Pessoa física não usa o crédito.
+item: Oficina que conserta caminhões de transportadoras | Vale estudar por fora | Os clientes são empresas e podem descontar o crédito.
+item: Fábrica pequena que vende peças para indústrias | Vale estudar por fora | A indústria compara também o crédito que recebe.
+item: Salão de beleza | Tende a ficar no DAS | Quase todos os clientes são pessoas físicas.
+```
+
 ### Os prazos
 
 - A escolha para janeiro a junho de 2027 terminou em **30/10/2026**.
@@ -53,6 +65,21 @@ A) Usa sempre a opção mais recente
 B) Pergunta ao vendedor
 *C) Usa a opção que valia na data da nota
 > Notas de junho e de julho seguem regras diferentes. Sem histórico, o sistema erra uma delas.
+```
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: historico
+titulo: Guarde a escolha do jeito certo
+pedido: A empresa ficou no DAS no primeiro semestre de 2027 e foi para fora no segundo. Escreva o que o sistema guarda e um critério que prove que ele usa a opção certa.
+campo: O que o sistema guarda | Que campos?
+campo: Critério | Dado..., quando..., então...
+modelo: A opção, a data de início, a data de fim e quem registrou. Uma linha por semestre.
+modelo: Dado que a empresa estava no DAS até 30/06/2027 e por fora desde 01/07/2027, quando consulto uma nota de 15/06 e outra de 10/07, então a primeira usa a regra do DAS e a segunda usa a regra por fora.
+confira: Guardei início e fim, não só a opção atual
+confira: Meu critério tem uma data de cada lado da mudança
 ```
 
 ### Em dupla

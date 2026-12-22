@@ -1,0 +1,719 @@
+'use strict';
+
+/*
+ * Prática dentro da aula: exercícios, criações, treino diário e níveis.
+ * Usa as funções de app.js (estado, salvar, registrar, esc…), chamadas só depois que tudo carregou.
+ */
+
+const NIVEIS = ['Não começou', 'Começou', 'Praticou', 'Domina'];
+const ACERTOS_PARA_DOMINAR = 3;
+const VAGAS = /(?<!\p{L})(adequad[oa]s?|corretamente|corret[oa]s?|melhor(?:es)?|bom|boa|bons|boas|direito|etc|normalmente|geralmente|se possível|rápid[oa]s?|fácil|bonit[oa]s?|algumas?|alguns|às vezes|importantes?)(?!\p{L})/giu;
+const indices = {};
+
+/* ---------- Leitura do bloco ---------- */
+
+function lerPratica(texto) {
+  const p = { tipo: '', id: '', titulo: '', pedido: '', dica: '', antes: '', campos: [], modelos: [], confira: [], vars: [], perguntas: [], grupos: [], itens: [], passos: [] };
+  const listas = { modelo: 'modelos', confira: 'confira', passo: 'passos' };
+  texto.trim().split(/\r?\n/).forEach((linha) => {
+    const m = linha.match(/^(\w+):\s*(.*)$/);
+    if (!m) {
+      return;
+    }
+    const [, chave, valor] = m;
+    const partes = valor.split('|').map((x) => x.trim());
+    if (chave === 'campo') {
+      p.campos.push({ rotulo: partes[0], exemplo: partes[1] || '', puxar: partes[2] || '' });
+    } else if (chave === 'var') {
+      const v = valor.match(/^(\w+)\s*=\s*(\d+)\.\.(\d+)\s+passo\s+(\d+)$/);
+      p.vars.push({ nome: v[1], de: Number(v[2]), ate: Number(v[3]), passo: Number(v[4]) });
+    } else if (chave === 'pergunta') {
+      p.perguntas.push({ rotulo: partes[0], conta: partes[1], explicacao: partes[2] || '' });
+    } else if (chave === 'grupos') {
+      p.grupos = partes;
+    } else if (chave === 'item') {
+      p.itens.push({ texto: partes[0], grupo: partes[1], porque: partes[2] || '' });
+    } else if (listas[chave]) {
+      p[listas[chave]].push(valor);
+    } else {
+      p[chave] = valor;
+    }
+  });
+  return p;
+}
+
+async function indiceTrilha(t) {
+  if (!indices[t.id]) {
+    const r = {};
+    await Promise.all(t.materiais.map(async (m) => {
+      const texto = await buscar(`content/${t.id}/${m.arquivo}`, 'text').catch(() => '');
+      const item = { questoes: [], praticas: [] };
+      for (const b of texto.matchAll(/```(questao|pratica)\r?\n([\s\S]*?)```/g)) {
+        if (b[1] === 'questao') {
+          item.questoes.push(lerQuestao(b[2]));
+        } else {
+          item.praticas.push(lerPratica(b[2]));
+        }
+      }
+      r[m.id] = item;
+    }));
+    indices[t.id] = r;
+  }
+  return indices[t.id];
+}
+
+/* ---------- Níveis ---------- */
+
+function situacaoAula(t, m, indice) {
+  const chave = `${t.id}/${m.id}`;
+  const ex = indice[m.id] || { questoes: [], praticas: [] };
+  const testes = ex.questoes.filter((_, k) => estado.inline[`${chave}/${k + 1}`]).length;
+  const praticas = ex.praticas.filter((p) => (estado.praticas[`${chave}/${p.id}`] || {}).feita).length;
+  const total = ex.questoes.length + ex.praticas.length;
+  const feitos = testes + praticas;
+  const lido = Boolean(estado.lidos[chave]);
+  const retidos = (estado.dominio[chave] || {}).certas || 0;
+  let nivel = 0;
+  if (total && feitos === total) {
+    nivel = retidos >= ACERTOS_PARA_DOMINAR ? 3 : 2;
+  } else if (lido || feitos) {
+    nivel = 1;
+  }
+  return { total, feitos, faltam: total - feitos, lido, nivel, retidos };
+}
+
+function seloNivel(s) {
+  return `<span class="nivel n${s.nivel}"><i></i><i></i><i></i>${!s.total && s.lido ? 'Lido' : NIVEIS[s.nivel]}</span>`;
+}
+
+function marcarFeita(chave, extra = {}) {
+  iniciarAula(...chave.split('/'));
+  const atual = estado.praticas[chave] || {};
+  const primeira = !atual.feita;
+  estado.praticas[chave] = { ...atual, ...extra, feita: atual.feita || dataLocal() };
+  return primeira;
+}
+
+/* ---------- Contas ---------- */
+
+function calcular(expressao, vars) {
+  const fichas = expressao.match(/\d+(?:\.\d+)?|\w+|[()+\-*/]/g) || [];
+  let i = 0;
+  const fator = () => {
+    const f = fichas[i];
+    i += 1;
+    if (f === '(') {
+      const v = soma();
+      i += 1;
+      return v;
+    }
+    if (f === '-') {
+      return -fator();
+    }
+    return /^\d/.test(f) ? Number(f) : vars[f];
+  };
+  const produto = () => {
+    let v = fator();
+    while (fichas[i] === '*' || fichas[i] === '/') {
+      const op = fichas[i];
+      i += 1;
+      const w = fator();
+      v = op === '*' ? v * w : v / w;
+    }
+    return v;
+  };
+  function soma() {
+    let v = produto();
+    while (fichas[i] === '+' || fichas[i] === '-') {
+      const op = fichas[i];
+      i += 1;
+      const w = produto();
+      v = op === '+' ? v + w : v - w;
+    }
+    return v;
+  }
+  return Math.round(soma() * 100 + 1e-6) / 100;
+}
+
+function numeroBr(n) {
+  return n.toLocaleString('pt-BR', Number.isInteger(n) ? {} : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function lerNumero(texto) {
+  let s = texto.replace(/[^\d.,-]/g, '');
+  if (s.includes(',')) {
+    s = s.replace(/\./g, '').replace(',', '.');
+  } else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
+    s = s.replace(/\./g, '');
+  }
+  return s && !Number.isNaN(Number(s)) ? Number(s) : null;
+}
+
+function montarConta(caixa, p, { rotulo, aoTerminar }) {
+  const vars = {};
+  p.vars.forEach((v) => { vars[v.nome] = v.de + v.passo * Math.floor(Math.random() * (Math.floor((v.ate - v.de) / v.passo) + 1)); });
+  const texto = (s) => esc(s.replace(/\{([^}]+)\}/g, (_, e) => numeroBr(calcular(e, vars))));
+  let erros = 0;
+  caixa.innerHTML = `<span class="etiqueta">${esc(rotulo)}</span><h4>${esc(p.titulo)}</h4><p>${texto(p.pedido)}</p>
+    <form class="conta">${p.perguntas.map((q, k) => `<label>${esc(q.rotulo)}<span class="com-prefixo">R$ <input type="text" inputmode="decimal" autocomplete="off" data-k="${k}"></span></label>`).join('')}
+    <button class="principal">Conferir</button></form><div class="retorno" role="status"></div>`;
+  const retorno = caixa.querySelector('.retorno');
+  const fim = (certo) => {
+    caixa.querySelectorAll('input, form button').forEach((x) => { x.disabled = true; });
+    retorno.innerHTML = `<p class="expl ${certo ? 'ok' : 'ruim'}"><strong>${certo ? (erros ? 'Agora sim.' : 'Acertou de primeira.') : 'Veja a conta:'}</strong> <span>${p.perguntas.map((q) => texto(q.explicacao || `${q.rotulo}: {${q.conta}}`)).join('<br>')}</span></p>
+      <button type="button" class="link" data-outra>Fazer outra com números novos</button>`;
+    retorno.querySelector('[data-outra]').onclick = () => montarConta(caixa, p, { rotulo, aoTerminar });
+    aoTerminar(certo, certo && !erros);
+  };
+  caixa.querySelector('form').onsubmit = (evento) => {
+    evento.preventDefault();
+    const campos = [...caixa.querySelectorAll('input')];
+    const valores = campos.map((c) => lerNumero(c.value));
+    if (valores.some((v) => v === null)) {
+      retorno.innerHTML = '<p class="aviso">Preencha todos os valores. Pode usar a calculadora.</p>';
+      return;
+    }
+    const certos = valores.map((v, k) => Math.abs(v - calcular(p.perguntas[k].conta, vars)) < 0.011);
+    campos.forEach((c, k) => { c.className = certos[k] ? 'certo' : 'errado'; });
+    if (certos.every(Boolean)) {
+      fim(true);
+      return;
+    }
+    erros += 1;
+    retorno.innerHTML = `<p class="expl ruim"><strong>Ainda não.</strong> <span>${certos.some(Boolean) ? 'O que está em verde já bateu. ' : ''}${texto(p.dica || 'Confira a alíquota e a base.')}</span></p>
+      ${erros > 1 ? '<button type="button" class="link" data-ver>Ver a conta resolvida</button>' : ''}`;
+    const ver = retorno.querySelector('[data-ver]');
+    if (ver) {
+      ver.onclick = () => fim(false);
+    }
+  };
+}
+
+/* ---------- Classificar e ordenar ---------- */
+
+function montarClassificar(caixa, p, { rotulo, feita, aoTerminar, aoResponder }) {
+  let faltam = p.itens.length;
+  let deprimeira = 0;
+  caixa.innerHTML = `<span class="etiqueta">${esc(rotulo)}</span><h4>${esc(p.titulo)}</h4><p>${esc(p.pedido)}</p>
+    <ol class="classificar">${p.itens.map((item, k) => `<li data-k="${k}"><p>${esc(item.texto)}</p><div class="opcoes">${p.grupos.map((g) => `<button type="button" data-g="${esc(g)}">${esc(g)}</button>`).join('')}</div><small role="status"></small></li>`).join('')}</ol>
+    <div class="retorno" role="status">${feita ? '<p class="aviso">Você já fez este. Pode refazer quando quiser.</p>' : ''}</div>`;
+  caixa.querySelectorAll('li').forEach((li) => {
+    const k = Number(li.dataset.k);
+    const item = p.itens[k];
+    let errou = false;
+    li.querySelectorAll('button').forEach((b) => {
+      b.onclick = () => {
+        const certo = b.dataset.g === item.grupo;
+        const nota = li.querySelector('small');
+        if (!certo) {
+          b.disabled = true;
+          b.className = 'errada';
+          nota.className = 'ruim';
+          nota.textContent = 'Não é este. Tente outro.';
+          if (!errou) {
+            errou = true;
+            aoResponder(k, false);
+          }
+          return;
+        }
+        li.querySelectorAll('button').forEach((x) => { x.disabled = true; });
+        b.className = 'certa';
+        nota.className = '';
+        nota.textContent = item.porque;
+        if (!errou) {
+          deprimeira += 1;
+          aoResponder(k, true);
+        }
+        faltam -= 1;
+        if (!faltam) {
+          caixa.querySelector('.retorno').innerHTML = `<p class="expl ok"><strong>${deprimeira} de ${p.itens.length} de primeira.</strong></p><button type="button" class="link">Fazer de novo</button>`;
+          caixa.querySelector('.retorno button').onclick = () => montarClassificar(caixa, p, { rotulo, aoTerminar, aoResponder });
+          aoTerminar(true);
+        }
+      };
+    });
+  });
+}
+
+function embaralhar(lista) {
+  const r = [...lista];
+  for (let k = r.length - 1; k > 0; k -= 1) {
+    const j = Math.floor(Math.random() * (k + 1));
+    [r[k], r[j]] = [r[j], r[k]];
+  }
+  return r;
+}
+
+function montarOrdenar(caixa, p, { rotulo, feita, aoTerminar }) {
+  let proximo = 0;
+  let erros = 0;
+  caixa.innerHTML = `<span class="etiqueta">${esc(rotulo)}</span><h4>${esc(p.titulo)}</h4><p>${esc(p.pedido)}</p>
+    <ol class="ordem-certa"></ol><div class="opcoes">${embaralhar(p.passos.map((_, k) => k)).map((k) => `<button type="button" data-k="${k}">${esc(p.passos[k])}</button>`).join('')}</div>
+    <div class="retorno" role="status"><p class="aviso">${feita ? 'Você já fez este. Pode refazer quando quiser.' : 'Toque no que vem primeiro.'}</p></div>`;
+  const retorno = caixa.querySelector('.retorno');
+  caixa.querySelectorAll('[data-k]').forEach((b) => {
+    b.onclick = () => {
+      // passos com o mesmo texto não existem; a ordem é a do bloco
+      if (Number(b.dataset.k) !== proximo) {
+        erros += 1;
+        retorno.innerHTML = '<p class="ruim">Ainda não é a vez deste. O que precisa acontecer antes?</p>';
+        return;
+      }
+      const li = document.createElement('li');
+      li.textContent = p.passos[proximo];
+      caixa.querySelector('.ordem-certa').append(li);
+      b.remove();
+      proximo += 1;
+      retorno.innerHTML = proximo < p.passos.length ? '<p class="ok">Certo. E depois?</p>' : `<p class="expl ok"><strong>${erros ? 'Ordem completa.' : 'Tudo certo, sem errar.'}</strong> <span>${esc(p.dica)}</span></p><button type="button" class="link">Fazer de novo</button>`;
+      if (proximo === p.passos.length) {
+        retorno.querySelector('button').onclick = () => montarOrdenar(caixa, p, { rotulo, aoTerminar });
+        aoTerminar(!erros);
+      }
+    };
+  });
+}
+
+/* ---------- Criar ---------- */
+
+function medirTexto(campos) {
+  const texto = campos.map((c) => c.valor).join('\n');
+  return {
+    vagas: [...new Set((texto.match(VAGAS) || []).map((x) => x.toLowerCase()))],
+    numeros: (texto.match(/\d+(?:[.,]\d+)*/g) || []).length,
+    palavras: (texto.match(/\p{L}+/gu) || []).length,
+  };
+}
+
+function ultimaVersao(chave) {
+  const v = (estado.praticas[chave] || {}).versoes;
+  return v && v.length ? v[v.length - 1] : null;
+}
+
+function textoDaVersao(v) {
+  return v.campos.map((c) => (v.campos.length > 1 ? `${c.rotulo}: ${c.valor}` : c.valor)).join('\n');
+}
+
+function camposHtml(campos) {
+  return campos.map((c) => `<p>${campos.length > 1 ? `<b>${esc(c.rotulo)}</b><br>` : ''}${esc(c.valor).replace(/\n/g, '<br>')}</p>`).join('');
+}
+
+/** Lado a lado de dois textos da própria pessoa, com o que dá para medir. */
+function antesDepoisHtml(antes, depois) {
+  const a = medirTexto(antes.campos);
+  const d = medirTexto(depois.campos);
+  const linha = (nome, x, y) => `<tr><td>${nome}</td><td>${x}</td><td>${y}</td></tr>`;
+  return `<table class="medidas"><thead><tr><th></th><th>Antes</th><th>Agora</th></tr></thead><tbody>
+      ${linha('Partes respondidas', antes.campos.length, depois.campos.length)}${linha('Palavras vagas', a.vagas.length, d.vagas.length)}${linha('Números e exemplos', a.numeros, d.numeros)}</tbody></table>
+    <div class="lado-a-lado"><div><small>Antes · ${esc(formatarData(antes.data))}</small>${camposHtml(antes.campos)}</div>
+      <div class="agora"><small>Agora · ${esc(formatarData(depois.data))}</small>${camposHtml(depois.campos)}</div></div>`;
+}
+
+async function copiarTexto(texto, botao) {
+  const original = botao.textContent;
+  try {
+    await navigator.clipboard.writeText(texto);
+  } catch (erro) {
+    const area = document.createElement('textarea');
+    area.value = texto;
+    document.body.append(area);
+    area.select();
+    document.execCommand('copy');
+    area.remove();
+  }
+  botao.textContent = 'Copiado';
+  setTimeout(() => { botao.textContent = original; }, 1800);
+}
+
+function montarCriar(caixa, p, t, m, chave) {
+  const reg = () => estado.praticas[chave] || {};
+  const guardar = (extra) => { estado.praticas[chave] = { ...reg(), ...extra }; salvar(); };
+
+  const editar = () => {
+    const rascunho = reg().rascunho || {};
+    const ultima = ultimaVersao(chave);
+    const valores = p.campos.map((c, k) => {
+      if (rascunho[k] !== undefined) {
+        return { v: rascunho[k] };
+      }
+      if (ultima && ultima.campos[k]) {
+        return { v: ultima.campos[k].valor };
+      }
+      const origem = c.puxar && ultimaVersao(`${t.id}/${c.puxar}`);
+      return origem ? { v: textoDaVersao(origem), puxado: true } : { v: '' };
+    });
+    caixa.innerHTML = `<span class="etiqueta">Crie agora</span><h4>${esc(p.titulo)}</h4><p>${esc(p.pedido)}</p>
+      <form>${p.campos.map((c, k) => `<label class="campo"><b>${esc(c.rotulo)}</b>${valores[k].puxado ? '<small>Trouxemos o que você já criou. Ajuste à vontade.</small>' : ''}
+        <textarea rows="${p.campos.length === 1 ? 4 : 2}" data-k="${k}" placeholder="${esc(c.exemplo).replace(/"/g, '&quot;')}">${esc(valores[k].v)}</textarea></label>`).join('')}
+      <div class="dicas" role="status"></div>
+      <div class="acoes"><button class="principal">${ultima ? 'Guardar nova versão' : p.modelos.length ? 'Pronto, comparar com um exemplo' : 'Guardar'}</button>${ultima ? '<button type="button" data-voltar>Voltar</button>' : ''}</div></form>`;
+    const areas = [...caixa.querySelectorAll('textarea')];
+    const ajustar = (a) => { a.style.height = 'auto'; if (a.scrollHeight) { a.style.height = `${a.scrollHeight + 2}px`; } };
+    const ler = () => areas.map((a, k) => ({ rotulo: p.campos[k].rotulo, valor: a.value.trim() }));
+    const dicas = caixa.querySelector('.dicas');
+    const avisar = () => {
+      const { vagas } = medirTexto(ler());
+      dicas.innerHTML = vagas.length && !p.livre ? `<p class="dica-vaga">Talvez vago: ${vagas.map((x) => `<b>${esc(x)}</b>`).join(', ')}. Dá para trocar por um valor, uma lista ou uma situação?</p>` : '';
+    };
+    areas.forEach((a) => {
+      a.oninput = () => {
+        ajustar(a);
+        avisar();
+        guardar({ rascunho: Object.fromEntries(areas.map((x, k) => [k, x.value])) });
+      };
+    });
+    requestAnimationFrame(() => areas.filter((a) => a.value).forEach(ajustar));
+    avisar();
+    const voltar = caixa.querySelector('[data-voltar]');
+    if (voltar) {
+      voltar.onclick = () => { guardar({ rascunho: undefined }); mostrar(); };
+    }
+    caixa.querySelector('form').onsubmit = (evento) => {
+      evento.preventDefault();
+      const campos = ler();
+      const curto = campos.findIndex((c) => c.valor.length < 3);
+      if (curto >= 0) {
+        dicas.innerHTML = `<p class="ruim">Falta escrever: ${esc(campos[curto].rotulo)}. Não precisa ficar perfeito, dá para melhorar depois.</p>`;
+        areas[curto].focus();
+        return;
+      }
+      const versoes = [...(reg().versoes || [])];
+      const anterior = versoes[versoes.length - 1];
+      if (!anterior || textoDaVersao(anterior) !== textoDaVersao({ campos })) {
+        versoes.push({ data: dataLocal(), campos, marcados: [] });
+        registrar(anterior ? 'versao' : 'criacao');
+      }
+      marcarFeita(chave, { versoes, rascunho: undefined, tipo: 'criar', titulo: p.titulo, trilha: t.id, modulo: m.id });
+      salvar();
+      mostrar();
+      caixa.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.dispatchEvent(new CustomEvent('criou', { detail: chave }));
+    };
+  };
+
+  const mostrar = () => {
+    const { versoes } = reg();
+    const v = versoes[versoes.length - 1];
+    const antes = p.antes ? ((estado.praticas[`${t.id}/${p.antes}`] || {}).versoes || [])[0] : versoes.length > 1 ? versoes[0] : null;
+    caixa.innerHTML = `<span class="etiqueta feito">✓ Criado por você${versoes.length > 1 ? ` · versão ${versoes.length}` : ''}</span><h4>${esc(p.titulo)}</h4>
+      ${p.modelos.length ? `<div class="comparar">${v.campos.map((c, k) => `<div class="par"><h5>${esc(c.rotulo)}</h5><div><small>Você</small><p>${esc(c.valor).replace(/\n/g, '<br>')}</p></div><div class="modelo"><small>Uma resposta possível</small><p>${esc(p.modelos[k] || '')}</p></div></div>`).join('')}</div>` : camposHtml(v.campos)}
+      ${p.confira.length ? `<fieldset class="confira"><legend>Confira o seu texto</legend>${p.confira.map((c, k) => `<label><input type="checkbox" data-c="${k}" ${v.marcados.includes(k) ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('')}<p class="aviso" data-placar></p></fieldset>` : ''}
+      ${antes ? `<details class="evolucao" ${p.antes ? 'open' : ''}><summary>Veja o quanto você evoluiu</summary>${antesDepoisHtml(antes, v)}</details>` : ''}
+      <div class="acoes"><button type="button" data-melhorar>Melhorar minha versão</button><button type="button" data-copiar>Copiar</button><a class="botao" href="#/criacoes">Minhas criações</a></div>`;
+    const placar = () => {
+      const alvo = caixa.querySelector('[data-placar]');
+      if (alvo) {
+        const n = v.marcados.length;
+        alvo.textContent = n === p.confira.length ? 'Tudo conferido. Bom trabalho.' : n ? `${n} de ${p.confira.length}. O que faltou é o que vale melhorar.` : 'Marque só o que o seu texto já tem.';
+      }
+    };
+    caixa.querySelectorAll('[data-c]').forEach((x) => {
+      x.onchange = () => {
+        const k = Number(x.dataset.c);
+        v.marcados = x.checked ? [...v.marcados, k] : v.marcados.filter((y) => y !== k);
+        salvar();
+        placar();
+      };
+    });
+    placar();
+    caixa.querySelector('[data-melhorar]').onclick = editar;
+    caixa.querySelector('[data-copiar]').onclick = (e) => copiarTexto(`${p.titulo}\n${textoDaVersao(v)}`, e.currentTarget);
+  };
+
+  // outra criação da mesma página pode ser a origem de um campo daqui
+  const aoCriar = (evento) => {
+    if (!caixa.isConnected) {
+      document.removeEventListener('criou', aoCriar);
+    } else if (!ultimaVersao(chave) && !reg().rascunho && p.campos.some((c) => `${t.id}/${c.puxar}` === evento.detail)) {
+      editar();
+    }
+  };
+  document.addEventListener('criou', aoCriar);
+
+  if (ultimaVersao(chave) && !reg().rascunho) {
+    mostrar();
+  } else {
+    editar();
+  }
+}
+
+/* ---------- Na aula ---------- */
+
+function itemComoQuestao(p, k) {
+  const alternativas = {};
+  p.grupos.forEach((g, i) => { alternativas['ABCDE'[i]] = g; });
+  return { enunciado: `${p.titulo} ${p.pedido} “${p.itens[k].texto}”`, alternativas, resposta: 'ABCDE'[p.grupos.indexOf(p.itens[k].grupo)], explicacao: p.itens[k].porque };
+}
+
+function renderizarPraticas(raiz, t, m) {
+  raiz.querySelectorAll('code.language-pratica').forEach((codigo) => {
+    const p = lerPratica(codigo.textContent);
+    const chave = `${t.id}/${m.id}/${p.id}`;
+    const caixa = document.createElement('section');
+    caixa.className = `pratica ${p.tipo}`;
+    caixa.id = `pratica-${p.id}`;
+    const feita = (estado.praticas[chave] || {}).feita;
+    const aoTerminar = (certo, deprimeira) => {
+      const primeira = marcarFeita(chave, { tipo: p.tipo, titulo: p.titulo, trilha: t.id, modulo: m.id });
+      if (primeira || certo) {
+        registrar('pratica');
+      }
+      if (p.tipo === 'conta') {
+        registrarTopico(t.id, m.id, Boolean(deprimeira));
+      }
+      salvar();
+    };
+    if (p.tipo === 'criar') {
+      montarCriar(caixa, p, t, m, chave);
+    } else if (p.tipo === 'conta') {
+      montarConta(caixa, p, { rotulo: feita ? 'Faça a conta · já feita' : 'Faça a conta', aoTerminar });
+    } else if (p.tipo === 'ordenar') {
+      montarOrdenar(caixa, p, { rotulo: 'Coloque em ordem', feita, aoTerminar });
+    } else {
+      montarClassificar(caixa, p, {
+        rotulo: 'Decida', feita, aoTerminar,
+        aoResponder: (k, certo) => {
+          registrarTopico(t.id, m.id, certo);
+          if (!certo) {
+            guardarErro(`inline/${chave}-${k}`, { trilha: t.id, modulo: m.id, origem: m.titulo, ...itemComoQuestao(p, k) });
+          }
+          salvar();
+        },
+      });
+    }
+    codigo.closest('pre').replaceWith(caixa);
+  });
+}
+
+function passosDaAula(t, m, indice) {
+  const ex = indice[m.id];
+  const chave = `${t.id}/${m.id}`;
+  return [
+    ...ex.questoes.map((_, k) => Boolean(estado.inline[`${chave}/${k + 1}`])),
+    ...ex.praticas.map((p) => Boolean((estado.praticas[`${chave}/${p.id}`] || {}).feita)),
+  ];
+}
+
+/* ---------- Treino de 5 minutos ---------- */
+
+function misturarAlternativas(q) {
+  const pares = embaralhar(Object.entries(q.alternativas));
+  const alternativas = {};
+  let resposta = '';
+  pares.forEach(([letra, texto], k) => {
+    alternativas['ABCDE'[k]] = texto;
+    if (letra === q.resposta) {
+      resposta = 'ABCDE'[k];
+    }
+  });
+  return { ...q, alternativas, resposta };
+}
+
+async function itensDeTreino(t, quantos = 6) {
+  const indice = await indiceTrilha(t);
+  const baldes = [];
+  t.materiais.forEach((m) => {
+    const chave = `${t.id}/${m.id}`;
+    const s = situacaoAula(t, m, indice);
+    if (!s.nivel || !s.total) {
+      return;
+    }
+    const itens = [];
+    indice[m.id].questoes.forEach((q, k) => itens.push({ m, tipo: 'questao', chave: `inline/${chave}/${k + 1}`, q }));
+    indice[m.id].praticas.forEach((p) => {
+      if (p.tipo === 'conta') {
+        itens.push({ m, tipo: 'conta', chave: `inline/${chave}/${p.id}`, p });
+      } else if (p.tipo === 'classificar') {
+        p.itens.forEach((_, k) => itens.push({ m, tipo: 'questao', chave: `inline/${chave}/${p.id}-${k}`, q: itemComoQuestao(p, k) }));
+      }
+    });
+    const prioridade = (x) => (estado.erros[x.chave] ? 0 : 1);
+    baldes.push({ ordem: s.retidos + Math.random(), itens: embaralhar(itens).sort((a, b) => prioridade(a) - prioridade(b)) });
+  });
+  baldes.sort((a, b) => a.ordem - b.ordem);
+  const escolhidos = [];
+  while (escolhidos.length < quantos && baldes.some((b) => b.itens.length)) {
+    baldes.forEach((b) => {
+      if (b.itens.length && escolhidos.length < quantos) {
+        escolhidos.push(b.itens.shift());
+      }
+    });
+  }
+  return escolhidos;
+}
+
+async function telaTreino(id) {
+  marcarNav('inicio');
+  const t = await trilhaPorId(id);
+  const itens = await itensDeTreino(t);
+  const cor = esc(t.cor || 'azul');
+  const voltar = `<a class="voltar" href="#/trilha/${esc(id)}">← ${esc(t.titulo)}</a>`;
+  if (!itens.length) {
+    app.innerHTML = `${voltar}<h1>Treino de 5 minutos</h1><p class="sub">O treino mistura exercícios das aulas que você já começou. Faça a primeira aula e ele aparece aqui.</p>
+      <p><a class="botao principal" href="#/trilha/${esc(id)}">Escolher uma aula</a></p>`;
+    return;
+  }
+  const antes = {};
+  const indice = await indiceTrilha(t);
+  itens.forEach(({ m }) => { antes[m.id] = situacaoAula(t, m, indice).nivel; });
+  const resultado = [];
+  let i = 0;
+  const responder = (item, certo) => {
+    const chave = `${id}/${item.m.id}`;
+    const d = estado.dominio[chave] || { certas: 0 };
+    // só conta como "lembrou" se a primeira vez foi em outro dia
+    const inicio = estado.inicioAula[chave];
+    if (certo && inicio && inicio < dataLocal()) {
+      d.certas += 1;
+    } else if (!certo) {
+      d.certas = Math.max(0, d.certas - 1);
+    }
+    estado.dominio[chave] = d;
+    registrarTopico(id, item.m.id, certo);
+    registrar(item.tipo === 'conta' ? 'pratica' : 'questao');
+    if (certo) {
+      delete estado.erros[item.chave];
+    } else if (item.tipo === 'questao') {
+      guardarErro(item.chave, { trilha: id, modulo: item.m.id, origem: item.m.titulo, ...item.q });
+    }
+    resultado.push({ item, certo });
+    salvar();
+    const seguir = document.getElementById('seguir');
+    seguir.hidden = false;
+    seguir.focus({ preventScroll: true });
+  };
+  const desenhar = () => {
+    if (i >= itens.length) {
+      const certas = resultado.filter((r) => r.certo).length;
+      const dia = diaDeHoje();
+      dia.treinos = (dia.treinos || 0) + 1;
+      estado.treinos.push({ data: dataLocal(), trilha: id, certas, de: itens.length });
+      salvar();
+      const anteriores = estado.treinos.filter((x) => x.trilha === id).slice(-6);
+      const errados = [...new Map(resultado.filter((r) => !r.certo).map((r) => [r.item.m.id, r.item.m])).values()];
+      const subiram = itens.map((x) => x.m).filter((m, k, l) => l.indexOf(m) === k && situacaoAula(t, m, indice).nivel > antes[m.id]);
+      app.innerHTML = `${voltar}<div class="cartas cor-${cor}"><h1>Treino feito</h1>
+        <p class="sub">Você acertou ${certas} de ${itens.length}. ${certas === itens.length ? 'Está fixando bem.' : 'Errar aqui é bom: mostra o que rever.'}</p>
+        ${subiram.map((m) => `<p class="selo ok">Agora você domina: ${esc(subtituloModulo(m.titulo))}</p>`).join('')}
+        ${anteriores.length > 1 ? `<h2>Seus últimos treinos</h2><div class="barras-treino">${anteriores.map((x) => `<div><i style="height:${Math.max(6, Math.round((x.certas / x.de) * 100))}%"></i><b>${x.certas}/${x.de}</b></div>`).join('')}</div>` : ''}
+        ${errados.length ? `<h2>Vale rever</h2><div class="tarefas">${errados.map((m) => `<a class="tarefa" href="#/trilha/${esc(id)}/ler/${esc(m.id)}"><b>${esc(numeroModulo(m.titulo))}</b><span>${esc(subtituloModulo(m.titulo))}</span></a>`).join('')}</div>` : ''}
+        <div class="acoes"><button class="principal" id="outro">Mais um treino</button><a class="botao" href="#/trilha/${esc(id)}">Voltar ao curso</a></div></div>`;
+      document.getElementById('outro').onclick = () => telaTreino(id);
+      return;
+    }
+    const item = itens[i];
+    app.innerHTML = `${voltar}<div class="cartas cor-${cor}"><div class="meta"><span>Treino · ${i + 1} de ${itens.length}</span><span>${esc(subtituloModulo(item.m.titulo))}</span></div>
+      ${barra(Math.round((i / itens.length) * 100))}<div class="questao-inline" id="caixa"></div>
+      <div class="acoes"><button class="principal" id="seguir" hidden>${i + 1 < itens.length ? 'Próxima →' : 'Ver resultado'}</button></div></div>`;
+    const caixa = document.getElementById('caixa');
+    if (item.tipo === 'conta') {
+      caixa.className = 'pratica conta';
+      let contou = false;
+      montarConta(caixa, item.p, { rotulo: 'Números novos', aoTerminar: (certo, deprimeira) => { if (!contou) { contou = true; responder(item, Boolean(deprimeira)); } } });
+    } else {
+      questaoInterativa(caixa, misturarAlternativas(item.q), { rotulo: 'Sem olhar a aula', aoResponder: (_, certo) => responder(item, certo) });
+    }
+    document.getElementById('seguir').onclick = () => { i += 1; desenhar(); window.scrollTo(0, 0); };
+  };
+  desenhar();
+}
+
+/* ---------- Minhas criações ---------- */
+
+function criacoes(trilhaId) {
+  return Object.entries(estado.praticas)
+    .filter(([, x]) => x.versoes && x.versoes.length && (!trilhaId || x.trilha === trilhaId))
+    .map(([chave, x]) => ({ chave, ...x, ultima: x.versoes[x.versoes.length - 1] }));
+}
+
+async function telaCriacoes() {
+  marcarNav('criacoes');
+  const cat = await catalogo();
+  const lista = criacoes();
+  if (!lista.length) {
+    const t = cat.trilhas.find((x) => x.praticas);
+    app.innerHTML = `<h1>Minhas criações</h1><p class="sub">Tudo que você escrever nos exercícios "Crie agora" fica guardado aqui: regras, critérios, tarefas completas. É a prova do que você já sabe fazer.</p>
+      ${t ? `<p><a class="botao principal" href="#/trilha/${esc(t.id)}/ler/${esc(t.materiais[0].id)}">Criar a primeira</a></p>` : ''}`;
+    return;
+  }
+  const grupos = cat.trilhas.map((t) => ({ t, itens: t.materiais.flatMap((m) => lista.filter((x) => x.trilha === t.id && x.modulo === m.id).map((x) => ({ ...x, m }))) })).filter((g) => g.itens.length);
+  app.innerHTML = `<h1>Minhas criações</h1>
+    <p class="sub">${lista.length} ${lista.length === 1 ? 'coisa que você criou' : 'coisas que você criou'}. Volte aqui para melhorar uma versão ou mostrar para alguém.</p>
+    <div class="acoes"><button id="copiar-tudo">Copiar tudo</button></div>
+    ${grupos.map(({ t, itens }) => `<h2>${esc(t.titulo)}</h2><div class="criacoes cor-${esc(t.cor)}">${itens.map((x) => `<article class="criacao">
+      <span class="etiqueta">${esc(subtituloModulo(x.m.titulo))}</span><h3>${esc(x.titulo)}</h3>${camposHtml(x.ultima.campos)}
+      ${x.versoes.length > 1 ? `<details><summary>Primeira e última versão</summary>${antesDepoisHtml(x.versoes[0], x.ultima)}</details>` : ''}
+      <div class="meta"><span>${esc(formatarData(x.ultima.data))} · ${x.versoes.length} ${x.versoes.length === 1 ? 'versão' : 'versões'}</span><a href="#/trilha/${esc(t.id)}/ler/${esc(x.m.id)}/${esc(x.chave.split('/')[2])}">Abrir e melhorar</a></div></article>`).join('')}</div>`).join('')}`;
+  document.getElementById('copiar-tudo').onclick = (e) => copiarTexto(grupos.flatMap(({ itens }) => itens.map((x) => `## ${x.titulo}\n${textoDaVersao(x.ultima)}`)).join('\n\n'), e.currentTarget);
+}
+
+/* ---------- Evolução ---------- */
+
+function resumoDaSemana() {
+  const hoje = dataLocal();
+  const r = { dias: 0, exercicios: 0, criacoes: 0 };
+  for (let k = 0; k < 7; k += 1) {
+    const d = estado.dias[somarDias(hoje, -k)];
+    if (d && d.pontos) {
+      r.dias += 1;
+      r.exercicios += (d.questoes || 0) + (d.praticas || 0);
+      r.criacoes += d.criacoes || 0;
+    }
+  }
+  return r;
+}
+
+function missoes() {
+  const d = estado.dias[dataLocal()] || {};
+  const exercicios = (d.questoes || 0) + (d.praticas || 0);
+  return [
+    { feito: exercicios >= 3, texto: 'Responder 3 exercícios', placar: `${Math.min(3, exercicios)}/3` },
+    { feito: Boolean((d.criacoes || 0) + (d.versoes || 0)), texto: 'Criar ou melhorar 1 coisa', placar: '0/1' },
+    { feito: Boolean(d.treinos || d.cartas >= 5), texto: 'Fazer 1 treino ou rever 5 cartões', placar: '0/1' },
+  ];
+}
+
+function missoesHtml() {
+  const lista = missoes();
+  const feitas = lista.filter((x) => x.feito).length;
+  return `<div class="missoes"><h2>Missões de hoje <small>${feitas} de 3</small></h2><ul>${lista.map((x) => `<li class="${x.feito ? 'feito' : ''}"><i>${x.feito ? '✓' : ''}</i><span>${x.texto}</span><small>${x.feito ? 'feito' : x.placar}</small></li>`).join('')}</ul>
+    <p class="aviso">${feitas === 3 ? 'Tudo feito por hoje. Descansar também ajuda a fixar.' : 'Pouco tempo? Um exercício já mantém a sua sequência.'}</p></div>`;
+}
+
+async function evolucaoHtml(t) {
+  const indice = await indiceTrilha(t);
+  const aulas = t.materiais.filter((m) => m.id.startsWith('modulo')).map((m) => ({ m, s: situacaoAula(t, m, indice) }));
+  const conta = (n) => aulas.filter((x) => x.s.nivel >= n).length;
+  return `<div class="habilidades cor-${esc(t.cor || 'azul')}"><div class="meta"><span>${conta(2)} de ${aulas.length} praticadas</span><span>${conta(3)} dominadas</span></div>
+    <ul>${aulas.map(({ m, s }) => `<li class="n${s.nivel}"><a href="#/trilha/${esc(t.id)}/ler/${esc(m.id)}">${esc(m.habilidade || subtituloModulo(m.titulo))}</a>${seloNivel(s)}</li>`).join('')}</ul></div>`;
+}
+
+/** O par mais marcante: um exercício que refaz outro do começo do curso. */
+function melhorAntesDepois(trilhas) {
+  for (const { t, indice } of trilhas) {
+    const pares = t.materiais.flatMap((m) => indice[m.id].praticas.filter((p) => p.antes).map((p) => ({ antes: (estado.praticas[`${t.id}/${p.antes}`] || {}).versoes, depois: ultimaVersao(`${t.id}/${m.id}/${p.id}`) })));
+    const par = pares.reverse().find((x) => x.antes && x.depois);
+    if (par) {
+      return antesDepoisHtml(par.antes[0], par.depois);
+    }
+  }
+  return '';
+}
+
+function precisaoHtml() {
+  const semanas = [];
+  for (let k = 5; k >= 0; k -= 1) {
+    let certas = 0;
+    let total = 0;
+    for (let d = 0; d < 7; d += 1) {
+      const dia = estado.dias[somarDias(dataLocal(), -(k * 7 + d))] || {};
+      certas += dia.certas || 0;
+      total += dia.respondidas || 0;
+    }
+    semanas.push({ certas, total, nome: k === 0 ? 'esta semana' : k === 1 ? 'semana passada' : `há ${k} semanas` });
+  }
+  const com = semanas.filter((x) => x.total);
+  if (!com.length) {
+    return '';
+  }
+  return `<h2>Acertos por semana</h2><div class="barras-treino largas">${com.map((x) => { const pct = Math.round((x.certas / x.total) * 100); return `<div title="${x.certas} de ${x.total}"><i style="height:${Math.max(6, pct)}%"></i><b>${pct}%</b><small>${x.nome}</small></div>`; }).join('')}</div>`;
+}

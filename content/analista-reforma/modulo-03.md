@@ -24,6 +24,18 @@
 | Então | O que acontece? | o sistema bloqueia e diz "estorne o pagamento antes" |
 | Senão | E se a condição não for verdadeira? | cancela e grava o motivo, quem fez e quando |
 
+```pratica
+tipo: classificar
+id: pecas
+titulo: Que peça é esta?
+pedido: A regra trata da reserva de um produto na Loja Aurora.
+grupos: Quando | Se | Então | Senão
+item: O vendedor clica em Reservar | Quando | É o momento em que a regra acorda.
+item: A quantidade pedida é menor ou igual ao disponível | Se | É a condição que o sistema verifica.
+item: Reserva e diminui o disponível | Então | É o que ocorre quando a condição é verdadeira.
+item: Recusa e mostra quanto há disponível | Senão | É o caminho que muita gente esquece.
+```
+
 ### Só use condição que dá para checar
 
 "Cliente importante" depende de opinião. "Cliente com limite acima de R$ 50 mil" qualquer sistema verifica. Prefira valor, data, situação ou perfil de acesso.
@@ -57,12 +69,26 @@ C) Porque toda linguagem de programação exige
 > Muitos erros nascem no caminho que ninguém descreveu.
 ```
 
+### Agora é com você
+
+```pratica
+tipo: criar
+id: regra
+titulo: A regra do desconto
+pedido: Escreva a regra do desconto para cliente bom com as quatro peças. Use a decisão que você tomou no Módulo 1 ou mude de ideia.
+campo: Quando | Em que momento a regra acorda?
+campo: Se | Que condição o sistema verifica?
+campo: Então | O que acontece e o que a pessoa vê?
+campo: Senão | E quando a condição não é verdadeira?
+modelo: O vendedor escolhe o cliente no pedido.
+modelo: O cliente comprou R$ 5.000 ou mais nos últimos 90 dias e não tem conta vencida.
+modelo: O sistema aplica 5% e mostra "Desconto de cliente frequente: 5%".
+modelo: O pedido segue com o preço normal, sem mensagem.
+confira: O "se" usa valor, data, situação ou perfil
+confira: O "então" diz o que aparece na tela
+confira: O "senão" diz o que acontece, mesmo que seja nada
+```
+
 ### Em dupla
 
-Na Loja Aurora, um pedido só pode ser excluído se nunca foi enviado para aprovação. Depois disso, só pode ser cancelado. Escrevam a regra com as quatro peças.
-
-<details><summary>Ver uma resposta possível</summary>
-
-**Quando** alguém abre um pedido, **se** ele já foi enviado alguma vez, **então** o botão Excluir fica desabilitado e mostra "Este pedido já foi enviado. Use Cancelar". **Senão**, Excluir funciona e pede confirmação.
-
-</details>
+Um lê só o "se" da própria regra. O outro inventa um cliente e responde: ganha ou não ganha desconto? Se houver dúvida, a condição ainda está vaga.

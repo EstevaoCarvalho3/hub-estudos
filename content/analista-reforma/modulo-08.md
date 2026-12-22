@@ -30,6 +30,18 @@
 | Agente | IA que trabalha em várias etapas com ferramentas | Lê a tarefa, altera o código e testa |
 | Loop | Repetir até cumprir uma condição | Corrigir até os testes passarem |
 
+```pratica
+tipo: classificar
+id: quatro-pecas
+titulo: Que peça resolve?
+pedido: A Loja Aurora quer organizar o trabalho com IA.
+grupos: MCP | Skill | Agente | Loop
+item: Ligar a IA ao sistema de tarefas | MCP | É a tomada que conecta a ferramenta.
+item: Guardar o passo a passo de como revisar um cadastro | Skill | É a receita, que pode ser usada de novo.
+item: Alguém que lê o pedido, muda o código e testa | Agente | É quem cozinha: trabalha em várias etapas.
+item: Corrigir e testar de novo até os quatro cenários passarem | Loop | É a repetição, com uma condição para parar.
+```
+
 <figure class="desenho"><svg viewBox="0 0 600 340" role="img" aria-label="Com o mesmo padrão de conexão, a IA alcança ferramentas diferentes." font-family="Outfit,Inter,sans-serif">
 <defs><marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
 <g stroke="currentColor" stroke-width="3" fill="none">
@@ -74,6 +86,28 @@ A) Quando ele achar que terminou
 *B) Quando os critérios de aceite passarem, com prova
 C) Depois de dez tentativas, passando ou não
 > O critério de aceite serve de objetivo e de freio. Um limite de tentativas ajuda, mas só como proteção.
+```
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: agente
+titulo: Desenhe um agente com freio
+pedido: Escolha uma tarefa repetitiva do seu trabalho ou estudo e descreva um agente para ela. Não inclua dado de cliente nem nome de empresa.
+campo: O que ele faz | Uma tarefa que se repete
+campo: O que ele pode ler | Lista fechada
+campo: O que ele não pode fazer sozinho | O que muda o mundo real?
+campo: Quando ele para | Condição que dá para verificar
+campo: Se algo falhar | Quem ele avisa e como?
+modelo: Toda segunda, procura mudanças nas páginas oficiais sobre nota fiscal.
+modelo: Só as três páginas oficiais da lista.
+modelo: Alterar o sistema, criar tarefa ou mandar mensagem para cliente.
+modelo: Quando tiver verificado as três páginas e escrito o resumo, com link e data.
+modelo: Escreve no resumo qual página não abriu e me avisa. Não inventa o conteúdo.
+confira: A condição de parada não depende de opinião
+confira: Listei pelo menos uma ação proibida
+confira: Ele avisa quando não consegue, em vez de inventar
 ```
 
 ### Em dupla

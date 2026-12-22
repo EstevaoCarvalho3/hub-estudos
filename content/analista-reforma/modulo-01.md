@@ -56,6 +56,18 @@ C) Ela demora mais que uma pessoa
 > Uma pessoa costuma parar e perguntar. A IA tende a decidir sozinha e seguir em frente.
 ```
 
+```pratica
+tipo: classificar
+id: qual-pergunta
+titulo: Qual pergunta cada frase responde?
+pedido: A regra é: a loja só entrega mercadoria com o pedido pago.
+grupos: O que acontece | Quando não | Como provo
+item: O botão Entregar só aparece em pedido pago | O que acontece | É a regra em funcionamento.
+item: Cliente com contrato mensal pode receber antes de pagar | Quando não | É uma exceção à regra.
+item: Pedido 10 sem pagamento: o botão não aparece. Registro o pagamento: aparece | Como provo | É um teste que qualquer pessoa repete.
+item: O gerente pode liberar uma entrega urgente | Quando não | Também é uma exceção. Falta dizer se fica gravado quem liberou.
+```
+
 ### Conferir também é seu trabalho
 
 No fim chegam provas: imagens de tela, registros, resultado de testes. Você compara cada prova com o que pediu. "Não ficou bom" não ajuda ninguém. Diga o que esperava e o que viu.
@@ -72,14 +84,24 @@ B) Testa melhor antes de mandar
 > Ela mostra o que foi feito, o que aconteceu e o que era esperado.
 ```
 
+### Agora é com você
+
+```pratica
+tipo: criar
+id: tres-perguntas
+titulo: O desconto do cliente bom em três respostas
+pedido: "Quero que o sistema dê um desconto para cliente bom, mas sem virar bagunça." Responda às três perguntas. Pode inventar os números: decidir é parte do treino.
+campo: O que acontece? | Ex.: quem comprou mais de...
+campo: Quando não acontece? | Ex.: se o cliente estiver devendo...
+campo: Como eu provo? | Ex.: um cliente que comprou R$ ... vê ...
+modelo: Quem comprou R$ 5.000 ou mais nos últimos 90 dias recebe 5% de desconto no pedido.
+modelo: Não vale para cliente com conta vencida nem para produto que já está em promoção.
+modelo: Cliente com R$ 5.200 em compras faz um pedido de R$ 100: o total fica R$ 95. Cliente com R$ 4.900: o total fica R$ 100.
+confira: Troquei "cliente bom" por algo que o sistema consegue verificar
+confira: Escrevi pelo menos uma situação em que o desconto não vale
+confira: Minha prova tem números
+```
+
 ### Em dupla
 
-O comprador da Loja Aurora pediu: "não quero que o recebimento de mercadoria deixe passar coisa errada". Respondam às três perguntas.
-
-<details><summary>Ver uma resposta possível</summary>
-
-- **O que acontece:** só entra produto que está no pedido de compra, até a quantidade pedida.
-- **Quando não:** entrega parcial é permitida, e o pedido fica aberto com o saldo.
-- **Como provo:** pedido de 10 unidades. Entram 6, e o saldo vira 4. Ao tentar entrar mais 5, o sistema recusa e mostra o saldo 4.
-
-</details>
+Leia sua resposta em voz alta. O colega só pode perguntar "e se...?". Cada pergunta sem resposta é algo para melhorar na sua versão.

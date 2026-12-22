@@ -35,6 +35,18 @@ C) A tela de reserva precisa ser mais bonita
 > Tem cenário, ação e um resultado que qualquer pessoa consegue conferir.
 ```
 
+```pratica
+tipo: classificar
+id: verificavel
+titulo: Dá para conferir?
+pedido: Leia cada critério e decida se duas pessoas chegariam à mesma resposta.
+grupos: Dá para conferir | Está vago
+item: Dado um pedido de R$ 100, quando aplico 5%, então o total mostra R$ 95 | Dá para conferir | Tem cenário, ação e resultado.
+item: O desconto deve aparecer de forma clara | Está vago | "Clara" depende de quem olha. Diga o texto e o lugar.
+item: Dado um cliente com conta vencida, quando abro o pedido, então o desconto não aparece | Dá para conferir | O resultado também pode ser algo não aparecer.
+item: O sistema calcula o desconto corretamente | Está vago | Falta dizer qual é a conta certa, com um exemplo.
+```
+
 ### Pense na prova enquanto escreve
 
 | O critério fala de | A prova é |
@@ -63,13 +75,22 @@ B) A lista não pode travar
 > Número e cenário transformam opinião em algo que se mede.
 ```
 
+### Agora é com você
+
+```pratica
+tipo: criar
+id: criterios
+titulo: Os critérios do desconto
+pedido: Escreva dois critérios para a sua regra no formato "dado, quando, então": um em que o desconto vale e um em que ele não vale.
+campo: Quando vale | Dado..., quando..., então...
+campo: Quando não vale | Dado..., quando..., então...
+modelo: Dado um cliente com R$ 5.200 em compras nos últimos 90 dias e sem conta vencida, quando crio um pedido de R$ 100, então o total é R$ 95 e aparece "Desconto de cliente frequente: 5%".
+modelo: Dado um cliente com R$ 4.900 em compras nos últimos 90 dias, quando crio um pedido de R$ 100, então o total é R$ 100 e nenhum desconto aparece.
+confira: Cada critério tem um cenário com números
+confira: Cada critério tem uma ação só
+confira: O resultado dá para ver na tela ou consultar
+```
+
 ### Em dupla
 
-Um aprovador da Loja Aurora não entende por que não consegue aprovar uma compra. Escrevam dois critérios: um para quem pode aprovar e um para quem não pode.
-
-<details><summary>Ver uma resposta possível</summary>
-
-- Dado uma compra de R$ 8.000 e um usuário que aprova até R$ 20.000, quando ele abre a compra, então o botão Aprovar está habilitado.
-- Dado a mesma compra e um usuário que aprova até R$ 5.000, quando ele abre, então Aprovar está desabilitado e aparece "Seu limite de aprovação é R$ 5.000".
-
-</details>
+Troquem os critérios. Cada um diz, passo a passo, como testaria o do outro. Se precisar perguntar algo, o critério ainda não está pronto.

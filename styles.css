@@ -186,7 +186,7 @@ table.hist th { background: var(--superficie-2); font-size: 14px; }
 .painel > div { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); padding: 20px; box-shadow: var(--sombra); }
 .painel h2 { margin: 0 0 6px; font-size: 1.15rem; }
 .painel p { margin: 0 0 6px; }
-.painel-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "anel texto" "semana semana"; gap: 16px 20px; align-items: center; }
+.painel-meta { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: "anel texto" "semana semana" "missoes missoes"; gap: 16px 20px; align-items: center; align-content: start; }
 .anel { grid-area: anel; width: 112px; height: 112px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--certo) calc(var(--pct) * 1%), var(--superficie-2) 0); }
 .anel > div { width: 86px; height: 86px; border-radius: 50%; background: var(--superficie); display: grid; place-content: center; text-align: center; line-height: 1.1; }
 .anel b { font-size: 1.6rem; }
@@ -254,8 +254,113 @@ details.passagem summary { cursor: pointer; font-weight: 600; }
 .nota-facil b { color: var(--certo); }
 select:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
 
+.passos-aula { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 10px 24px; margin: 14px 0 22px; padding: 14px 16px; border-radius: 12px; background: color-mix(in srgb, var(--trilha, var(--destaque)) 9%, transparent); }
+.passos-aula p { margin: 0; }
+.passos-aula small, .conquista small { display: block; color: var(--suave); font-size: 13px; }
+.bolinhas { display: flex; gap: 5px; margin-bottom: 4px; }
+.bolinhas i { width: 22px; height: 8px; border-radius: 99px; background: var(--superficie); border: 1px solid var(--linha); }
+.bolinhas i.feito { background: var(--certo); border-color: var(--certo); }
+
+.pratica { margin: 22px 0; padding: 18px; border: 2px solid var(--trilha, var(--destaque)); border-radius: var(--raio); background: var(--superficie); scroll-margin-top: 76px; }
+.pratica h4 { margin: 10px 0 4px; font-size: 1.1rem; line-height: 1.3; }
+.pratica p { margin: 0 0 12px; }
+.pratica small { color: var(--suave); font-size: 13px; }
+.pratica .etiqueta.feito { background: var(--certo-suave); color: var(--certo); }
+.pratica .expl { margin: 14px 0 0; }
+.pratica .expl.ok strong, .pratica .ok { color: var(--certo); }
+.pratica .expl.ruim strong, .pratica .ruim, .pratica small.ruim { color: var(--errado); }
+.pratica .expl span { color: var(--texto); }
+.pratica .retorno p:last-child, .pratica .dicas p { margin: 10px 0 0; }
+.pratica .acoes { margin: 14px 0 0; }
+.conta { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.conta label { display: grid; gap: 4px; font-weight: 600; font-size: 15px; }
+.com-prefixo { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; color: var(--suave); }
+.conta input[type=text] { width: 130px; }
+.conta input.certo { border-color: var(--certo); background: var(--certo-suave); }
+.conta input.errado { border-color: var(--errado); background: var(--errado-suave); }
+.leitura ol.classificar { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.classificar li { max-width: none; padding: 12px 14px; border-radius: 10px; background: var(--superficie-2); }
+.classificar li p { margin: 0 0 8px; }
+.classificar li small { display: block; margin-top: 6px; }
+.classificar li small:empty { display: none; }
+.opcoes { display: flex; flex-wrap: wrap; gap: 8px; }
+.opcoes button { padding: 7px 14px; text-align: left; }
+.opcoes button:disabled { cursor: default; opacity: .55; }
+.opcoes button.certa { opacity: 1; background: var(--certo-suave); border-color: var(--certo); color: var(--certo); font-weight: 600; }
+.opcoes button.errada { border-color: var(--errado); color: var(--errado); text-decoration: line-through; }
+.ordem-certa { margin: 0 0 12px; padding-left: 26px; }
+.ordem-certa li { padding: 4px 0; font-weight: 600; }
+.pratica .campo { display: grid; gap: 4px; margin: 0 0 12px; }
+textarea { font: inherit; width: 100%; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 10px; background: var(--superficie-2); color: var(--texto); resize: vertical; }
+textarea:focus-visible { outline: 2px solid var(--destaque); outline-offset: 1px; }
+.dica-vaga { padding: 8px 12px; border-radius: 8px; background: color-mix(in srgb, var(--alerta) 12%, transparent); font-size: 15px; }
+.comparar { display: grid; gap: 12px; margin: 12px 0; }
+.par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; }
+.par h5 { grid-column: 1 / -1; margin: 0; font-size: 15px; }
+.par > div, .lado-a-lado > div { padding: 10px 12px; border-radius: 10px; background: var(--superficie-2); min-width: 0; overflow-wrap: anywhere; }
+.par p, .lado-a-lado p { margin: 4px 0 0; }
+.par .modelo { background: none; border: 1px dashed var(--linha); }
+.confira { border: 0; margin: 16px 0 0; padding: 0; }
+.confira legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
+.confira label { display: flex; gap: 10px; align-items: flex-start; padding: 5px 0; cursor: pointer; }
+.confira input { width: 18px; height: 18px; margin-top: 4px; flex: none; accent-color: var(--certo); }
+.lado-a-lado > div { max-height: 340px; overflow: auto; }
+.lado-a-lado { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 10px 0; }
+.lado-a-lado .agora { background: var(--certo-suave); }
+.leitura table.medidas, table.medidas { display: table; width: 100%; border-collapse: collapse; font-size: 15px; margin: 8px 0 0; }
+table.medidas th, table.medidas td { padding: 6px 10px; text-align: left; border-bottom: 1px solid var(--linha); }
+table.medidas td:last-child { font-weight: 700; }
+
+.fim-aula { margin-top: 18px; padding: 20px; border-radius: var(--raio); border: 1px solid var(--linha); background: var(--superficie); }
+.fim-aula h2 { margin: 0 0 8px; }
+.fim-aula p { margin: 0 0 8px; }
+.fim-aula .acoes { margin: 12px 0 0; align-items: center; }
+.fim-aula.pronta { background: var(--certo-suave); border-color: var(--certo); }
+
+.nivel { display: flex; align-items: center; gap: 3px; margin-top: 4px; font-size: 13px; color: var(--suave); white-space: nowrap; }
+.nivel i { width: 16px; height: 6px; border-radius: 99px; background: var(--linha); }
+.nivel i:last-of-type { margin-right: 5px; }
+.nivel.n1 i:nth-child(1), .nivel.n2 i:nth-child(-n+2), .nivel.n3 i:nth-child(-n+3) { background: var(--certo); }
+.nivel.n3 { color: var(--certo); font-weight: 700; }
+.legenda-nivel { margin: -6px 0 12px; font-size: 14px; }
+.habilidades { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); padding: 14px 18px; }
+.habilidades ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.habilidades li { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 8px 0; border-top: 1px solid var(--linha); }
+.habilidades li a { color: var(--texto); text-decoration: none; }
+.habilidades li a:hover { text-decoration: underline; }
+.habilidades li.n0 a { color: var(--suave); }
+.habilidades .nivel { flex: none; width: 150px; margin: 0; }
+
+.missoes { margin-top: 16px; }
+.painel .missoes { grid-area: missoes; width: 100%; margin: 0; text-align: left; padding-top: 14px; border-top: 1px solid var(--linha); }
+.missoes h2 small { font-weight: 400; color: var(--suave); }
+.missoes ul { list-style: none; margin: 0 0 8px; padding: 0; }
+.missoes li { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+.missoes li i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--linha); font-style: normal; font-size: 13px; font-weight: 700; }
+.missoes li span { flex: 1; }
+.missoes li small { color: var(--suave); }
+.missoes li.feito i { background: var(--certo); border-color: var(--certo); color: var(--superficie); }
+.folga { font-size: 13px; }
+.combinado { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin: 14px 0 0; }
+.combinado span { font-weight: 600; }
+.combinado input[type=text] { flex: 1 1 280px; max-width: none; }
+
+.barras-treino { display: flex; gap: 12px; height: 130px; align-items: flex-end; margin: 8px 0 18px; }
+.barras-treino > div { flex: 1; max-width: 72px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; font-size: 14px; }
+.barras-treino i { display: block; width: 100%; border-radius: 6px 6px 3px 3px; background: var(--certo); }
+.barras-treino.largas > div { max-width: 110px; }
+.barras-treino small { color: var(--suave); font-size: 12px; text-align: center; }
+
+.criacoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; align-items: start; }
+.criacao { background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio); padding: 16px 18px; min-width: 0; overflow-wrap: anywhere; }
+.criacao h3 { margin: 10px 0 8px; }
+.criacao p { margin: 0 0 8px; }
+.criacao details { margin: 8px 0; }
+.criacao summary { cursor: pointer; font-weight: 600; }
+
 @media (max-width: 860px) {
-  .painel { grid-template-columns: 1fr; }
+  .painel { grid-template-columns: minmax(0, 1fr); }
+  .painel-tarefas { order: -1; }
   .leitor, .prova { grid-template-columns: minmax(0, 1fr); }
   .leitor > *, .prova > * { min-width: 0; }
   .lateral { position: static; max-height: none; }
@@ -266,10 +371,19 @@ select:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; 
   .topo nav a[data-nav="progresso"] { padding: 6px 8px; }
 }
 @media (max-width: 480px) {
+  .par, .lado-a-lado { grid-template-columns: 1fr; }
+  .pratica { padding: 14px; }
+  .habilidades li { display: block; }
+  .habilidades .nivel { margin-top: 4px; }
+  .criacoes { grid-template-columns: minmax(0, 1fr); }
   .marca { font-size: 15px; }
   .marca-texto { display: none; }
-  .topo nav a { padding: 6px 7px; }
-  .painel-meta { grid-template-columns: 1fr; grid-template-areas: "anel" "texto" "semana"; justify-items: center; text-align: center; }
+  .topo { gap: 6px; padding: 10px 12px; }
+  .topo nav { gap: 0; }
+  .topo nav a, .topo nav a[data-nav="progresso"] { padding: 6px; font-size: 14.5px; white-space: nowrap; }
+  .selo-nav { min-width: 17px; height: 17px; padding: 0 4px; font-size: 11px; margin: 0; }
+  .tema { width: 32px; margin-left: 2px; }
+  .painel-meta { grid-template-columns: 1fr; grid-template-areas: "anel" "texto" "semana" "missoes"; justify-items: center; text-align: center; }
   .notas button { min-width: 0; flex: 1; }
   .tecla { display: none; }
   .face { font-size: 1.1rem; padding: 32px 18px 20px; }

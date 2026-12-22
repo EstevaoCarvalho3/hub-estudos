@@ -28,6 +28,18 @@
 
 Passe as sete por toda regra. As que fizerem você parar para pensar entram no texto.
 
+```pratica
+tipo: classificar
+id: cacar
+titulo: Que pergunta revela este problema?
+pedido: Todos aconteceram na Loja Aurora.
+grupos: Duas vezes? | Situação errada? | Sem permissão? | Mudou no meio?
+item: O caixa clicou de novo e gerou dois recebimentos | Duas vezes? | O segundo clique não pode criar outro registro.
+item: O vendedor deu desconto num pedido já faturado | Situação errada? | Depois de faturado, o pedido não aceita mais desconto.
+item: Um estagiário mudou o limite de crédito de um cliente | Sem permissão? | Falta dizer que perfil pode alterar.
+item: O preço mudou enquanto o pedido estava aberto na tela | Mudou no meio? | Alguém precisa decidir qual dos dois preços vale.
+```
+
 ### A mais cara: acontecer duas vezes
 
 Cobrar duas vezes ou emitir duas notas costuma ser pior que não fazer. A palavra técnica é **idempotência**: repetir a mesma ação não duplica o resultado. É como o botão do elevador: apertar cinco vezes não chama cinco elevadores.
@@ -56,16 +68,24 @@ B) Tirar a exceção do texto
 > Decisão em aberto dentro da tarefa vira palpite dentro do sistema.
 ```
 
+### Agora é com você
+
+```pratica
+tipo: criar
+id: excecoes
+titulo: O que pode dar errado com o desconto
+pedido: Passe as sete perguntas pela sua regra do desconto. Escolha três exceções e, em cada uma, diga quando acontece, o que o sistema faz e o que a pessoa vê.
+campo: Exceção 1 | Ex.: o produto já está em promoção...
+campo: Exceção 2 | Ex.: o vendedor clica duas vezes...
+campo: Exceção 3 | Ex.: o cliente fica devendo no meio do pedido...
+modelo: O produto já está em promoção: o sistema não soma os descontos, usa o maior e mostra qual foi usado.
+modelo: O vendedor aplica o desconto duas vezes: o segundo clique não muda nada, e o total continua com 5%.
+modelo: Uma conta do cliente vence com o pedido aberto: ao finalizar, o sistema verifica de novo, retira o desconto e mostra "Cliente com conta vencida".
+confira: Cada exceção diz o que o sistema faz
+confira: Cada exceção diz o que a pessoa vê
+confira: Pelo menos uma trata de algo acontecer duas vezes
+```
+
 ### Em dupla
 
-O gerente da Loja Aurora pediu: "deixa excluir venda errada". Passem as sete perguntas e anotem o que bloqueia a exclusão.
-
-<details><summary>Ver uma resposta possível</summary>
-
-- Tem nota fiscal emitida: bloqueia e indica o cancelamento da nota.
-- Tem parcela paga: bloqueia e indica o estorno.
-- É de outra empresa: bloqueia sempre.
-- Usuário sem permissão: o botão nem aparece.
-- Clique duplo: exclui uma vez e devolve o estoque uma vez.
-
-</details>
+Joguem "e se...?": cada um tenta quebrar a regra do outro em dois minutos. Ganha a regra, não a pessoa: anotem as exceções novas.

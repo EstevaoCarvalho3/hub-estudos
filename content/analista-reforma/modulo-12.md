@@ -36,6 +36,20 @@ C) R$ 1.550
 > Débito menos crédito: 900 − 650 = 250.
 ```
 
+```pratica
+tipo: conta
+id: fechar-mes
+titulo: Feche o mês da loja
+var: s = 60000..95000 passo 5000
+var: c = 20000..45000 passo 5000
+var: d = 2000..6000 passo 1000
+pedido: Com alíquota de 10%, a Loja Aurora vendeu R$ {s}, comprou R$ {c} em mercadorias e gastou R$ {d} com aluguel e energia. Tudo com imposto destacado e direito a crédito.
+dica: Débito é o imposto das vendas. Crédito é o imposto de todas as compras, inclusive aluguel e energia.
+pergunta: Débito | s*0.1 | Débito: 10% de {s} = R$ {s*0.1}
+pergunta: Crédito | (c+d)*0.1 | Crédito: 10% de ({c} + {d}) = R$ {(c+d)*0.1}
+pergunta: Quanto recolhe | (s-c-d)*0.1 | Recolhe: {s*0.1} − {(c+d)*0.1} = R$ {(s-c-d)*0.1}
+```
+
 ### O que dá crédito
 
 Quase tudo que a empresa compra para trabalhar: mercadoria, energia, aluguel, software. A exceção principal são itens de uso e consumo pessoal.
@@ -63,6 +77,26 @@ B) Porque só vale para exportação
 ### Prazo de pagamento em 2027
 
 De janeiro a outubro de 2027, a empresa paga um valor **estimado** até o último dia útil do mês seguinte e acerta o saldo depois. A regra muda o prazo, não o cálculo. Se a cobrança for adiada para março, falta saber como fica esse calendário.
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: regra-credito
+titulo: A regra do crédito
+pedido: Escreva a regra que o sistema segue ao lançar uma nota de compra. Ela precisa separar crédito liberado de crédito vedado.
+campo: Quando | Em que momento?
+campo: Se | Que condição libera o crédito?
+campo: Então | O que grava e o que mostra?
+campo: Senão | O que acontece com o que não dá direito?
+modelo: Alguém lança uma nota de compra.
+modelo: A nota tem CBS e IBS destacados e o item não é de uso e consumo pessoal.
+modelo: Grava o crédito como liberado, com o valor e o número da nota, e soma ao total do mês.
+modelo: Grava como vedado, mostra o motivo e não soma ao total.
+confira: Guardei o motivo quando o crédito é negado
+confira: Dá para saber de qual nota veio cada crédito
+confira: A regra não inventa um valor quando falta dado
+```
 
 ### Em dupla
 

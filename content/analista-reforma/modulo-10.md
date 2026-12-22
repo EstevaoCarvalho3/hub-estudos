@@ -47,6 +47,18 @@ C) IPI e Imposto de Renda
 > O IBS é de estados e municípios, e por isso substitui um imposto estadual e um municipal.
 ```
 
+```pratica
+tipo: ordenar
+id: fases
+titulo: Monte a linha do tempo
+pedido: Toque nas fases, da primeira para a última.
+passo: CBS de 0,9% e IBS de 0,1% aparecem na nota, em teste
+passo: PIS e Cofins acabam e a CBS passa a ser cobrada
+passo: ICMS e ISS diminuem a cada ano e o IBS cresce
+passo: ICMS e ISS acabam
+dica: 2026, 2027, 2029 a 2032 e 2033.
+```
+
 ### Atenção: a data de 2027 ainda pode mudar
 
 Pela regra atual, a cobrança da CBS começa em **01/01/2027**. Em 19/12/2026, o Comitê Gestor do IBS, a Fazenda e a AGU anunciaram que vão propor ao STF um acordo para adiar a cobrança para **01/03/2027**. Até 21/12/2026 não havia notícia oficial de aprovação. Enquanto o STF não aceitar, vale janeiro.
@@ -62,6 +74,32 @@ B) 01/01/2033
 ### O que isso faz com um sistema
 
 Os impostos antigos e os novos convivem por anos. A alíquota depende da **data da operação**, a nota ganha campos e todo produto precisa de uma classificação nova.
+
+```pratica
+tipo: conta
+id: nota-2026
+titulo: A nota de 2026
+var: v = 1000..9500 passo 500
+pedido: Em dezembro de 2026, a Loja Aurora, do regime normal e em dia com as obrigações, vende R$ {v}. Considere esse valor como base. Quanto aparece de cada imposto?
+dica: CBS é 0,9% e IBS é 0,1% da base. Para achar 1%, divida por 100.
+pergunta: CBS | v*0.009 | CBS: 0,9% de {v} = R$ {v*0.009}
+pergunta: IBS | v*0.001 | IBS: 0,1% de {v} = R$ {v*0.001}. Em 2026, os dois aparecem na nota, mas ela está dispensada de recolher.
+```
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: explicar
+titulo: Explique para o dono da loja
+pedido: Ele perguntou: "O que é essa reforma? Já estou pagando?" Responda em até quatro frases, sem sigla sem explicação.
+campo: Minha explicação | Como se fosse uma conversa
+modelo: Cinco impostos sobre venda vão virar três, aos poucos, até 2033. Em 2026 é um teste: a CBS, que é federal, e o IBS, que é de estados e municípios, aparecem na nota, mas quem está em dia não paga. Pela regra de hoje, a cobrança da CBS começa em janeiro de 2027. Há uma proposta para passar para março, que ainda depende do STF.
+confira: Expliquei cada sigla que usei
+confira: Falei o que vale hoje e separei do que é só proposta
+confira: Respondi se ele já está pagando
+livre: sim
+```
 
 ### Em dupla
 

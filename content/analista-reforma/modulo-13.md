@@ -30,6 +30,18 @@
 
 O objetivo é reduzir sonegação e dar segurança a quem compra e vai usar o crédito.
 
+```pratica
+tipo: conta
+id: separar
+titulo: Separe o pagamento
+var: v = 200..3000 passo 50
+pedido: Uma venda de R$ {v} mais 10% de imposto por fora foi paga por Pix, com split payment. Valores ilustrativos.
+dica: O cliente paga preço mais imposto. A loja recebe só o preço.
+pergunta: O cliente paga | v*1.1 | Cliente: {v} + {v*0.1} = R$ {v*1.1}
+pergunta: Vai para o governo | v*0.1 | Governo: 10% de {v} = R$ {v*0.1}
+pergunta: Cai na conta da loja | v | Loja: R$ {v}
+```
+
 ### Dois modelos
 
 | Modelo | Como calcula | Consequência |
@@ -59,6 +71,23 @@ A) Em aberto, faltando R$ 10
 B) Quitada, com desconto de R$ 10
 *C) Quitada, com R$ 10 registrados como imposto recolhido
 > O cliente pagou tudo. A diferença foi para o governo.
+```
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: criterio-baixa
+titulo: Prove que o cliente não ficou devendo
+pedido: Escreva um critério de aceite para a baixa de uma conta paga com split payment. Use números seus.
+campo: Dado | O valor da conta e do imposto
+campo: Quando | O que chega do banco
+campo: Então | Como fica a conta e onde aparece o imposto
+modelo: Uma conta de R$ 220, sendo R$ 200 de venda e R$ 20 de imposto.
+modelo: O banco informa R$ 200 depositados e R$ 20 separados de imposto.
+modelo: A conta fica quitada, com R$ 200 no caixa e R$ 20 em "imposto recolhido no pagamento". O cliente não aparece como devedor.
+confira: Os valores somam o total da conta
+confira: O imposto não foi tratado como desconto nem como dívida
 ```
 
 ### Em dupla

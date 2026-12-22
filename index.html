@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Hub de Estudos</title>
-  <meta name="description" content="Estude um pouco todo dia: leitura com testes rápidos, simulados corrigidos, caderno de erros e flashcards com repetição espaçada.">
+  <meta name="description" content="Estude um pouco todo dia: aulas curtas com exercícios na hora, criações guardadas, simulados corrigidos, caderno de erros e flashcards com repetição espaçada.">
   <link rel="stylesheet" href="vendor/katex.min.css">
   <link rel="stylesheet" href="styles.css">
   <script>
@@ -23,14 +23,16 @@
     <nav aria-label="Principal">
       <a href="#/" data-nav="inicio">Início</a>
       <a href="#/revisar" data-nav="revisar">Revisar <span class="selo-nav" id="selo-revisar" hidden></span></a>
-      <a href="#/progresso" data-nav="progresso">Progresso</a>
+      <a href="#/criacoes" data-nav="criacoes">Criações</a>
+      <a href="#/progresso" data-nav="progresso">Evolução</a>
       <button class="tema" id="tema" type="button" aria-label="Alternar tema claro e escuro">◐</button>
     </nav>
   </header>
   <main id="app" tabindex="-1"><p class="aviso">Carregando…</p></main>
-  <footer class="rodape">O progresso fica salvo neste navegador. Baixe um backup em Meu progresso.</footer>
+  <footer class="rodape">O progresso fica salvo neste navegador. Baixe um backup em Evolução.</footer>
   <script src="vendor/marked.min.js"></script>
   <script src="vendor/katex.min.js"></script>
+  <script src="pratica.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

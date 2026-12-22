@@ -61,6 +61,38 @@ B) Aprovar e não comentar
 > Devolução é para desvio do que foi pedido. O que não foi pedido vira tarefa nova.
 ```
 
+```pratica
+tipo: classificar
+id: destino-entrega
+titulo: Devolve, sugere ou abre tarefa nova?
+pedido: Você está conferindo a entrega do desconto de 5%.
+grupos: Devolver | Sugerir | Tarefa nova
+item: O pedido de R$ 100 ficou em R$ 96 | Devolver | Fugiu do critério, que pedia R$ 95.
+item: Você preferia a mensagem em azul | Sugerir | É gosto. Nenhum critério falava de cor.
+item: Ninguém pensou em pedidos feitos por telefone | Tarefa nova | O texto não previa esse caso. A falha foi do pedido.
+item: A entrega também mudou o desconto do gerente, que estava fora do escopo | Devolver | Passou da cerca da tarefa.
+```
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: devolucao
+titulo: Escreva a devolução
+pedido: Na versão d4e5f6, você testou um cliente com conta vencida. O critério dizia que o desconto não deveria aparecer. O pedido de R$ 200 ficou em R$ 190, com a mensagem de desconto. A imagem 2 mostra isso.
+campo: Cenário | O que você fez, com quais dados
+campo: Esperado | O que o critério pedia
+campo: Observado | O que aconteceu
+campo: Versão e prova | Onde alguém confirma
+modelo: Pedido de R$ 200 para um cliente com conta vencida.
+modelo: Total de R$ 200, sem mensagem de desconto.
+modelo: Total de R$ 190 e a mensagem "Desconto de cliente frequente: 5%".
+modelo: Versão d4e5f6, imagem 2.
+confira: Dá para repetir o teste só com o meu texto
+confira: Separei o que esperava do que vi
+confira: Não culpei ninguém nem escrevi "não ficou bom"
+```
+
 ### Em dupla
 
 A tarefa pedia só uma mensagem nova. A entrega trouxe a mensagem certa e também trocou o botão "Excluir" por "Remover". Aprovam ou devolvem?

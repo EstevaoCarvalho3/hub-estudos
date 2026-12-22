@@ -35,6 +35,18 @@ C) Metade para cada cidade
 > É um serviço a distância: vale o domicílio de quem compra.
 ```
 
+```pratica
+tipo: classificar
+id: destino
+titulo: Que endereço vale?
+pedido: Escolha o que define o destino do IBS em cada venda.
+grupos: Local da entrega | Local do imóvel | Onde é prestado | Domicílio de quem compra
+item: Geladeira entregue em Natal | Local da entrega | Produto físico segue a entrega.
+item: Pintura de um galpão em Joinville | Local do imóvel | O serviço está ligado ao imóvel.
+item: Corte de cabelo em Recife | Onde é prestado | É um serviço presencial na pessoa.
+item: Consultoria on-line para quem mora em Porto Alegre | Domicílio de quem compra | É um serviço a distância.
+```
+
 ### Durante a transição, dois endereços
 
 Enquanto ISS e IBS convivem, o mesmo serviço pode ter ISS para uma cidade e IBS para outra. O sistema não pode copiar a cidade de um imposto para o outro.
@@ -49,6 +61,24 @@ A) Curitiba
 B) São Paulo
 *C) Joinville
 > O serviço está ligado a um imóvel, então vale o local do imóvel.
+```
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: minha-venda
+titulo: Invente uma venda e prove o destino
+pedido: Crie uma venda em que o vendedor, o comprador e a entrega (ou o imóvel) ficam em cidades diferentes. Depois escreva o critério.
+campo: A venda | Quem vende, o quê, para quem e onde
+campo: Critério | Dado..., quando..., então o destino é...
+campo: Se faltar o endereço | O que o sistema faz?
+modelo: A Loja Aurora, em Curitiba, vende um sofá para um cliente que mora em São Paulo. A entrega é na casa de praia, em Florianópolis.
+modelo: Dado um pedido com entrega em Florianópolis, quando emito a nota, então o IBS usa Santa Catarina e Florianópolis.
+modelo: Bloqueia a emissão e pede o endereço de entrega. Não usa a cidade da loja.
+confira: Usei três cidades diferentes
+confira: O destino segue a regra do tipo de venda
+confira: O sistema não escolhe uma cidade por conta própria
 ```
 
 ### Em dupla

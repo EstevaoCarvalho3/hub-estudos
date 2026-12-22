@@ -44,6 +44,19 @@
 | QA | Agente ou testador | Cenários e dados de teste |
 | Publicação | Pessoa autorizada | Confirmação de que os critérios passaram |
 
+```pratica
+tipo: ordenar
+id: caminho
+titulo: Monte o caminho da tarefa
+pedido: Toque nas paradas na ordem em que elas acontecem.
+passo: Decidir a regra e deixar a tarefa pronta
+passo: Fazer a mudança
+passo: Revisar com quem não participou
+passo: Testar usando o produto
+passo: Publicar para o cliente
+dica: Cada parada usa uma informação que nasceu no seu texto.
+```
+
 ### Quem revisa não pode ser quem fez
 
 Quem escreveu já "sabe" o que quis dizer e não enxerga o buraco. Por isso, um bom fluxo usa um **revisor sem contexto**: uma pessoa ou IA que lê só a tarefa e o resultado, sem ter visto a conversa.
@@ -76,12 +89,23 @@ B) Quando a revisão aprova
 > Aprovação é uma etapa. O resultado só existe quando chega a quem pediu.
 ```
 
+### Agora é com você
+
+```pratica
+tipo: criar
+id: revisor
+titulo: Seja o revisor sem contexto
+pedido: Você recebeu só esta tarefa: "Melhorar a tela de devolução para o vendedor não errar o motivo." Escreva três perguntas que precisam de resposta antes de alguém começar.
+campo: Pergunta 1 | Ex.: que erro ele comete hoje?
+campo: Pergunta 2 | Pense em quem usa e quando
+campo: Pergunta 3 | Pense em como saber que ficou pronto
+modelo: O que é errar o motivo? Deixar em branco ou escolher o motivo trocado?
+modelo: Quais motivos existem, e quem pode criar um novo?
+modelo: O que deve aparecer quando o vendedor tentar salvar sem motivo?
+confira: Cada pergunta pode ser respondida com um fato ou uma decisão
+confira: Uma delas ajuda a saber quando a tarefa terminou
+```
+
 ### Em dupla
 
-Na Loja Aurora, o vendedor vê "saldo insuficiente" ao reservar um produto, mas não sabe quanto há. A tarefa é mostrar as quantidades na mensagem. Ela precisa de QA?
-
-<details><summary>Ver uma resposta possível</summary>
-
-Precisa. O resultado é uma mensagem na tela, e só se prova usando o produto. Um bom cenário: 10 unidades no estoque e 7 reservadas. Ao tentar reservar 5, a mensagem mostra 10 no estoque, 7 reservadas e 3 disponíveis.
-
-</details>
+Troquem os pontos de partida que vocês escreveram em **Comece aqui**. Cada um faz três perguntas de revisor sobre o texto do outro.

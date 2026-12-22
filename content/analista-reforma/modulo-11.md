@@ -42,6 +42,18 @@ C) R$ 222,22
 > 10% de 200 são 20, somados ao preço. O imposto não incide sobre ele mesmo.
 ```
 
+```pratica
+tipo: conta
+id: venda-2027
+titulo: Uma venda em abril de 2027
+var: v = 200..5000 passo 100
+pedido: A Loja Aurora vende um produto de R$ {v}, sem redução nem Imposto Seletivo. Considere só CBS (10,4%) e IBS (0,1%), por fora do preço.
+dica: Calcule cada imposto sobre o preço. No fim, some os dois ao preço.
+pergunta: CBS | v*0.104 | CBS: 10,4% de {v} = R$ {v*0.104}
+pergunta: IBS | v*0.001 | IBS: 0,1% de {v} = R$ {v*0.001}
+pergunta: Total que o cliente paga | v*1.105 | Total: {v} + {v*0.104} + {v*0.001} = R$ {v*1.105}
+```
+
 ### O IBS é uma soma
 
 A alíquota do IBS é a do **estado** mais a do **município** de destino. Por isso o sistema precisa saber para onde vai a venda.
@@ -56,6 +68,32 @@ A) A Receita Federal
 B) Cada prefeitura, separadamente
 *C) O Comitê Gestor do IBS
 > A Receita cuida da CBS. O Comitê Gestor reúne estados e municípios para administrar o IBS.
+```
+
+```pratica
+tipo: classificar
+id: de-quem
+titulo: CBS, IBS ou Imposto Seletivo?
+pedido: Escolha o tributo de cada frase.
+grupos: CBS | IBS | Seletivo
+item: Substitui PIS e Cofins | CBS | É o tributo federal sobre o consumo.
+item: Soma a parte do estado e a do município | IBS | Por isso o destino da venda importa.
+item: Pesa sobre cigarros e bebidas alcoólicas | Seletivo | Alcança o que faz mal à saúde ou ao meio ambiente.
+item: É administrado pelo Comitê Gestor | IBS | O comitê reúne estados e municípios.
+```
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: cupom
+titulo: O texto do cupom
+pedido: Um cliente vai estranhar o imposto separado no cupom. Escreva a mensagem que o sistema mostra ao lado dos valores, em até duas frases.
+campo: Mensagem para o cliente | Curta e sem juridiquês
+modelo: O imposto agora aparece separado do preço. CBS vai para a União e IBS vai para o estado e o município.
+confira: Tem no máximo duas frases
+confira: Uma pessoa sem contato com impostos entende
+livre: sim
 ```
 
 ### Em dupla

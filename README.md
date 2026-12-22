@@ -23,6 +23,47 @@ C) 1.200 rpm
 ```
 ````
 
+### Exercício prático no meio do texto
+
+Um bloco `pratica` vira um exercício feito na própria página. São quatro tipos: `criar`, `classificar`, `ordenar` e `conta`. Cada linha é `chave: valor`, e o `id` é único dentro do módulo.
+
+````markdown
+```pratica
+tipo: criar
+id: regra
+titulo: A regra do desconto
+pedido: Escreva a regra com as duas peças.
+campo: Quando | exemplo que aparece apagado | modulo-01/outro-id (opcional: puxa o que a pessoa já criou)
+campo: Então | O que a pessoa vê?
+modelo: Resposta possível do campo 1
+modelo: Resposta possível do campo 2
+confira: Escrevi um número
+```
+
+```pratica
+tipo: conta
+id: imposto
+titulo: Calcule
+var: v = 100..900 passo 100
+pedido: Uma venda de R$ {v}, com 10% de imposto.
+dica: Divida por 10.
+pergunta: Imposto | v*0.1 | 10% de {v} = R$ {v*0.1}
+```
+
+```pratica
+tipo: classificar
+id: tipos
+titulo: Regra ou exceção?
+pedido: Decida.
+grupos: Regra | Exceção
+item: Só entrega com pagamento | Regra | É o caso geral.
+```
+````
+
+`ordenar` usa uma linha `passo:` para cada etapa, na ordem certa. Em `criar`, `antes: modulo/id` mostra o antes e depois, e `livre: sim` desliga o aviso de palavra vaga. No catálogo, `habilidade` diz o que a pessoa sai sabendo da aula.
+
+O que a pessoa escreve fica em **Criações**. Cada aula tem três marcas: começou, praticou tudo e domina (acertou no treino, em outro dia, três vezes).
+
 Questões erradas, no simulado ou no teste rápido, vão para o caderno de erros (Revisar). Os flashcards usam repetição espaçada: Errei volta na mesma sessão, Difícil e Fácil marcam a próxima revisão.
 
 ## Testar localmente

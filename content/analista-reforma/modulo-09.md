@@ -76,6 +76,35 @@ B) spec-driven
 > Ser dono é responder pelo resultado até ele funcionar para o cliente, e depois também.
 ```
 
+```pratica
+tipo: classificar
+id: ideias
+titulo: Que ideia faltou?
+pedido: Leia cada problema e escolha a ideia que ajudaria mais.
+grupos: Orquestração | Plataforma interna | Ownership | Spec-driven
+item: Dois agentes alteraram a mesma tela ao mesmo tempo | Orquestração | Faltou alguém definir quem faz o quê e em que ordem.
+item: Cada pessoa publica de um jeito, e uma esqueceu os testes | Plataforma interna | Um caminho único não deixa pular etapa.
+item: O sistema caiu no sábado, e ninguém sabia quem cuidava dele | Ownership | Faltou um dono que responda pelo que está no ar.
+item: O código mudou, mas ninguém sabe mais qual era a regra | Spec-driven | O texto da regra precisava vir primeiro e continuar atualizado.
+```
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: meu-processo
+titulo: Um combinado para o seu dia a dia
+pedido: Pense em algo que você faz com ajuda de IA. Escreva um combinado simples para o resultado sair confiável.
+campo: Antes de pedir, eu escrevo | Ex.: a regra e dois exemplos
+campo: Depois que a IA entrega, eu confiro | O quê, e com qual prova?
+campo: Eu não deixo a IA decidir | Ex.: valores, prazos, o que publicar
+modelo: O resultado que espero, um exemplo com números e o que não pode mudar.
+modelo: Cada critério com uma imagem ou um teste. Nunca aprovo só porque o texto parece certo.
+modelo: Valores, exceções da regra e o momento de publicar.
+confira: Consigo usar isso já na próxima tarefa
+confira: Minha conferência tem uma prova, não só leitura
+```
+
 ### Em dupla
 
 Escolham um lugar que vocês conhecem: trabalho, faculdade ou um projeto. Qual das quatro ideias mais faz falta ali? Deem um exemplo de problema que ela teria evitado.

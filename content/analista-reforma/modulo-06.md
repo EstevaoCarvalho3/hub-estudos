@@ -35,6 +35,18 @@
 | Impacto fiscal | Mexe em imposto ou nota? | "Nenhum" também é resposta |
 | Testes | Com quais dados? | Cenários e usuários |
 
+```pratica
+tipo: classificar
+id: partes
+titulo: Onde esta frase entra?
+pedido: As frases são de uma tarefa sobre a busca de clientes.
+grupos: Problema | O que fazer | Fora do escopo | Testes
+item: Hoje, buscar "Jose" não encontra "José" | Problema | Mostra a dor com um exemplo que dá para repetir.
+item: A busca passa a ignorar acentos | O que fazer | É a regra, já decidida.
+item: Não mudar a busca de produtos | Fora do escopo | É a cerca da tarefa.
+item: Uma base com os clientes "José", "Jose" e "Joseane" | Testes | São os dados para conferir.
+```
+
 ### Por que "fora do escopo" ganhou importância
 
 A IA gosta de melhorar o que está perto. Você pede uma mensagem nova e recebe também um botão com outro nome. A cerca evita isso e facilita a conferência.
@@ -67,18 +79,38 @@ B) Melhorias na lista de pedidos
 > Começa com um verbo e já diz o resultado que a pessoa vai ver.
 ```
 
+### Agora é com você: a tarefa completa
+
+```pratica
+tipo: criar
+id: card
+titulo: Sua primeira tarefa completa
+pedido: Junte tudo o que você criou sobre o desconto. Já trouxemos a regra, as exceções e os critérios das aulas anteriores. Escreva o que falta e ajuste o resto.
+antes: comece-aqui/ponto-de-partida
+campo: Título | Verbo + resultado
+campo: Problema | Onde dói hoje? Dê um exemplo
+campo: O que fazer | A regra, já decidida | modulo-03/regra
+campo: Exceções | O que pode dar errado | modulo-04/excecoes
+campo: Critérios de aceite | Dado, quando, então | modulo-05/criterios
+campo: Fora do escopo | O que não deve mudar?
+campo: Impacto fiscal | Mexe em imposto ou nota?
+campo: Testes | Com quais dados e usuários?
+modelo: Dar 5% de desconto automático ao cliente frequente
+modelo: Hoje cada vendedor decide o desconto. Na mesma semana, um cliente recebeu 3% e depois 10%.
+modelo: Quando o vendedor escolhe o cliente, se ele comprou R$ 5.000 ou mais em 90 dias e não tem conta vencida, então o sistema aplica 5% e avisa. Senão, usa o preço normal.
+modelo: Produto em promoção usa só o maior desconto. Clique duplo não aplica duas vezes. Conta vencida no meio do pedido retira o desconto.
+modelo: Com R$ 5.200 em compras, um pedido de R$ 100 fica R$ 95. Com R$ 4.900, fica R$ 100.
+modelo: Mudar o desconto manual do gerente e os preços promocionais.
+modelo: Sim. O desconto muda o valor da venda e pode mudar a base do imposto. Confirmar com o responsável fiscal como ele sai na nota.
+modelo: Um cliente com R$ 5.200, um com R$ 4.900 e um com conta vencida. Usuário vendedor.
+confira: O título começa com um verbo e diz o resultado
+confira: O problema tem um exemplo real ou imaginado
+confira: Escrevi o que não deve ser alterado
+confira: Alguém que não me ouviu conseguiria começar
+```
+
+Olhe o quadro **Veja o quanto você evoluiu**, logo depois de guardar. É o mesmo pedido, escrito por você, antes e depois de seis aulas.
+
 ### Em dupla
 
-Na Loja Aurora, o cancelamento de nota de serviço exige um motivo com pelo menos 15 letras, mas a pessoa só descobre depois de enviar. Cada um escreve o card completo. Depois, troquem e tentem achar uma lacuna no texto do outro.
-
-<details><summary>Ver uma resposta possível</summary>
-
-- **Título:** Avisar o tamanho mínimo do motivo antes de cancelar a nota de serviço
-- **Problema:** o erro só aparece depois do envio.
-- **O que fazer:** mostrar "mínimo de 15 caracteres" e um contador. Enviar fica desabilitado até atingir o mínimo.
-- **Critérios:** com 14 caracteres, Enviar está desabilitado. Com 15, habilita.
-- **Fora do escopo:** mudar o mínimo ou as regras de cancelamento.
-- **Impacto fiscal:** a regra não muda, só o aviso na tela.
-- **Testes:** uma nota em homologação, com motivos de 14 e 15 caracteres.
-
-</details>
+Troquem as tarefas e façam o papel de revisor sem contexto. Cada um aponta uma lacuna, e o autor guarda uma nova versão.

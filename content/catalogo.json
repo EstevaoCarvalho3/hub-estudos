@@ -412,102 +412,122 @@
    "status": "ativa",
    "titulo": "Analista de sistemas na era da IA e a reforma tributária",
    "descricao": "Como transformar pedidos em tarefas claras para a IA, conferir a entrega e entender CBS, IBS, crédito, Simples e nota fiscal.",
-   "resumo": "18 módulos curtos · desenhos · testes rápidos · avaliação final",
+   "praticas": true,
+   "resumo": "18 aulas curtas · 78 exercícios · um projeto seu · avaliação final",
    "materiais": [
     {
      "id": "comece-aqui",
      "titulo": "Comece aqui",
-     "arquivo": "comece-aqui.md"
+     "arquivo": "comece-aqui.md",
+     "habilidade": "Dizer com clareza de onde você está partindo"
     },
     {
      "id": "modulo-01",
      "titulo": "Módulo 1 — De quem programa a quem decide",
-     "arquivo": "modulo-01.md"
+     "arquivo": "modulo-01.md",
+     "habilidade": "Fazer as três perguntas antes de qualquer tarefa"
     },
     {
      "id": "modulo-02",
      "titulo": "Módulo 2 — O caminho de uma tarefa até o cliente",
-     "arquivo": "modulo-02.md"
+     "arquivo": "modulo-02.md",
+     "habilidade": "Explicar o caminho de uma tarefa até o cliente"
     },
     {
      "id": "modulo-03",
      "titulo": "Módulo 3 — Como escrever uma regra de negócio",
-     "arquivo": "modulo-03.md"
+     "arquivo": "modulo-03.md",
+     "habilidade": "Escrever uma regra com quando, se, então e senão"
     },
     {
      "id": "modulo-04",
      "titulo": "Módulo 4 — Exceções: onde os erros moram",
-     "arquivo": "modulo-04.md"
+     "arquivo": "modulo-04.md",
+     "habilidade": "Encontrar as exceções que ninguém contou"
     },
     {
      "id": "modulo-05",
      "titulo": "Módulo 5 — Critérios de aceite que viram prova",
-     "arquivo": "modulo-05.md"
+     "arquivo": "modulo-05.md",
+     "habilidade": "Escrever critérios que qualquer pessoa consegue conferir"
     },
     {
      "id": "modulo-06",
      "titulo": "Módulo 6 — A tarefa completa, parte por parte",
-     "arquivo": "modulo-06.md"
+     "arquivo": "modulo-06.md",
+     "habilidade": "Escrever uma tarefa completa, do título aos testes"
     },
     {
      "id": "modulo-07",
      "titulo": "Módulo 7 — Conferir a entrega e devolver bem",
-     "arquivo": "modulo-07.md"
+     "arquivo": "modulo-07.md",
+     "habilidade": "Conferir uma entrega e devolver com clareza"
     },
     {
      "id": "modulo-08",
      "titulo": "Módulo 8 — Ferramentas da IA: MCP, skill, agente e loop",
-     "arquivo": "modulo-08.md"
+     "arquivo": "modulo-08.md",
+     "habilidade": "Dar a um agente uma tarefa com limites e freio"
     },
     {
      "id": "modulo-09",
      "titulo": "Módulo 9 — Para onde isso vai e como as empresas se organizam",
-     "arquivo": "modulo-09.md"
+     "arquivo": "modulo-09.md",
+     "habilidade": "Reconhecer como uma equipe organiza o trabalho com IA"
     },
     {
      "id": "modulo-10",
      "titulo": "Módulo 10 — A reforma tributária em um desenho",
-     "arquivo": "modulo-10.md"
+     "arquivo": "modulo-10.md",
+     "habilidade": "Explicar a reforma e suas datas a quem nunca ouviu falar"
     },
     {
      "id": "modulo-11",
      "titulo": "Módulo 11 — CBS, IBS e Imposto Seletivo",
-     "arquivo": "modulo-11.md"
+     "arquivo": "modulo-11.md",
+     "habilidade": "Calcular CBS e IBS por fora do preço"
     },
     {
      "id": "modulo-12",
      "titulo": "Módulo 12 — Crédito: pagar só sobre o que acrescentou",
-     "arquivo": "modulo-12.md"
+     "arquivo": "modulo-12.md",
+     "habilidade": "Calcular quanto a empresa paga depois do crédito"
     },
     {
      "id": "modulo-13",
      "titulo": "Módulo 13 — Split payment: o imposto separado na hora",
-     "arquivo": "modulo-13.md"
+     "arquivo": "modulo-13.md",
+     "habilidade": "Mostrar para onde vai o dinheiro no split payment"
     },
     {
      "id": "modulo-14",
      "titulo": "Módulo 14 — Alíquotas reduzidas e cashback",
-     "arquivo": "modulo-14.md"
+     "arquivo": "modulo-14.md",
+     "habilidade": "Aplicar uma alíquota reduzida sem errar a conta"
     },
     {
      "id": "modulo-15",
      "titulo": "Módulo 15 — O Simples Nacional na reforma",
-     "arquivo": "modulo-15.md"
+     "arquivo": "modulo-15.md",
+     "habilidade": "Explicar a escolha do Simples Nacional"
     },
     {
      "id": "modulo-16",
      "titulo": "Módulo 16 — Destino: para onde vai o imposto",
-     "arquivo": "modulo-16.md"
+     "arquivo": "modulo-16.md",
+     "habilidade": "Descobrir para qual cidade vai o IBS"
     },
     {
      "id": "modulo-17",
      "titulo": "Módulo 17 — O que muda na nota fiscal",
-     "arquivo": "modulo-17.md"
+     "arquivo": "modulo-17.md",
+     "habilidade": "Dizer o que a nota precisa para calcular o imposto"
     },
     {
      "id": "modulo-18",
      "titulo": "Módulo 18 — Juntando tudo: da lei à regra do sistema",
-     "arquivo": "modulo-18.md"
+     "arquivo": "modulo-18.md",
+     "habilidade": "Transformar um artigo de lei em regra de sistema"
     },
     {
      "id": "fontes",

@@ -4,7 +4,7 @@ const CHAVE = 'hub-estudos:v1';
 const CHAVE_TEMA = 'hub-estudos:tema';
 const INTERVALOS = [0, 1, 3, 7, 16, 35];
 const NOVAS_POR_DIA = 10;
-const PONTOS = { carta: 1, questao: 2, leitura: 10 };
+const PONTOS = { carta: 1, questao: 2, leitura: 5, pratica: 5, versao: 5, criacao: 10 };
 const TIPOS = [
   { id: 'concurso', titulo: 'Concursos', descricao: 'Preparação para provas, com simulados no formato da banca.' },
   { id: 'curso', titulo: 'Cursos', descricao: 'Trilhas livres para aprender um assunto do zero.' },
@@ -13,9 +13,11 @@ const app = document.getElementById('app');
 const cache = {};
 let cronometro = null;
 let aoRolar = null;
+let aoSalvar = null;
+let aoAbrir = null;
 
 function carregarEstado() {
-  const base = { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, meta: 30, ultima: null };
+  const base = { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], combinado: '', meta: 30, ultima: null };
   try {
     return Object.assign(base, JSON.parse(localStorage.getItem(CHAVE)) || {});
   } catch (erro) {
@@ -32,6 +34,9 @@ function salvar() {
     console.warn('Não foi possível salvar o progresso.', erro);
   }
   atualizarSelo();
+  if (aoSalvar) {
+    aoSalvar();
+  }
 }
 
 function esc(texto) {
@@ -91,8 +96,8 @@ function diaDeHoje() {
 
 function registrar(tipo, quantidade = 1) {
   const dia = diaDeHoje();
-  const campo = { carta: 'cartas', questao: 'questoes', leitura: 'leituras' }[tipo];
-  dia[campo] += quantidade;
+  const campo = { carta: 'cartas', questao: 'questoes', leitura: 'leituras', pratica: 'praticas', versao: 'versoes', criacao: 'criacoes' }[tipo];
+  dia[campo] = (dia[campo] || 0) + quantidade;
   dia.pontos += PONTOS[tipo] * quantidade;
 }
 
@@ -100,18 +105,34 @@ function pontosDoDia(iso) {
   return (estado.dias[iso] && estado.dias[iso].pontos) || 0;
 }
 
+/**
+ * Dias estudados em sequência. Um exercício já vale o dia, e cada semana aceita uma folga:
+ * a meta de pontos é separada, para um dia corrido não apagar o que a pessoa construiu.
+ */
 function sequencia() {
-  const bateu = (iso) => pontosDoDia(iso) >= estado.meta;
+  const estudou = (iso) => pontosDoDia(iso) > 0;
   let dia = dataLocal();
-  if (!bateu(dia)) {
-    dia = somarDias(dia, -1);
-  }
   let total = 0;
-  while (bateu(dia)) {
-    total += 1;
+  let desdeFolga = 7;
+  if (!estudou(dia)) {
     dia = somarDias(dia, -1);
   }
-  return total;
+  for (;;) {
+    if (estudou(dia)) {
+      total += 1;
+      desdeFolga += 1;
+    } else if (total && desdeFolga >= 6 && estudou(somarDias(dia, -1))) {
+      desdeFolga = 0;
+    } else {
+      return total;
+    }
+    dia = somarDias(dia, -1);
+  }
+}
+
+function iniciarAula(trilha, modulo) {
+  const chave = `${trilha}/${modulo}`;
+  estado.inicioAula[chave] = estado.inicioAula[chave] || dataLocal();
 }
 
 function registrarTopico(trilha, modulo, certo) {
@@ -122,6 +143,10 @@ function registrarTopico(trilha, modulo, certo) {
   const item = estado.topicos[trilha][modulo] || { certas: 0, total: 0 };
   item.total += 1;
   item.certas += certo ? 1 : 0;
+  iniciarAula(trilha, modulo);
+  const dia = diaDeHoje();
+  dia.respondidas = (dia.respondidas || 0) + 1;
+  dia.certas = (dia.certas || 0) + (certo ? 1 : 0);
   estado.topicos[trilha][modulo] = item;
 }
 
@@ -207,7 +232,7 @@ function progressoTrilha(t) {
 }
 
 function trilhaIniciada(t) {
-  return progressoTrilha(t).lidos > 0 || Object.keys(estado.srs[t.id] || {}).length > 0 || estado.tentativas.some((x) => x.trilha === t.id);
+  return progressoTrilha(t).lidos > 0 || Object.keys(estado.srs[t.id] || {}).length > 0 || Object.keys(estado.inicioAula).some((x) => x.startsWith(`${t.id}/`)) || estado.tentativas.some((x) => x.trilha === t.id);
 }
 
 function melhorNota(trilhaId, avaliacaoId) {
@@ -258,9 +283,10 @@ function marcarNav(nome) {
   });
 }
 
-function proximoModulo(t) {
-  const modulos = t.materiais.filter((m) => m.id.startsWith('modulo'));
-  return modulos.find((m) => !estado.lidos[`${t.id}/${m.id}`]) || null;
+function proximoModulo(t, indice) {
+  const modulos = t.materiais.filter((m) => m.id.startsWith('modulo') || indice[m.id].praticas.length);
+  // quem já concluiu uma aula antes dos exercícios existirem não volta para ela à força
+  return modulos.find((m) => !estado.lidos[`${t.id}/${m.id}`]) || modulos.find((m) => situacaoAula(t, m, indice).nivel < 2 && situacaoAula(t, m, indice).total) || null;
 }
 
 /* ---------- Questão de múltipla escolha com resposta na hora ---------- */
@@ -343,6 +369,30 @@ function renderizarQuestoes(raiz, t, m) {
 
 /* ---------- Início ---------- */
 
+/** O próximo passo concreto da trilha: aula, treino e cartões, nessa ordem. */
+async function tarefasDaTrilha(t) {
+  const tarefas = [];
+  const cor = `cor-${esc(t.cor)}`;
+  const indice = await indiceTrilha(t);
+  const prox = proximoModulo(t, indice);
+  if (prox) {
+    const s = situacaoAula(t, prox, indice);
+    const legenda = s.feitos ? `Continue de onde parou · ${s.faltam} ${s.faltam === 1 ? 'exercício' : 'exercícios'}` : `Próxima aula${s.total ? ` · ${s.total} ${s.total === 1 ? 'exercício' : 'exercícios'}` : ''}`;
+    tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/ler/${esc(prox.id)}"><b>${esc(numeroModulo(prox.titulo))}</b><span>${esc(subtituloModulo(prox.titulo))}<small>${legenda}</small></span></a>`);
+  }
+  if ((await itensDeTreino(t)).length) {
+    tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/treino"><b>5'</b><span>Treino rápido, com o que você já viu<small>${esc(t.titulo)}</small></span></a>`);
+  }
+  if (t.flashcards) {
+    const fila = filaDeHoje(t.id, await buscar(`content/${t.id}/${t.flashcards}`));
+    const total = fila.devidas.length + fila.novas.length;
+    if (total) {
+      tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/flashcards"><b>${total}</b><span>Cartões para hoje<small>${esc(t.titulo)}</small></span></a>`);
+    }
+  }
+  return tarefas;
+}
+
 async function painelHoje(cat) {
   const hoje = dataLocal();
   const pontos = pontosDoDia(hoje);
@@ -359,21 +409,11 @@ async function painelHoje(cat) {
   const tarefas = [];
   const iniciadas = cat.trilhas.filter((t) => t.status === 'ativa' && trilhaIniciada(t));
   for (const t of iniciadas) {
-    if (t.flashcards) {
-      const fila = filaDeHoje(t.id, await buscar(`content/${t.id}/${t.flashcards}`));
-      const total = fila.devidas.length + fila.novas.length;
-      if (total) {
-        tarefas.push(`<a class="tarefa cor-${esc(t.cor)}" href="#/trilha/${esc(t.id)}/flashcards"><b>${total}</b><span>cartões para hoje<small>${esc(t.titulo)}</small></span></a>`);
-      }
-    }
-    const prox = proximoModulo(t);
-    if (prox) {
-      tarefas.push(`<a class="tarefa cor-${esc(t.cor)}" href="#/trilha/${esc(t.id)}/ler/${esc(prox.id)}"><b>${esc(numeroModulo(prox.titulo))}</b><span>${esc(subtituloModulo(prox.titulo))}<small>Próxima leitura · ${esc(t.titulo)}</small></span></a>`);
-    }
+    tarefas.push(...await tarefasDaTrilha(t));
   }
   const erros = Object.keys(estado.erros).length;
   if (erros) {
-    tarefas.unshift(`<a class="tarefa erros" href="#/revisar"><b>${erros}</b><span>questões no caderno de erros<small>Refaça até acertar</small></span></a>`);
+    tarefas.push(`<a class="tarefa erros" href="#/revisar"><b>${erros}</b><span>Questões no caderno de erros<small>Refaça até acertar</small></span></a>`);
   }
   const vazio = '<p class="aviso">Você ainda não começou nenhuma trilha. Escolha uma abaixo: 15 minutos por dia já fazem diferença.</p>';
   return `<section class="painel">
@@ -382,17 +422,19 @@ async function painelHoje(cat) {
         <div class="painel-texto">
           <h2>Hoje</h2>
           <p>${pct >= 100 ? 'Meta do dia cumprida. Tudo o que vier agora é bônus.' : `Faltam ${Math.max(0, estado.meta - pontos)} pontos para a meta.`}</p>
-          <p class="sequencia">${seq ? `🔥 ${seq} ${seq === 1 ? 'dia seguido' : 'dias seguidos'}` : 'Cumpra a meta para começar uma sequência'}</p>
+          <p class="sequencia">${seq ? `🔥 ${seq} ${seq === 1 ? 'dia seguido' : 'dias seguidos'}` : 'Faça um exercício e comece uma sequência'}</p>
+          <p class="aviso folga">Um exercício já conta o dia. Uma folga por semana não quebra a sequência.</p>
           <label class="aviso" for="meta">Meta diária
             <select id="meta">${[[15, 'leve'], [30, 'normal'], [60, 'intensa']].map(([v, n]) => `<option value="${v}" ${estado.meta === v ? 'selected' : ''}>${v} pontos · ${n}</option>`).join('')}</select>
           </label>
         </div>
         <div class="semana" aria-label="Pontos dos últimos 7 dias">${semana.join('')}</div>
+        ${missoesHtml()}
       </div>
       <div class="painel-tarefas">
         <h2>O que fazer agora</h2>
-        ${tarefas.length ? `<div class="tarefas">${tarefas.slice(0, 5).join('')}</div>` : vazio}
-        <p class="aviso pontos-legenda">Cartão revisado vale ${PONTOS.carta} ponto, questão respondida ${PONTOS.questao} e material lido ${PONTOS.leitura}.</p>
+        ${tarefas.length ? `<div class="tarefas">${tarefas.slice(0, 6).join('')}</div>` : vazio}
+        <p class="aviso pontos-legenda">Fazer vale mais que ler: criação ${PONTOS.criacao} pontos, exercício ${PONTOS.pratica}, leitura ${PONTOS.leitura}, pergunta ${PONTOS.questao}, cartão ${PONTOS.carta}.</p>
       </div>
     </section>`;
 }
@@ -419,11 +461,13 @@ async function telaInicio() {
   }).join('');
   app.innerHTML = `<section class="heroi">
       <h1>${estado.nome ? `Olá, ${esc(estado.nome.split(' ')[0])}` : 'Hub de Estudos'}</h1>
-      <p class="sub">Estude um pouco todo dia: leia, responda na hora e revise no momento certo. O site lembra o que você já sabe e o que precisa voltar.</p>
+      <p class="sub">Leia pouco, faça na hora e guarde o que você criar. O site mostra o que você já sabe fazer e o que vale rever.</p>
     </section>
     ${await painelHoje(cat)}
+    <label class="combinado" for="combinado"><span>Meu combinado de estudo</span><input type="text" id="combinado" maxlength="120" placeholder="Ex.: depois do café, às 7h30, na mesa da sala, eu faço uma aula" value="${esc(estado.combinado).replace(/"/g, '&quot;')}"></label>
     <nav class="abas" aria-label="Tipos de trilha">${TIPOS.map((tipo) => `<a href="#/" data-ancora="${tipo.id}">${esc(tipo.titulo)}</a>`).join('')}</nav>
     ${secoes}`;
+  document.getElementById('combinado').oninput = (evento) => { estado.combinado = evento.target.value; salvar(); };
   document.getElementById('meta').onchange = (evento) => {
     estado.meta = Number(evento.target.value);
     salvar();
@@ -452,7 +496,7 @@ function desempenhoHtml(t) {
     return '';
   }
   return `<h2>Desempenho por tópico</h2>
-    <p class="aviso">Junta os simulados e os testes rápidos da leitura. Os tópicos mais fracos aparecem primeiro.</p>
+    <p class="aviso">Junta simulados, exercícios das aulas e treinos. Os tópicos mais fracos aparecem primeiro.</p>
     <div class="topicos">${linhas.map((r) => `<a class="topico ${r.pct < 50 ? 'fraco' : r.pct < 70 ? 'medio' : 'forte'}" href="#/trilha/${esc(t.id)}/ler/${esc(r.m.id)}">
       <span>${esc(subtituloModulo(r.m.titulo))}</span>${barra(r.pct)}<small>${r.certas} de ${r.total} · ${r.pct}%${r.pct < 50 ? ' · revise este' : ''}</small></a>`).join('')}</div>`;
 }
@@ -461,12 +505,21 @@ async function telaTrilha(id) {
   marcarNav('inicio');
   const t = await trilhaPorId(id);
   const p = progressoTrilha(t);
+  const indice = await indiceTrilha(t);
   const apoio = t.materiais.filter((m) => !m.id.startsWith('modulo'));
   const modulos = t.materiais.filter((m) => m.id.startsWith('modulo'));
-  const proximo = proximoModulo(t) || modulos[0];
+  const proximo = proximoModulo(t, indice);
+  const exercicios = t.materiais.map((m) => situacaoAula(t, m, indice)).reduce((s, x) => ({ feitos: s.feitos + x.feitos, total: s.total + x.total }), { feitos: 0, total: 0 });
   const acoes = [];
   if (proximo) {
-    acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/ler/${esc(proximo.id)}"><strong>${p.lidos ? 'Continuar estudando' : 'Começar pelo primeiro módulo'}</strong><span>${esc(proximo.titulo)}</span></a>`);
+    acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/ler/${esc(proximo.id)}"><strong>${p.lidos ? 'Continuar estudando' : 'Começar'}</strong><span>${esc(proximo.titulo)}</span></a>`);
+  }
+  if ((await itensDeTreino(t)).length) {
+    acoes.push(`<a class="acao" href="#/trilha/${esc(id)}/treino"><strong>Treino de 5 minutos</strong><span>6 exercícios das aulas que você já viu</span></a>`);
+  }
+  const nCriacoes = criacoes(id).length;
+  if (nCriacoes) {
+    acoes.push(`<a class="acao" href="#/criacoes"><strong>Minhas criações · ${nCriacoes}</strong><span>Reveja, melhore ou copie</span></a>`);
   }
   if (t.flashcards) {
     const todas = await buscar(`content/${id}/${t.flashcards}`);
@@ -490,19 +543,20 @@ async function telaTrilha(id) {
     <section class="cabecalho-trilha cor-${esc(t.cor || 'azul')}">
       <span class="etiqueta">${esc(t.area || '')}</span>
       <h1>${esc(t.titulo)}</h1><p class="sub">${esc(t.descricao)}</p>
-      ${t.status === 'ativa' ? `${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} materiais lidos</span><span>${p.pct}%</span></div>` : '<p class="aviso">Esta trilha ainda não tem conteúdo.</p>'}
+      ${t.status === 'ativa' ? `${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} materiais lidos</span><span>${exercicios.total ? `${exercicios.feitos} de ${exercicios.total} exercícios` : `${p.pct}%`}</span></div>` : '<p class="aviso">Esta trilha ainda não tem conteúdo.</p>'}
     </section>
     ${acoes.length ? `<div class="acoes-rapidas cor-${esc(t.cor || 'azul')}">${acoes.join('')}</div>` : ''}
-    <div class="cor-${esc(t.cor || 'azul')}">${desempenhoHtml(t)}</div>
-    ${modulos.length ? `<h2>Módulos</h2><div class="modulos cor-${esc(t.cor || 'azul')}">${modulos.map((m) => `<a class="modulo ${lido(m) ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
-      <span class="num">${lido(m) ? '✓' : esc(numeroModulo(m.titulo))}</span><span>${esc(subtituloModulo(m.titulo))}<small>${lido(m) ? 'Lido' : 'Não lido'}</small></span></a>`).join('')}</div>` : ''}
+    ${p.lidos || Object.keys(estado.dias).length ? missoesHtml() : ''}
+    ${modulos.length ? `<h2>Módulos</h2><p class="aviso legenda-nivel">Três marcas por aula: começou, praticou tudo, e domina (acertou de novo em outro dia, no treino).</p><div class="modulos cor-${esc(t.cor || 'azul')}">${modulos.map((m) => { const st = situacaoAula(t, m, indice); return `<a class="modulo ${st.nivel >= 2 ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
+      <span class="num">${st.nivel >= 2 ? '✓' : esc(numeroModulo(m.titulo))}</span><span>${esc(subtituloModulo(m.titulo))}${seloNivel(st)}${st.feitos && st.faltam ? `<small>${st.feitos} de ${st.total} exercícios</small>` : ''}</span></a>`; }).join('')}</div>` : ''}
     ${apoio.length ? `<h2>Apoio</h2><div class="modulos cor-${esc(t.cor || 'azul')}">${apoio.map((m) => `<a class="modulo ${lido(m) ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
-      <span class="num">${lido(m) ? '✓' : '•'}</span><span>${esc(m.titulo)}</span></a>`).join('')}</div>` : ''}`;
+      <span class="num">${lido(m) ? '✓' : '•'}</span><span>${esc(m.titulo)}</span></a>`).join('')}</div>` : ''}
+    <div class="cor-${esc(t.cor || 'azul')}">${desempenhoHtml(t)}</div>`;
 }
 
 /* ---------- Leitura ---------- */
 
-async function telaLeitura(id, materialId) {
+async function telaLeitura(id, materialId, praticaId) {
   marcarNav('inicio');
   const t = await trilhaPorId(id);
   const i = t.materiais.findIndex((m) => m.id === materialId);
@@ -511,6 +565,7 @@ async function telaLeitura(id, materialId) {
   }
   const m = t.materiais[i];
   const texto = await buscar(`content/${id}/${m.arquivo}`, 'text');
+  const indice = await indiceTrilha(t);
   const ant = t.materiais[i - 1];
   const prox = t.materiais[i + 1];
   const chave = `${id}/${m.id}`;
@@ -525,8 +580,8 @@ async function telaLeitura(id, materialId) {
         <ol>${t.materiais.map((x) => `<li><a href="#/trilha/${esc(id)}/ler/${esc(x.id)}" ${x.id === m.id ? 'aria-current="page"' : ''}>${estado.lidos[`${id}/${x.id}`] ? '✓ ' : ''}${esc(x.titulo)}</a></li>`).join('')}</ol>
       </aside>
       <div>
-        <article class="leitura"><h1>${esc(m.titulo)}</h1>${emMarkdown(texto)}</article>
-        <div class="acoes"><button id="lido" class="${estado.lidos[chave] ? '' : 'principal'}">${estado.lidos[chave] ? '✓ Lido · desmarcar' : `Marcar como lido · +${PONTOS.leitura} pontos`}</button></div>
+        <article class="leitura"><h1>${esc(m.titulo)}</h1><div id="passos-aula"></div>${emMarkdown(texto)}</article>
+        <section class="fim-aula" id="fim-aula" aria-live="polite"></section>
         <nav class="navegacao" aria-label="Materiais vizinhos">
           ${ant ? `<a href="#/trilha/${esc(id)}/ler/${esc(ant.id)}"><small>Anterior</small>${esc(ant.titulo)}</a>` : '<span></span>'}
           ${prox ? `<a class="prox" href="#/trilha/${esc(id)}/ler/${esc(prox.id)}"><small>Próximo</small>${esc(prox.titulo)}</a>` : ''}
@@ -536,6 +591,7 @@ async function telaLeitura(id, materialId) {
   const artigo = app.querySelector('.leitura');
   renderizarFormulas(artigo);
   renderizarQuestoes(artigo, t, m);
+  renderizarPraticas(artigo, t, m);
   artigo.querySelectorAll('input[type=checkbox]').forEach((caixa) => { caixa.disabled = true; });
   const sumario = document.getElementById('sumario');
   artigo.querySelectorAll('h3').forEach((h, k) => {
@@ -555,7 +611,7 @@ async function telaLeitura(id, materialId) {
   };
   window.addEventListener('scroll', aoRolar, { passive: true });
   aoRolar();
-  document.getElementById('lido').onclick = () => {
+  const concluir = () => {
     estado.lidos[chave] = !estado.lidos[chave];
     const dia = diaDeHoje();
     if (estado.lidos[chave] && !dia.lidos.includes(chave)) {
@@ -563,12 +619,42 @@ async function telaLeitura(id, materialId) {
       registrar('leitura');
     }
     salvar();
-    if (estado.lidos[chave] && prox) {
-      window.location.hash = `#/trilha/${id}/ler/${prox.id}`;
+  };
+  const desenharPassos = () => {
+    const s = situacaoAula(t, m, indice);
+    const alvo = document.getElementById('passos-aula');
+    alvo.innerHTML = s.total ? `<div class="passos-aula">${m.habilidade ? `<p><small>Ao terminar, você vai saber</small><strong>${esc(m.habilidade)}</strong></p>` : ''}
+      <div><span class="bolinhas" aria-hidden="true">${passosDaAula(t, m, indice).map((feito) => `<i class="${feito ? 'feito' : ''}"></i>`).join('')}</span><small>${s.feitos} de ${s.total} exercícios</small></div></div>` : '';
+    const fim = document.getElementById('fim-aula');
+    const meu = criacoes(id).filter((x) => x.modulo === m.id);
+    const pronta = !s.faltam;
+    const feitosHoje = missoes().filter((x) => x.feito).length;
+    if (s.lido) {
+      fim.className = 'fim-aula pronta';
+      fim.innerHTML = `<h2>${s.total && pronta ? 'Aula concluída' : 'Aula lida'}</h2>
+        ${s.total && pronta && m.habilidade ? `<p class="conquista"><small>Você já sabe</small><strong>${esc(m.habilidade)}</strong></p>` : ''}
+        <p>${s.total ? `${s.feitos} de ${s.total} ${s.total === 1 ? 'exercício feito' : 'exercícios feitos'}${meu.length ? ` e ${meu.length} ${meu.length === 1 ? 'criação guardada' : 'criações guardadas'}` : ''}. ` : ''}Missões de hoje: ${feitosHoje} de 3.${s.total && pronta && s.nivel < 3 ? ' Amanhã, o treino vai conferir se ficou.' : ''}</p>
+        <div class="acoes">${prox ? `<a class="botao principal" href="#/trilha/${esc(id)}/ler/${esc(prox.id)}">Próxima aula</a>` : ''}<a class="botao" href="#/trilha/${esc(id)}">Voltar ao curso</a><button class="link" id="lido">Desmarcar</button></div>`;
     } else {
-      telaLeitura(id, materialId);
+      fim.className = 'fim-aula';
+      fim.innerHTML = `${s.faltam ? `<p>${s.faltam === 1 ? 'Falta 1 exercício' : `Faltam ${s.faltam} exercícios`} nesta aula. É fazendo que fixa.</p>` : s.total ? '<p>Você fez todos os exercícios desta aula.</p>' : ''}
+        <div class="acoes">${s.faltam ? '<button class="principal" id="ir-falta">Ir para o que falta</button>' : ''}<button id="lido" class="${s.faltam ? '' : 'principal'}">${s.faltam ? 'Concluir mesmo assim' : `Concluir aula · +${PONTOS.leitura} pontos`}</button></div>`;
+    }
+    document.getElementById('lido').onclick = concluir;
+    const falta = document.getElementById('ir-falta');
+    if (falta) {
+      falta.onclick = () => {
+        const blocos = [...artigo.querySelectorAll('.questao-inline'), ...artigo.querySelectorAll('.pratica')];
+        const pendentes = blocos.filter((_, k) => !passosDaAula(t, m, indice)[k]);
+        pendentes.sort((a, b) => a.offsetTop - b.offsetTop)[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
     }
   };
+  desenharPassos();
+  aoSalvar = desenharPassos;
+  if (praticaId && document.getElementById(`pratica-${praticaId}`)) {
+    aoAbrir = () => document.getElementById(`pratica-${praticaId}`).scrollIntoView({ block: 'start' });
+  }
 }
 
 /* ---------- Simulado ---------- */
@@ -1008,21 +1094,36 @@ async function telaProgresso() {
   const totais = {
     pontos: dias.reduce((s, d) => s + d.pontos, 0),
     cartas: dias.reduce((s, d) => s + d.cartas, 0),
-    questoes: dias.reduce((s, d) => s + d.questoes, 0),
+    exercicios: dias.reduce((s, d) => s + d.questoes + (d.praticas || 0), 0),
     ativos: dias.filter((d) => d.pontos > 0).length,
   };
   const linhas = estado.tentativas.map((r, i) => ({ r, i })).reverse().map(({ r, i }) => `<tr>
     <td>${esc(new Date(r.data).toLocaleDateString('pt-BR'))}</td><td>${esc(nomeTrilha(r.trilha))}</td>
     <td><span class="${r.aprovado ? 'ok' : 'ruim'}">${esc(r.total)}/${esc(r.de)}</span></td><td><a href="#/resultado/${i}">ver correção</a></td></tr>`).join('');
-  app.innerHTML = `<h1>Meu progresso</h1>
+  const habilidades = [];
+  for (const t of ativas.filter(trilhaIniciada)) {
+    habilidades.push(`<h3>${esc(t.titulo)}</h3>${await evolucaoHtml(t)}`);
+  }
+  const semana = resumoDaSemana();
+  const antesDepois = melhorAntesDepois(await Promise.all(ativas.filter(trilhaIniciada).map(async (t) => ({ t, indice: await indiceTrilha(t) }))));
+  const precisao = precisaoHtml();
+  app.innerHTML = `<h1>Minha evolução</h1>
     <p class="sub">Tudo aqui fica só neste navegador. Para usar em outro aparelho, baixe o backup e restaure lá.</p>
     <div class="numeros">
       <div class="numero"><b>${sequencia()}</b><span>dias seguidos</span></div>
       <div class="numero"><b>${totais.ativos}</b><span>dias estudados</span></div>
       <div class="numero"><b>${totais.pontos}</b><span>pontos no total</span></div>
       <div class="numero"><b>${totais.cartas}</b><span>cartões revisados</span></div>
-      <div class="numero"><b>${totais.questoes}</b><span>questões respondidas</span></div>
+      <div class="numero"><b>${totais.exercicios}</b><span>exercícios feitos</span></div>
+      <div class="numero"><b>${criacoes().length}</b><span>criações suas</span></div>
     </div>
+    ${habilidades.length ? `<h2>O que eu já sei fazer</h2>${habilidades.join('')}` : '<h2>O que eu já sei fazer</h2><p class="aviso">Faça os exercícios da primeira aula e a sua lista começa aqui.</p>'}
+    ${antesDepois ? `<h2>Seu antes e depois</h2><p class="aviso">O mesmo pedido, escrito por você em dois momentos do curso.</p><div class="pratica criar">${antesDepois}</div>` : ''}
+    ${precisao}
+    <h2>Minha semana</h2>
+    <p>${semana.dias} ${semana.dias === 1 ? 'dia estudado' : 'dias estudados'}, ${semana.exercicios} exercícios e ${semana.criacoes} ${semana.criacoes === 1 ? 'criação' : 'criações'} nos últimos 7 dias.</p>
+    <div class="acoes"><button id="copiar-semana">Copiar para mandar ao meu parceiro de estudo</button></div>
+    <h2>Seus dados</h2>
     <label for="nome">Seu nome, usado na saudação e no resultado copiado</label><br>
     <input type="text" id="nome" value="${esc(estado.nome)}" maxlength="60">
     <h2>Trilhas</h2>
@@ -1033,6 +1134,7 @@ async function telaProgresso() {
     <h2>Backup</h2>
     <div class="acoes"><button id="exportar">Baixar backup</button><label class="botao">Restaurar backup<input type="file" id="importar" accept="application/json" hidden></label></div>
     <p class="alerta" id="msg" role="status"></p>`;
+  document.getElementById('copiar-semana').onclick = (evento) => copiarTexto(`Minha semana de estudo${estado.nome ? ` (${estado.nome})` : ''}: ${semana.dias} de 7 dias, ${semana.exercicios} exercícios e ${semana.criacoes} ${semana.criacoes === 1 ? 'criação' : 'criações'}. E a sua?`, evento.currentTarget);
   document.getElementById('nome').oninput = (evento) => { estado.nome = evento.target.value; salvar(); };
   document.getElementById('exportar').onclick = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(estado, null, 2)], { type: 'application/json' }));
@@ -1072,6 +1174,8 @@ function alternarTema() {
 
 async function rotear() {
   clearInterval(cronometro);
+  aoSalvar = null;
+  aoAbrir = null;
   app.onchange = null;
   window.onkeydown = null;
   if (aoRolar) {
@@ -1089,7 +1193,11 @@ async function rotear() {
     } else if (p[0] === 'resultado') {
       await telaResultado(p[1]);
     } else if (p[0] === 'trilha' && p[2] === 'ler') {
-      await telaLeitura(p[1], p[3]);
+      await telaLeitura(p[1], p[3], p[4]);
+    } else if (p[0] === 'trilha' && p[2] === 'treino') {
+      await telaTreino(p[1]);
+    } else if (p[0] === 'criacoes') {
+      await telaCriacoes();
     } else if (p[0] === 'trilha' && p[2] === 'avaliacao') {
       await telaAvaliacao(p[1], p[3]);
     } else if (p[0] === 'trilha' && p[2] === 'flashcards') {
@@ -1104,6 +1212,9 @@ async function rotear() {
   }
   window.scrollTo(0, 0);
   app.focus({ preventScroll: true });
+  if (aoAbrir) {
+    aoAbrir();
+  }
 }
 
 document.getElementById('tema').onclick = alternarTema;
