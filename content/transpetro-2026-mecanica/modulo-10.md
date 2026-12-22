@@ -42,6 +42,18 @@ E) normalização
 > O revenimento sempre segue a têmpera: reduz a fragilidade da martensita mantendo boa parte da dureza.
 ```
 
+```pratica
+tipo: classificar
+id: tratamentos
+titulo: Que tratamento usar?
+pedido: Escolha pelo objetivo.
+grupos: Têmpera | Revenimento | Recozimento | Cementação
+item: Obter alta dureza com martensita | Têmpera | Aquece e resfria rápido.
+item: Reduzir a fragilidade depois da têmpera | Revenimento | Reaquece abaixo de 727 °C.
+item: Amolecer a peça para usinar melhor | Recozimento | Resfria devagar no forno.
+item: Superfície dura e núcleo tenaz em aço de baixo carbono | Cementação | Enriquece a superfície com carbono.
+```
+
 ### Nomenclatura SAE e AISI
 
 Nos aços com quatro dígitos, os dois primeiros indicam a família e os dois últimos, o teor de carbono em centésimos de por cento.
@@ -66,6 +78,18 @@ C) o primeiro é aço carbono comum, o segundo é ligado, e ambos têm cerca de 
 *D) o primeiro é aço carbono comum, o segundo é ligado, e ambos têm cerca de 0,20% de carbono
 E) o primeiro tem 0,10% de carbono, e o segundo, cerca de 0,43%
 > Os dois últimos dígitos dão o carbono: 20 = 0,20%. O 10 indica carbono comum; o 43, aço ligado com Ni, Cr e Mo.
+```
+
+```pratica
+tipo: conta
+id: codigo
+unidade: %
+titulo: Quanto carbono tem?
+var: c = 10..60 passo 5
+pedido: Leia os aços SAE 10{c} e 41{c+5}.
+dica: Os dois últimos dígitos são centésimos de por cento.
+pergunta: Carbono do SAE 10{c} | c/100 | {c} ÷ 100 = {c/100}%
+pergunta: Carbono do SAE 41{c+5} | (c+5)/100 | {c+5} ÷ 100 = {(c+5)/100}%
 ```
 
 ### Aços inoxidáveis e ferros fundidos
@@ -104,30 +128,6 @@ Etapas: corte, embutimento, lixamento, polimento e ataque químico (Nital para a
 - Ferro fundido cinzento é frágil, mas ótimo para amortecer vibração.
 
 ### Agora é com você
-
-```pratica
-tipo: classificar
-id: tratamentos
-titulo: Que tratamento usar?
-pedido: Escolha pelo objetivo.
-grupos: Têmpera | Revenimento | Recozimento | Cementação
-item: Obter alta dureza com martensita | Têmpera | Aquece e resfria rápido.
-item: Reduzir a fragilidade depois da têmpera | Revenimento | Reaquece abaixo de 727 °C.
-item: Amolecer a peça para usinar melhor | Recozimento | Resfria devagar no forno.
-item: Superfície dura e núcleo tenaz em aço de baixo carbono | Cementação | Enriquece a superfície com carbono.
-```
-
-```pratica
-tipo: conta
-id: codigo
-unidade: %
-titulo: Quanto carbono tem?
-var: c = 10..60 passo 5
-pedido: Leia os aços SAE 10{c} e 41{c+5}.
-dica: Os dois últimos dígitos são centésimos de por cento.
-pergunta: Carbono do SAE 10{c} | c/100 | {c} ÷ 100 = {c/100}%
-pergunta: Carbono do SAE 41{c+5} | (c+5)/100 | {c+5} ÷ 100 = {(c+5)/100}%
-```
 
 ```pratica
 tipo: criar

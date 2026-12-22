@@ -22,6 +22,20 @@ D) 0,5 A
 > O paralelo de dois resistores iguais vale R/2 = 3 Ω. Somando 2 Ω, o total é 5 Ω, e I = 10/5 = 2 A.
 ```
 
+```pratica
+tipo: conta
+id: paralelo
+unidade: A
+titulo: Paralelo com série
+var: r = 4..12 passo 4
+var: s = 2..6 passo 2
+var: i = 1..5
+pedido: Dois resistores de {r} Ω em paralelo estão em série com um de {s} Ω. A fonte é de {(r/2+s)*i} V.
+dica: Dois resistores iguais em paralelo valem a metade de um. Depois some o que está em série.
+pergunta: Resistência equivalente | r/2+s | {r} ÷ 2 + {s} = {r/2+s} Ω | Ω
+pergunta: Corrente da fonte | i | {(r/2+s)*i} ÷ {r/2+s} = {i} A
+```
+
 ### Thévenin, Norton e fonte real
 
 1. Retire a carga e calcule a tensão em aberto: é Vth.
@@ -82,20 +96,6 @@ G(s) = \frac{I(s)}{V(s)} = \frac{1}{R + sL + \frac{1}{sC}} = \frac{\frac{s}{L}}{
 - Confundir resistência interna com resistência de carga no ensaio de bateria.
 
 ### Agora é com você
-
-```pratica
-tipo: conta
-id: paralelo
-unidade: A
-titulo: Paralelo com série
-var: r = 4..12 passo 4
-var: s = 2..6 passo 2
-var: i = 1..5
-pedido: Dois resistores de {r} Ω em paralelo estão em série com um de {s} Ω. A fonte é de {(r/2+s)*i} V.
-dica: Dois resistores iguais em paralelo valem a metade de um. Depois some o que está em série.
-pergunta: Resistência equivalente | r/2+s | {r} ÷ 2 + {s} = {r/2+s} Ω | Ω
-pergunta: Corrente da fonte | i | {(r/2+s)*i} ÷ {r/2+s} = {i} A
-```
 
 ```pratica
 tipo: criar

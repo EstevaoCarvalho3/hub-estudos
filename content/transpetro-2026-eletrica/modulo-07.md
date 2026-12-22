@@ -29,6 +29,18 @@ D) não existem
 > TN-S: S de separado. TN-C usa um só condutor PEN, e TN-C-S começa combinado e depois separa.
 ```
 
+```pratica
+tipo: classificar
+id: esquemas
+titulo: Que esquema de aterramento é este?
+pedido: Procure onde estão o neutro, o PE e a massa.
+grupos: TN-S | TN-C | TT | IT
+item: Neutro e PE em condutores separados desde a fonte | TN-S | O S indica separados.
+item: Um só condutor faz neutro e proteção | TN-C | O C indica combinado (PEN). Não admite DR.
+item: As massas têm eletrodo próprio e o DR é indispensável | TT | A corrente de falta é baixa demais para o disjuntor.
+item: A fonte é isolada e a primeira falta quase não gera corrente | IT | Um supervisor de isolamento avisa.
+```
+
 ### Equipotencialização
 
 Toda edificação tem um barramento de equipotencialização principal (BEP). As canalizações metálicas de água, gás e outras utilidades devem ser ligadas a ele. Elas não podem ser usadas como eletrodo de aterramento.
@@ -48,6 +60,19 @@ A) 6,6%
 C) 0,3%
 D) 33%
 > ΔV% = 6,6 / 220 × 100 = 3%.
+```
+
+```pratica
+tipo: conta
+id: queda
+unidade: V
+titulo: A queda de tensão passou do limite?
+var: i = 10..30 passo 5
+var: l = 20..60 passo 10
+pedido: Um circuito de 220 V alimenta {i} A a {l} m de distância. A queda unitária é de 10 V/(A·km).
+dica: Troque metros por quilômetros: divida por 1.000. O limite usual do circuito terminal é 4%.
+pergunta: Queda em volts | 10*i*l/1000 | 10 × {i} × {l/1000} = {10*i*l/1000} V
+pergunta: Queda em porcentagem | 10*i*l/1000/220*100 | {10*i*l/1000} ÷ 220 × 100 = {10*i*l/1000/220*100}%. Compare com 4%. | %
 ```
 
 ### Neutro rompido
@@ -86,31 +111,6 @@ O SPDA externo tem captação, descidas e aterramento. Os métodos de captação
 - Calcular a queda de tensão com a potência em vez da corrente.
 
 ### Agora é com você
-
-```pratica
-tipo: conta
-id: queda
-unidade: V
-titulo: A queda de tensão passou do limite?
-var: i = 10..30 passo 5
-var: l = 20..60 passo 10
-pedido: Um circuito de 220 V alimenta {i} A a {l} m de distância. A queda unitária é de 10 V/(A·km).
-dica: Troque metros por quilômetros: divida por 1.000. O limite usual do circuito terminal é 4%.
-pergunta: Queda em volts | 10*i*l/1000 | 10 × {i} × {l/1000} = {10*i*l/1000} V
-pergunta: Queda em porcentagem | 10*i*l/1000/220*100 | {10*i*l/1000} ÷ 220 × 100 = {10*i*l/1000/220*100}%. Compare com 4%. | %
-```
-
-```pratica
-tipo: classificar
-id: esquemas
-titulo: Que esquema de aterramento é este?
-pedido: Procure onde estão o neutro, o PE e a massa.
-grupos: TN-S | TN-C | TT | IT
-item: Neutro e PE em condutores separados desde a fonte | TN-S | O S indica separados.
-item: Um só condutor faz neutro e proteção | TN-C | O C indica combinado (PEN). Não admite DR.
-item: As massas têm eletrodo próprio e o DR é indispensável | TT | A corrente de falta é baixa demais para o disjuntor.
-item: A fonte é isolada e a primeira falta quase não gera corrente | IT | Um supervisor de isolamento avisa.
-```
 
 ```pratica
 tipo: criar

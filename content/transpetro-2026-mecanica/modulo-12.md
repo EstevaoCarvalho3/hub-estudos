@@ -41,6 +41,18 @@ E) 1.500 rpm
 > n = 1000 × Vc / (π D) = 1000 × 150 / (3 × 50) = 150.000 / 150 = 1.000 rpm.
 ```
 
+```pratica
+tipo: conta
+id: corte
+unidade: rpm
+titulo: Que rotação usar?
+var: d = 20..100 passo 20
+var: v = 60..180 passo 30
+pedido: Uma barra de {d} mm de diâmetro será torneada a {v} m/min. Use π = 3.
+dica: n = 1.000 × Vc ÷ (π × D).
+pergunta: Rotação | 1000*v/(3*d) | 1.000 × {v} ÷ (3 × {d}) = {1000*v/(3*d)} rpm
+```
+
 ### Processos de soldagem
 
 | Processo | Sigla | Destaque |
@@ -53,6 +65,18 @@ E) 1.500 rpm
 | Oxiacetilênica | OFW | Chama de oxigênio e acetileno; também usada para corte |
 
 **Zona termicamente afetada (ZTA):** região do metal base que não fundiu, mas mudou de estrutura com o calor. Pré-aquecimento reduz o risco de trinca em aços temperáveis; o tratamento de alívio de tensões vem depois da soldagem.
+
+```pratica
+tipo: classificar
+id: solda
+titulo: Que processo é este?
+pedido: Procure a marca de cada processo.
+grupos: TIG | MIG/MAG | Eletrodo revestido | Arco submerso
+item: Tungstênio que não se consome e argônio | TIG | É usado no passe de raiz.
+item: Arame contínuo com proteção de gás | MIG/MAG | MIG com gás inerte, MAG com ativo.
+item: Vareta com revestimento que forma escória | Eletrodo revestido | É versátil e barato.
+item: Arco coberto por fluxo granulado | Arco submerso | Tem alta deposição.
+```
 
 ### Juntas, chanfros e símbolos
 
@@ -89,30 +113,6 @@ E) Eletrodo revestido
 - No símbolo de solda, abaixo da linha é o lado da seta.
 
 ### Agora é com você
-
-```pratica
-tipo: conta
-id: corte
-unidade: rpm
-titulo: Que rotação usar?
-var: d = 20..100 passo 20
-var: v = 60..180 passo 30
-pedido: Uma barra de {d} mm de diâmetro será torneada a {v} m/min. Use π = 3.
-dica: n = 1.000 × Vc ÷ (π × D).
-pergunta: Rotação | 1000*v/(3*d) | 1.000 × {v} ÷ (3 × {d}) = {1000*v/(3*d)} rpm
-```
-
-```pratica
-tipo: classificar
-id: solda
-titulo: Que processo é este?
-pedido: Procure a marca de cada processo.
-grupos: TIG | MIG/MAG | Eletrodo revestido | Arco submerso
-item: Tungstênio que não se consome e argônio | TIG | É usado no passe de raiz.
-item: Arame contínuo com proteção de gás | MIG/MAG | MIG com gás inerte, MAG com ativo.
-item: Vareta com revestimento que forma escória | Eletrodo revestido | É versátil e barato.
-item: Arco coberto por fluxo granulado | Arco submerso | Tem alta deposição.
-```
 
 ```pratica
 tipo: criar

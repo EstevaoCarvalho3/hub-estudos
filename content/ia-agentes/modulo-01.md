@@ -5,6 +5,15 @@
 - **Contexto** é o que ele recebe agora: a sua mensagem, a conversa e os arquivos que você enviou.
 - **Ferramenta** é algo que ele pode acionar, como uma busca na internet.
 
+```pratica
+tipo: criar
+id: pedido-hoje
+titulo: Seu ponto de partida
+pedido: Escreva um pedido que você faria hoje a uma IA, do jeito que faria sem pensar muito. No próximo módulo, você vai melhorá-lo e comparar os dois. Não inclua dado de cliente nem nome de empresa.
+campo: Meu pedido de hoje | Ex.: faz um resumo disso pra mim
+livre: sim
+```
+
 | Termo | O que é | Por que importa para você |
 | --- | --- | --- |
 | Token | Unidade de texto processada | Define custo e tamanho do contexto |
@@ -38,15 +47,6 @@ item: A IA citou uma lei que não existe | Alucinação | A resposta parecia cer
 item: Ela não sabe de uma notícia da semana passada | Corte de conhecimento | O treinamento parou antes. É preciso pesquisar.
 item: O sistema busca o manual e entrega o trecho para ela responder | RAG | Busca primeiro, resposta depois.
 item: Tudo que ela consegue ver nesta conversa | Janela de contexto | O que ficou de fora, ela não vê.
-```
-
-```pratica
-tipo: criar
-id: pedido-hoje
-titulo: Seu ponto de partida
-pedido: Escreva um pedido que você faria hoje a uma IA, do jeito que faria sem pensar muito. No próximo módulo, você vai melhorá-lo e comparar os dois. Não inclua dado de cliente nem nome de empresa.
-campo: Meu pedido de hoje | Ex.: faz um resumo disso pra mim
-livre: sim
 ```
 
 <details><summary>Para quem já usa a API: modelos, preços e o que mudou</summary>

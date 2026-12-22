@@ -27,6 +27,19 @@ E) 0,2 MPa
 > σ = 20.000 N / 100 mm² = 200 N/mm² = 200 MPa.
 ```
 
+```pratica
+tipo: conta
+id: tensao
+unidade: MPa
+titulo: Tensão e segurança
+var: a = 100..400 passo 100
+var: t = 50..125 passo 25
+pedido: Um tirante com seção de {a} mm² recebe {a*t} N. O escoamento do material é de 250 MPa.
+dica: Newton dividido por mm² dá MPa. Segurança é o limite dividido pela tensão.
+pergunta: Tensão normal | t | {a*t} ÷ {a} = {t} MPa
+pergunta: Coeficiente de segurança | 250/t | 250 ÷ {t} = {250/t} | vezes
+```
+
 ### Diagrama tensão-deformação
 
 1. **Regime elástico:** a deformação desaparece quando a carga é retirada. Vale a Lei de Hooke até o limite de proporcionalidade.
@@ -35,6 +48,18 @@ E) 0,2 MPa
 4. **Estricção e ruptura:** a seção afina localmente até romper.
 
 Material dúctil (aço de baixo carbono, alumínio puro) deforma muito antes de romper. Material frágil (ferro fundido cinzento, aço temperado sem revenido) rompe quase sem deformar.
+
+```pratica
+tipo: classificar
+id: material
+titulo: Dúctil ou frágil?
+pedido: Observe como o material se comporta.
+grupos: Dúctil | Frágil
+item: Estica bastante antes de romper | Dúctil | A deformação avisa antes da quebra.
+item: Quebra quase sem deformar | Frágil | Rompe sem aviso.
+item: Ferro fundido cinzento | Frágil | É um exemplo clássico.
+item: Aço de baixo carbono | Dúctil | Escoa e afina antes de romper.
+```
 
 ### Flexão
 
@@ -91,31 +116,6 @@ E) 200 N/mm
 - Flambagem afeta peças longas e esbeltas sob **compressão**, mesmo abaixo do escoamento.
 
 ### Agora é com você
-
-```pratica
-tipo: conta
-id: tensao
-unidade: MPa
-titulo: Tensão e segurança
-var: a = 100..400 passo 100
-var: t = 50..125 passo 25
-pedido: Um tirante com seção de {a} mm² recebe {a*t} N. O escoamento do material é de 250 MPa.
-dica: Newton dividido por mm² dá MPa. Segurança é o limite dividido pela tensão.
-pergunta: Tensão normal | t | {a*t} ÷ {a} = {t} MPa
-pergunta: Coeficiente de segurança | 250/t | 250 ÷ {t} = {250/t} | vezes
-```
-
-```pratica
-tipo: classificar
-id: material
-titulo: Dúctil ou frágil?
-pedido: Observe como o material se comporta.
-grupos: Dúctil | Frágil
-item: Estica bastante antes de romper | Dúctil | A deformação avisa antes da quebra.
-item: Quebra quase sem deformar | Frágil | Rompe sem aviso.
-item: Ferro fundido cinzento | Frágil | É um exemplo clássico.
-item: Aço de baixo carbono | Dúctil | Escoa e afina antes de romper.
-```
 
 ```pratica
 tipo: criar

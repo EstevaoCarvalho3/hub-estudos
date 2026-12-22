@@ -1,6 +1,5 @@
 **Agente é um modelo em ciclo com ferramentas, e o harness é tudo em volta que o torna confiável.** A fórmula que se popularizou é [Agente = Modelo + Harness](https://marmelab.com/blog/2026/09/24/the-state-of-ai-harness-engineering-2026.html).
 
-
 A qualidade depende desse ciclo terminar com uma checagem real. Sem verificação, o agente para quando o trabalho [parece pronto](https://code.claude.com/docs/en/best-practices.md).
 
 ### Palavras que você vai encontrar
@@ -16,6 +15,15 @@ A qualidade depende desse ciclo terminar com uma checagem real. Sem verificaçã
 | Worktree | Uma segunda cópia da pasta do projeto, para duas tarefas não se misturarem |
 | PR | Um pedido para alguém revisar uma mudança antes de ela valer |
 | Claude Code e Devin | Dois agentes que escrevem e testam programas |
+
+```questao
+Pela fórmula Agente = Modelo + Harness, o harness é
+A) o modelo de linguagem treinado para prever a continuação do texto
+B) a tela de conversa em que a pessoa digita os pedidos ao agente
+*C) o que envolve o modelo: instruções, ferramentas, limites e checagem
+D) o conjunto de textos que o modelo leu durante o treinamento
+> O modelo raciocina; o harness dá contexto, ferramentas, limites e um jeito de checar o resultado.
+```
 
 ### Partes do harness
 
@@ -51,12 +59,6 @@ Confira no menu `/` do app, porque nem todo comando do terminal aparece no Deskt
 
 </details>
 
-### Três ritmos de autonomia
-
-1. **Acompanhada:** esforço baixo, você revisa cada passo.
-2. **Delimitada:** plano aprovado, permissão Auto ou Smart, verificação no fim.
-3. **Em segundo plano:** worktree ou nuvem, critério forte e PR como entrega.
-
 ```pratica
 tipo: classificar
 id: harness
@@ -68,6 +70,12 @@ item: Ele disse "pronto", mas o programa nem abria | Verificação | Faltou um t
 item: Duas tarefas mexeram no mesmo arquivo e se atrapalharam | Isolamento | Cada uma precisava da própria cópia.
 item: Em toda sessão, ele esquece como rodar o projeto | Instruções | Isso cabe no arquivo de instruções permanente.
 ```
+
+### Três ritmos de autonomia
+
+1. **Acompanhada:** esforço baixo, você revisa cada passo.
+2. **Delimitada:** plano aprovado, permissão Auto ou Smart, verificação no fim.
+3. **Em segundo plano:** worktree ou nuvem, critério forte e PR como entrega.
 
 ```pratica
 tipo: criar
@@ -84,13 +92,4 @@ modelo: Apagar arquivos, enviar mensagens e publicar.
 modelo: Uma imagem da tela com "Salvo" e o teste do cadastro passando.
 confira: Dá para saber se ele saiu do combinado
 confira: A prova não depende da palavra do agente
-```
-
-```questao
-Pela fórmula Agente = Modelo + Harness, o harness é
-A) o modelo de linguagem treinado para prever a continuação do texto
-B) a tela de conversa em que a pessoa digita os pedidos ao agente
-*C) o que envolve o modelo: instruções, ferramentas, limites e checagem
-D) o conjunto de textos que o modelo leu durante o treinamento
-> O modelo raciocina; o harness dá contexto, ferramentas, limites e um jeito de checar o resultado.
 ```

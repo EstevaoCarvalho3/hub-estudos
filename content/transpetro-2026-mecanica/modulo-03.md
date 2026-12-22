@@ -30,6 +30,18 @@ E) 1.800 N
 > F × 1,5 = 600 × 0,5, então F = 300 / 1,5 = 200 N.
 ```
 
+```pratica
+tipo: classificar
+id: tipos
+titulo: Que alavanca é esta?
+pedido: Veja o que fica no meio.
+grupos: Interfixa | Inter-resistente | Interpotente
+item: Gangorra | Interfixa | O apoio fica no meio.
+item: Carrinho de mão | Inter-resistente | A carga fica no meio.
+item: Pinça | Interpotente | A força fica no meio.
+item: Quebra-nozes | Inter-resistente | A noz, que é a carga, fica no meio.
+```
+
 ### Cinemática
 
 ```latex
@@ -70,15 +82,6 @@ E) 900 W
 
 Torque é força vezes braço: T = F · r. Uma chave de 0,4 m com força de 50 N na ponta aplica 20 N·m. Com um tubo que dobra o braço, a mesma força aplica o dobro do torque, e é por isso que torquímetro não pode ser estendido.
 
-### Armadilhas de prova
-
-- O peso é uma força: 200 kg pesam cerca de 2.000 N com g = 10 m/s².
-- Em cabos inclinados, decomponha as trações em x e y antes de somar.
-- Rotação em rpm, raio em metros e velocidade em m/s: confira as unidades antes da conta.
-- Na alavanca interpotente a força aplicada é sempre **maior** que a carga.
-
-### Agora é com você
-
 ```pratica
 tipo: conta
 id: alavanca
@@ -92,17 +95,14 @@ pergunta: Força na alavanca | f | {k*f} ÷ {k} = {f} N
 pergunta: Torque na chave | f*0.4 | {f} × 0,4 = {f*0.4} N·m | N·m
 ```
 
-```pratica
-tipo: classificar
-id: tipos
-titulo: Que alavanca é esta?
-pedido: Veja o que fica no meio.
-grupos: Interfixa | Inter-resistente | Interpotente
-item: Gangorra | Interfixa | O apoio fica no meio.
-item: Carrinho de mão | Inter-resistente | A carga fica no meio.
-item: Pinça | Interpotente | A força fica no meio.
-item: Quebra-nozes | Inter-resistente | A noz, que é a carga, fica no meio.
-```
+### Armadilhas de prova
+
+- O peso é uma força: 200 kg pesam cerca de 2.000 N com g = 10 m/s².
+- Em cabos inclinados, decomponha as trações em x e y antes de somar.
+- Rotação em rpm, raio em metros e velocidade em m/s: confira as unidades antes da conta.
+- Na alavanca interpotente a força aplicada é sempre **maior** que a carga.
+
+### Agora é com você
 
 ```pratica
 tipo: criar

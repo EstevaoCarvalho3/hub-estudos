@@ -27,6 +27,28 @@ A sigla é um recurso de memorização desta trilha, não um padrão oficial.
 
 </details>
 
+```pratica
+tipo: classificar
+id: letras
+titulo: Que letra do OCRVE é esta?
+pedido: As frases são de um pedido para corrigir uma planilha de horas.
+grupos: Objetivo | Contexto | Restrições | Verificação | Evidência
+item: Somar as horas extras de cada pessoa | Objetivo | É o que precisa acontecer.
+item: As horas estão na aba "Dezembro", uma linha por dia | Contexto | É o que ela precisa saber para começar.
+item: Não altere a aba com os dados originais | Restrições | É o que não pode ser mexido.
+item: O total de Ana deve dar 12 horas | Verificação | É o teste que diz se deu certo.
+item: Mostre a fórmula usada e o total de cada pessoa | Evidência | É a prova que volta para você.
+```
+
+```questao
+Na sigla OCRVE desta trilha, a letra V significa
+A) Velocidade
+B) Versão
+*C) Verificação
+D) Variável
+> V de Verificação: dizer como provar que a tarefa deu certo, por exemplo um teste que precisa passar.
+```
+
 ### Quatro técnicas de contexto
 
 1. **Recuperação sob demanda:** cite caminho, card ou consulta em vez de colar tudo.
@@ -42,19 +64,6 @@ Contexto: a planilha está anexada. O extrato do banco mostra R$ 1.840.
 Restrições: não altere nenhum valor; só aponte o problema.
 Verificação: com a correção sugerida, o total dá R$ 1.840.
 Evidência: mostre a linha com erro, o valor atual e o valor certo.
-```
-
-```pratica
-tipo: classificar
-id: letras
-titulo: Que letra do OCRVE é esta?
-pedido: As frases são de um pedido para corrigir uma planilha de horas.
-grupos: Objetivo | Contexto | Restrições | Verificação | Evidência
-item: Somar as horas extras de cada pessoa | Objetivo | É o que precisa acontecer.
-item: As horas estão na aba "Dezembro", uma linha por dia | Contexto | É o que ela precisa saber para começar.
-item: Não altere a aba com os dados originais | Restrições | É o que não pode ser mexido.
-item: O total de Ana deve dar 12 horas | Verificação | É o teste que diz se deu certo.
-item: Mostre a fórmula usada e o total de cada pessoa | Evidência | É a prova que volta para você.
 ```
 
 ```pratica
@@ -79,12 +88,3 @@ confira: A verificação tem resposta de sim ou não
 ```
 
 Use o seu pedido novo numa IA e veja se ele precisou de menos correções. Depois, volte e guarde uma versão melhor.
-
-```questao
-Na sigla OCRVE desta trilha, a letra V significa
-A) Velocidade
-B) Versão
-*C) Verificação
-D) Variável
-> V de Verificação: dizer como provar que a tarefa deu certo, por exemplo um teste que precisa passar.
-```

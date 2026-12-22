@@ -26,6 +26,18 @@ D) em paralelo com a fonte
 > O amperímetro entra em série e tem resistência interna muito baixa. Em paralelo, ele vira um curto-circuito.
 ```
 
+```pratica
+tipo: classificar
+id: instrumentos
+titulo: Que instrumento usar?
+pedido: Escolha o instrumento para cada medida.
+grupos: Megôhmetro | Microhmímetro | Terrômetro | Alicate amperímetro
+item: A isolação do enrolamento de um motor | Megôhmetro | Mede resistências muito altas, em MΩ.
+item: O contato fechado de um disjuntor | Microhmímetro | Mede resistências muito baixas.
+item: A resistência do aterramento | Terrômetro | Usa estacas e o método da queda de potencial.
+item: A corrente de um cabo sem abrir o circuito | Alicate amperímetro | Abraça um só condutor.
+```
+
 ### Transformadores de instrumento
 
 - **TC:** reproduz a corrente do primário no secundário, isolado e em proporção conhecida, em geral 5 A ou 1 A. Nunca abra o secundário com o primário energizado: surge tensão perigosa.
@@ -58,6 +70,20 @@ D) 12 V e 60 Ah
 > Em série as tensões se somam e a capacidade continua a mesma. Em paralelo seria o contrário: 12 V e 120 Ah.
 ```
 
+```pratica
+tipo: conta
+id: baterias
+unidade: V
+titulo: Monte o banco
+var: s = 2..4
+var: p = 2..4
+var: c = 50..150 passo 50
+pedido: Um banco tem {p} conjuntos em paralelo. Cada conjunto tem {s} baterias de 12 V e {c} Ah em série.
+dica: Série soma tensão. Paralelo soma capacidade.
+pergunta: Tensão do banco | 12*s | {s} × 12 = {12*s} V
+pergunta: Capacidade do banco | p*c | {p} × {c} = {p*c} Ah | Ah
+```
+
 ### No-breaks (UPS)
 
 | Tipo | Funcionamento normal | Na falta da rede |
@@ -73,32 +99,6 @@ D) 12 V e 60 Ah
 - Somar a capacidade em Ah de baterias ligadas em série.
 
 ### Agora é com você
-
-```pratica
-tipo: classificar
-id: instrumentos
-titulo: Que instrumento usar?
-pedido: Escolha o instrumento para cada medida.
-grupos: Megôhmetro | Microhmímetro | Terrômetro | Alicate amperímetro
-item: A isolação do enrolamento de um motor | Megôhmetro | Mede resistências muito altas, em MΩ.
-item: O contato fechado de um disjuntor | Microhmímetro | Mede resistências muito baixas.
-item: A resistência do aterramento | Terrômetro | Usa estacas e o método da queda de potencial.
-item: A corrente de um cabo sem abrir o circuito | Alicate amperímetro | Abraça um só condutor.
-```
-
-```pratica
-tipo: conta
-id: baterias
-unidade: V
-titulo: Monte o banco
-var: s = 2..4
-var: p = 2..4
-var: c = 50..150 passo 50
-pedido: Um banco tem {p} conjuntos em paralelo. Cada conjunto tem {s} baterias de 12 V e {c} Ah em série.
-dica: Série soma tensão. Paralelo soma capacidade.
-pergunta: Tensão do banco | 12*s | {s} × 12 = {12*s} V
-pergunta: Capacidade do banco | p*c | {p} × {c} = {p*c} Ah | Ah
-```
 
 ```pratica
 tipo: criar

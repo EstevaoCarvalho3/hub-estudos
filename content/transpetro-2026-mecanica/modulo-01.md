@@ -83,26 +83,6 @@ D) 0,013 mm
 > Folga máxima = furo máximo − eixo mínimo = 20,021 − 19,980 = 0,041 mm. A folga mínima seria 20,000 − 19,993 = 0,007 mm.
 ```
 
-### Tolerâncias geométricas e rugosidade
-
-| Grupo | Características |
-| --- | --- |
-| Forma | Retitude, planeza, circularidade, cilindricidade |
-| Orientação | Paralelismo, perpendicularidade, inclinação |
-| Posição | Posição, concentricidade, simetria |
-| Batimento | Circular (radial ou axial) e total |
-
-A rugosidade média Ra é indicada em classes de N1 a N12. As que mais aparecem: N6 = 0,8 µm, N7 = 1,6 µm, N8 = 3,2 µm e N9 = 6,3 µm. Cada classe acima dobra o Ra.
-
-### Armadilhas de prova
-
-- Resolução não é exatidão: um instrumento pode ter boa resolução e estar descalibrado.
-- Incerteza se declara com intervalo e probabilidade de abrangência, não com "exatidão e precisão".
-- No furo-base, a letra do furo é H; no eixo-base, a letra do eixo é h.
-- Ao converter rpm, não esqueça a divisão por 60.
-
-### Agora é com você
-
 ```pratica
 tipo: conta
 id: folga
@@ -127,6 +107,26 @@ item: O eixo é sempre menor que o furo | Com folga | Sobra espaço em qualquer 
 item: O eixo é sempre maior que o furo | Com interferência | Entra sob pressão ou com temperatura.
 item: Pode sobrar ou faltar espaço | Incerto | Depende das medidas reais das peças.
 ```
+
+### Tolerâncias geométricas e rugosidade
+
+| Grupo | Características |
+| --- | --- |
+| Forma | Retitude, planeza, circularidade, cilindricidade |
+| Orientação | Paralelismo, perpendicularidade, inclinação |
+| Posição | Posição, concentricidade, simetria |
+| Batimento | Circular (radial ou axial) e total |
+
+A rugosidade média Ra é indicada em classes de N1 a N12. As que mais aparecem: N6 = 0,8 µm, N7 = 1,6 µm, N8 = 3,2 µm e N9 = 6,3 µm. Cada classe acima dobra o Ra.
+
+### Armadilhas de prova
+
+- Resolução não é exatidão: um instrumento pode ter boa resolução e estar descalibrado.
+- Incerteza se declara com intervalo e probabilidade de abrangência, não com "exatidão e precisão".
+- No furo-base, a letra do furo é H; no eixo-base, a letra do eixo é h.
+- Ao converter rpm, não esqueça a divisão por 60.
+
+### Agora é com você
 
 ```pratica
 tipo: criar

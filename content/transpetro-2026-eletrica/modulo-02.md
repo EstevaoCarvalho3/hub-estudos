@@ -37,6 +37,18 @@ Q_C = P\,(\tan\varphi_1 - \tan\varphi_2)
 
 No Brasil, o fator de potência de referência para cobrança de excedente reativo é 0,92.
 
+```pratica
+tipo: conta
+id: triangulo
+unidade: kVA
+titulo: Triângulo de potências
+var: k = 1..9
+pedido: Uma carga tem P = {4*k} kW e Q = {3*k} kvar. Um banco de capacitores fornece {k} kvar.
+dica: S = √(P² + Q²). O banco subtrai reativo.
+pergunta: Potência aparente antes do banco | 5*k | √({4*k}² + {3*k}²) = {5*k} kVA
+pergunta: Reativo visto pela rede com o banco | 2*k | {3*k} − {k} = {2*k} kvar | kvar
+```
+
 ### Energia
 
 1 kWh = 1.000 W × 3.600 s = 3,6 × 10⁶ J.
@@ -50,6 +62,18 @@ A) 150 kWh
 C) 2,5 kWh
 D) 7,5 kWh
 > E = 5 kW × 0,5 h × 30 dias = 75 kWh.
+```
+
+```pratica
+tipo: conta
+id: energia
+unidade: kWh
+titulo: Quanto gasta no mês?
+var: p = 1000..5000 passo 1000
+var: h = 1..4
+pedido: Um aparelho de {p} W fica ligado {h} h por dia, durante 30 dias.
+dica: Troque watts por quilowatts antes: divida por 1.000.
+pergunta: Consumo no mês | p/1000*h*30 | {p/1000} × {h} × 30 = {p/1000*h*30} kWh
 ```
 
 ### Medição de potência
@@ -71,30 +95,6 @@ Rendimento é η = P saída / P entrada. Uma fonte entrega potência máxima à 
 - Converter kWh para J usando 60 em vez de 3.600.
 
 ### Agora é com você
-
-```pratica
-tipo: conta
-id: triangulo
-unidade: kVA
-titulo: Triângulo de potências
-var: k = 1..9
-pedido: Uma carga tem P = {4*k} kW e Q = {3*k} kvar. Um banco de capacitores fornece {k} kvar.
-dica: S = √(P² + Q²). O banco subtrai reativo.
-pergunta: Potência aparente antes do banco | 5*k | √({4*k}² + {3*k}²) = {5*k} kVA
-pergunta: Reativo visto pela rede com o banco | 2*k | {3*k} − {k} = {2*k} kvar | kvar
-```
-
-```pratica
-tipo: conta
-id: energia
-unidade: kWh
-titulo: Quanto gasta no mês?
-var: p = 1000..5000 passo 1000
-var: h = 1..4
-pedido: Um aparelho de {p} W fica ligado {h} h por dia, durante 30 dias.
-dica: Troque watts por quilowatts antes: divida por 1.000.
-pergunta: Consumo no mês | p/1000*h*30 | {p/1000} × {h} × 30 = {p/1000*h*30} kWh
-```
 
 ```pratica
 tipo: criar

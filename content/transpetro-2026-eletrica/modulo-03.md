@@ -32,6 +32,17 @@ Rede com VL = 100√3 V alimenta uma carga em Δ com j10 Ω por ramo e outra em 
 
 Se as cargas tivessem ângulos diferentes, seria preciso somar fasores.
 
+```pratica
+tipo: conta
+id: potencia-3f
+unidade: kW
+titulo: Potência trifásica
+var: i = 10..50 passo 10
+pedido: Um motor trifásico recebe 380 V de linha e {i} A de linha, com fator de potência 0,80. Use √3 = 1,73.
+dica: P = √3 × VL × IL × FP. Divida por 1.000 para ter kW.
+pergunta: Potência ativa | 1.73*380*i*0.8/1000 | 1,73 × 380 × {i} × 0,80 ÷ 1.000 = {1.73*380*i*0.8/1000} kW
+```
+
 ### Relações que caem como pegadinha
 
 - Duas cargas, uma em Δ e outra em Y, puxando a mesma corrente de linha: a corrente de fase do Δ é IL/√3 e a do Y é IL. A razão Δ/Y é √3/3.
@@ -39,6 +50,18 @@ Se as cargas tivessem ângulos diferentes, seria preciso somar fasores.
 - A mesma carga ligada em Δ consome 3 vezes a potência que consumiria em Y na mesma rede.
 
 Exemplo de potência: 380 V, 20 A e FP 0,85 dão P = 1,732 × 380 × 20 × 0,85 ≈ 11,2 kW.
+
+```pratica
+tipo: classificar
+id: ligacao
+titulo: Estrela ou triângulo?
+pedido: Escolha a ligação de cada frase.
+grupos: Estrela | Triângulo
+item: A corrente de linha é igual à de fase | Estrela | A corrente da linha passa direto pelo ramo.
+item: A tensão de linha é igual à de fase | Triângulo | Cada ramo fica entre duas linhas.
+item: A corrente de linha é √3 vezes a de fase | Triângulo | No nó, duas correntes de fase se combinam.
+item: Com linha de 380 V, cada ramo recebe 220 V | Estrela | 380 ÷ √3 ≈ 220.
+```
 
 ### Sequência de fases
 
@@ -60,29 +83,6 @@ D) 3 vezes a corrente de fase
 - Somar módulos de correntes com ângulos diferentes.
 
 ### Agora é com você
-
-```pratica
-tipo: classificar
-id: ligacao
-titulo: Estrela ou triângulo?
-pedido: Escolha a ligação de cada frase.
-grupos: Estrela | Triângulo
-item: A corrente de linha é igual à de fase | Estrela | A corrente da linha passa direto pelo ramo.
-item: A tensão de linha é igual à de fase | Triângulo | Cada ramo fica entre duas linhas.
-item: A corrente de linha é √3 vezes a de fase | Triângulo | No nó, duas correntes de fase se combinam.
-item: Com linha de 380 V, cada ramo recebe 220 V | Estrela | 380 ÷ √3 ≈ 220.
-```
-
-```pratica
-tipo: conta
-id: potencia-3f
-unidade: kW
-titulo: Potência trifásica
-var: i = 10..50 passo 10
-pedido: Um motor trifásico recebe 380 V de linha e {i} A de linha, com fator de potência 0,80. Use √3 = 1,73.
-dica: P = √3 × VL × IL × FP. Divida por 1.000 para ter kW.
-pergunta: Potência ativa | 1.73*380*i*0.8/1000 | 1,73 × 380 × {i} × 0,80 ÷ 1.000 = {1.73*380*i*0.8/1000} kW
-```
 
 ```pratica
 tipo: criar

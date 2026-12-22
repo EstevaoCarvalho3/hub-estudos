@@ -10,6 +10,15 @@
 | Skills como padrão | Procedimentos portáveis entre agentes | [Agent Skills](https://agentskills.io/) entrou na [AAIF](https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox) | Manter skills em `.agents/skills` |
 | Agentes em segundo plano | Várias tarefas em paralelo | [Worktrees](https://code.claude.com/docs/en/worktrees.md), [agent view](https://code.claude.com/docs/en/agent-view.md) e [Devin na nuvem](https://docs.devin.ai/essential-guidelines/when-to-use-devin.md) | Paralelizar só o que sua revisão consegue absorver |
 
+```questao
+Segundo este módulo, a tendência mais útil no uso de agentes é
+A) escrever instruções mais completas, cobrindo todos os casos possíveis
+B) usar vários agentes em paralelo, para comparar as respostas deles
+*C) dar só o contexto necessário, com verificação e controle de verdade
+D) aprovar cada ação à mão, para que nada passe sem ser conferido
+> No estudo citado na aula, os arquivos de contexto, em geral, não melhoraram o sucesso e custaram mais. A verificação é o que mostra se funcionou.
+```
+
 ### Quanto a IA aumenta a produtividade?
 
 **Ninguém tem uma resposta limpa para desenvolvedores experientes.** Os dados do METR ajudam a evitar conclusões fáceis:
@@ -55,13 +64,4 @@ modelo: Se cair pela metade, vira regra. Se cair menos ou não mudar, paro de fa
 confira: Mudei uma coisa só
 confira: Vou medir um número, não uma sensação
 confira: Já sei o que faço com cada resultado
-```
-
-```questao
-Segundo este módulo, a tendência mais útil no uso de agentes é
-A) escrever instruções mais completas, cobrindo todos os casos possíveis
-B) usar vários agentes em paralelo, para comparar as respostas deles
-*C) dar só o contexto necessário, com verificação e controle de verdade
-D) aprovar cada ação à mão, para que nada passe sem ser conferido
-> No estudo citado na aula, os arquivos de contexto, em geral, não melhoraram o sucesso e custaram mais. A verificação é o que mostra se funcionou.
 ```

@@ -67,19 +67,22 @@ D) ler entradas e atualizar saídas, sem executar o programa
 
 Na prova de 2023, um forno que nunca chegava ao setpoint e se recuperava devagar teve gabarito "proporcional e integral".
 
+```pratica
+tipo: classificar
+id: sintomas
+titulo: Que ação faltou?
+pedido: Leia o sintoma e escolha a ação do PID ligada a ele.
+grupos: Integral | Derivativa
+item: A temperatura para em 78 °C e nunca chega a 80 °C | Integral | Ela elimina o erro que fica.
+item: O sistema passa muito do valor antes de voltar | Derivativa | Ela antecipa e amortece.
+item: O nível fica sempre um pouco abaixo do desejado | Integral | É erro em regime.
+```
+
 ### Ganho crítico (Routh-Hurwitz)
 
 Para uma malha fechada com polinômio s³ + a·s² + b·s + K, o sistema fica no limite de estabilidade quando K = a·b. Nesse ponto surgem polos imaginários puros em ±j√b, e a saída oscila com amplitude constante.
 
 Exemplo: s³ + 10s² + 20s + K oscila com K = 200, na frequência de √20 ≈ 4,5 rad/s.
-
-### Armadilhas de prova
-
-- Calcular só uma das duas condições do pull-up.
-- Esquecer que comparador não tem curto virtual.
-- Atribuir à ação derivativa a eliminação do erro em regime.
-
-### Agora é com você
 
 ```pratica
 tipo: conta
@@ -93,16 +96,13 @@ dica: No limite de estabilidade, K é o produto dos coeficientes de s² e s.
 pergunta: K no limite | a*b | {a} × {b} = {a*b}
 ```
 
-```pratica
-tipo: classificar
-id: sintomas
-titulo: Que ação faltou?
-pedido: Leia o sintoma e escolha a ação do PID ligada a ele.
-grupos: Integral | Derivativa
-item: A temperatura para em 78 °C e nunca chega a 80 °C | Integral | Ela elimina o erro que fica.
-item: O sistema passa muito do valor antes de voltar | Derivativa | Ela antecipa e amortece.
-item: O nível fica sempre um pouco abaixo do desejado | Integral | É erro em regime.
-```
+### Armadilhas de prova
+
+- Calcular só uma das duas condições do pull-up.
+- Esquecer que comparador não tem curto virtual.
+- Atribuir à ação derivativa a eliminação do erro em regime.
+
+### Agora é com você
 
 ```pratica
 tipo: criar

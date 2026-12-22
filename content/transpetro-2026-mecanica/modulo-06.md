@@ -44,6 +44,18 @@ Se a área cai pela metade, a velocidade dobra. Em mistura de correntes, some as
 
 Lembre: área do círculo = π d²/4. Se o diâmetro cai pela metade, a área cai a um quarto e a velocidade quadruplica.
 
+```pratica
+tipo: classificar
+id: principios
+titulo: Que princípio explica?
+pedido: Ligue o fato ao princípio.
+grupos: Stevin | Pascal | Arquimedes | Continuidade
+item: O ouvido dói mais no fundo da piscina | Stevin | A pressão cresce com a profundidade.
+item: A prensa hidráulica levanta um carro | Pascal | A pressão se transmite por igual.
+item: O navio flutua | Arquimedes | O empuxo equilibra o peso.
+item: A água acelera quando você aperta a ponta da mangueira | Continuidade | Área menor, velocidade maior.
+```
+
 ### Bernoulli
 
 ```latex
@@ -66,6 +78,19 @@ C) 12 kPa
 *D) 6 kPa
 E) 4 kPa
 > Pela continuidade, v₂ = 2 × 2 = 4 m/s. Δp = 1.000/2 × (16 − 4) = 500 × 12 = 6.000 Pa = 6 kPa.
+```
+
+```pratica
+tipo: conta
+id: continuidade
+unidade: m/s
+titulo: O tubo afinou
+var: v = 1..5
+var: k = 2..4
+pedido: Água entra em um tubo a {v} m/s. Depois, a área fica {k} vezes menor.
+dica: A vazão é a mesma: área × velocidade. Em Bernoulli horizontal, Δp = 500 × (v₂² − v₁²), em Pa, para água.
+pergunta: Velocidade no trecho estreito | v*k | {v} × {k} = {v*k} m/s
+pergunta: Queda de pressão ideal | 0.5*(v*k*v*k-v*v) | 500 × ({v*k}² − {v}²) ÷ 1.000 = {0.5*(v*k*v*k-v*v)} kPa | kPa
 ```
 
 ### Regime de escoamento e perda de carga
@@ -92,31 +117,6 @@ Potência fornecida ao fluido por uma bomba: P = ρ g Q H; a potência no eixo �
 - A pressão menor fica onde a velocidade é maior.
 
 ### Agora é com você
-
-```pratica
-tipo: conta
-id: continuidade
-unidade: m/s
-titulo: O tubo afinou
-var: v = 1..5
-var: k = 2..4
-pedido: Água entra em um tubo a {v} m/s. Depois, a área fica {k} vezes menor.
-dica: A vazão é a mesma: área × velocidade. Em Bernoulli horizontal, Δp = 500 × (v₂² − v₁²), em Pa, para água.
-pergunta: Velocidade no trecho estreito | v*k | {v} × {k} = {v*k} m/s
-pergunta: Queda de pressão ideal | 0.5*(v*k*v*k-v*v) | 500 × ({v*k}² − {v}²) ÷ 1.000 = {0.5*(v*k*v*k-v*v)} kPa | kPa
-```
-
-```pratica
-tipo: classificar
-id: principios
-titulo: Que princípio explica?
-pedido: Ligue o fato ao princípio.
-grupos: Stevin | Pascal | Arquimedes | Continuidade
-item: O ouvido dói mais no fundo da piscina | Stevin | A pressão cresce com a profundidade.
-item: A prensa hidráulica levanta um carro | Pascal | A pressão se transmite por igual.
-item: O navio flutua | Arquimedes | O empuxo equilibra o peso.
-item: A água acelera quando você aperta a ponta da mangueira | Continuidade | Área menor, velocidade maior.
-```
 
 ```pratica
 tipo: criar

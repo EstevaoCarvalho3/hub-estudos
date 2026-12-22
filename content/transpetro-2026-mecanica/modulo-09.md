@@ -39,6 +39,18 @@ E) 20 m²
 > A = Q / (U × F × ΔT_ml) = 300.000 / (500 × 1 × 60) = 300.000 / 30.000 = 10 m².
 ```
 
+```pratica
+tipo: conta
+id: trocador
+unidade: m²
+titulo: Área do trocador
+var: a = 5..25 passo 5
+var: u = 400..800 passo 200
+pedido: Um trocador precisa trocar {a*u*50/1000} kW. U = {u} W/(m²·°C), F = 1 e ΔTml = 50 °C.
+dica: Passe kW para W: multiplique por 1.000. Depois divida por U × F × ΔTml.
+pergunta: Área necessária | a | {a*u*50} ÷ ({u} × 1 × 50) = {a} m²
+```
+
 ### Ciclos térmicos
 
 | Ciclo | Equipamentos em ordem | Onde se usa |
@@ -72,36 +84,6 @@ E) expansão
 > Na compressão as duas válvulas estão fechadas e o pistão sobe. Na expansão também estão fechadas, mas o pistão desce empurrado pelos gases.
 ```
 
-### Compressores
-
-| Família | Tipos | Destaque |
-| --- | --- | --- |
-| Deslocamento positivo | Alternativo (pistão), parafuso, palhetas, lóbulos | Pressões altas; vazões menores |
-| Dinâmicos | Centrífugo, axial | Grandes vazões; sujeitos a surge (instabilidade em baixa vazão) |
-
-Em compressores de vários estágios, o **resfriamento intermediário** reduz o trabalho de compressão. Compressor alternativo não pode receber líquido na sucção: o líquido não se comprime e quebra peças.
-
-### Armadilhas de prova
-
-- No Rankine quem gera vapor é a caldeira; a turbina só expande.
-- Diesel admite só ar.
-- Na fórmula do trocador, converta kW para W antes de dividir.
-- Surge é problema de compressor dinâmico, não de alternativo.
-
-### Agora é com você
-
-```pratica
-tipo: conta
-id: trocador
-unidade: m²
-titulo: Área do trocador
-var: a = 5..25 passo 5
-var: u = 400..800 passo 200
-pedido: Um trocador precisa trocar {a*u*50/1000} kW. U = {u} W/(m²·°C), F = 1 e ΔTml = 50 °C.
-dica: Passe kW para W: multiplique por 1.000. Depois divida por U × F × ΔTml.
-pergunta: Área necessária | a | {a*u*50} ÷ ({u} × 1 × 50) = {a} m²
-```
-
 ```pratica
 tipo: ordenar
 id: tempos
@@ -123,6 +105,24 @@ item: A vela dá a centelha | Otto | A ignição vem da vela.
 item: Na admissão, entra só ar | Diesel | O combustível entra no fim da compressão.
 item: A taxa de compressão é maior | Diesel | Cerca de 15 a 22 para 1.
 ```
+
+### Compressores
+
+| Família | Tipos | Destaque |
+| --- | --- | --- |
+| Deslocamento positivo | Alternativo (pistão), parafuso, palhetas, lóbulos | Pressões altas; vazões menores |
+| Dinâmicos | Centrífugo, axial | Grandes vazões; sujeitos a surge (instabilidade em baixa vazão) |
+
+Em compressores de vários estágios, o **resfriamento intermediário** reduz o trabalho de compressão. Compressor alternativo não pode receber líquido na sucção: o líquido não se comprime e quebra peças.
+
+### Armadilhas de prova
+
+- No Rankine quem gera vapor é a caldeira; a turbina só expande.
+- Diesel admite só ar.
+- Na fórmula do trocador, converta kW para W antes de dividir.
+- Surge é problema de compressor dinâmico, não de alternativo.
+
+### Agora é com você
 
 ```pratica
 tipo: criar

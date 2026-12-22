@@ -58,6 +58,20 @@ E) 16
 > P ∝ n³. Dobrar a rotação multiplica a potência por 2³ = 8. A vazão dobra e a altura quadruplica.
 ```
 
+```pratica
+tipo: conta
+id: cilindro
+unidade: N
+titulo: Força do cilindro e rotação da bomba
+var: p = 5..20 passo 5
+var: a = 1000..4000 passo 1000
+var: q = 20..80 passo 20
+pedido: Um cilindro de {a} mm² recebe {p} MPa. Em outra máquina, uma bomba centrífuga dá {q} m³/h e a rotação dobra.
+dica: 1 MPa é 1 N/mm². Na bomba, a vazão acompanha a rotação.
+pergunta: Força do cilindro | p*a | {p} × {a} = {p*a} N
+pergunta: Nova vazão da bomba | 2*q | {q} × 2 = {2*q} m³/h | m³/h
+```
+
 ### Válvulas industriais
 
 | Válvula | Função principal | Observação |
@@ -73,29 +87,6 @@ E) 16
 
 **Golpe de aríete:** pico de pressão quando uma válvula fecha bruscamente e a coluna de líquido para de repente.
 
-### Armadilhas de prova
-
-- Bombas hidráulicas de engrenagens, palhetas e pistões são todas de deslocamento positivo.
-- Centrífuga parte com descarga fechada; deslocamento positivo, nunca.
-- Cavitação é na **sucção**; golpe de aríete é no fechamento rápido.
-- Gaveta não serve para regular vazão.
-
-### Agora é com você
-
-```pratica
-tipo: conta
-id: cilindro
-unidade: N
-titulo: Força do cilindro e rotação da bomba
-var: p = 5..20 passo 5
-var: a = 1000..4000 passo 1000
-var: q = 20..80 passo 20
-pedido: Um cilindro de {a} mm² recebe {p} MPa. Em outra máquina, uma bomba centrífuga dá {q} m³/h e a rotação dobra.
-dica: 1 MPa é 1 N/mm². Na bomba, a vazão acompanha a rotação.
-pergunta: Força do cilindro | p*a | {p} × {a} = {p*a} N
-pergunta: Nova vazão da bomba | 2*q | {q} × 2 = {2*q} m³/h | m³/h
-```
-
 ```pratica
 tipo: classificar
 id: valvulas
@@ -107,6 +98,15 @@ item: Bloquear rápido, com um quarto de volta | Esfera | Abre e fecha em 90°.
 item: Impedir que o líquido volte | Retenção | Só permite um sentido.
 item: Proteger um sistema de líquido contra sobrepressão | Alívio | Abre em proporção à pressão.
 ```
+
+### Armadilhas de prova
+
+- Bombas hidráulicas de engrenagens, palhetas e pistões são todas de deslocamento positivo.
+- Centrífuga parte com descarga fechada; deslocamento positivo, nunca.
+- Cavitação é na **sucção**; golpe de aríete é no fechamento rápido.
+- Gaveta não serve para regular vazão.
+
+### Agora é com você
 
 ```pratica
 tipo: criar

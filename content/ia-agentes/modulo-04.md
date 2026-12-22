@@ -10,24 +10,6 @@
 | Orquestrador e trabalhadores | Um coordenador divide tarefas imprevisíveis | Mudança que cruza três repositórios |
 | Avaliador e otimizador | Um cria e outro avalia em ciclo | Ajustar uma skill com casos de teste |
 
-### Agente, subagente, sessão ou nuvem
-
-| Situação | Use |
-| --- | --- |
-| Passos dependem uns dos outros | Mesma sessão |
-| Leitura longa que polui o contexto | Subagente |
-| Tarefa independente com entrega própria | Nova sessão em worktree |
-| Precisa continuar sem sua máquina | Sessão na nuvem ou Devin |
-| Repete em horário fixo | Tarefa agendada |
-| Muitos itens iguais | [Workflow dinâmico](https://code.claude.com/docs/en/workflows.md) ou várias sessões Devin |
-
-### Limites que evitam desperdício
-
-- Não paralelize partes que tocam os mesmos arquivos.
-- [Subagente não é mais inteligente](https://code.claude.com/docs/en/best-practices.md): ele traz paralelismo ou olhar independente, ao custo de tokens.
-- [Equipes de agentes são caras](https://code.claude.com/docs/en/costs.md): cerca de 7 vezes mais tokens em modo Plan.
-- Prefira poucas passagens de bastão. Um levantamento cita [falhas frequentes acima de quatro passagens (handoffs)](https://marmelab.com/blog/2026/09/24/the-state-of-ai-harness-engineering-2026.html), mas essa é uma fonte secundária.
-
 ```pratica
 tipo: classificar
 id: padroes
@@ -39,6 +21,33 @@ item: Resumir um texto e usar o resumo para escrever um e-mail | Encadeamento | 
 item: Revisar três capítulos independentes ao mesmo tempo | Paralelização | As partes não dependem uma da outra.
 item: Um escreve, outro dá nota e o texto volta até passar | Avaliador | Um cria, outro avalia, em ciclo.
 ```
+
+### Agente, subagente, sessão ou nuvem
+
+| Situação | Use |
+| --- | --- |
+| Passos dependem uns dos outros | Mesma sessão |
+| Leitura longa que polui o contexto | Subagente |
+| Tarefa independente com entrega própria | Nova sessão em worktree |
+| Precisa continuar sem sua máquina | Sessão na nuvem ou Devin |
+| Repete em horário fixo | Tarefa agendada |
+| Muitos itens iguais | [Workflow dinâmico](https://code.claude.com/docs/en/workflows.md) ou várias sessões Devin |
+
+```questao
+A orientação da Anthropic para montar workflows de agentes é
+A) dividir a tarefa entre vários agentes e juntar as respostas no fim
+B) colocar um agente coordenador antes de definir os passos
+C) montar o fluxo completo e cortar etapas quando o custo subir
+*D) começar pelo mais simples e só crescer quando o ganho for medido
+> Mais agentes e mais passos custam mais e erram de formas novas. Só vale quando o ganho é medido.
+```
+
+### Limites que evitam desperdício
+
+- Não paralelize partes que tocam os mesmos arquivos.
+- [Subagente não é mais inteligente](https://code.claude.com/docs/en/best-practices.md): ele traz paralelismo ou olhar independente, ao custo de tokens.
+- [Equipes de agentes são caras](https://code.claude.com/docs/en/costs.md): cerca de 7 vezes mais tokens em modo Plan.
+- Prefira poucas passagens de bastão. Um levantamento cita [falhas frequentes acima de quatro passagens (handoffs)](https://marmelab.com/blog/2026/09/24/the-state-of-ai-harness-engineering-2026.html), mas essa é uma fonte secundária.
 
 ```pratica
 tipo: criar
@@ -55,13 +64,4 @@ modelo: No passo 3, antes de as tarefas chegarem a outras pessoas.
 modelo: Definir prazo e responsável, porque isso é combinado entre pessoas.
 confira: Nenhum passo existe só porque parece moderno
 confira: Uma pessoa confere antes de algo sair do meu controle
-```
-
-```questao
-A orientação da Anthropic para montar workflows de agentes é
-A) dividir a tarefa entre vários agentes e juntar as respostas no fim
-B) colocar um agente coordenador antes de definir os passos
-C) montar o fluxo completo e cortar etapas quando o custo subir
-*D) começar pelo mais simples e só crescer quando o ganho for medido
-> Mais agentes e mais passos custam mais e erram de formas novas. Só vale quando o ganho é medido.
 ```

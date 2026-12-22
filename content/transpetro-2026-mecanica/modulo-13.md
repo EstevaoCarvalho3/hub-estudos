@@ -21,6 +21,18 @@ A vista frontal é a principal e deve mostrar a peça com o máximo de detalhes.
 | Traço e ponto, larga nas pontas | Indicação do plano de corte |
 | Contínua estreita à mão livre ou em zigue-zague | Limite de vista parcial ou ruptura |
 
+```pratica
+tipo: classificar
+id: linhas
+titulo: Que linha usar?
+pedido: Escolha a linha do desenho.
+grupos: Contínua larga | Tracejada | Traço e ponto estreita | Contínua estreita
+item: Contorno que se vê | Contínua larga | Marca o que é visível.
+item: Aresta escondida atrás da peça | Tracejada | Mostra o que não se vê.
+item: Centro de um furo | Traço e ponto estreita | Marca eixos e centros.
+item: Linha de cota | Contínua estreita | Também serve para hachuras.
+```
+
 ### Cortes e cotagem
 
 - **Corte total** atravessa a peça inteira; **meio-corte** é usado em peças simétricas e mostra metade em vista e metade em corte; **corte parcial** mostra só um detalhe.
@@ -37,6 +49,19 @@ C) 40 mm
 D) 400 mm
 E) 45 mm
 > Na escala 1:5, cada 1 mm no desenho vale 5 mm na peça: 40 × 5 = 200 mm. A cota sempre mostra a medida real.
+```
+
+```pratica
+tipo: conta
+id: escala
+unidade: mm
+titulo: Papel e peça
+var: k = 5..10 passo 5
+var: m = 15..60 passo 5
+pedido: Um desenho em escala 1:{k} mostra um lado com {m} mm no papel. Outro lado tem {k*30} mm na peça.
+dica: Em 1:{k}, a peça é {k} vezes maior que o desenho. A cota mostra a medida real.
+pergunta: Cota do primeiro lado | m*k | {m} × {k} = {m*k} mm
+pergunta: Tamanho do outro lado no papel | 30 | {k*30} ÷ {k} = 30 mm
 ```
 
 ### Perspectivas
@@ -83,31 +108,6 @@ O símbolo de rugosidade é um "V" com o valor de Ra ou a classe N. Com um traç
 - Isométrica: 120° entre os eixos, e não 90°.
 
 ### Agora é com você
-
-```pratica
-tipo: conta
-id: escala
-unidade: mm
-titulo: Papel e peça
-var: k = 5..10 passo 5
-var: m = 15..60 passo 5
-pedido: Um desenho em escala 1:{k} mostra um lado com {m} mm no papel. Outro lado tem {k*30} mm na peça.
-dica: Em 1:{k}, a peça é {k} vezes maior que o desenho. A cota mostra a medida real.
-pergunta: Cota do primeiro lado | m*k | {m} × {k} = {m*k} mm
-pergunta: Tamanho do outro lado no papel | 30 | {k*30} ÷ {k} = 30 mm
-```
-
-```pratica
-tipo: classificar
-id: linhas
-titulo: Que linha usar?
-pedido: Escolha a linha do desenho.
-grupos: Contínua larga | Tracejada | Traço e ponto estreita | Contínua estreita
-item: Contorno que se vê | Contínua larga | Marca o que é visível.
-item: Aresta escondida atrás da peça | Tracejada | Mostra o que não se vê.
-item: Centro de um furo | Traço e ponto estreita | Marca eixos e centros.
-item: Linha de cota | Contínua estreita | Também serve para hachuras.
-```
 
 ```pratica
 tipo: criar

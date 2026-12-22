@@ -40,6 +40,19 @@ D) liberar o serviço
 > A ordem é seccionar, impedir a reenergização, constatar a ausência de tensão, aterrar com equipotencialização, proteger os elementos energizados próximos e sinalizar.
 ```
 
+```pratica
+tipo: ordenar
+id: desenergizar
+titulo: Desenergização pela NR-10
+pedido: Toque nos passos na ordem da norma.
+passo: Seccionamento
+passo: Impedimento de reenergização
+passo: Constatação da ausência de tensão
+passo: Aterramento temporário com equipotencialização
+passo: Proteção dos elementos energizados na zona controlada
+passo: Sinalização de impedimento de reenergização
+```
+
 ### Documentação e pessoas
 
 - **Prontuário de Instalações Elétricas:** obrigatório para carga instalada acima de 75 kW. A prova de 2023 escreveu 75 kVA e manteve o prontuário como resposta.
@@ -51,6 +64,18 @@ D) liberar o serviço
 - **Treinamento básico:** 40 horas, com reciclagem bienal; o complementar para o Sistema Elétrico de Potência tem mais 40 horas.
 
 Zonas em torno de partes energizadas: zona de risco (só profissionais autorizados, com técnicas e ferramentas apropriadas), zona controlada e zona livre.
+
+```pratica
+tipo: classificar
+id: pessoas
+titulo: Quem é quem na NR-10?
+pedido: Escolha a melhor classificação para cada pessoa.
+grupos: Qualificado | Habilitado | Capacitado | Autorizado
+item: Concluiu curso técnico reconhecido na área elétrica | Qualificado | O curso reconhecido qualifica.
+item: Tem o curso e o registro no conselho de classe | Habilitado | Qualificado mais registro.
+item: Foi treinado sob orientação de profissional habilitado e autorizado | Capacitado | Vale nas condições em que foi capacitado.
+item: Tem a condição exigida e a anuência formal da empresa | Autorizado | A anuência formal é a marca.
+```
 
 ### Manutenção elétrica
 
@@ -69,31 +94,6 @@ Ferramentas para trabalho perto de partes energizadas devem ter isolação certi
 - Esquecer o teste de ausência de tensão antes do aterramento temporário.
 
 ### Agora é com você
-
-```pratica
-tipo: ordenar
-id: desenergizar
-titulo: Desenergização pela NR-10
-pedido: Toque nos passos na ordem da norma.
-passo: Seccionamento
-passo: Impedimento de reenergização
-passo: Constatação da ausência de tensão
-passo: Aterramento temporário com equipotencialização
-passo: Proteção dos elementos energizados na zona controlada
-passo: Sinalização de impedimento de reenergização
-```
-
-```pratica
-tipo: classificar
-id: pessoas
-titulo: Quem é quem na NR-10?
-pedido: Escolha a melhor classificação para cada pessoa.
-grupos: Qualificado | Habilitado | Capacitado | Autorizado
-item: Concluiu curso técnico reconhecido na área elétrica | Qualificado | O curso reconhecido qualifica.
-item: Tem o curso e o registro no conselho de classe | Habilitado | Qualificado mais registro.
-item: Foi treinado sob orientação de profissional habilitado e autorizado | Capacitado | Vale nas condições em que foi capacitado.
-item: Tem a condição exigida e a anuência formal da empresa | Autorizado | A anuência formal é a marca.
-```
 
 ```pratica
 tipo: criar

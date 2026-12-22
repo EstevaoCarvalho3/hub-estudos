@@ -48,6 +48,18 @@ E) 220 SUS
 | Abaixador do ponto de fluidez | Mantém o óleo fluido no frio |
 | Melhorador de IV | Reduz a variação da viscosidade com a temperatura |
 
+```pratica
+tipo: classificar
+id: aditivos
+titulo: Que aditivo resolve?
+pedido: Escolha o aditivo para cada problema.
+grupos: Extrema pressão | Antioxidante | Antiespumante | Detergente e dispersante
+item: Engrenagens com carga alta e choques | Extrema pressão | Reage com o metal sob carga.
+item: O óleo envelhece rápido no calor | Antioxidante | Retarda a oxidação.
+item: Bolhas se formam no reservatório | Antiespumante | Ajuda a quebrar as bolhas.
+item: A sujeira do motor precisa ficar em suspensão | Detergente e dispersante | Evita depósitos até a troca.
+```
+
 ### Graxas
 
 Graxa é óleo base mais espessante, geralmente um sabão de lítio, cálcio, sódio ou um complexo. Use graxa onde o óleo escorreria, onde é preciso vedar contra contaminação ou onde a relubrificação é rara. O **ponto de gota** indica a temperatura em que a graxa começa a escorrer. Não misture graxas com espessantes incompatíveis.
@@ -62,6 +74,18 @@ B) óleo de motor SAE 5W-30
 D) nenhuma lubrificação, para não acumular água
 E) óleo de baixa viscosidade aplicado por gotejamento
 > Graxa permanece no lugar e forma barreira contra água e sujeira, o que o óleo não faz em mancais sem carcaça estanque.
+```
+
+```pratica
+tipo: classificar
+id: siglas
+titulo: Que classificação é esta?
+pedido: Descubra de onde vem cada código.
+grupos: ISO VG | SAE | API | NLGI
+item: 68, medido a 40 °C, em óleo industrial | ISO VG | É a viscosidade média em cSt.
+item: 15W-40 em óleo de motor | SAE | W vale para o frio.
+item: CK-4 em óleo para motor diesel | API | C indica diesel.
+item: Consistência 2 em graxa | NLGI | A escala vai de 000 a 6.
 ```
 
 ### Métodos e análise de óleo
@@ -80,30 +104,6 @@ A **análise de óleo** é ferramenta de manutenção preditiva: viscosidade, te
 - Aditivo EP é para cargas altas e choques; não é o mesmo que antidesgaste.
 
 ### Agora é com você
-
-```pratica
-tipo: classificar
-id: siglas
-titulo: Que classificação é esta?
-pedido: Descubra de onde vem cada código.
-grupos: ISO VG | SAE | API | NLGI
-item: 68, medido a 40 °C, em óleo industrial | ISO VG | É a viscosidade média em cSt.
-item: 15W-40 em óleo de motor | SAE | W vale para o frio.
-item: CK-4 em óleo para motor diesel | API | C indica diesel.
-item: Consistência 2 em graxa | NLGI | A escala vai de 000 a 6.
-```
-
-```pratica
-tipo: classificar
-id: aditivos
-titulo: Que aditivo resolve?
-pedido: Escolha o aditivo para cada problema.
-grupos: Extrema pressão | Antioxidante | Antiespumante | Detergente e dispersante
-item: Engrenagens com carga alta e choques | Extrema pressão | Reage com o metal sob carga.
-item: O óleo envelhece rápido no calor | Antioxidante | Retarda a oxidação.
-item: Bolhas se formam no reservatório | Antiespumante | Ajuda a quebrar as bolhas.
-item: A sujeira do motor precisa ficar em suspensão | Detergente e dispersante | Evita depósitos até a troca.
-```
 
 ```pratica
 tipo: criar

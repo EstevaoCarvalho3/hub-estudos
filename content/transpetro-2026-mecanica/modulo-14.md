@@ -27,6 +27,18 @@ D) corretiva não planejada
 > A decisão veio do acompanhamento da condição do equipamento, e não de um intervalo fixo nem de uma falha.
 ```
 
+```pratica
+tipo: classificar
+id: tipos
+titulo: Que manutenção é esta?
+pedido: Veja o que decidiu a ação.
+grupos: Corretiva | Preventiva | Preditiva | Detectiva
+item: Trocar o óleo a cada 2.000 horas | Preventiva | O intervalo decide.
+item: Trocar o rolamento porque a vibração subiu | Preditiva | A condição medida decide.
+item: Testar se o alarme ainda funciona | Detectiva | Procura uma falha oculta.
+item: Consertar a bomba que quebrou | Corretiva | Age depois da falha.
+```
+
 ### Indicadores
 
 ```latex
@@ -41,6 +53,19 @@ Exemplo: no mês, o equipamento ficou 150 h disponível e 50 h em manutenção. 
 | Desalinhamento | Picos em 1× e 2× rotação, com vibração axial alta |
 | Folga mecânica | Muitos harmônicos da rotação |
 | Defeito de rolamento | Frequências altas, não múltiplas inteiras da rotação |
+
+```pratica
+tipo: conta
+id: disponibilidade
+unidade: h
+titulo: Indicadores do mês
+var: n = 2..5
+var: r = 2..8 passo 2
+pedido: Em um mês, a máquina operou {n*100-n*r} h, falhou {n} vezes e ficou {n*r} h em reparo.
+dica: MTBF divide as horas de operação pelas falhas. Disponibilidade divide a operação pelo tempo total.
+pergunta: MTBF | 100-r | {n*100-n*r} ÷ {n} = {100-r} h
+pergunta: Disponibilidade | 100-r | {n*100-n*r} ÷ {n*100} = {100-r}% | %
+```
 
 ### Segurança, meio ambiente e saúde
 
@@ -94,31 +119,6 @@ E) 3.600 rpm
 - EPI é a última opção na hierarquia de controle, não a primeira.
 
 ### Agora é com você
-
-```pratica
-tipo: classificar
-id: tipos
-titulo: Que manutenção é esta?
-pedido: Veja o que decidiu a ação.
-grupos: Corretiva | Preventiva | Preditiva | Detectiva
-item: Trocar o óleo a cada 2.000 horas | Preventiva | O intervalo decide.
-item: Trocar o rolamento porque a vibração subiu | Preditiva | A condição medida decide.
-item: Testar se o alarme ainda funciona | Detectiva | Procura uma falha oculta.
-item: Consertar a bomba que quebrou | Corretiva | Age depois da falha.
-```
-
-```pratica
-tipo: conta
-id: disponibilidade
-unidade: h
-titulo: Indicadores do mês
-var: n = 2..5
-var: r = 2..8 passo 2
-pedido: Em um mês, a máquina operou {n*100-n*r} h, falhou {n} vezes e ficou {n*r} h em reparo.
-dica: MTBF divide as horas de operação pelas falhas. Disponibilidade divide a operação pelo tempo total.
-pergunta: MTBF | 100-r | {n*100-n*r} ÷ {n} = {100-r} h
-pergunta: Disponibilidade | 100-r | {n*100-n*r} ÷ {n*100} = {100-r}% | %
-```
 
 ```pratica
 tipo: criar

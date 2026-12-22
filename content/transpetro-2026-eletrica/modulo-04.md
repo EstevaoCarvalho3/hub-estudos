@@ -37,6 +37,18 @@ D) 0,05 A
 > A potência se conserva: a tensão caiu 10 vezes, então a corrente do primário é 10 vezes menor, 5/10 = 0,5 A.
 ```
 
+```pratica
+tipo: classificar
+id: perdas
+titulo: Onde está a perda?
+pedido: Ligue a frase à perda do transformador.
+grupos: Histerese | Correntes parasitas | Cobre
+item: Diminui quando o núcleo é feito de chapas isoladas | Correntes parasitas | Laminar corta o caminho dessas correntes.
+item: Medida no ensaio em curto-circuito | Cobre | Nesse ensaio, a corrente nos enrolamentos é a nominal.
+item: Diminui quando o material do núcleo tem laço de magnetização estreito | Histerese | A área do laço é a energia perdida em cada ciclo.
+item: Cresce com o quadrado da corrente | Cobre | É o efeito Joule: R × I².
+```
+
 ### Motor de indução trifásico
 
 ```latex
@@ -54,6 +66,19 @@ A) 3.600 rpm
 C) 1.200 rpm
 D) 900 rpm
 > ns = 120 × f / p = 120 × 60 / 4 = 1.800 rpm. O rotor do motor de indução gira um pouco abaixo disso.
+```
+
+```pratica
+tipo: conta
+id: motor
+unidade: rpm
+titulo: Velocidade do motor
+var: p = 2..8 passo 2
+var: s = 2..5
+pedido: Um motor de indução de {p} polos está em 60 Hz, com escorregamento de {s}%.
+dica: ns = 120 × f ÷ polos. O rotor gira um pouco abaixo: tire o escorregamento.
+pergunta: Velocidade síncrona | 7200/p | 120 × 60 ÷ {p} = {7200/p} rpm
+pergunta: Velocidade do rotor | 7200/p*(1-s/100) | {7200/p} × (1 − {s/100}) = {7200/p*(1-s/100)} rpm
 ```
 
 ### Máquinas síncronas
@@ -86,31 +111,6 @@ Exemplo: 220 V, 30 A da rede, Rf = 110 Ω, Ra = 0,5 Ω e perdas rotacionais de 3
 - Usar p como pares de polos em 120f/p; aqui p é o número de polos.
 
 ### Agora é com você
-
-```pratica
-tipo: conta
-id: motor
-unidade: rpm
-titulo: Velocidade do motor
-var: p = 2..8 passo 2
-var: s = 2..5
-pedido: Um motor de indução de {p} polos está em 60 Hz, com escorregamento de {s}%.
-dica: ns = 120 × f ÷ polos. O rotor gira um pouco abaixo: tire o escorregamento.
-pergunta: Velocidade síncrona | 7200/p | 120 × 60 ÷ {p} = {7200/p} rpm
-pergunta: Velocidade do rotor | 7200/p*(1-s/100) | {7200/p} × (1 − {s/100}) = {7200/p*(1-s/100)} rpm
-```
-
-```pratica
-tipo: classificar
-id: perdas
-titulo: Onde está a perda?
-pedido: Ligue a frase à perda do transformador.
-grupos: Histerese | Correntes parasitas | Cobre
-item: Diminui quando o núcleo é feito de chapas isoladas | Correntes parasitas | Laminar corta o caminho dessas correntes.
-item: Medida no ensaio em curto-circuito | Cobre | Nesse ensaio, a corrente nos enrolamentos é a nominal.
-item: Diminui quando o material do núcleo tem laço de magnetização estreito | Histerese | A área do laço é a energia perdida em cada ciclo.
-item: Cresce com o quadrado da corrente | Cobre | É o efeito Joule: R × I².
-```
 
 ```pratica
 tipo: criar

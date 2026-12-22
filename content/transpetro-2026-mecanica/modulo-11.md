@@ -26,6 +26,19 @@ E) 60%
 > (50 − 30) / 50 = 20/50 = 0,40, ou seja, 40%.
 ```
 
+```pratica
+tipo: conta
+id: tracao
+unidade: %
+titulo: Alongamento e estricção
+var: l = 10..30 passo 5
+var: a = 30..60 passo 10
+pedido: Um corpo de prova foi de 100 mm para {100+l} mm de comprimento. A área foi de 100 mm² para {100-a} mm².
+dica: Alongamento usa comprimento. Estricção usa área. Divida pelo valor inicial.
+pergunta: Alongamento | l | ({100+l} − 100) ÷ 100 = {l}%
+pergunta: Estricção | a | (100 − {100-a}) ÷ 100 = {a}%
+```
+
 ### Ensaios de dureza
 
 | Método | Penetrador | Destaque |
@@ -71,28 +84,6 @@ A temperatura afeta as propriedades mecânicas: por isso, ensaios como o de flu�
 | Correntes parasitas | Trincas superficiais em materiais condutores | Profundidade pequena |
 | Estanqueidade | Vazamentos | Teste hidrostático, bolha, gás traçador |
 
-### Armadilhas de prova
-
-- Partículas magnéticas não funcionam em inox austenítico nem em alumínio.
-- Líquido penetrante só vê o que está aberto à superfície.
-- Estricção usa área; alongamento usa comprimento.
-- Fluência é efeito do tempo em alta temperatura; fadiga é efeito de carga repetida.
-
-### Agora é com você
-
-```pratica
-tipo: conta
-id: tracao
-unidade: %
-titulo: Alongamento e estricção
-var: l = 10..30 passo 5
-var: a = 30..60 passo 10
-pedido: Um corpo de prova foi de 100 mm para {100+l} mm de comprimento. A área foi de 100 mm² para {100-a} mm².
-dica: Alongamento usa comprimento. Estricção usa área. Divida pelo valor inicial.
-pergunta: Alongamento | l | ({100+l} − 100) ÷ 100 = {l}%
-pergunta: Estricção | a | (100 − {100-a}) ÷ 100 = {a}%
-```
-
 ```pratica
 tipo: classificar
 id: end
@@ -104,6 +95,15 @@ item: Trinca logo abaixo da superfície em aço carbono | Partículas magnética
 item: Medir a espessura da parede de um tubo por um lado só | Ultrassom | O eco dá a espessura.
 item: Porosidade interna, com imagem como registro permanente | Radiografia | Exige proteção radiológica.
 ```
+
+### Armadilhas de prova
+
+- Partículas magnéticas não funcionam em inox austenítico nem em alumínio.
+- Líquido penetrante só vê o que está aberto à superfície.
+- Estricção usa área; alongamento usa comprimento.
+- Fluência é efeito do tempo em alta temperatura; fadiga é efeito de carga repetida.
+
+### Agora é com você
 
 ```pratica
 tipo: criar

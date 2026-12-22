@@ -21,6 +21,18 @@ D) queda de tensão quando um motor grande parte
 > O DR compara a corrente que vai com a que volta. A diferença indica fuga para a terra, muitas vezes por uma pessoa.
 ```
 
+```pratica
+tipo: classificar
+id: protecao
+titulo: Quem protege?
+pedido: Escolha o dispositivo principal para cada situação.
+grupos: Disjuntor | DR | DPS | Relé térmico
+item: Uma pessoa toca em uma parte energizada e há fuga para a terra | DR | Ele percebe a corrente que não voltou.
+item: Um raio causa um surto na rede | DPS | Ele desvia o surto para a terra.
+item: Um motor trabalha um pouco acima da corrente nominal por muito tempo | Relé térmico | É ajustado para o motor.
+item: Dois fios se encostam e causam um curto na tomada | Disjuntor | A parte magnética atua rápido.
+```
+
 ### Partida de motores
 
 | Método | Tensão no motor | Corrente e torque de partida | Requisito |
@@ -40,6 +52,19 @@ A) metade da partida direta
 C) √3 vezes a partida direta
 D) um quarto da partida direta
 > Em estrela cada bobina recebe Vlinha/√3, e a corrente de linha cai para 1/3. O conjugado de partida também cai para 1/3.
+```
+
+```pratica
+tipo: conta
+id: partida
+unidade: A
+titulo: Corrente de partida
+var: n = 12..30 passo 6
+var: k = 6..8
+pedido: Um motor tem corrente nominal de {n} A e parte com {k} vezes esse valor.
+dica: Em estrela-triângulo, a corrente de partida cai para um terço.
+pergunta: Partida direta | n*k | {n} × {k} = {n*k} A
+pergunta: Partida estrela-triângulo | n*k/3 | {n*k} ÷ 3 = {n*k/3} A
 ```
 
 ### Comando e simbologia
@@ -66,31 +91,6 @@ Reversão de sentido: dois contatores trocam duas fases. Use intertravamento el�
 - Confundir relé térmico, que protege o motor, com disjuntor, que protege o circuito.
 
 ### Agora é com você
-
-```pratica
-tipo: classificar
-id: protecao
-titulo: Quem protege?
-pedido: Escolha o dispositivo principal para cada situação.
-grupos: Disjuntor | DR | DPS | Relé térmico
-item: Uma pessoa toca em uma parte energizada e há fuga para a terra | DR | Ele percebe a corrente que não voltou.
-item: Um raio causa um surto na rede | DPS | Ele desvia o surto para a terra.
-item: Um motor trabalha um pouco acima da corrente nominal por muito tempo | Relé térmico | É ajustado para o motor.
-item: Dois fios se encostam e causam um curto na tomada | Disjuntor | A parte magnética atua rápido.
-```
-
-```pratica
-tipo: conta
-id: partida
-unidade: A
-titulo: Corrente de partida
-var: n = 12..30 passo 6
-var: k = 6..8
-pedido: Um motor tem corrente nominal de {n} A e parte com {k} vezes esse valor.
-dica: Em estrela-triângulo, a corrente de partida cai para um terço.
-pergunta: Partida direta | n*k | {n} × {k} = {n*k} A
-pergunta: Partida estrela-triângulo | n*k/3 | {n*k} ÷ 3 = {n*k/3} A
-```
 
 ```pratica
 tipo: criar

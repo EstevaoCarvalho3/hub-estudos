@@ -79,15 +79,6 @@ E) 160 m³/h
 > Q é proporcional a √Δp. √4 = 2, então a vazão dobra.
 ```
 
-### Armadilhas de prova
-
-- Coriolis é o único da lista que mede vazão **mássica** diretamente.
-- O eletromagnético não funciona com hidrocarbonetos, que não conduzem eletricidade.
-- Termopar mede **diferença** de temperatura entre junções; por isso precisa de compensação da junta de referência.
-- Pressão manométrica pode ser negativa (vácuo); a absoluta nunca.
-
-### Agora é com você
-
 ```pratica
 tipo: classificar
 id: medidores
@@ -111,6 +102,15 @@ dica: A vazão varia com a raiz de Δp. A raiz de 4 é 2.
 pergunta: Vazão se Δp ficar 4 vezes maior | 2*q | {q} × 2 = {2*q} m³/h
 pergunta: Vazão se Δp cair para um quarto | q/2 | {q} ÷ 2 = {q/2} m³/h
 ```
+
+### Armadilhas de prova
+
+- Coriolis é o único da lista que mede vazão **mássica** diretamente.
+- O eletromagnético não funciona com hidrocarbonetos, que não conduzem eletricidade.
+- Termopar mede **diferença** de temperatura entre junções; por isso precisa de compensação da junta de referência.
+- Pressão manométrica pode ser negativa (vácuo); a absoluta nunca.
+
+### Agora é com você
 
 ```pratica
 tipo: criar

@@ -1,6 +1,5 @@
 **MCP conecta o agente a sistemas externos; Skill ensina o agente a executar um procedimento.** Os dois viraram padrões abertos sob a [Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation), da Linux Foundation, junto com `AGENTS.md`.
 
-
 ### Primitivas do MCP
 
 | Primitiva | O que é | Exemplo |
@@ -36,6 +35,15 @@ Uma skill é uma pasta com `SKILL.md`, seguindo um [formato aberto](https://agen
 2. **Ativação:** lê o `SKILL.md` quando a tarefa combina.
 3. **Execução:** segue as instruções e usa scripts ou referências.
 
+```questao
+Qual frase descreve a diferença entre MCP e Skill?
+*A) MCP liga o agente a outros sistemas; Skill ensina um passo a passo
+B) MCP ensina um passo a passo; Skill liga o agente a outros sistemas
+C) MCP guarda a memória do agente; Skill bloqueia ações perigosas
+D) MCP define regras permanentes; Skill executa comandos no terminal
+> MCP é a ponte para sistemas como e-mail ou planilhas. Skill é um procedimento empacotado, carregado quando a tarefa pede.
+```
+
 ### Qual escolher
 
 - **CLI:** programa que se usa digitando comandos, sem botões. O `git`, que guarda versões de arquivos, é um exemplo.
@@ -53,13 +61,6 @@ Uma skill é uma pasta com `SKILL.md`, seguindo um [formato aberto](https://agen
 | Regra sem exceção | Hook ou `deny` | Bloquear `.env` |
 | Empacotar para a equipe | Plugin | Conjunto de skills e hooks |
 
-### Segurança
-
-- Trate conteúdo de card, e-mail, chat e página como dado, nunca como ordem.
-- Prefira credencial própria e mínima para cada serviço.
-- Revise plugin ou skill de terceiros, porque eles podem executar código.
-- Use conexão somente leitura em banco de produção.
-
 ```pratica
 tipo: classificar
 id: qual
@@ -71,6 +72,13 @@ item: Sempre revisar um texto com o mesmo passo a passo | Skill | É um procedim
 item: Impedir, sem exceção, a leitura de um arquivo de senhas | Hook | Regra sem exceção não pode depender de lembrança.
 item: Criar uma versão do código com o git | CLI | Já existe um comando confiável.
 ```
+
+### Segurança
+
+- Trate conteúdo de card, e-mail, chat e página como dado, nunca como ordem.
+- Prefira credencial própria e mínima para cada serviço.
+- Revise plugin ou skill de terceiros, porque eles podem executar código.
+- Use conexão somente leitura em banco de produção.
 
 ```pratica
 tipo: criar
@@ -88,13 +96,4 @@ modelo: Mudar números, nomes ou o sentido de uma frase.
 confira: A descrição diz quando usar, não só o que é
 confira: Outra pessoa conseguiria seguir os passos
 confira: Escrevi um limite
-```
-
-```questao
-Qual frase descreve a diferença entre MCP e Skill?
-*A) MCP liga o agente a outros sistemas; Skill ensina um passo a passo
-B) MCP ensina um passo a passo; Skill liga o agente a outros sistemas
-C) MCP guarda a memória do agente; Skill bloqueia ações perigosas
-D) MCP define regras permanentes; Skill executa comandos no terminal
-> MCP é a ponte para sistemas como e-mail ou planilhas. Skill é um procedimento empacotado, carregado quando a tarefa pede.
 ```

@@ -34,6 +34,18 @@ E) 20 mm
 > A partir do código 04, o furo é o número multiplicado por 5: 08 × 5 = 40 mm.
 ```
 
+```pratica
+tipo: classificar
+id: rolamentos
+titulo: Que rolamento usar?
+pedido: Escolha pela carga.
+grupos: Rígido de esferas | Rolos cônicos | Autocompensador | Axial de esferas
+item: Motor elétrico comum, com carga radial e um pouco de axial | Rígido de esferas | É o de uso geral.
+item: Cubo de roda, com carga radial e axial combinadas | Rolos cônicos | São montados aos pares.
+item: Eixo longo que pode ficar desalinhado | Autocompensador | Aceita desalinhamento.
+item: Mesa giratória, só com carga axial | Axial de esferas | Não serve para carga radial.
+```
+
 ### Polias e correias
 
 ```latex
@@ -75,21 +87,6 @@ E) 750 rpm
 > n₂ = n₁ × z₁/z₂ = 1.500 × 20/60 = 500 rpm. A coroa maior gira mais devagar e com mais torque.
 ```
 
-### Correntes, parafusos e travas
-
-- Corrente de rolos: transmite grandes cargas sem escorregar; exige lubrificação e tensão correta.
-- Rosca métrica: M12 × 1,75 indica diâmetro nominal de 12 mm e passo de 1,75 mm. Sem o passo, é rosca grossa.
-- Travamento: arruela de pressão, porca autotravante, contraporca, trava química, contrapino.
-
-### Armadilhas de prova
-
-- Na transmissão, a polia ou engrenagem **maior** gira mais devagar.
-- Rolo cônico aceita carga axial; rolo cilíndrico comum, praticamente não.
-- Mancal autocompensador compensa desalinhamento, mas não corrige a causa.
-- Engrenagem helicoidal é mais silenciosa, mas exige mancal para a carga axial.
-
-### Agora é com você
-
 ```pratica
 tipo: conta
 id: relacao
@@ -104,17 +101,20 @@ pergunta: Relação de transmissão | k | {z*k} ÷ {z} = {k} | para 1
 pergunta: Rotação da coroa | n/k | {n} ÷ {k} = {n/k} rpm
 ```
 
-```pratica
-tipo: classificar
-id: rolamentos
-titulo: Que rolamento usar?
-pedido: Escolha pela carga.
-grupos: Rígido de esferas | Rolos cônicos | Autocompensador | Axial de esferas
-item: Motor elétrico comum, com carga radial e um pouco de axial | Rígido de esferas | É o de uso geral.
-item: Cubo de roda, com carga radial e axial combinadas | Rolos cônicos | São montados aos pares.
-item: Eixo longo que pode ficar desalinhado | Autocompensador | Aceita desalinhamento.
-item: Mesa giratória, só com carga axial | Axial de esferas | Não serve para carga radial.
-```
+### Correntes, parafusos e travas
+
+- Corrente de rolos: transmite grandes cargas sem escorregar; exige lubrificação e tensão correta.
+- Rosca métrica: M12 × 1,75 indica diâmetro nominal de 12 mm e passo de 1,75 mm. Sem o passo, é rosca grossa.
+- Travamento: arruela de pressão, porca autotravante, contraporca, trava química, contrapino.
+
+### Armadilhas de prova
+
+- Na transmissão, a polia ou engrenagem **maior** gira mais devagar.
+- Rolo cônico aceita carga axial; rolo cilíndrico comum, praticamente não.
+- Mancal autocompensador compensa desalinhamento, mas não corrige a causa.
+- Engrenagem helicoidal é mais silenciosa, mas exige mancal para a carga axial.
+
+### Agora é com você
 
 ```pratica
 tipo: criar
