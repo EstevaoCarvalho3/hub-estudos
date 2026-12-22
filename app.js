@@ -564,6 +564,11 @@ async function telaInicio() {
     <label class="combinado" for="combinado"><span>Meu combinado de estudo</span><input type="text" id="combinado" maxlength="120" placeholder="Ex.: depois do café, às 7h30, na mesa da sala, eu faço uma aula" value="${esc(estado.combinado).replace(/"/g, '&quot;')}"></label>
     <details class="lembrete"><summary>Quero um lembrete todo dia</summary><p class="aviso">Escolha a hora, baixe o arquivo e abra: ele cria um aviso diário no seu calendário. Para parar, apague o evento lá.</p>
       <div class="acoes"><label>Hora <input type="time" id="hora-lembrete" value="07:30"></label><button id="baixar-lembrete">Baixar lembrete</button></div></details>
+    ${document.querySelector('link[rel=manifest]') && !window.matchMedia('(display-mode: standalone)').matches ? `<details class="lembrete" id="instalar"><summary>Quero o ícone no meu celular</summary>
+      <p>O hub abre como um aplicativo. As aulas que você já abriu funcionam até sem internet.</p>
+      <ul><li><b>Android (Chrome):</b> menu ⋮, depois "Adicionar à tela inicial".</li><li><b>iPhone (Safari):</b> botão Compartilhar, depois "Adicionar à Tela de Início".</li></ul>
+      <p class="aviso">No iPhone, o ícone pode começar com o progresso zerado. Se você já estudou aqui, baixe o backup em Evolução e restaure lá.</p>
+      <div class="acoes" id="instalar-agora"></div></details>` : ''}
     <nav class="abas" aria-label="Tipos de trilha">${TIPOS.map((tipo) => `<a href="#/" data-ancora="${tipo.id}">${esc(tipo.titulo)}</a>`).join('')}</nav>
     ${secoes}`;
   document.getElementById('baixar-lembrete').onclick = () => {
@@ -572,6 +577,20 @@ async function telaInicio() {
       baixarArquivo('lembrete-de-estudo.ics', lembreteDiario(hora, estado.combinado), 'text/calendar');
     }
   };
+  const instalar = document.getElementById('instalar');
+  if (instalar) {
+    instalar.ontoggle = () => {
+      const alvo = document.getElementById('instalar-agora');
+      alvo.innerHTML = pedidoDeInstalar ? '<button class="principal">Instalar agora</button>' : '';
+      if (pedidoDeInstalar) {
+        alvo.querySelector('button').onclick = () => {
+          pedidoDeInstalar.prompt();
+          pedidoDeInstalar = null;
+          alvo.innerHTML = '';
+        };
+      }
+    };
+  }
   document.getElementById('combinado').oninput = (evento) => { estado.combinado = evento.target.value; salvar(); };
   document.getElementById('meta').onchange = (evento) => {
     estado.meta = Number(evento.target.value);
@@ -1511,6 +1530,16 @@ document.addEventListener('visibilitychange', () => {
     }
   }
 });
+// ícone na tela do celular e estudo sem internet. O artefato não tem manifesto, então fica de fora
+const instalavel = Boolean(document.querySelector('link[rel=manifest]')) && 'serviceWorker' in navigator;
+let pedidoDeInstalar = null;
+if (instalavel) {
+  navigator.serviceWorker.register('sw.js').catch((erro) => console.warn('Sem modo offline.', erro));
+  window.addEventListener('beforeinstallprompt', (evento) => {
+    evento.preventDefault();
+    pedidoDeInstalar = evento;
+  });
+}
 window.addEventListener('hashchange', rotear);
 atualizarSelo();
 rotear();
