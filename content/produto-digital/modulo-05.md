@@ -69,19 +69,6 @@ Sequência de dias, pontos e metas funcionam porque dão sensação de progresso
 - **Ranking humilha quem está atrás.** Prefira comparar a pessoa com ela mesma.
 - **Pontos que não refletem aprendizado** viram jogo pelo jogo. Dê pontos para ações que realmente ensinam, como responder e revisar.
 
-```pratica
-tipo: classificar
-id: ponto-que-ensina
-titulo: Este ponto ensina ou só enfeita?
-pedido: Um site de estudos dá pontos por estas ações.
-grupos: Ensina | Só enfeita
-item: Responder uma questão sem olhar o texto | Ensina | A pessoa puxa a resposta da memória.
-item: Abrir o site e fechar | Só enfeita | Nada foi praticado.
-item: Refazer dias depois o que errou | Ensina | Junta esforço de lembrar com intervalo.
-item: Trocar a cor do perfil | Só enfeita | Pode ser divertido, mas não é estudo.
-item: Reescrever um texto e deixá-lo mais claro | Ensina | A pessoa cria e corrige.
-```
-
 ### Aprender de verdade: duas técnicas com evidência
 
 - **Prática de recuperação:** tentar lembrar a resposta antes de vê-la fixa mais que reler. É o princípio dos flashcards e dos testes rápidos.
@@ -118,6 +105,19 @@ A) Reler o resumo várias vezes seguidas
 C) Grifar as partes importantes do texto
 D) Estudar várias horas no mesmo dia
 > Recuperar a informação da memória fortalece o aprendizado mais do que reler ou grifar.
+```
+
+```pratica
+tipo: classificar
+id: ponto-que-ensina
+titulo: Este ponto ensina ou só enfeita?
+pedido: Um site de estudos dá pontos por estas ações.
+grupos: Ensina | Só enfeita
+item: Responder uma questão sem olhar o texto | Ensina | A pessoa puxa a resposta da memória.
+item: Abrir o site e fechar | Só enfeita | Nada foi praticado.
+item: Refazer dias depois o que errou | Ensina | Junta esforço de lembrar com intervalo.
+item: Trocar a cor do perfil | Só enfeita | Pode ser divertido, mas não é estudo.
+item: Reescrever um texto e deixá-lo mais claro | Ensina | A pessoa cria e corrige.
 ```
 
 ### Reconquistar quem sumiu

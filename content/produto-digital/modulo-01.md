@@ -84,7 +84,7 @@ pedido: Alguém quer criar um aplicativo que monta o cardápio da semana. Invent
 campo: O que eu faço à mão | Sem programar
 campo: Com quem | Quantas pessoas, e onde as encontro
 campo: Sigo em frente se | Um número, escrito antes de começar
-modelo: Monto o cardápio de cada pessoa numa mensagem, todo domingo.
+modelo: Amanhã, monto o cardápio de sete dias de cada pessoa e envio por mensagem.
 modelo: Cinco colegas de trabalho que reclamam de não saber o que cozinhar.
 modelo: Três das cinco cozinharem pelo menos quatro dos pratos e pedirem o cardápio seguinte.
 confira: Dá para começar amanhã

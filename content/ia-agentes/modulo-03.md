@@ -123,12 +123,12 @@ confira: O controle evita um estrago sem volta
 ```
 
 ```questao
-Você quer ter certeza de que o agente não vai apagar as suas fotos. O que protege mais?
-A) Escrever "NUNCA apague" em letras maiúsculas nas instruções
-*B) Tirar dele a permissão de apagar arquivos
+Um agente vai preparar respostas para os seus e-mails. Você quer ter certeza de que ele não envia nada sozinho. O que protege mais?
+A) Escrever "NUNCA envie" em letras maiúsculas nas instruções
+*B) Tirar dele a permissão de enviar e-mails
 C) Pedir que ele confirme que entendeu a regra
 D) Repetir a regra no começo de cada conversa
-> Instrução é um pedido, e o modelo pode falhar. Sem a permissão, ele não consegue apagar, mesmo que erre.
+> Instrução é um pedido, e o modelo pode falhar. Sem a permissão, ele não consegue enviar, mesmo que erre.
 ```
 
 ### Três ritmos de autonomia

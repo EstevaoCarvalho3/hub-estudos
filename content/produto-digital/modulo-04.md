@@ -100,7 +100,7 @@ grupos: O anúncio | A página | O custo por cliente
 item: 10.000 pessoas viram, 20 clicaram | O anúncio | A taxa de cliques é 0,2%. A mensagem quase não chama atenção.
 item: 1.000 clicaram, 1 assinou | A página | As pessoas chegam, mas não se convencem.
 item: O cliente paga R$ 60 no total e custou R$ 90 | O custo por cliente | O CAC está maior que o LTV: cada venda dá prejuízo.
-item: O anúncio promete aula grátis e a página pede cartão | A página | Ela não entrega o que o anúncio prometeu.
+item: Muita gente clica, mas sai porque a página demora a abrir | A página | O anúncio funcionou. A pessoa desiste antes de ver a oferta.
 ```
 
 ### Testes A/B

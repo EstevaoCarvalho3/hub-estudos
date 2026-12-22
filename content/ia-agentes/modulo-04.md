@@ -90,7 +90,7 @@ D) Só roteamento, porque são três assuntos
 
 ### Por que menos passos
 
-Cada passo pode errar, e os erros se somam no caminho. Exemplo: com 50% de acerto em cada passo, dois passos seguidos dão certo em 0,5 × 0,5 = 0,25, ou 25% das vezes.
+Cada passo pode errar, e a chance de tudo dar certo diminui a cada passo. Exemplo: com 50% de acerto em cada passo, dois passos seguidos dão certo em 0,5 × 0,5 = 0,25, ou 25% das vezes.
 
 ```pratica
 tipo: conta
@@ -103,7 +103,7 @@ pergunta: Chance de 2 passos darem certo | p*p/100 | {p} × {p/100} = {p*p/100}%
 pergunta: Chance de 3 passos darem certo | p*p*p/10000 | {p*p/100} × {p/100} = {p*p*p/10000}% | %
 ```
 
-Uma conferência no meio do caminho quebra essa conta: o erro é corrigido antes de seguir.
+Uma conferência no meio do caminho muda essa conta: ela pode achar o erro antes de seguir.
 
 ### Limites que evitam desperdício
 

@@ -80,7 +80,7 @@ Exemplo: 200 pedidos de 5 mil tokens cada, a US$ 2 por milhão.
 ```pratica
 tipo: conta
 id: custo
-titulo: A conta do mês
+titulo: A conta de 100 pedidos
 var: e = 10..50 passo 10
 var: s = 1..5
 pedido: Um modelo cobra US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de saída. Você faz 100 pedidos. Cada um envia {e} mil tokens e recebe {s} mil.

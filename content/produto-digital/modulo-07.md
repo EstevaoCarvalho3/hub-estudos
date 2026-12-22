@@ -84,10 +84,10 @@ Outra técnica, boa para fechar o escopo de uma versão, divide os itens em quat
 tipo: classificar
 id: cortar
 titulo: O que entra na primeira versão?
-pedido: Você vai lançar um site de cartões de estudo para cinco amigos. O objetivo é saber se eles voltam por duas semanas.
+pedido: Você vai lançar um site de cartões de estudo para cinco amigos. O objetivo é saber se eles voltam por duas semanas. Aqui usamos só três dos quatro grupos.
 grupos: Must | Could | Won't
 item: Mostrar um cartão e a resposta | Must | Sem isso não existe produto.
-item: Guardar quais cartões a pessoa errou | Must | Sem isso, ela não tem motivo para voltar amanhã.
+item: Registrar em que dias cada amigo entrou | Must | Sem isso, você não sabe se eles voltaram.
 item: Escolher a cor dos cartões | Could | Agradável, se sobrar tempo.
 item: Cobrar assinatura | Won't | O objetivo agora é saber se voltam. Cobrar fica para depois.
 item: Aplicativo na loja do celular | Won't | Custa muito e não ajuda a responder à pergunta.
