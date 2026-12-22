@@ -54,6 +54,36 @@ pergunta: Coeficiente de segurança | 250/t | 250 ÷ {t} = {250/t} | vezes
 
 ### Diagrama tensão-deformação
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 310" role="img" aria-label="Curva de tensão por deformação de um aço dúctil. Sobe em reta no trecho elástico, fica plana no escoamento, sobe em curva no encruamento até o limite de resistência e cai na estricção até romper. Embaixo, a barra alonga e afina no fim.">
+<g fill="currentColor" font-size="14">
+<path d="M36 200L74 98V200Z" fill="#1f63c4" opacity="0.35"/>
+<line x1="36" y1="200" x2="36" y2="31" stroke="currentColor" stroke-width="2.5" /><path d="M36 22L41 31L31.1 31Z" fill="currentColor"/>
+<line x1="36" y1="200" x2="323" y2="200" stroke="currentColor" stroke-width="2.5" /><path d="M332 200L323 204.9L323 195.1Z" fill="currentColor"/>
+<line x1="74" y1="98" x2="74" y2="200" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+<line x1="142" y1="98" x2="142" y2="200" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+<line x1="250" y1="58" x2="250" y2="200" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity=".6"/>
+<path d="M36 200L74 98L82 102L142 98C170 76 205 58 250 58C278 58 298 70 314 92" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<circle cx="250" cy="58" r="6" fill="#e8590c" stroke="none" stroke-width="0" />
+<line x1="307" y1="85" x2="321" y2="99" stroke="currentColor" stroke-width="3" />
+<line x1="321" y1="85" x2="307" y2="99" stroke="currentColor" stroke-width="3" />
+<text x="44" y="30" font-size="13">Tensão</text>
+<text x="250" y="42" font-size="13" text-anchor="middle">Limite de resistência</text>
+<text x="314" y="118" font-size="13" text-anchor="middle">rompe</text>
+<text x="60" y="190" text-anchor="middle" font-weight="700">1</text>
+<text x="108" y="190" text-anchor="middle" font-weight="700">2</text>
+<text x="196" y="190" text-anchor="middle" font-weight="700">3</text>
+<text x="286" y="190" text-anchor="middle" font-weight="700">4</text>
+<path d="M41 228h28v12h-28Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".2"/>
+<path d="M89 228h38v12h-38Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".2"/>
+<path d="M171 228h50v12h-50Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".2"/>
+<path d="M256 228h23q7 5 14 0h23v12h-23q-7 -5 -14 0h-23Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".2"/>
+<text x="332" y="218" font-size="13" text-anchor="end">Deformação</text>
+<text x="36" y="274" font-size="13">1 Elástico</text>
+<text x="36" y="296" font-size="13">2 Escoamento</text>
+<text x="190" y="274" font-size="13">3 Encruamento</text>
+<text x="190" y="296" font-size="13">4 Estricção</text>
+</g></svg><figcaption>Depois do pico, a barra afina em um ponto e rompe.</figcaption></figure>
+
 1. **Regime elástico:** a deformação desaparece quando a carga é retirada. Vale a Lei de Hooke (σ = E·ε) até o limite de proporcionalidade.
 2. **Escoamento:** o material deforma sem aumento significativo de carga. Quando não há patamar visível, usa-se o limite convencional de 0,2%.
 3. **Encruamento:** a tensão volta a subir até o limite de resistência (máximo do gráfico).

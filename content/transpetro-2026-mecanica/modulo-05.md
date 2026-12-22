@@ -24,6 +24,68 @@ item: Só apoiar uma roda, sem transmitir torque | Eixo | Quem transmite torque 
 
 **Mancal** é o apoio onde o eixo gira. **Rolamento** é um mancal com esferas ou rolos dentro.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 298" role="img" aria-label="O mesmo eixo apoiado em dois rolamentos, duas vezes. Em cima, a carga radial empurra o eixo de lado, para baixo. Embaixo, a carga axial empurra pela ponta, ao longo do eixo.">
+<g fill="currentColor" font-size="14">
+<text x="12" y="20" font-weight="700">Carga radial</text>
+<path d="M40 75H103V67H237V75H300V101H237V109H103V101H40Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".12"/>
+<line x1="28" y1="88" x2="312" y2="88" stroke="currentColor" stroke-width="1" stroke-dasharray="10 3 2 3" opacity=".6"/>
+<rect x="77" y="41" width="26" height="9" fill="#1f63c4" opacity="0.4"/>
+<rect x="77" y="41" width="26" height="34" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="77" y="41" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="77" y="41" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="77" y="66" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="77" y="66" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="90" cy="58" r="7" fill="currentColor" stroke="none" stroke-width="0" fill-opacity=".55"/>
+<line x1="70" y1="41" x2="110" y2="41" stroke="currentColor" stroke-width="4" />
+<rect x="77" y="101" width="26" height="9" fill="#1f63c4" opacity="0.4"/>
+<rect x="77" y="101" width="26" height="34" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="77" y="101" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="77" y="101" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="77" y="126" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="77" y="126" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="90" cy="118" r="7" fill="currentColor" stroke="none" stroke-width="0" fill-opacity=".55"/>
+<line x1="70" y1="135" x2="110" y2="135" stroke="currentColor" stroke-width="4" />
+<rect x="237" y="41" width="26" height="9" fill="#1f63c4" opacity="0.4"/>
+<rect x="237" y="41" width="26" height="34" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="237" y="41" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="237" y="41" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="237" y="66" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="237" y="66" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="250" cy="58" r="7" fill="currentColor" stroke="none" stroke-width="0" fill-opacity=".55"/>
+<line x1="230" y1="41" x2="270" y2="41" stroke="currentColor" stroke-width="4" />
+<rect x="237" y="101" width="26" height="9" fill="#1f63c4" opacity="0.4"/>
+<rect x="237" y="101" width="26" height="34" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="237" y="101" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="237" y="101" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="237" y="126" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="237" y="126" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="250" cy="118" r="7" fill="currentColor" stroke="none" stroke-width="0" fill-opacity=".55"/>
+<line x1="230" y1="135" x2="270" y2="135" stroke="currentColor" stroke-width="4" />
+<line x1="170" y1="22" x2="170" y2="52" stroke="#e8590c" stroke-width="4" /><path d="M170 64L163.4 52L176.6 52Z" fill="#e8590c"/>
+<text x="170" y="150" text-anchor="middle" font-size="13">empurra de lado</text>
+<text x="12" y="176" font-weight="700">Carga axial</text>
+<path d="M40 223H103V215H237V223H300V249H237V257H103V249H40Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".12"/>
+<line x1="28" y1="236" x2="312" y2="236" stroke="currentColor" stroke-width="1" stroke-dasharray="10 3 2 3" opacity=".6"/>
+<rect x="77" y="189" width="26" height="9" fill="#1f63c4" opacity="0.4"/>
+<rect x="77" y="189" width="26" height="34" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="77" y="189" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="77" y="189" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="77" y="214" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="77" y="214" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="90" cy="206" r="7" fill="currentColor" stroke="none" stroke-width="0" fill-opacity=".55"/>
+<line x1="70" y1="189" x2="110" y2="189" stroke="currentColor" stroke-width="4" />
+<rect x="77" y="249" width="26" height="9" fill="#1f63c4" opacity="0.4"/>
+<rect x="77" y="249" width="26" height="34" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="77" y="249" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="77" y="249" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="77" y="274" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="77" y="274" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="90" cy="266" r="7" fill="currentColor" stroke="none" stroke-width="0" fill-opacity=".55"/>
+<line x1="70" y1="283" x2="110" y2="283" stroke="currentColor" stroke-width="4" />
+<rect x="237" y="189" width="26" height="9" fill="#1f63c4" opacity="0.4"/>
+<rect x="237" y="189" width="26" height="34" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="237" y="189" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="237" y="189" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="237" y="214" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="237" y="214" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="250" cy="206" r="7" fill="currentColor" stroke="none" stroke-width="0" fill-opacity=".55"/>
+<line x1="230" y1="189" x2="270" y2="189" stroke="currentColor" stroke-width="4" />
+<rect x="237" y="249" width="26" height="9" fill="#1f63c4" opacity="0.4"/>
+<rect x="237" y="249" width="26" height="34" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="237" y="249" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="237" y="249" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="237" y="274" width="26" height="9" fill="#1f63c4" opacity="0.45"/><rect x="237" y="274" width="26" height="9" fill="none" stroke="currentColor" stroke-width="2"/>
+<circle cx="250" cy="266" r="7" fill="currentColor" stroke="none" stroke-width="0" fill-opacity=".55"/>
+<line x1="230" y1="283" x2="270" y2="283" stroke="currentColor" stroke-width="4" />
+<line x1="4" y1="236" x2="26" y2="236" stroke="#e8590c" stroke-width="4" /><path d="M38 236L26 242.6L26 229.4Z" fill="#e8590c"/>
+<text x="170" y="280" text-anchor="middle" font-size="13">ao longo do eixo</text>
+</g></svg><figcaption>Radial aperta de lado; axial empurra pela ponta.</figcaption></figure>
+
 - **Carga radial:** empurra o eixo de lado. É o peso da bicicleta sobre a roda.
 - **Carga axial:** empurra ao longo do eixo. É o seu peso sobre um banco giratório.
 

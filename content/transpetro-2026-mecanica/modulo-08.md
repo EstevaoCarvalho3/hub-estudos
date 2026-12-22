@@ -52,6 +52,41 @@ confira: O outro fala de velocidade ou limpeza
 
 ### Bombas
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 242" role="img" aria-label="Duas bombas em corte. Na centrífuga, o líquido entra no centro do rotor que gira e é lançado para fora, saindo por cima. Na de engrenagens, o líquido vai preso entre os dentes e a carcaça, da esquerda para a direita.">
+<g fill="currentColor" font-size="14">
+<text x="84" y="20" text-anchor="middle" font-weight="700">Centrífuga</text>
+<text x="254" y="20" text-anchor="middle" font-weight="700">Deslocamento positivo</text>
+<path d="M111.6 48V89.1L111.6 89.1L105.8 84.3L99.1 80.6L91.8 78L84 76.8L76.1 77L68.2 78.5L60.6 81.4L53.5 85.7L47.3 91.2L42 97.8L37.9 105.2L35.2 113.4L33.9 122L34.1 130.8L35.9 139.5L39.2 147.9L43.9 155.6L50 162.5L57.3 168.3L65.5 172.7L74.5 175.7L84 177.1L93.7 176.8L103.2 174.8L112.4 171.1L120.8 165.9L128.3 159.2L134.5 151.2L139.4 142.1L142.5 132.3L144 122V48Z" fill="#1f63c4" opacity="0.35"/>
+<path d="M111.6 48V89.1L111.6 89.1L105.8 84.3L99.1 80.6L91.8 78L84 76.8L76.1 77L68.2 78.5L60.6 81.4L53.5 85.7L47.3 91.2L42 97.8L37.9 105.2L35.2 113.4L33.9 122L34.1 130.8L35.9 139.5L39.2 147.9L43.9 155.6L50 162.5L57.3 168.3L65.5 172.7L74.5 175.7L84 177.1L93.7 176.8L103.2 174.8L112.4 171.1L120.8 165.9L128.3 159.2L134.5 151.2L139.4 142.1L142.5 132.3L144 122V48" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M97,122Q108.7,125.7 111.1,147.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<path d="M90.5,133.3Q93.1,145.3 75.7,158.1" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<path d="M77.5,133.3Q68.4,141.5 48.6,132.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<path d="M71,122Q59.3,118.3 56.9,96.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<path d="M77.5,110.7Q74.9,98.7 92.3,85.9" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<path d="M90.5,110.7Q99.6,102.5 119.4,111.2" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<circle cx="84" cy="122" r="9" fill="#e8590c" stroke="none" stroke-width="0" />
+<line x1="127.8" y1="78" x2="127.8" y2="51" stroke="#e8590c" stroke-width="3.5" /><path d="M127.8 40L133.8 51L121.8 51Z" fill="#e8590c"/>
+<path d="M196 108H221.5A36 36 0 1 1 286.5 108H312V136H286.5A36 36 0 1 1 221.5 136H196Z" fill="#1f63c4" opacity="0.35"/>
+<path d="M196 108H221.5A36 36 0 1 1 286.5 108H312M196 136H221.5A36 36 0 1 0 286.5 136H312" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M258.3 115.6L257.3 125.8L250.7 125.8L249.7 115.6L244.2 113.8L237.4 121.5L232 117.6L237.2 108.7L233.8 104.1L223.8 106.3L221.8 100L231.2 95.9L231.2 90.1L221.8 86L223.8 79.7L233.8 81.9L237.2 77.3L232 68.4L237.4 64.5L244.2 72.2L249.7 70.4L250.7 60.2L257.3 60.2L258.3 70.4L263.8 72.2L270.6 64.5L276 68.4L270.8 77.3L274.2 81.9L284.2 79.7L286.2 86L276.8 90.1L276.8 95.9L286.2 100L284.2 106.3L274.2 104.1L270.8 108.7L276 117.6L270.6 121.5L263.8 113.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".25"/>
+<path d="M251.1 173.8L247 183.2L240.7 181.2L242.9 171.2L238.3 167.8L229.4 173L225.5 167.6L233.2 160.8L231.4 155.3L221.2 154.3L221.2 147.7L231.4 146.7L233.2 141.2L225.5 134.4L229.4 129L238.3 134.2L242.9 130.8L240.7 120.8L247 118.8L251.1 128.2L256.9 128.2L261 118.8L267.3 120.8L265.1 130.8L269.7 134.2L278.6 129L282.5 134.4L274.8 141.2L276.6 146.7L286.8 147.7L286.8 154.3L276.6 155.3L274.8 160.8L282.5 167.6L278.6 173L269.7 167.8L265.1 171.2L267.3 181.2L261 183.2L256.9 173.8Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".25"/>
+<path d="M233 81.4L222.1 78.7A35 35 0 0 1 230.5 67L236.5 76.6Z" fill="#e8590c"/>
+<path d="M243.8 71.3L236.6 62.7A35 35 0 0 1 250.3 58.2L249.5 69.4Z" fill="#e8590c"/>
+<path d="M258.5 69.4L257.7 58.2A35 35 0 0 1 271.4 62.7L264.2 71.3Z" fill="#e8590c"/>
+<path d="M271.5 76.6L277.5 67A35 35 0 0 1 285.9 78.7L275 81.4Z" fill="#e8590c"/>
+<path d="M270.4 168.5L280 174.5A35 35 0 0 1 268.3 182.9L265.6 172Z" fill="#e8590c"/>
+<path d="M257 174.8L261.2 185.3A35 35 0 0 1 246.8 185.3L251 174.8Z" fill="#e8590c"/>
+<path d="M242.4 172L239.7 182.9A35 35 0 0 1 228 174.5L237.6 168.5Z" fill="#e8590c"/>
+<circle cx="254" cy="93" r="4" fill="currentColor" stroke="none" stroke-width="0" />
+<circle cx="254" cy="151" r="4" fill="currentColor" stroke="none" stroke-width="0" />
+<line x1="180" y1="122" x2="201" y2="122" stroke="currentColor" stroke-width="3" /><path d="M210 122L201 127L201 117Z" fill="currentColor"/>
+<line x1="298" y1="122" x2="319" y2="122" stroke="currentColor" stroke-width="3" /><path d="M328 122L319 127L319 117Z" fill="currentColor"/>
+<text x="84" y="212" text-anchor="middle" font-size="13">entra no centro,</text>
+<text x="84" y="230" text-anchor="middle" font-size="13">sai pela borda</text>
+<text x="254" y="212" text-anchor="middle" font-size="13">vai preso entre os</text>
+<text x="254" y="230" text-anchor="middle" font-size="13">dentes e a carcaça</text>
+</g></svg><figcaption>Uma lança o líquido; a outra carrega porções fixas.</figcaption></figure>
+
 | Tipo | Como funciona | Cuidados |
 | --- | --- | --- |
 | Centrífuga | O rotor transfere energia cinética ao líquido | Precisa estar cheia de líquido para partir (escorva). Parte com a válvula de descarga fechada para reduzir a potência de partida |

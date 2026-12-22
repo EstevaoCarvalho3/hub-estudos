@@ -83,6 +83,28 @@ item: A água acelera quando você aperta a ponta da mangueira | Continuidade | 
 
 **p** é a pressão, **v** a velocidade, **z** a altura do tubo, **ρ** a massa específica e **g** a gravidade. Cada parcela é uma altura em metros. Sem perdas, a soma é a mesma nos dois pontos.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 282" role="img" aria-label="Tubo que estreita no meio. Na entrada larga, a seta de velocidade é curta e a coluna de líquido é alta. Na garganta, a seta é três vezes mais longa e a coluna é baixa.">
+<g fill="currentColor" font-size="14">
+<path d="M10 170H110C130 170 135 183 150 183H215C235 183 260 170 285 170H330V230H285C260 230 235 217 215 217H150C135 217 130 230 110 230H10Z" fill="#1f63c4" opacity="0.3"/>
+<rect x="52" y="62" width="16" height="108" fill="#1f63c4" opacity="0.3"/>
+<rect x="174" y="130" width="16" height="53" fill="#1f63c4" opacity="0.3"/>
+<path d="M10 170H52V34M68 34V170H110C130 170 135 183 150 183H174V34M190 34V183H215C235 183 260 170 285 170H330" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+<path d="M10 230H110C130 230 135 217 150 217H215C235 217 260 230 285 230H330" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" />
+<line x1="52" y1="62" x2="68" y2="62" stroke="#e8590c" stroke-width="3.5" />
+<line x1="174" y1="130" x2="190" y2="130" stroke="#e8590c" stroke-width="3.5" />
+<line x1="68" y1="62" x2="174" y2="62" stroke="currentColor" stroke-width="1" stroke-dasharray="5 4" opacity=".5"/>
+<line x1="49" y1="200" x2="63" y2="200" stroke="currentColor" stroke-width="3.5" /><path d="M73 200L63 205.5L63 194.5Z" fill="currentColor"/>
+<line x1="146" y1="200" x2="208" y2="200" stroke="currentColor" stroke-width="3.5" /><path d="M218 200L208 205.5L208 194.5Z" fill="currentColor"/>
+<text x="78" y="86" font-size="13">pressão</text>
+<text x="78" y="104" font-weight="700">alta</text>
+<text x="200" y="118" font-size="13">pressão</text>
+<text x="200" y="136" font-weight="700">baixa</text>
+<text x="61" y="254" text-anchor="middle" font-size="13">devagar</text>
+<text x="182" y="254" text-anchor="middle" font-weight="700">rápido</text>
+<text x="61" y="274" text-anchor="middle" font-size="13">área grande</text>
+<text x="182" y="274" text-anchor="middle" font-size="13">área pequena</text>
+</g></svg><figcaption>Na garganta, a água corre mais e a pressão cai.</figcaption></figure>
+
 No Venturi horizontal, a velocidade aumenta na garganta e a pressão cai:
 
 ```latex

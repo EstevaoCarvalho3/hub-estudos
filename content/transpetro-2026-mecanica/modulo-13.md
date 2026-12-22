@@ -16,6 +16,37 @@ No 1º diedro, imagine uma caixa deitada na folha, com a frente virada para voc�
 
 A vista frontal é a principal e deve mostrar a peça com o máximo de detalhes. Use só as vistas necessárias.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 318" role="img" aria-label="Uma peça em degrau e suas três vistas no primeiro diedro. A vista frontal é a referência. A superior fica embaixo dela e a lateral esquerda fica à direita dela.">
+<g fill="currentColor" font-size="14">
+<path d="M148 78H192V48H236V108H148Z" fill="#1f63c4" opacity="0.4"/>
+<path d="M148 78h44l-34 -24h-44Z" fill="#e8590c" opacity="0.5"/>
+<path d="M192 48h44l-34 -24h-44Z" fill="#e8590c" opacity="0.5"/>
+<path d="M148 78H192V48H236V108H148Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<path d="M148 78l-34 -24h44M148 108l-34 -24v-30M192 48l-34 -24h44l34 24M158 24v30l34 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<line x1="174" y1="2" x2="174" y2="12" stroke="currentColor" stroke-width="3" /><path d="M174 20L169.6 12L178.4 12Z" fill="currentColor"/>
+<line x1="74" y1="84" x2="97" y2="84" stroke="currentColor" stroke-width="3" /><path d="M106 84L97 89L97 79Z" fill="currentColor"/>
+<line x1="192" y1="140" x2="192" y2="123" stroke="currentColor" stroke-width="3" /><path d="M192 114L196.9 123L187.1 123Z" fill="currentColor"/>
+<text x="184" y="14" font-size="13">de cima</text>
+<text x="68" y="80" font-size="13" text-anchor="end">da</text>
+<text x="68" y="96" font-size="13" text-anchor="end">esquerda</text>
+<text x="204" y="136" font-size="13">de frente</text>
+<path d="M60 194h44v-30h44v60h-88Z" fill="#1f63c4" opacity="0.4"/>
+<path d="M60 194h44v-30h44v60h-88Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<rect x="60" y="250" width="44" height="40" fill="#e8590c" opacity="0.5"/><rect x="60" y="250" width="44" height="40" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="104" y="250" width="44" height="40" fill="#e8590c" opacity="0.5"/><rect x="104" y="250" width="44" height="40" fill="none" stroke="currentColor" stroke-width="2"/>
+<rect x="190" y="164" width="40" height="60" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="190" y1="194" x2="230" y2="194" stroke="currentColor" stroke-width="2" />
+<line x1="60" y1="224" x2="60" y2="250" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+<line x1="148" y1="224" x2="148" y2="250" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+<line x1="148" y1="164" x2="190" y2="164" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+<line x1="148" y1="224" x2="190" y2="224" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".6"/>
+<text x="52" y="198" font-size="13" text-anchor="end">Frontal</text>
+<text x="104" y="310" text-anchor="middle" font-weight="700">Superior, embaixo</text>
+<text x="240" y="186" font-weight="700">Lateral</text>
+<text x="240" y="204" font-weight="700">esquerda,</text>
+<text x="240" y="222" font-weight="700">à direita</text>
+</g></svg><figcaption>No 1º diedro, a vista de cima fica embaixo.</figcaption></figure>
+
 ### Linhas
 
 | Linha | Uso |

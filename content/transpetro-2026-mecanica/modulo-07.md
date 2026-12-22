@@ -6,6 +6,33 @@ Cobre o item 10 do edital. Em 2023 caíram 2 questões, ambas de classificação
 
 Lubrificar reduz atrito e desgaste, retira calor, limpa, protege contra corrosão e ajuda a vedar.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 274" role="img" aria-label="Três pares de superfícies ásperas com óleo no meio. No regime limite, quase todas as pontas se tocam. No misto, só algumas. No hidrodinâmico, o óleo separa tudo.">
+<g fill="currentColor" font-size="14">
+<text x="20" y="20" font-weight="700">Limite</text>
+<text x="320" y="20" font-size="13" text-anchor="end">muitas pontas se tocam</text>
+<path d="M20 62L38.8 54L57.5 62L76.3 53L95 62L113.8 55L132.5 62L151.3 56L170 62L188.8 53L207.5 62L226.3 54L245 62L263.8 55L282.5 62L301.3 54L320 62L320 46L301.3 51L282.5 46L263.8 55L245 46L226.3 54L207.5 46L188.8 53L170 46L151.3 53L132.5 46L113.8 55L95 46L76.3 53L57.5 46L38.8 54L20 46Z" fill="#1f63c4" opacity="0.45"/>
+<path d="M20 36V46L20 46L38.8 54L57.5 46L76.3 53L95 46L113.8 55L132.5 46L151.3 53L170 46L188.8 53L207.5 46L226.3 54L245 46L263.8 55L282.5 46L301.3 51L320 46V36Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".15"/>
+<path d="M20 72V62L20 62L38.8 54L57.5 62L76.3 53L95 62L113.8 55L132.5 62L151.3 56L170 62L188.8 53L207.5 62L226.3 54L245 62L263.8 55L282.5 62L301.3 54L320 62V72Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".15"/>
+<circle cx="38.8" cy="54" r="6" fill="none" stroke="#e8590c" stroke-width="3" />
+<circle cx="76.3" cy="53" r="6" fill="none" stroke="#e8590c" stroke-width="3" />
+<circle cx="113.8" cy="55" r="6" fill="none" stroke="#e8590c" stroke-width="3" />
+<circle cx="188.8" cy="53" r="6" fill="none" stroke="#e8590c" stroke-width="3" />
+<circle cx="226.3" cy="54" r="6" fill="none" stroke="#e8590c" stroke-width="3" />
+<circle cx="263.8" cy="55" r="6" fill="none" stroke="#e8590c" stroke-width="3" />
+<text x="20" y="106" font-weight="700">Misto</text>
+<text x="320" y="106" font-size="13" text-anchor="end">poucas pontas se tocam</text>
+<path d="M20 153L38.8 145L57.5 153L76.3 144L95 153L113.8 146L132.5 153L151.3 141L170 153L188.8 145L207.5 153L226.3 146L245 153L263.8 142L282.5 153L301.3 145L320 153L320 132L301.3 138L282.5 132L263.8 142L245 132L226.3 140L207.5 132L188.8 139L170 132L151.3 141L132.5 132L113.8 140L95 132L76.3 138L57.5 132L38.8 139L20 132Z" fill="#1f63c4" opacity="0.45"/>
+<path d="M20 122V132L20 132L38.8 139L57.5 132L76.3 138L95 132L113.8 140L132.5 132L151.3 141L170 132L188.8 139L207.5 132L226.3 140L245 132L263.8 142L282.5 132L301.3 138L320 132V122Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".15"/>
+<path d="M20 163V153L20 153L38.8 145L57.5 153L76.3 144L95 153L113.8 146L132.5 153L151.3 141L170 153L188.8 145L207.5 153L226.3 146L245 153L263.8 142L282.5 153L301.3 145L320 153V163Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".15"/>
+<circle cx="151.3" cy="141" r="6" fill="none" stroke="#e8590c" stroke-width="3" />
+<circle cx="263.8" cy="142" r="6" fill="none" stroke="#e8590c" stroke-width="3" />
+<text x="20" y="196" font-weight="700">Hidrodinâmico</text>
+<text x="320" y="196" font-size="13" text-anchor="end">o óleo separa tudo</text>
+<path d="M20 256L38.8 248L57.5 256L76.3 247L95 256L113.8 249L132.5 256L151.3 246L170 256L188.8 247L207.5 256L226.3 248L245 256L263.8 246L282.5 256L301.3 248L320 256L320 222L301.3 228L282.5 222L263.8 231L245 222L226.3 230L207.5 222L188.8 229L170 222L151.3 231L132.5 222L113.8 231L95 222L76.3 229L57.5 222L38.8 230L20 222Z" fill="#1f63c4" opacity="0.45"/>
+<path d="M20 212V222L20 222L38.8 230L57.5 222L76.3 229L95 222L113.8 231L132.5 222L151.3 231L170 222L188.8 229L207.5 222L226.3 230L245 222L263.8 231L282.5 222L301.3 228L320 222V212Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".15"/>
+<path d="M20 266V256L20 256L38.8 248L57.5 256L76.3 247L95 256L113.8 249L132.5 256L151.3 246L170 256L188.8 247L207.5 256L226.3 248L245 256L263.8 246L282.5 256L301.3 248L320 256V266Z" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill-opacity=".15"/>
+</g></svg><figcaption>Quanto mais grossa a película, menos metal toca metal.</figcaption></figure>
+
 | Regime | O que acontece |
 | --- | --- |
 | Limite | Película muito fina; as rugosidades se tocam. Típico na partida e em baixa rotação |

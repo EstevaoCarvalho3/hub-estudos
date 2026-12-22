@@ -93,6 +93,61 @@ Turbinas a vapor podem ser de **ação** (a expansão ocorre só nos bocais) ou 
 
 Ordem dos quatro tempos: **admissão, compressão, expansão (combustão) e escape**. O motor de quatro tempos completa o ciclo em duas voltas do virabrequim; o de dois tempos, em uma.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 246" role="img" aria-label="Quatro cilindros em ordem. Admissão: válvula de admissão aberta, pistão desce. Compressão: válvulas fechadas, pistão sobe. Expansão: válvulas fechadas, pistão desce. Escape: válvula de escape aberta, pistão sobe.">
+<g fill="currentColor" font-size="14">
+<text x="44" y="18" text-anchor="middle" font-weight="700">1</text>
+<rect x="16" y="62" width="56" height="50" fill="#1f63c4" opacity="0.25"/>
+<path d="M16 170V62H20M40 62H48M68 62H72V170" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<line x1="30" y1="42" x2="30" y2="74" stroke="currentColor" stroke-width="2.5" />
+<line x1="21" y1="74" x2="39" y2="74" stroke="currentColor" stroke-width="4" />
+<line x1="58" y1="42" x2="58" y2="63" stroke="currentColor" stroke-width="2.5" />
+<line x1="49" y1="63" x2="67" y2="63" stroke="currentColor" stroke-width="4" />
+<rect x="18" y="112" width="52" height="22" fill="currentColor" opacity="0.25"/><rect x="18" y="112" width="52" height="22" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="44" y1="134" x2="44" y2="142" stroke="currentColor" stroke-width="0" />
+<line x1="44" y1="140" x2="44" y2="159" stroke="#e8590c" stroke-width="3.5" /><path d="M44 170L38 159L50 159Z" fill="#e8590c"/>
+<text x="44" y="214" text-anchor="middle" font-size="13">Admissão</text>
+<text x="44" y="234" text-anchor="middle" font-size="13" font-weight="700">desce</text>
+<text x="128" y="18" text-anchor="middle" font-weight="700">2</text>
+<rect x="100" y="62" width="56" height="26" fill="#1f63c4" opacity="0.6"/>
+<path d="M100 170V62H104M124 62H132M152 62H156V170" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<line x1="114" y1="42" x2="114" y2="63" stroke="currentColor" stroke-width="2.5" />
+<line x1="105" y1="63" x2="123" y2="63" stroke="currentColor" stroke-width="4" />
+<line x1="142" y1="42" x2="142" y2="63" stroke="currentColor" stroke-width="2.5" />
+<line x1="133" y1="63" x2="151" y2="63" stroke="currentColor" stroke-width="4" />
+<rect x="102" y="88" width="52" height="22" fill="currentColor" opacity="0.25"/><rect x="102" y="88" width="52" height="22" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="128" y1="110" x2="128" y2="118" stroke="currentColor" stroke-width="0" />
+<line x1="128" y1="146" x2="128" y2="127" stroke="#e8590c" stroke-width="3.5" /><path d="M128 116L134.1 127L122 127Z" fill="#e8590c"/>
+<text x="128" y="214" text-anchor="middle" font-size="13">Compressão</text>
+<text x="128" y="234" text-anchor="middle" font-size="13" font-weight="700">sobe</text>
+<text x="212" y="18" text-anchor="middle" font-weight="700">3</text>
+<rect x="184" y="62" width="56" height="46" fill="#1f63c4" opacity="0.35"/>
+<path d="M184 170V62H188M208 62H216M236 62H240V170" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<line x1="198" y1="42" x2="198" y2="63" stroke="currentColor" stroke-width="2.5" />
+<line x1="189" y1="63" x2="207" y2="63" stroke="currentColor" stroke-width="4" />
+<line x1="226" y1="42" x2="226" y2="63" stroke="currentColor" stroke-width="2.5" />
+<line x1="217" y1="63" x2="235" y2="63" stroke="currentColor" stroke-width="4" />
+<rect x="186" y="108" width="52" height="22" fill="currentColor" opacity="0.25"/><rect x="186" y="108" width="52" height="22" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="212" y1="130" x2="212" y2="138" stroke="currentColor" stroke-width="0" />
+<line x1="212" y1="136" x2="212" y2="155" stroke="#e8590c" stroke-width="3.5" /><path d="M212 166L205.9 155L218.1 155Z" fill="#e8590c"/>
+<text x="212" y="214" text-anchor="middle" font-size="13">Expansão</text>
+<text x="212" y="234" text-anchor="middle" font-size="13" font-weight="700">desce</text>
+<text x="296" y="18" text-anchor="middle" font-weight="700">4</text>
+<rect x="268" y="62" width="56" height="42" fill="#1f63c4" opacity="0.25"/>
+<path d="M268 170V62H272M292 62H300M320 62H324V170" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<line x1="282" y1="42" x2="282" y2="63" stroke="currentColor" stroke-width="2.5" />
+<line x1="273" y1="63" x2="291" y2="63" stroke="currentColor" stroke-width="4" />
+<line x1="310" y1="42" x2="310" y2="74" stroke="currentColor" stroke-width="2.5" />
+<line x1="301" y1="74" x2="319" y2="74" stroke="currentColor" stroke-width="4" />
+<rect x="270" y="104" width="52" height="22" fill="currentColor" opacity="0.25"/><rect x="270" y="104" width="52" height="22" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="296" y1="126" x2="296" y2="134" stroke="currentColor" stroke-width="0" />
+<line x1="296" y1="162" x2="296" y2="143" stroke="#e8590c" stroke-width="3.5" /><path d="M296 132L302.1 143L289.9 143Z" fill="#e8590c"/>
+<text x="296" y="214" text-anchor="middle" font-size="13">Escape</text>
+<text x="296" y="234" text-anchor="middle" font-size="13" font-weight="700">sobe</text>
+<line x1="9" y1="36" x2="17.6" y2="51.2" stroke="currentColor" stroke-width="3" /><path d="M22 59L13.3 53.6L21.9 48.7Z" fill="currentColor"/>
+<line x1="322" y1="56" x2="329.7" y2="41.9" stroke="currentColor" stroke-width="3" /><path d="M334 34L334 44.3L325.3 39.5Z" fill="currentColor"/>
+<path d="M212 70l4 9 10 -2 -6 8 6 8 -10 -2 -4 9 -4 -9 -10 2 6 -8 -6 -8 10 2Z" fill="#e8590c"/>
+</g></svg><figcaption>As duas válvulas ficam fechadas só na compressão e na expansão.</figcaption></figure>
+
 | | Ciclo Otto | Ciclo Diesel |
 | --- | --- | --- |
 | Ignição | Centelha da vela | Compressão (autoignição) |

@@ -4,6 +4,29 @@ Cobre os itens 13 e 20 do edital. Em 2023 caíram 4 questões: velocidade de cor
 
 ### Conformação mecânica
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 312" role="img" aria-label="Duas barras passando por um furo menor. Na trefilação, a força puxa a ponta fina que já saiu. Na extrusão, um êmbolo empurra o bloco por trás.">
+<g fill="currentColor" font-size="14">
+<text x="12" y="20" font-weight="700">Trefilação: puxa</text>
+<path d="M30 54H150L186 69H262V95H186L150 110H30Z" fill="#1f63c4" opacity="0.35"/>
+<path d="M30 54H150L186 69H262V95H186L150 110H30Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<path d="M150 40H200V69H186L150 54Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".45"/>
+<path d="M150 124H200V95H186L150 110Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".45"/>
+<line x1="266" y1="82" x2="311" y2="82" stroke="#e8590c" stroke-width="5" /><path d="M326 82L311 90.3L311 73.8Z" fill="#e8590c"/>
+<text x="175" y="144" text-anchor="middle" font-size="13">fieira</text>
+<line x1="12" y1="158" x2="328" y2="158" stroke="currentColor" stroke-width="1" opacity=".25"/>
+<text x="12" y="182" font-weight="700">Extrusão: empurra</text>
+<path d="M92 216H150L186 231H290V257H186L150 272H92Z" fill="#1f63c4" opacity="0.35"/>
+<path d="M92 216H150L186 231H290V257H186L150 272H92Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<path d="M150 202H200V231H186L150 216Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".45"/>
+<path d="M150 286H200V257H186L150 272Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".45"/>
+<path d="M66 202H150M66 286H150" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<path d="M66 202H150V216H66ZM66 286H150V272H66Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".15"/>
+<rect x="78" y="216" width="14" height="56" fill="currentColor" opacity="0.55"/><rect x="78" y="216" width="14" height="56" fill="none" stroke="currentColor" stroke-width="2"/>
+<line x1="14" y1="244" x2="61" y2="244" stroke="#e8590c" stroke-width="5" /><path d="M76 244L61 252.3L61 235.8Z" fill="#e8590c"/>
+<text x="175" y="306" text-anchor="middle" font-size="13">matriz</text>
+<text x="36" y="228" font-size="13" text-anchor="middle">êmbolo</text>
+</g></svg><figcaption>Trefilar puxa pela saída; extrudar empurra pela entrada.</figcaption></figure>
+
 | Processo | Como | Produto típico |
 | --- | --- | --- |
 | Laminação | Passa entre cilindros que giram | Chapas, barras, perfis, trilhos |

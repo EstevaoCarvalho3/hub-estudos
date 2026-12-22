@@ -20,6 +20,37 @@ O braço d é a distância **perpendicular** entre a linha de ação da força e
 
 Na alavanca, F × braço da força = P × braço da carga. Quanto maior o braço da força, menor a força necessária.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 320" role="img" aria-label="Três alavancas. Interfixa: o apoio fica entre a carga e a força. Inter-resistente: a carga fica entre o apoio e a força. Interpotente: a força fica entre o apoio e a carga.">
+<g fill="currentColor" font-size="14">
+<text x="12" y="18" font-weight="700">Interfixa</text>
+<text x="328" y="18" font-size="13" text-anchor="end">apoio no meio</text>
+<line x1="40" y1="76" x2="300" y2="76" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+<path d="M150 78l-13 22h26Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".25"/>
+<circle cx="150" cy="76" r="5" fill="currentColor" stroke="none" stroke-width="0" />
+<rect x="46" y="45" width="28" height="28" fill="#1f63c4" opacity="0.4"/><rect x="46" y="45" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="60" y="64" text-anchor="middle" font-weight="700">P</text>
+<line x1="285" y1="40" x2="285" y2="61" stroke="#e8590c" stroke-width="3.5" /><path d="M285 72L278.9 61L291.1 61Z" fill="#e8590c"/>
+<text x="295" y="54" font-weight="700">F</text>
+<text x="12" y="124" font-weight="700">Inter-resistente</text>
+<text x="328" y="124" font-size="13" text-anchor="end">carga no meio</text>
+<line x1="40" y1="182" x2="300" y2="182" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+<path d="M50 184l-13 22h26Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".25"/>
+<circle cx="50" cy="182" r="5" fill="currentColor" stroke="none" stroke-width="0" />
+<rect x="116" y="151" width="28" height="28" fill="#1f63c4" opacity="0.4"/><rect x="116" y="151" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="130" y="170" text-anchor="middle" font-weight="700">P</text>
+<line x1="285" y1="214" x2="285" y2="197" stroke="#e8590c" stroke-width="3.5" /><path d="M285 186L291.1 197L278.9 197Z" fill="#e8590c"/>
+<text x="295" y="208" font-weight="700">F</text>
+<text x="12" y="230" font-weight="700">Interpotente</text>
+<text x="328" y="230" font-size="13" text-anchor="end">força no meio</text>
+<line x1="40" y1="288" x2="300" y2="288" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+<path d="M50 290l-13 22h26Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".25"/>
+<circle cx="50" cy="288" r="5" fill="currentColor" stroke="none" stroke-width="0" />
+<rect x="271" y="257" width="28" height="28" fill="#1f63c4" opacity="0.4"/><rect x="271" y="257" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2"/>
+<text x="285" y="276" text-anchor="middle" font-weight="700">P</text>
+<line x1="130" y1="320" x2="130" y2="303" stroke="#e8590c" stroke-width="3.5" /><path d="M130 292L136.1 303L124 303Z" fill="#e8590c"/>
+<text x="140" y="314" font-weight="700">F</text>
+</g></svg><figcaption>Olhe o que está no meio: apoio, carga ou força.</figcaption></figure>
+
 Aqui, **P** é o peso da carga. Exemplo: carga de 400 N a 0,2 m do apoio e força a 0,8 m do apoio.
 
 1. Lado da carga: 400 × 0,2 = 80 N·m.

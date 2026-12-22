@@ -44,6 +44,29 @@ item: 0,45% de carbono | Aço hipoeutetoide | Também fica abaixo de 0,77%.
 
 Tenacidade é a capacidade de absorver energia antes de quebrar. É o contrário de fragilidade.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 290" role="img" aria-label="Gráfico de temperatura no tempo. Na têmpera, a peça passa de 727 graus, fica quente e esfria de uma vez. No revenimento, ela é reaquecida abaixo de 727 graus e esfria.">
+<g fill="currentColor" font-size="14">
+<line x1="34" y1="220" x2="34" y2="39" stroke="currentColor" stroke-width="2.5" /><path d="M34 30L39 39L29.1 39Z" fill="currentColor"/>
+<line x1="34" y1="220" x2="325" y2="220" stroke="currentColor" stroke-width="2.5" /><path d="M334 220L325 224.9L325 215.1Z" fill="currentColor"/>
+<text x="42" y="34" font-size="13">Temperatura</text>
+<text x="332" y="238" font-size="13" text-anchor="end">tempo</text>
+<line x1="34" y1="102" x2="330" y2="102" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="330" y="94" font-size="13" text-anchor="end">727 °C</text>
+<path d="M40 212L84 66H128L140 212Z" fill="#1f63c4" opacity="0.2"/>
+<path d="M196 212L224 146H272L312 212Z" fill="#1f63c4" opacity="0.2"/>
+<path d="M40 212L84 66H128" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<path d="M140 212H196L224 146H272L312 212" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<line x1="128" y1="66" x2="138.9" y2="199" stroke="#e8590c" stroke-width="4" /><path d="M140 212L131.8 199.6L146.1 198.5Z" fill="#e8590c"/>
+<text x="106" y="56" text-anchor="middle" font-size="13">aquece</text>
+<text x="147" y="130" font-size="13">esfria</text>
+<text x="145" y="147" font-size="13">rápido</text>
+<text x="248" y="136" text-anchor="middle" font-size="13">reaquece menos</text>
+<text x="90" y="260" text-anchor="middle" font-weight="700">Têmpera</text>
+<text x="250" y="260" text-anchor="middle" font-weight="700">Revenimento</text>
+<text x="90" y="280" text-anchor="middle" font-size="13">dura e frágil</text>
+<text x="250" y="280" text-anchor="middle" font-size="13">menos frágil</text>
+</g></svg><figcaption>A têmpera endurece; o revenimento devolve tenacidade.</figcaption></figure>
+
 | Tratamento | Como | Para quê |
 | --- | --- | --- |
 | Recozimento | Aquece e resfria lentamente no forno | Amolecer, melhorar usinabilidade, aliviar tensões |

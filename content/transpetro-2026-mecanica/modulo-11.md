@@ -55,6 +55,44 @@ pergunta: Estricção | a | (100 − {100-a}) ÷ 100 = {a}%
 
 Dureza é a resistência do material a ser marcado ou riscado. O ensaio aperta um penetrador contra a peça e mede a marca.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 292" role="img" aria-label="Três penetradores na peça e a marca vista de cima. Brinell: esfera, marca redonda, mede-se a largura. Vickers: pirâmide, marca quadrada, mede-se a diagonal. Rockwell C: cone, mede-se a profundidade.">
+<g fill="currentColor" font-size="14">
+<text x="58" y="18" text-anchor="middle" font-weight="700">Brinell</text>
+<text x="170" y="18" text-anchor="middle" font-weight="700">Vickers</text>
+<text x="282" y="18" text-anchor="middle" font-weight="700">Rockwell C</text>
+<text x="58" y="38" text-anchor="middle" font-size="13">esfera</text>
+<text x="170" y="38" text-anchor="middle" font-size="13">pirâmide</text>
+<text x="282" y="38" text-anchor="middle" font-size="13">cone</text>
+<path d="M12 100H31.5A32 32 0 0 0 84.5 100H104V130H12Z" fill="#1f63c4" opacity="0.3"/>
+<path d="M12 100H31.5M84.5 100H104" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<circle cx="58" cy="82" r="32" fill="currentColor" stroke="currentColor" stroke-width="2" fill-opacity=".15"/>
+<path d="M124 100H136L170 109.75L204 100H216V130H124Z" fill="#1f63c4" opacity="0.3"/>
+<path d="M124 100H136M204 100H216" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<path d="M170 109.75L130 98.3V62H210V98.3Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".15"/>
+<line x1="170" y1="62" x2="170" y2="109.8" stroke="currentColor" stroke-width="2" />
+<path d="M236 100H259.5L282 113L304.5 100H328V130H236Z" fill="#1f63c4" opacity="0.3"/>
+<path d="M236 100H259.5M304.5 100H328" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<path d="M282 113L248 93.4V62H316V93.4Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" fill-opacity=".15"/>
+<line x1="306" y1="100" x2="322" y2="100" stroke="#e8590c" stroke-width="3" />
+<line x1="306" y1="113" x2="322" y2="113" stroke="#e8590c" stroke-width="3" />
+<line x1="314" y1="100" x2="314" y2="113" stroke="#e8590c" stroke-width="3" />
+<line x1="282" y1="113" x2="306" y2="113" stroke="#e8590c" stroke-width="1.5" stroke-dasharray="3 3"/>
+<text x="170" y="158" text-anchor="middle" font-size="13">A marca vista de cima</text>
+<circle cx="58" cy="204" r="26.5" fill="#1f63c4" stroke="none" stroke-width="0" opacity=".25"/>
+<circle cx="58" cy="204" r="26.5" fill="none" stroke="currentColor" stroke-width="2" />
+<line x1="31.5" y1="204" x2="84.5" y2="204" stroke="#e8590c" stroke-width="3.5" />
+<path d="M170 170L204 204L170 238L136 204Z" fill="#1f63c4" opacity="0.25"/>
+<path d="M170 170L204 204L170 238L136 204ZM170 170V238" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<line x1="136" y1="204" x2="204" y2="204" stroke="#e8590c" stroke-width="3.5" />
+<circle cx="282" cy="204" r="22.5" fill="#1f63c4" stroke="none" stroke-width="0" opacity=".25"/>
+<circle cx="282" cy="204" r="22.5" fill="none" stroke="currentColor" stroke-width="2" />
+<circle cx="282" cy="204" r="3" fill="currentColor" stroke="none" stroke-width="0" />
+<text x="58" y="280" text-anchor="middle" font-size="13" font-weight="700">largura</text>
+<text x="170" y="280" text-anchor="middle" font-size="13" font-weight="700">diagonal</text>
+<text x="282" y="280" text-anchor="middle" font-size="13" font-weight="700">profundidade</text>
+<text x="170" y="260" text-anchor="middle" font-size="13">O que se mede:</text>
+</g></svg><figcaption>Cada método tem sua ponta e mede algo diferente.</figcaption></figure>
+
 | Método | Penetrador | Destaque |
 | --- | --- | --- |
 | Brinell (HB) | Esfera de aço temperado ou de metal duro | Marca grande; bom para materiais heterogêneos, como ferro fundido. Em aços, o limite de resistência é aproximadamente 3,45 × HB, em MPa |

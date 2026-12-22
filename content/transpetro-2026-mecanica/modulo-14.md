@@ -49,6 +49,29 @@ MTBF = \frac{\text{tempo de operação}}{\text{número de falhas}} \qquad MTTR =
 
 **MTBF** é o tempo médio entre falhas. **MTTR** é o tempo médio de reparo. **D** é a disponibilidade: a parte do tempo em que a máquina está pronta para usar.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 242" role="img" aria-label="Linha do tempo de uma máquina: funciona 60 horas, falha, fica 10 em reparo, funciona 100, falha e fica 20 em reparo. A média de operação dá MTBF de 80 horas. A média de reparo dá MTTR de 15 horas.">
+<g fill="currentColor" font-size="14">
+<rect x="18" y="78" width="96" height="46" fill="#1f63c4" opacity="0.35"/>
+<rect x="130" y="78" width="160" height="46" fill="#1f63c4" opacity="0.35"/>
+<rect x="114" y="78" width="16" height="46" fill="#e8590c" opacity="1"/>
+<rect x="290" y="78" width="32" height="46" fill="#e8590c" opacity="1"/>
+<path d="M18 78H114V124H130V78H290V124H322" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" />
+<path d="M114 64v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<path d="M290 64v10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+<text x="114" y="58" text-anchor="middle" font-size="13">falha</text>
+<text x="290" y="58" text-anchor="middle" font-size="13">falha</text>
+<text x="66" y="107" text-anchor="middle" >60 h</text>
+<text x="210" y="107" text-anchor="middle" >100 h</text>
+<text x="122" y="144" text-anchor="middle" >10 h</text>
+<text x="306" y="144" text-anchor="middle" >20 h</text>
+<text x="18" y="22" font-weight="700">Funcionando</text>
+<rect x="120" y="10" width="16" height="14" fill="#1f63c4" opacity="0.35"/><rect x="120" y="10" width="16" height="14" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="190" y="22" font-weight="700">Em reparo</text>
+<rect x="272" y="10" width="16" height="14" fill="#e8590c" opacity="1"/><rect x="272" y="10" width="16" height="14" fill="none" stroke="currentColor" stroke-width="1"/>
+<text x="170" y="190" text-anchor="middle" >MTBF = (60 + 100) ÷ 2 = 80 h</text>
+<text x="170" y="220" text-anchor="middle" >MTTR = (10 + 20) ÷ 2 = 15 h</text>
+</g></svg><figcaption>MTBF é a média funcionando; MTTR, a média em reparo.</figcaption></figure>
+
 Exemplo: no mês, o equipamento ficou 150 h disponível e 50 h em manutenção. D = 150 / 200 = 0,75.
 
 Outro exemplo: a máquina operou 300 h, falhou 3 vezes e ficou 15 h em reparo.

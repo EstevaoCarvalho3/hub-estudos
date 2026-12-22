@@ -17,6 +17,41 @@ p_{absoluta} = p_{manométrica} + p_{atmosférica} \qquad \Delta p = \rho\, g\, 
 
 Vacuômetro mede abaixo da atmosférica; manovacuômetro mede acima e abaixo.
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 282" role="img" aria-label="Duas réguas de pressão em bar, lado a lado. Na absoluta, o zero é o vácuo total e a atmosfera vale 1. Na manométrica, a atmosfera vale 0. O mesmo gás marca 4 na absoluta e 3 na manométrica.">
+<g fill="currentColor" font-size="14">
+<rect x="120" y="192" width="100" height="48" fill="#1f63c4" opacity="0.3"/>
+<line x1="120" y1="42" x2="120" y2="240" stroke="currentColor" stroke-width="3" />
+<line x1="220" y1="42" x2="220" y2="240" stroke="currentColor" stroke-width="3" />
+<line x1="112" y1="240" x2="128" y2="240" stroke="currentColor" stroke-width="2.5" />
+<line x1="212" y1="240" x2="228" y2="240" stroke="currentColor" stroke-width="2.5" />
+<text x="102" y="245" text-anchor="end">0</text>
+<text x="238" y="245" >−1</text>
+<line x1="112" y1="192" x2="128" y2="192" stroke="currentColor" stroke-width="2.5" />
+<line x1="212" y1="192" x2="228" y2="192" stroke="currentColor" stroke-width="2.5" />
+<text x="102" y="197" text-anchor="end">1</text>
+<text x="238" y="197" >0</text>
+<line x1="112" y1="144" x2="128" y2="144" stroke="currentColor" stroke-width="2.5" />
+<line x1="212" y1="144" x2="228" y2="144" stroke="currentColor" stroke-width="2.5" />
+<text x="102" y="149" text-anchor="end">2</text>
+<text x="238" y="149" >1</text>
+<line x1="112" y1="96" x2="128" y2="96" stroke="currentColor" stroke-width="2.5" />
+<line x1="212" y1="96" x2="228" y2="96" stroke="currentColor" stroke-width="2.5" />
+<text x="102" y="101" text-anchor="end">3</text>
+<text x="238" y="101" >2</text>
+<line x1="112" y1="48" x2="128" y2="48" stroke="currentColor" stroke-width="2.5" />
+<line x1="212" y1="48" x2="228" y2="48" stroke="currentColor" stroke-width="2.5" />
+<text x="102" y="53" text-anchor="end" font-weight="700">4</text>
+<text x="238" y="53" font-weight="700">3</text>
+<line x1="120" y1="48" x2="220" y2="48" stroke="#e8590c" stroke-width="3" />
+<line x1="120" y1="192" x2="220" y2="192" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="84" y="20" text-anchor="middle" font-weight="700">Absoluta (bar)</text>
+<text x="250" y="20" text-anchor="middle" font-weight="700">Manométrica (bar)</text>
+<text x="170" y="40" text-anchor="middle" font-size="13">gás no vaso</text>
+<text x="170" y="183" text-anchor="middle" font-size="13">atmosfera</text>
+<text x="170" y="221" text-anchor="middle" font-size="13">vácuo</text>
+<text x="170" y="268" text-anchor="middle" font-size="13">O zero absoluto é o vácuo total.</text>
+</g></svg><figcaption>Mesma pressão, dois zeros: a absoluta soma 1 bar da atmosfera.</figcaption></figure>
+
 ```pratica
 tipo: criar
 id: pressao-pneu

@@ -34,6 +34,34 @@ D) 0,1 mm
 
 ### Erro, exatidão e incerteza
 
+<figure class="desenho compacto"><svg viewBox="0 0 340 212" role="img" aria-label="Dois alvos. No primeiro, os quatro tiros estão juntos, mas longe do centro: repetibilidade boa e exatidão ruim. No segundo, os quatro estão juntos no centro: repetibilidade e exatidão boas.">
+<g fill="currentColor" font-size="14">
+<text x="85" y="20" text-anchor="middle" font-weight="700">Juntas, mas fora</text>
+<text x="255" y="20" text-anchor="middle" font-weight="700">Juntas e no centro</text>
+<circle cx="85" cy="92" r="62" fill="#1f63c4" stroke="none" stroke-width="0" opacity=".15"/>
+<circle cx="85" cy="92" r="62" fill="none" stroke="currentColor" stroke-width="2" />
+<circle cx="85" cy="92" r="40" fill="none" stroke="currentColor" stroke-width="1.5" />
+<circle cx="85" cy="92" r="18" fill="none" stroke="currentColor" stroke-width="1.5" />
+<circle cx="85" cy="92" r="2.5" fill="currentColor" stroke="none" stroke-width="0" />
+<circle cx="115" cy="58" r="5" fill="#e8590c" stroke="none" stroke-width="0" />
+<circle cx="127" cy="62" r="5" fill="#e8590c" stroke="none" stroke-width="0" />
+<circle cx="117" cy="70" r="5" fill="#e8590c" stroke="none" stroke-width="0" />
+<circle cx="128" cy="74" r="5" fill="#e8590c" stroke="none" stroke-width="0" />
+<circle cx="255" cy="92" r="62" fill="#1f63c4" stroke="none" stroke-width="0" opacity=".15"/>
+<circle cx="255" cy="92" r="62" fill="none" stroke="currentColor" stroke-width="2" />
+<circle cx="255" cy="92" r="40" fill="none" stroke="currentColor" stroke-width="1.5" />
+<circle cx="255" cy="92" r="18" fill="none" stroke="currentColor" stroke-width="1.5" />
+<circle cx="255" cy="92" r="2.5" fill="currentColor" stroke="none" stroke-width="0" />
+<circle cx="247" cy="85" r="5" fill="#e8590c" stroke="none" stroke-width="0" />
+<circle cx="262" cy="83" r="5" fill="#e8590c" stroke="none" stroke-width="0" />
+<circle cx="264" cy="98" r="5" fill="#e8590c" stroke="none" stroke-width="0" />
+<circle cx="248" cy="100" r="5" fill="#e8590c" stroke="none" stroke-width="0" />
+<text x="85" y="178" text-anchor="middle" font-size="13">Repetibilidade boa</text>
+<text x="255" y="178" text-anchor="middle" font-size="13">Repetibilidade boa</text>
+<text x="85" y="199" text-anchor="middle" font-size="13" font-weight="700">Exatidão ruim</text>
+<text x="255" y="199" text-anchor="middle" font-size="13" font-weight="700">Exatidão boa</text>
+</g></svg><figcaption>Medidas parecidas entre si podem estar todas erradas.</figcaption></figure>
+
 | Termo | Significado |
 | --- | --- |
 | Exatidão | Proximidade entre o valor medido e o valor verdadeiro |
