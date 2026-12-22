@@ -137,3 +137,34 @@ D) 5 W
 - Usar mH e µF sem converter para H e F.
 - Dar a resposta do equivalente quando a pergunta pede a potência em um só resistor.
 - Esquecer que, no paralelo de duas cargas iguais, a corrente da fonte muda por causa da resistência interna.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: ohm
+unidade: V
+titulo: Dois resistores em série
+var: i = 2..5
+var: a = 2..10 passo 2
+var: b = 3..9 passo 3
+pedido: Uma fonte alimenta um resistor de {a} Ω em série com outro de {b} Ω. A corrente é de {i} A.
+dica: Em série, as resistências somam e a corrente é a mesma. V = R × I e P = R × I².
+pergunta: Tensão da fonte | (a+b)*i | V = ({a} + {b}) × {i} = {(a+b)*i} V
+pergunta: Potência só no resistor de {a} Ω | a*i*i | P = {a} × {i}² = {a*i*i} W | W
+```
+
+```pratica
+tipo: criar
+id: thevenin
+titulo: Ensine Thévenin em quatro passos
+pedido: Explique o método para um amigo que nunca ouviu esse nome. Tente sem olhar a aula e confira depois.
+campo: Para que serve | Uma frase
+campo: Os quatro passos | Do seu jeito
+campo: O erro que eu cometeria | E como evitar
+modelo: Troca um circuito grande por uma fonte e um resistor, para calcular a carga com facilidade.
+modelo: 1. Tiro a carga e acho a tensão entre os terminais. 2. Anulo as fontes. 3. Acho a resistência vista dos terminais. 4. Devolvo a carga e aplico a Lei de Ohm.
+modelo: Trocar a regra ao anular: fonte de tensão vira curto e fonte de corrente vira aberto.
+confira: Escrevi os passos antes de olhar a aula
+confira: Um amigo conseguiria seguir a ordem
+```

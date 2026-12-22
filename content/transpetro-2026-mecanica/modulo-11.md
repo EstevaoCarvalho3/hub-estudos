@@ -77,3 +77,45 @@ A temperatura afeta as propriedades mecânicas: por isso, ensaios como o de flu�
 - Líquido penetrante só vê o que está aberto à superfície.
 - Estricção usa área; alongamento usa comprimento.
 - Fluência é efeito do tempo em alta temperatura; fadiga é efeito de carga repetida.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: tracao
+unidade: %
+titulo: Alongamento e estricção
+var: l = 10..30 passo 5
+var: a = 20..60 passo 10
+pedido: Um corpo de prova foi de 100 mm para {100+l} mm de comprimento. A área foi de 100 mm² para {100-a} mm².
+dica: Alongamento usa comprimento. Estricção usa área. Divida pelo valor inicial.
+pergunta: Alongamento | l | ({100+l} − 100) ÷ 100 = {l}%
+pergunta: Estricção | a | (100 − {100-a}) ÷ 100 = {a}%
+```
+
+```pratica
+tipo: classificar
+id: end
+titulo: Que ensaio não destrutivo?
+pedido: Veja onde está o defeito e o material.
+grupos: Líquido penetrante | Partículas magnéticas | Ultrassom | Radiografia
+item: Trinca aberta à superfície em alumínio | Líquido penetrante | Alumínio não é ferromagnético.
+item: Trinca logo abaixo da superfície em aço carbono | Partículas magnéticas | Detecta em material ferromagnético.
+item: Medir a espessura da parede de um tubo por um lado só | Ultrassom | O eco dá a espessura.
+item: Porosidade interna, com imagem como registro permanente | Radiografia | Exige proteção radiológica.
+```
+
+```pratica
+tipo: criar
+id: inspecao
+titulo: Monte um plano de inspeção
+pedido: Uma solda de aço carbono precisa ser inspecionada sem ser destruída. Monte a sequência.
+campo: Primeiro ensaio | E o que procuro
+campo: Segundo ensaio | E o que ele acrescenta
+campo: O que esse plano não vê | Seja honesto
+modelo: Visual: mordedura, trinca visível e forma do cordão.
+modelo: Ultrassom: falta de fusão e defeitos internos.
+modelo: Não mede a tenacidade. Para isso, seria preciso um ensaio destrutivo.
+confira: Comecei pelo visual
+confira: Cada ensaio procura algo diferente
+```

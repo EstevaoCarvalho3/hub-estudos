@@ -7,26 +7,10 @@
 | Esforço (`effort`) | Quanto o modelo pensa e verifica | Principal controle de qualidade, tempo e gasto |
 | Pensamento adaptativo | O modelo decide quanto pensar | Substitui o orçamento fixo de tokens |
 | Cache de prompt | Reaproveita o início repetido da conversa | [Dura cerca de 1 hora em assinatura e 5 minutos em API](https://code.claude.com/docs/en/best-practices.md) |
-| Corte de conhecimento | Data limite do treinamento | Em junho de 2026 para os modelos atuais. Para novidades, pesquise |
+| Corte de conhecimento | Data limite do treinamento | Entre junho e outubro de 2026 nos modelos atuais. Para novidades, pesquise |
 | Embedding | Vetor que representa significado | Base da busca semântica |
 | RAG | Buscar informação e entregar ao modelo | Parecido com consultar a documentação de um sistema antes de responder |
 | Alucinação | Resposta plausível e falsa | Sempre confira rotina, campo e parâmetro no código ou na base |
-
-### Modelos atuais
-
-| Modelo | Melhor uso | Preço na API por milhão de tokens |
-| --- | --- | --- |
-| Fable 5.1 | Raciocínio exigente e trabalho longo | US$ 10 entrada, US$ 50 saída |
-| Opus 5.5 | Trabalho longo com agentes | US$ 4 entrada, US$ 20 saída |
-| Sonnet 5.5 | Equilíbrio entre velocidade e inteligência | US$ 2 entrada, US$ 10 saída |
-| Haiku 5.5 | Classificação, extração e alto volume | A partir de US$ 0,10 entrada, US$ 0,50 saída |
-
-Valores da [página de modelos](https://platform.claude.com/docs/en/models/overview). Em assinatura, o custo real aparece como consumo do plano em `/usage`.
-
-### O que deixou de valer
-
-- **`temperature`:** a [versão 2026-10-21 da API](https://platform.claude.com/docs/en/api/migration-2026-10-21) removeu esse parâmetro, `top_p` e `top_k`. A versão 2023-06-01 ainda aceita o parâmetro nos modelos que o suportam. No Claude Code, você controla esforço e modelo.
-- **“O contexto não cabe”:** com 1M, raramente falta espaço. O problema passou a ser [pagar por contexto desnecessário](https://code.claude.com/docs/en/best-practices.md) e perder foco.
 
 ```questao
 Um LLM afirma com segurança um fato que não estava no treinamento nem no contexto, e o fato é falso. Isso se chama
@@ -59,3 +43,23 @@ pedido: Escreva um pedido que você faria hoje a uma IA, do jeito que faria sem 
 campo: Meu pedido de hoje | Ex.: faz um resumo disso pra mim
 livre: sim
 ```
+
+<details><summary>Para quem já usa a API: modelos, preços e o que mudou</summary>
+
+**Modelos atuais**
+
+| Modelo | Melhor uso | Preço na API por milhão de tokens |
+| --- | --- | --- |
+| Fable 5.2 | Raciocínio exigente e trabalho longo | US$ 8 entrada, US$ 40 saída |
+| Opus 5.6 | Trabalho longo com agentes | US$ 4 entrada, US$ 20 saída |
+| Sonnet 5.6 | Equilíbrio entre velocidade e inteligência | US$ 2 entrada, US$ 10 saída |
+| Haiku 5.5 | Classificação, extração e alto volume | A partir de US$ 0,10 entrada, US$ 0,50 saída |
+
+Valores da [página de modelos](https://platform.claude.com/docs/en/models/overview), vistos em 22/12/2026. Em assinatura, o custo real aparece como consumo do plano em `/usage`.
+
+**O que deixou de valer**
+
+- **`temperature`:** a [versão 2026-10-21 da API](https://platform.claude.com/docs/en/api/migration-2026-10-21) removeu esse parâmetro, `top_p` e `top_k`. A versão 2023-06-01 ainda aceita o parâmetro nos modelos que o suportam. No Claude Code, você controla esforço e modelo.
+- **“O contexto não cabe”:** com 1M, raramente falta espaço. O problema passou a ser [pagar por contexto desnecessário](https://code.claude.com/docs/en/best-practices.md) e perder foco.
+
+</details>

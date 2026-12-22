@@ -102,3 +102,44 @@ Etapas: corte, embutimento, lixamento, polimento e ataque químico (Nital para a
 - Têmpera sem revenimento deixa a peça frágil.
 - Inox austenítico não é magnético e não endurece por têmpera.
 - Ferro fundido cinzento é frágil, mas ótimo para amortecer vibração.
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: tratamentos
+titulo: Que tratamento usar?
+pedido: Escolha pelo objetivo.
+grupos: Têmpera | Revenimento | Recozimento | Cementação
+item: Obter alta dureza com martensita | Têmpera | Aquece e resfria rápido.
+item: Reduzir a fragilidade depois da têmpera | Revenimento | Reaquece abaixo de 727 °C.
+item: Amolecer a peça para usinar melhor | Recozimento | Resfria devagar no forno.
+item: Superfície dura e núcleo tenaz em aço de baixo carbono | Cementação | Enriquece a superfície com carbono.
+```
+
+```pratica
+tipo: conta
+id: codigo
+unidade: %
+titulo: Quanto carbono tem?
+var: c = 10..60 passo 5
+pedido: Leia os aços SAE 10{c} e 41{c+5}.
+dica: Os dois últimos dígitos são centésimos de por cento.
+pergunta: Carbono do SAE 10{c} | c/100 | {c} ÷ 100 = {c/100}%
+pergunta: Carbono do SAE 41{c+5} | (c+5)/100 | {c+5} ÷ 100 = {(c+5)/100}%
+```
+
+```pratica
+tipo: criar
+id: peca
+titulo: Escolha material e tratamento
+pedido: Pense em uma peça, como um dente de engrenagem ou uma base de máquina.
+campo: A peça e o que ela sofre | Impacto, desgaste, vibração?
+campo: Material | Qual e por quê?
+campo: Tratamento | Qual, ou por que nenhum?
+modelo: Dente de engrenagem: desgaste na superfície e choques.
+modelo: Aço de baixo carbono, porque o núcleo continua tenaz.
+modelo: Cementação seguida de têmpera, para endurecer a superfície.
+confira: O material combina com o esforço
+confira: O tratamento serve para esse material
+```

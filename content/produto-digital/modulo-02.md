@@ -106,8 +106,7 @@ confira: Os números dependem do que a pessoa faz, não só de visitas
 confira: Sei que decisão cada número muda
 ```
 
-### No seu Hub
+### Se quiser ir além
 
-1. Defina o que é um usuário ativado. Sugestão: no primeiro dia, a pessoa respondeu um teste rápido e revisou cartões.
-2. Escolha a métrica norte e escreva por que ela mostra valor para o aluno.
-3. Na fase com amigos, anote numa planilha, por pessoa, os dias em que estudou. Ao fim de 4 semanas, desenhe a curva de retenção.
+1. Anote numa planilha, por pessoa, os dias em que ela usou o produto ou o protótipo.
+2. Ao fim de 4 semanas, desenhe a curva de retenção.

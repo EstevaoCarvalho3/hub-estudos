@@ -69,3 +69,46 @@ Rendimento é η = P saída / P entrada. Uma fonte entrega potência máxima à 
 - Somar kVA de cargas com fatores de potência diferentes.
 - Esquecer que o banco de capacitores subtrai reativo.
 - Converter kWh para J usando 60 em vez de 3.600.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: triangulo
+unidade: kVA
+titulo: Triângulo de potências
+var: k = 1..9
+pedido: Uma carga tem P = {4*k} kW e Q = {3*k} kvar. Um banco de capacitores fornece {k} kvar.
+dica: S = √(P² + Q²). O banco subtrai reativo.
+pergunta: Potência aparente antes do banco | 5*k | √({4*k}² + {3*k}²) = {5*k} kVA
+pergunta: Reativo visto pela rede com o banco | 2*k | {3*k} − {k} = {2*k} kvar | kvar
+```
+
+```pratica
+tipo: conta
+id: energia
+unidade: kWh
+titulo: Quanto gasta no mês?
+var: p = 1000..5000 passo 1000
+var: h = 1..4
+pedido: Um aparelho de {p} W fica ligado {h} h por dia, durante 30 dias.
+dica: Troque watts por quilowatts antes: divida por 1.000.
+pergunta: Consumo no mês | p/1000*h*30 | {p/1000} × {h} × 30 = {p/1000*h*30} kWh
+```
+
+```pratica
+tipo: criar
+id: conta-casa
+titulo: Faça a conta da sua casa
+pedido: Escolha um aparelho, veja a potência na etiqueta e estime o consumo do mês.
+campo: Aparelho e potência | Em watts
+campo: Uso por dia | Em horas
+campo: Consumo no mês | Mostre a conta
+campo: Uma mudança que reduz | E quanto reduz
+modelo: Ferro de passar, 1.200 W.
+modelo: Meia hora.
+modelo: 1,2 × 0,5 × 30 = 18 kWh.
+modelo: Usar 20 minutos por dia: 1,2 × 0,33 × 30 ≈ 12 kWh, uns 6 kWh a menos.
+confira: Converti watts em quilowatts
+confira: A economia tem um número
+```

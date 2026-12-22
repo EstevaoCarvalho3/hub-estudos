@@ -80,3 +80,34 @@ G(s) = \frac{I(s)}{V(s)} = \frac{1}{R + sL + \frac{1}{sC}} = \frac{\frac{s}{L}}{
 - Somar amplitudes de senoides defasadas em vez de somar fasores.
 - Anular a fonte dependente no cálculo de Rth.
 - Confundir resistência interna com resistência de carga no ensaio de bateria.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: paralelo
+unidade: A
+titulo: Paralelo com série
+var: r = 4..12 passo 4
+var: s = 2..6 passo 2
+var: i = 1..5
+pedido: Dois resistores de {r} Ω em paralelo estão em série com um de {s} Ω. A fonte é de {(r/2+s)*i} V.
+dica: Dois resistores iguais em paralelo valem a metade de um. Depois some o que está em série.
+pergunta: Resistência equivalente | r/2+s | {r} ÷ 2 + {s} = {r/2+s} Ω | Ω
+pergunta: Corrente da fonte | i | {(r/2+s)*i} ÷ {r/2+s} = {i} A
+```
+
+```pratica
+tipo: criar
+id: bateria
+titulo: Crie uma questão de bateria
+pedido: Invente uma questão sobre uma bateria com resistência interna e resolva. Criar a pergunta mostra se você entendeu.
+campo: O enunciado | Tensão, resistência interna e carga
+campo: A resolução | Passo a passo
+campo: Uma alternativa errada que engana | E por que engana
+modelo: Uma bateria de 12 V tem resistência interna de 1 Ω e alimenta 5 Ω. Qual a tensão na carga?
+modelo: I = 12 ÷ (1 + 5) = 2 A. Na carga, V = 5 × 2 = 10 V.
+modelo: 12 V. Engana quem esquece a queda na resistência interna.
+confira: Refiz a conta e bateu
+confira: A alternativa errada nasce de um erro comum
+```

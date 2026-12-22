@@ -27,6 +27,9 @@ Quase todos os exemplos usam a **Loja Aurora**, uma loja fictícia que vende pro
 | Baixa | Registrar que uma conta foi paga ou recebida |
 | CBS e IBS | Os dois impostos novos sobre consumo |
 | Crédito | Imposto pago na compra, que você desconta do imposto da venda |
+| Título | Uma conta a pagar ou a receber |
+| Conciliação | Comparar o sistema com o extrato do banco |
+| SHA | Código que identifica uma versão do programa |
 
 ### Seu projeto durante o curso
 

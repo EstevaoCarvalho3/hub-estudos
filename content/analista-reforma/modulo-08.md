@@ -116,7 +116,7 @@ Toda semana alguém da Loja Aurora confere à mão se saiu regra fiscal nova. Co
 
 <details><summary>Ver uma resposta possível</summary>
 
-Um **loop** semanal inicia um **agente**. Ele segue uma **skill** com os sites oficiais e o formato do relatório. O agente só lê e avisa, sem alterar o sistema. Se não houver novidade, registra isso e para. Se um site estiver fora do ar, avisa em vez de inventar.
+Uma **tarefa agendada** chama um **agente** toda semana. Ele segue uma **skill** com os sites oficiais e o formato do relatório, e repete em **loop** até ter verificado todos. O agente só lê e avisa, sem alterar o sistema. Se não houver novidade, registra isso e para. Se um site estiver fora do ar, avisa em vez de inventar.
 
 </details>
 

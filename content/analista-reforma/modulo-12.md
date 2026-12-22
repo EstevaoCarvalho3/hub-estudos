@@ -92,7 +92,7 @@ campo: Senão | O que acontece com o que não dá direito?
 modelo: Alguém lança uma nota de compra.
 modelo: A nota tem CBS e IBS destacados e o item não é de uso e consumo pessoal.
 modelo: Grava o crédito como liberado, com o valor e o número da nota, e soma ao total do mês.
-modelo: Grava como vedado, mostra o motivo e não soma ao total.
+modelo: Se o item é de uso e consumo pessoal, grava como vedado e mostra o motivo. Se falta o imposto na nota, não lança crédito e avisa qual dado falta.
 confira: Guardei o motivo quando o crédito é negado
 confira: Dá para saber de qual nota veio cada crédito
 confira: A regra não inventa um valor quando falta dado

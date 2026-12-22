@@ -1,4 +1,4 @@
-A prova da Ênfase 8, Manutenção – Elétrica, é em 06/12/2026. Ela vale para o Edital nº 03 da Transpetro (Terra, nível médio 2026.3), aplicado pela Cesgranrio, e as inscrições fecharam em 21/09/2026. O conteúdo segue o Anexo IV do edital, na versão consolidada até o DOU de 17/09/2026.
+A prova da Ênfase 8, Manutenção – Elétrica, foi em 06/12/2026. Ela vale para o Edital nº 03 da Transpetro (Terra, nível médio 2026.3), aplicado pela Cesgranrio, e as inscrições fecharam em 21/09/2026. O conteúdo segue o Anexo IV do edital, na versão consolidada até o DOU de 17/09/2026.
 
 | Item | O que vale |
 | --- | --- |

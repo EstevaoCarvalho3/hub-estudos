@@ -87,3 +87,46 @@ E) 750 rpm
 - Rolo cônico aceita carga axial; rolo cilíndrico comum, praticamente não.
 - Mancal autocompensador compensa desalinhamento, mas não corrige a causa.
 - Engrenagem helicoidal é mais silenciosa, mas exige mancal para a carga axial.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: relacao
+unidade: rpm
+titulo: Quanto gira a coroa?
+var: z = 15..30 passo 5
+var: k = 2..5
+var: n = 600..1800 passo 300
+pedido: Um pinhão de {z} dentes gira a {n} rpm e aciona uma coroa de {z*k} dentes.
+dica: Relação é dentes da coroa ÷ dentes do pinhão. A maior gira mais devagar.
+pergunta: Relação de transmissão | k | {z*k} ÷ {z} = {k} | para 1
+pergunta: Rotação da coroa | n/k | {n} ÷ {k} = {n/k} rpm
+```
+
+```pratica
+tipo: classificar
+id: rolamentos
+titulo: Que rolamento usar?
+pedido: Escolha pela carga.
+grupos: Rígido de esferas | Rolos cônicos | Autocompensador | Axial de esferas
+item: Motor elétrico comum, com carga radial e um pouco de axial | Rígido de esferas | É o de uso geral.
+item: Cubo de roda, com carga radial e axial combinadas | Rolos cônicos | São montados aos pares.
+item: Eixo longo que pode ficar desalinhado | Autocompensador | Aceita desalinhamento.
+item: Mesa giratória, só com carga axial | Axial de esferas | Não serve para carga radial.
+```
+
+```pratica
+tipo: criar
+id: transmissao
+titulo: Projete uma transmissão
+pedido: Um motor gira a 1.800 rpm e a máquina precisa de 600 rpm. Escolha como transmitir.
+campo: O tipo e o motivo | Correia, corrente ou engrenagem?
+campo: As medidas | Dentes ou diâmetros
+campo: A conferência | Faça a conta
+modelo: Correia em V, porque absorve choques e é simples.
+modelo: Polia motora de 100 mm e movida de 300 mm.
+modelo: 1.800 × 100 ÷ 300 = 600 rpm.
+confira: A polia ou engrenagem maior está na máquina
+confira: A conta fecha em 600 rpm
+```

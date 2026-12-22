@@ -102,9 +102,7 @@ confira: Nenhuma pergunta usa "você usaria" ou "você pagaria"
 confira: O critério para seguir tem um número
 ```
 
-### No seu Hub
+### Se quiser ir além
 
-1. Escreva a dor principal em uma frase, do ponto de vista do aluno. Exemplo: "Eu começo a estudar, perco o ritmo em uma semana e não sei o que revisar".
-2. Liste as alternativas que seus amigos usam hoje e o que eles odeiam nelas.
-3. Converse com 5 pessoas que estão estudando para um concurso técnico, usando só perguntas sobre o passado.
-4. Defina o critério de sucesso da fase com amigos antes de convidá-los.
+1. Converse com 5 pessoas que têm o problema, usando só perguntas sobre o passado.
+2. Volte ao exercício e guarde uma versão com as palavras que elas usaram.

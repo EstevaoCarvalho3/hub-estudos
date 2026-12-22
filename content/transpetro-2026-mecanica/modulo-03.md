@@ -76,3 +76,45 @@ Torque é força vezes braço: T = F · r. Uma chave de 0,4 m com força de 50 N
 - Em cabos inclinados, decomponha as trações em x e y antes de somar.
 - Rotação em rpm, raio em metros e velocidade em m/s: confira as unidades antes da conta.
 - Na alavanca interpotente a força aplicada é sempre **maior** que a carga.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: alavanca
+unidade: N
+titulo: Alavanca e torque
+var: k = 2..5
+var: f = 100..400 passo 50
+pedido: Uma alavanca tem braço da força {k} vezes maior que o da carga. A carga é de {k*f} N. Depois, uma chave de 0,4 m recebe {f} N na ponta.
+dica: Força × braço da força = carga × braço da carga. Torque é força × braço.
+pergunta: Força na alavanca | f | {k*f} ÷ {k} = {f} N
+pergunta: Torque na chave | f*0.4 | {f} × 0,4 = {f*0.4} N·m | N·m
+```
+
+```pratica
+tipo: classificar
+id: tipos
+titulo: Que alavanca é esta?
+pedido: Veja o que fica no meio.
+grupos: Interfixa | Inter-resistente | Interpotente
+item: Gangorra | Interfixa | O apoio fica no meio.
+item: Carrinho de mão | Inter-resistente | A carga fica no meio.
+item: Pinça | Interpotente | A força fica no meio.
+item: Quebra-nozes | Inter-resistente | A noz, que é a carga, fica no meio.
+```
+
+```pratica
+tipo: criar
+id: casa
+titulo: Ache a física na sua casa
+pedido: Encontre uma alavanca em casa e explique com números aproximados.
+campo: O objeto e o tipo | O que fica no meio?
+campo: Os braços | Distâncias aproximadas
+campo: Quanto ela ajuda | Faça a conta
+modelo: Abridor de garrafa em que a tampa fica entre o apoio e a mão: inter-resistente.
+modelo: Do apoio à carga, 2 cm. Do apoio à mão, 10 cm.
+modelo: 10 ÷ 2 = 5. A mão faz cerca de um quinto da força.
+confira: Medi os braços a partir do apoio
+confira: O número combina com o tipo de alavanca
+```

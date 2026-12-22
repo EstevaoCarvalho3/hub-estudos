@@ -84,10 +84,4 @@ confira: Meu critério tem uma data de cada lado da mudança
 
 ### Em dupla
 
-Uma papelaria de bairro vende quase tudo para pessoas físicas. Uma oficina conserta caminhões de transportadoras. As duas são do Simples. Qual tem mais motivo para estudar a opção por fora?
-
-<details><summary>Ver a resposta</summary>
-
-A oficina. Os clientes dela são empresas e podem usar o crédito. Para quem compra na papelaria como pessoa física, o crédito não faz diferença.
-
-</details>
+Cada um inventa uma empresa do Simples e diz para quem ela vende. O outro responde se vale estudar a opção por fora, e por quê.

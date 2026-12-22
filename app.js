@@ -6,8 +6,8 @@ const INTERVALOS = [0, 1, 3, 7, 16, 35];
 const NOVAS_POR_DIA = 10;
 const PONTOS = { carta: 1, questao: 2, leitura: 5, pratica: 5, versao: 5, criacao: 10 };
 const TIPOS = [
-  { id: 'concurso', titulo: 'Concursos', descricao: 'Preparação para provas, com simulados no formato da banca.' },
   { id: 'curso', titulo: 'Cursos', descricao: 'Trilhas livres para aprender um assunto do zero.' },
+  { id: 'concurso', titulo: 'Concursos', descricao: 'Preparação para provas, com simulados no formato da banca.' },
 ];
 const app = document.getElementById('app');
 const cache = {};
@@ -16,8 +16,12 @@ let aoRolar = null;
 let aoSalvar = null;
 let aoAbrir = null;
 
+function estadoVazio() {
+  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], combinado: '', meta: 30, ultima: null };
+}
+
 function carregarEstado() {
-  const base = { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], combinado: '', meta: 30, ultima: null };
+  const base = estadoVazio();
   try {
     return Object.assign(base, JSON.parse(localStorage.getItem(CHAVE)) || {});
   } catch (erro) {
@@ -117,6 +121,11 @@ function sequencia() {
   let desdeFolga = 7;
   if (!estudou(dia)) {
     dia = somarDias(dia, -1);
+    // ontem foi a folga: a sequência continua na tela, esperando o exercício de hoje
+    if (!estudou(dia) && estudou(somarDias(dia, -1))) {
+      dia = somarDias(dia, -1);
+      desdeFolga = 0;
+    }
   }
   for (;;) {
     if (estudou(dia)) {
@@ -285,7 +294,8 @@ function marcarNav(nome) {
 }
 
 function proximoModulo(t, indice) {
-  const modulos = t.materiais.filter((m) => m.id.startsWith('modulo') || indice[m.id].praticas.length);
+  const comecou = t.materiais.some((m) => m.id.startsWith('modulo') && estado.lidos[`${t.id}/${m.id}`]);
+  const modulos = t.materiais.filter((m) => m.id.startsWith('modulo') || indice[m.id].praticas.length || (m.id === 'comece-aqui' && !comecou));
   // quem já concluiu uma aula antes dos exercícios existirem não volta para ela à força
   return modulos.find((m) => !estado.lidos[`${t.id}/${m.id}`]) || modulos.find((m) => situacaoAula(t, m, indice).nivel < 2 && situacaoAula(t, m, indice).total) || null;
 }
@@ -326,12 +336,16 @@ function questaoInterativa(caixa, q, { rotulo, marcada, aoResponder, aoRefazer, 
     caixa.innerHTML = `<span class="etiqueta">${esc(rotulo)}</span>${extra}
       <p class="enunciado">${esc(q.enunciado)}</p>
       <div class="alts-inline">${alternativas}</div>
-      ${letraMarcada ? `<p class="expl ${certo ? 'ok' : 'ruim'}"><strong>${certo ? 'Acertou.' : `Resposta ${esc(q.resposta)}.`}</strong> <span>${esc(q.explicacao)}</span></p>` : ''}
+      ${letraMarcada ? `<p class="expl ${certo ? 'ok' : 'ruim'}" tabindex="-1"><strong>${certo ? 'Acertou.' : `Resposta ${esc(q.resposta)}.`}</strong> <span>${esc(q.explicacao)}</span></p>` : ''}
       ${letraMarcada && aoRefazer ? '<button type="button" class="link" data-refazer>Tentar de novo</button>' : ''}`;
     caixa.querySelectorAll('[data-letra]').forEach((botao) => {
       botao.onclick = () => {
         aoResponder(botao.dataset.letra, botao.dataset.letra === q.resposta);
         desenhar(botao.dataset.letra);
+        // o botão clicado sumiu: leva o foco à explicação, para o leitor de tela anunciar
+        if (document.activeElement === document.body) {
+          caixa.querySelector('.expl').focus({ preventScroll: true });
+        }
       };
     });
     const refazer = caixa.querySelector('[data-refazer]');
@@ -362,7 +376,7 @@ function renderizarQuestoes(raiz, t, m) {
         }
         salvar();
       },
-      aoRefazer: () => { delete estado.inline[chave]; salvar(); },
+      aoRefazer: () => {},
     });
     codigo.closest('pre').replaceWith(caixa);
   });
@@ -424,7 +438,10 @@ async function painelHoje(cat) {
   for (const [k, t] of iniciadas.entries()) {
     tarefas.push(...(await tarefasDaTrilha(t)).slice(0, k ? 1 : 4), ...(k ? [] : errosHtml));
   }
-  const vazio = '<p class="aviso">Você ainda não começou nenhuma trilha. Escolha uma abaixo: 15 minutos por dia já fazem diferença.</p>';
+  const primeira = cat.trilhas.find((t) => t.id === 'analista-reforma') || cat.trilhas.find((t) => t.status === 'ativa');
+  const vazio = `<p><strong>Primeira vez aqui?</strong> Faça a primeira aula. Leva uns 10 minutos e você já escreve a sua primeira criação.</p>
+    <p><a class="botao principal" href="#/trilha/${esc(primeira.id)}/ler/${esc(primeira.materiais[0].id)}">Começar agora</a></p>
+    <p class="aviso">Prefere outro assunto? Os cursos estão logo abaixo. Não precisa de cadastro: tudo fica salvo neste navegador.</p>`;
   return `<section class="painel">
       <div class="painel-meta">
         <div class="anel" style="--pct:${pct}"><div><b>${pontos}</b><small>de ${estado.meta}</small></div></div>
@@ -590,7 +607,7 @@ async function telaLeitura(id, materialId, praticaId) {
       </aside>
       <div>
         <article class="leitura"><h1>${esc(m.titulo)}</h1><div id="passos-aula"></div>${emMarkdown(texto)}</article>
-        <section class="fim-aula" id="fim-aula" aria-live="polite"></section>
+        <section class="fim-aula" id="fim-aula"></section>
         <nav class="navegacao" aria-label="Materiais vizinhos">
           ${ant ? `<a href="#/trilha/${esc(id)}/ler/${esc(ant.id)}"><small>Anterior</small>${esc(ant.titulo)}</a>` : '<span></span>'}
           ${prox ? `<a class="prox" href="#/trilha/${esc(id)}/ler/${esc(prox.id)}"><small>Próximo</small>${esc(prox.titulo)}</a>` : ''}
@@ -629,8 +646,15 @@ async function telaLeitura(id, materialId, praticaId) {
     }
     salvar();
   };
+  let desenhado = '';
   const desenharPassos = () => {
     const s = situacaoAula(t, m, indice);
+    // salvar() roda a cada tecla: só redesenha quando algo desta área mudou
+    const agora = JSON.stringify([s, passosDaAula(t, m, indice), criacoes(id).length, missoes().map((x) => x.feito)]);
+    if (agora === desenhado) {
+      return;
+    }
+    desenhado = agora;
     const alvo = document.getElementById('passos-aula');
     alvo.innerHTML = s.total ? `<div class="passos-aula">${m.habilidade ? `<p><small>Ao terminar, você vai saber</small><strong>${esc(m.habilidade)}</strong></p>` : ''}
       <div><span class="bolinhas" aria-hidden="true">${passosDaAula(t, m, indice).map((feito) => `<i class="${feito ? 'feito' : ''}"></i>`).join('')}</span><small>${s.feitos} de ${s.total} exercícios</small></div></div>` : '';
@@ -966,13 +990,17 @@ async function explorarCartas(t, todas) {
       <div class="cartas cor-${esc(t.cor || 'azul')}">
         <h1>Todos os cartões</h1>
         <div class="meta"><span>Cartão ${i + 1} de ${cartas.length}</span><span>Modo livre: não altera as revisões</span></div>
-        <button class="carta ${virada ? 'virada' : ''}" id="virar" aria-label="Virar cartão" aria-live="polite">
-          <span class="carta-interna"><span class="face"><small>Pergunta</small>${esc(c.frente)}</span><span class="face verso"><small>Resposta</small>${esc(c.verso)}</span></span>
+        <button class="carta ${virada ? 'virada' : ''}" id="virar">
+          <span class="carta-interna"><span class="face" aria-hidden="${virada}"><small>Pergunta</small>${esc(c.frente)}</span><span class="face verso" aria-hidden="${!virada}"><small>Resposta</small>${esc(c.verso)}</span></span>
         </button>
         <div class="acoes"><button id="ant">← Anterior</button><button id="misturar">Embaralhar</button><button id="prox">Próximo →</button></div>
       </div>`;
     const ir = (passo) => { i = (i + passo + cartas.length) % cartas.length; virada = false; desenhar(); };
-    document.getElementById('virar').onclick = () => { virada = !virada; document.getElementById('virar').classList.toggle('virada', virada); };
+    document.getElementById('virar').onclick = () => {
+      virada = !virada;
+      document.getElementById('virar').classList.toggle('virada', virada);
+      app.querySelectorAll('.face').forEach((f, k) => f.setAttribute('aria-hidden', String(virada === (k === 0))));
+    };
     document.getElementById('ant').onclick = () => ir(-1);
     document.getElementById('prox').onclick = () => ir(1);
     document.getElementById('misturar').onclick = () => {
@@ -1046,8 +1074,8 @@ async function telaFlashcards(id, modo) {
         <h1>Flashcards de hoje</h1>
         <div class="meta"><span>Faltam ${fila.length}${ineditas && novas.length ? ` · ${fila.filter((x) => !srs[x.frente]).length} novos` : ''}</span><span>${feitas} revisados</span></div>
         ${chips}
-        <button class="carta ${virada ? 'virada' : ''}" id="virar" aria-label="Virar cartão" aria-live="polite">
-          <span class="carta-interna"><span class="face">${caixa ? '' : '<em class="nova">Novo</em>'}<small>Pergunta</small>${esc(c.frente)}</span><span class="face verso"><small>Resposta</small>${esc(c.verso)}</span></span>
+        <button class="carta ${virada ? 'virada' : ''}" id="virar">
+          <span class="carta-interna"><span class="face" aria-hidden="${virada}">${caixa ? '' : '<em class="nova">Novo</em>'}<small>Pergunta</small>${esc(c.frente)}</span><span class="face verso" aria-hidden="${!virada}"><small>Resposta</small>${esc(c.verso)}</span></span>
         </button>
         <div class="acoes notas" id="notas">${virada
           ? opcoes.map(([nota, rotulo, tecla]) => `<button class="nota-${nota}" data-nota="${nota}"><b>${rotulo}</b><small>${nota === 'errei' ? 'volta já' : textoDias(proximoIntervalo(caixa, nota).dias)}<span class="tecla"> · tecla ${tecla}</span></small></button>`).join('')
@@ -1078,7 +1106,7 @@ async function telaFlashcards(id, modo) {
     if (!document.getElementById('virar') || evento.target.matches('input, select, textarea')) {
       return;
     }
-    if ((evento.key === ' ' || evento.key === 'Enter') && !virada) {
+    if ((evento.key === ' ' || evento.key === 'Enter') && !virada && !evento.target.closest('a, button')) {
       evento.preventDefault();
       virada = true;
       desenhar();
@@ -1141,7 +1169,7 @@ async function telaProgresso() {
     <h2>Simulados entregues</h2>
     ${linhas ? `<div class="hist-caixa"><table class="hist"><thead><tr><th>Data</th><th>Trilha</th><th>Nota</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>` :'<p class="aviso">Nenhum simulado entregue ainda.</p>'}
     <h2>Backup</h2>
-    <div class="acoes"><button id="exportar">Baixar backup</button><label class="botao">Restaurar backup<input type="file" id="importar" accept="application/json" hidden></label></div>
+    <div class="acoes"><button id="exportar">Baixar backup</button><button id="restaurar">Restaurar backup</button><input type="file" id="importar" accept="application/json" hidden></div>
     <p class="alerta" id="msg" role="status"></p>`;
   document.getElementById('copiar-semana').onclick = (evento) => copiarTexto(`Minha semana de estudo${estado.nome ? ` (${estado.nome})` : ''}: ${semana.dias} de 7 dias, ${semana.exercicios} exercícios e ${semana.criacoes} ${semana.criacoes === 1 ? 'criação' : 'criações'}. E a sua?`, evento.currentTarget);
   document.getElementById('nome').oninput = (evento) => { estado.nome = evento.target.value; salvar(); };
@@ -1153,18 +1181,25 @@ async function telaProgresso() {
     link.click();
     URL.revokeObjectURL(url);
   };
+  document.getElementById('restaurar').onclick = () => document.getElementById('importar').click();
   document.getElementById('importar').onchange = async (evento) => {
     try {
       const dados = JSON.parse(await evento.target.files[0].text());
       if (!Array.isArray(dados.tentativas)) {
         throw new Error('formato');
       }
-      Object.assign(estado, dados);
-      salvar();
-      telaProgresso();
+      const msg = document.getElementById('msg');
+      msg.innerHTML = 'Isto troca o progresso deste navegador pelo do arquivo. Se precisar do atual, baixe um backup antes. <button type="button" id="trocar">Trocar mesmo assim</button>';
+      document.getElementById('trocar').onclick = () => {
+        // campo que não existe no arquivo volta ao padrão, para não misturar dois progressos
+        Object.assign(estado, estadoVazio(), dados);
+        salvar();
+        telaProgresso();
+      };
     } catch (erro) {
       document.getElementById('msg').textContent = 'Arquivo de backup inválido.';
     }
+    evento.target.value = '';
   };
 }
 
@@ -1181,7 +1216,24 @@ function alternarTema() {
   }
 }
 
+let abrindo = false;
+let abrirDeNovo = false;
+
+/** Uma tela por vez: se a pessoa tocar em outro link no meio, abre só o último. */
 async function rotear() {
+  if (abrindo) {
+    abrirDeNovo = true;
+    return;
+  }
+  abrindo = true;
+  do {
+    abrirDeNovo = false;
+    await abrirTela();
+  } while (abrirDeNovo);
+  abrindo = false;
+}
+
+async function abrirTela() {
   clearInterval(cronometro);
   aoSalvar = null;
   aoAbrir = null;
@@ -1229,6 +1281,17 @@ async function rotear() {
 }
 
 document.getElementById('tema').onclick = alternarTema;
+const pular = document.querySelector('.pular');
+if (pular) {
+  pular.onclick = (evento) => { evento.preventDefault(); app.focus(); app.scrollIntoView(); };
+}
+// outra aba salvou: usa o que ela gravou, para uma não apagar o texto da outra
+window.addEventListener('storage', (evento) => {
+  if (evento.key === CHAVE && evento.newValue) {
+    Object.assign(estado, JSON.parse(evento.newValue));
+    atualizarSelo();
+  }
+});
 window.addEventListener('hashchange', rotear);
 atualizarSelo();
 rotear();

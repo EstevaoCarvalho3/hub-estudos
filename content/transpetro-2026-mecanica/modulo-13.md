@@ -81,3 +81,45 @@ O símbolo de rugosidade é um "V" com o valor de Ra ou a classe N. Com um traç
 - Nervura cortada longitudinalmente não é hachurada.
 - A cota é a medida real, qualquer que seja a escala.
 - Isométrica: 120° entre os eixos, e não 90°.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: escala
+unidade: mm
+titulo: Papel e peça
+var: k = 2..10 passo 2
+var: m = 15..60 passo 5
+pedido: Um desenho em escala 1:{k} mostra um lado com {m} mm no papel. Outro lado tem {k*30} mm na peça.
+dica: Em 1:{k}, a peça é {k} vezes maior que o desenho. A cota mostra a medida real.
+pergunta: Cota do primeiro lado | m*k | {m} × {k} = {m*k} mm
+pergunta: Tamanho do outro lado no papel | 30 | {k*30} ÷ {k} = 30 mm
+```
+
+```pratica
+tipo: classificar
+id: linhas
+titulo: Que linha usar?
+pedido: Escolha a linha do desenho.
+grupos: Contínua larga | Tracejada | Traço e ponto estreita | Contínua estreita
+item: Contorno que se vê | Contínua larga | Marca o que é visível.
+item: Aresta escondida atrás da peça | Tracejada | Mostra o que não se vê.
+item: Centro de um furo | Traço e ponto estreita | Marca eixos e centros.
+item: Linha de cota | Contínua estreita | Também serve para hachuras.
+```
+
+```pratica
+tipo: criar
+id: desenho
+titulo: Desenhe uma caneca
+pedido: Desenhe no papel a vista frontal e a superior de uma caneca, no 1º diedro. Depois, descreva aqui.
+campo: Vista frontal | O que aparece?
+campo: Vista superior | O que aparece e onde fica?
+campo: Cotas necessárias | Quais medidas?
+modelo: Um retângulo com a alça ao lado.
+modelo: Dois círculos, um dentro do outro, e a alça. Fica abaixo da frontal.
+modelo: Altura, diâmetro externo, espessura da parede e tamanho da alça.
+confira: Fiz o desenho no papel
+confira: No 1º diedro, a superior ficou embaixo
+```

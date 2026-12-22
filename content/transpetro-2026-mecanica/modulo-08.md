@@ -79,3 +79,46 @@ E) 16
 - Centrífuga parte com descarga fechada; deslocamento positivo, nunca.
 - Cavitação é na **sucção**; golpe de aríete é no fechamento rápido.
 - Gaveta não serve para regular vazão.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: cilindro
+unidade: N
+titulo: Força do cilindro e rotação da bomba
+var: p = 5..20 passo 5
+var: a = 1000..4000 passo 1000
+var: q = 20..80 passo 20
+pedido: Um cilindro de {a} mm² recebe {p} MPa. Em outra máquina, uma bomba centrífuga dá {q} m³/h e a rotação dobra.
+dica: 1 MPa é 1 N/mm². Na bomba, a vazão acompanha a rotação.
+pergunta: Força do cilindro | p*a | {p} × {a} = {p*a} N
+pergunta: Nova vazão da bomba | 2*q | {q} × 2 = {2*q} m³/h | m³/h
+```
+
+```pratica
+tipo: classificar
+id: valvulas
+titulo: Que válvula usar?
+pedido: Escolha pela função.
+grupos: Globo | Esfera | Retenção | Alívio
+item: Regular a vazão com bom controle | Globo | Aceita a regulagem, com mais perda de carga.
+item: Bloquear rápido, com um quarto de volta | Esfera | Abre e fecha em 90°.
+item: Impedir que o líquido volte | Retenção | Só permite um sentido.
+item: Proteger um sistema de líquido contra sobrepressão | Alívio | Abre em proporção à pressão.
+```
+
+```pratica
+tipo: criar
+id: bomba
+titulo: Escreva um roteiro de partida
+pedido: Escreva o roteiro de partida de uma bomba centrífuga para alguém novo. Tente de memória.
+campo: Antes de ligar | O que preparar?
+campo: Ao ligar | Em que ordem?
+campo: Sinal para parar | O que observar?
+modelo: Encher a carcaça e a sucção de líquido (escorva) e deixar a descarga fechada.
+modelo: Ligar, esperar a rotação e abrir a descarga aos poucos.
+modelo: Barulho de cascalho e vibração podem indicar cavitação.
+confira: A escorva vem antes de ligar
+confira: Não usei esse roteiro para bomba de deslocamento positivo
+```

@@ -87,3 +87,44 @@ E) Eletrodo revestido
 - Na fórmula de Vc, o diâmetro está em mm e a divisão por 1000 converte para metros.
 - Engrenagens helicoidais são produzidas por fresamento, não por torneamento.
 - No símbolo de solda, abaixo da linha é o lado da seta.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: corte
+unidade: rpm
+titulo: Que rotação usar?
+var: d = 20..100 passo 20
+var: v = 60..180 passo 30
+pedido: Uma barra de {d} mm de diâmetro será torneada a {v} m/min. Use π = 3.
+dica: n = 1.000 × Vc ÷ (π × D).
+pergunta: Rotação | 1000*v/(3*d) | 1.000 × {v} ÷ (3 × {d}) = {1000*v/(3*d)} rpm
+```
+
+```pratica
+tipo: classificar
+id: solda
+titulo: Que processo é este?
+pedido: Procure a marca de cada processo.
+grupos: TIG | MIG/MAG | Eletrodo revestido | Arco submerso
+item: Tungstênio que não se consome e argônio | TIG | É usado no passe de raiz.
+item: Arame contínuo com proteção de gás | MIG/MAG | MIG com gás inerte, MAG com ativo.
+item: Vareta com revestimento que forma escória | Eletrodo revestido | É versátil e barato.
+item: Arco coberto por fluxo granulado | Arco submerso | Tem alta deposição.
+```
+
+```pratica
+tipo: criar
+id: fabricar
+titulo: Como você fabricaria?
+pedido: Escolha um objeto de metal perto de você e proponha como ele foi feito.
+campo: O objeto | Forma e material
+campo: Os processos | Em ordem
+campo: A pista | O que na peça mostra isso?
+modelo: Um parafuso de aço.
+modelo: Trefilação do arame, forjamento da cabeça e laminação da rosca.
+modelo: A cabeça não tem emenda e a rosca não tem marca de corte.
+confira: Os processos estão em ordem
+confira: Dei uma pista visível, mesmo que não tenha certeza
+```

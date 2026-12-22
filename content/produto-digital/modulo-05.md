@@ -92,8 +92,7 @@ confira: São no máximo três passos
 confira: A mensagem não culpa a pessoa
 ```
 
-### No seu Hub
+### Se quiser ir além
 
-1. Escreva o caminho até o momento "aha" de um aluno novo em, no máximo, três passos.
-2. Para cada etapa do gancho, anote o que o Hub já tem e o que falta.
-3. Pergunte aos amigos se a sequência de dias motiva ou cobra demais.
+1. Peça a uma pessoa nova que use o seu produto, ou um desenho dele, sem ajuda. Anote onde ela trava.
+2. Para cada etapa do gancho, escreva o que já existe e o que falta.

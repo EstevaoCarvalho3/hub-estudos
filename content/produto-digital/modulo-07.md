@@ -105,8 +105,7 @@ confira: Escrevi o que não vou fazer
 
 Olhe o quadro **Veja o quanto você evoluiu**: é a sua ideia do primeiro módulo ao lado do seu plano.
 
-### No seu Hub
+### Se quiser ir além
 
-1. Escreva o objetivo de cada fase em uma frase verificável. Exemplo da fase 0: "5 amigos estudam pelo menos 3 dias por semana durante 2 semanas".
-2. Liste 10 ideias de funções e dê nota RICE a cada uma.
-3. Separe as próximas entregas com MoSCoW e mantenha o "Won't have" escrito. Ele protege o foco.
+1. Liste 10 ideias de funções e dê nota RICE a cada uma.
+2. Separe as próximas entregas com MoSCoW e mantenha o "Won't have" escrito. Ele protege o foco.

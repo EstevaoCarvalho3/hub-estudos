@@ -84,3 +84,45 @@ O SPDA externo tem captação, descidas e aterramento. Os métodos de captação
 - Achar que o esquema TN dispensa o DR.
 - Usar a tubulação de água como eletrodo de aterramento.
 - Calcular a queda de tensão com a potência em vez da corrente.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: queda
+unidade: V
+titulo: A queda de tensão passou do limite?
+var: i = 10..30 passo 5
+var: l = 20..60 passo 10
+pedido: Um circuito de 220 V alimenta {i} A a {l} m de distância. A queda unitária é de 10 V/(A·km).
+dica: Troque metros por quilômetros: divida por 1.000. O limite usual do circuito terminal é 4%.
+pergunta: Queda em volts | 10*i*l/1000 | 10 × {i} × {l/1000} = {10*i*l/1000} V
+pergunta: Queda em porcentagem | 10*i*l/1000/220*100 | {10*i*l/1000} ÷ 220 × 100 = {10*i*l/1000/220*100}%. Compare com 4%. | %
+```
+
+```pratica
+tipo: classificar
+id: esquemas
+titulo: Que esquema de aterramento é este?
+pedido: Procure onde estão o neutro, o PE e a massa.
+grupos: TN-S | TN-C | TT | IT
+item: Neutro e PE em condutores separados desde a fonte | TN-S | O S indica separados.
+item: Um só condutor faz neutro e proteção | TN-C | O C indica combinado (PEN). Não admite DR.
+item: As massas têm eletrodo próprio e o DR é indispensável | TT | A corrente de falta é baixa demais para o disjuntor.
+item: A fonte é isolada e a primeira falta quase não gera corrente | IT | Um supervisor de isolamento avisa.
+```
+
+```pratica
+tipo: criar
+id: inspecao
+titulo: Crie uma lista de inspeção
+pedido: Monte uma lista de itens para conferir em um projeto de cozinha. É treino no papel: não abra nem mexa em instalações.
+campo: Proteção contra choque | O que procurar?
+campo: Condutores | Seção e cores
+campo: Queda de tensão | Que conta fazer?
+modelo: Há DR de 30 mA nas tomadas da cozinha.
+modelo: Tomadas com pelo menos 2,5 mm². Neutro azul-claro e PE verde-amarelo ou verde.
+modelo: Queda em volts ÷ 220 × 100. Deve ficar em até 4%.
+confira: Cada item pode ser respondido com sim ou não
+confira: Usei um número da aula
+```

@@ -78,3 +78,44 @@ A **análise de óleo** é ferramenta de manutenção preditiva: viscosidade, te
 - No SAE, W é de *winter*, não de *weight*.
 - API S é gasolina; API C é diesel.
 - Aditivo EP é para cargas altas e choques; não é o mesmo que antidesgaste.
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: siglas
+titulo: Que classificação é esta?
+pedido: Descubra de onde vem cada código.
+grupos: ISO VG | SAE | API | NLGI
+item: 68, medido a 40 °C, em óleo industrial | ISO VG | É a viscosidade média em cSt.
+item: 15W-40 em óleo de motor | SAE | W vale para o frio.
+item: CK-4 em óleo para motor diesel | API | C indica diesel.
+item: Consistência 2 em graxa | NLGI | A escala vai de 000 a 6.
+```
+
+```pratica
+tipo: classificar
+id: aditivos
+titulo: Que aditivo resolve?
+pedido: Escolha o aditivo para cada problema.
+grupos: Extrema pressão | Antioxidante | Antiespumante | Detergente e dispersante
+item: Engrenagens com carga alta e choques | Extrema pressão | Reage com o metal sob carga.
+item: O óleo envelhece rápido no calor | Antioxidante | Retarda a oxidação.
+item: Bolhas se formam no reservatório | Antiespumante | Ajuda a quebrar as bolhas.
+item: A sujeira do motor precisa ficar em suspensão | Detergente e dispersante | Evita depósitos até a troca.
+```
+
+```pratica
+tipo: criar
+id: plano
+titulo: Crie um plano de lubrificação
+pedido: Escolha uma máquina simples, real ou imaginada, e monte o plano.
+campo: Ponto e lubrificante | Óleo ou graxa? Por quê?
+campo: Método e frequência | Como e quando?
+campo: Sinal de problema | O que observar?
+modelo: Mancal de rolamento externo: graxa NLGI 2, porque ajuda a vedar contra umidade.
+modelo: Bomba de graxa manual, no intervalo do manual do fabricante.
+modelo: Aquecimento depois de engraxar pode ser excesso de graxa.
+confira: Expliquei óleo ou graxa
+confira: O intervalo vem do fabricante, não do chute
+```

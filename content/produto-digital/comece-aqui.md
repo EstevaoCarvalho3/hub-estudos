@@ -15,8 +15,8 @@
 ### Como estudar
 
 - Leia um módulo por dia. Cada um leva de 15 a 25 minutos.
-- Responda os testes rápidos no meio do texto. Os que errar vão para o caderno de erros.
-- No fim de cada módulo, a seção **No seu Hub** aplica o conceito ao seu próprio projeto. Anote suas respostas: elas viram o plano do produto.
+- Faça os exercícios no meio do texto. O que você errar nas perguntas vai para o caderno de erros.
+- Em **Agora é com você**, você cria uma parte do seu produto. Tudo fica guardado em **Criações** e vira o seu plano no módulo 7.
 - Revise os flashcards todos os dias e faça a avaliação final quando terminar.
 
 ### Um aviso honesto

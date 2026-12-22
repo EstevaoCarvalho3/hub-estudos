@@ -74,3 +74,42 @@ Use vírgula para isolar adjunto deslocado, aposto, vocativo, oração intercala
 ### Significação das palavras
 
 Sinônimo tem sentido parecido; antônimo, oposto. Parônimos se parecem na forma: ratificar (confirmar) e retificar (corrigir), descriminação (inocentar) e discriminação (separar). Sempre teste o sinônimo dentro da frase, pois o contexto define o sentido.
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: crase
+titulo: Tem crase?
+pedido: Troque por um nome masculino. Se aparecer "ao", há crase.
+grupos: Tem crase | Não tem crase
+item: A equipe chegou (a) conclusão | Tem crase | Chegou ao resultado, chegou à conclusão.
+item: Ela começou (a) estudar | Não tem crase | Não há crase antes de verbo.
+item: O técnico trabalha (a) noite | Tem crase | "À noite" é locução feminina.
+item: Refiro-me (a) situações difíceis | Não tem crase | "A" no singular antes de plural: só há preposição.
+```
+
+```pratica
+tipo: classificar
+id: conectivos
+titulo: Que relação é esta?
+pedido: Descubra o que o conectivo faz na frase.
+grupos: Causa | Concessão | Conclusão | Condição
+item: Embora chovesse, a obra continuou | Concessão | Há um obstáculo que não impede.
+item: A obra parou porque choveu | Causa | Explica o motivo.
+item: Choveu muito; portanto, a obra parou | Conclusão | É o resultado do que foi dito.
+item: Se chover, a obra para | Condição | Uma coisa depende da outra.
+```
+
+```pratica
+tipo: criar
+id: paragrafo
+titulo: Escreva um parágrafo
+pedido: Defenda uma ideia em três frases: por que estudar um pouco todo dia? Use conectivos da aula.
+campo: Meu parágrafo | Três frases
+campo: Conectivos que usei | E a relação de cada um
+modelo: Estudar um pouco todo dia ajuda, porque a memória precisa de repetição. Embora pareça pouco, o tempo se acumula. Portanto, dez minutos diários valem a pena.
+modelo: Porque: causa. Embora: concessão. Portanto: conclusão.
+confira: Não separei sujeito e verbo com vírgula
+confira: Usei pelo menos dois conectivos
+```

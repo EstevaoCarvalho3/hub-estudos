@@ -27,7 +27,7 @@ Hoje cada governo cobra do seu jeito, com regras próprias, e parte do imposto f
 
 - CBS e IBS seguem praticamente as mesmas regras;
 - o imposto aparece **por fora** do preço;
-- ele vai para o lugar onde está quem compra;
+- ele vai para o lugar do consumo, e não para o de quem vende (detalhes no módulo 16);
 - a empresa desconta o imposto que pagou nas compras.
 
 ### As fases
@@ -94,7 +94,7 @@ id: explicar
 titulo: Explique para o dono da loja
 pedido: Ele perguntou: "O que é essa reforma? Já estou pagando?" Responda em até quatro frases, sem sigla sem explicação.
 campo: Minha explicação | Como se fosse uma conversa
-modelo: Cinco impostos sobre venda vão virar três, aos poucos, até 2033. Em 2026 é um teste: a CBS, que é federal, e o IBS, que é de estados e municípios, aparecem na nota, mas quem está em dia não paga. Pela regra de hoje, a cobrança da CBS começa em janeiro de 2027. Há uma proposta para passar para março, que ainda depende do STF.
+modelo: Cinco impostos sobre venda vão virar três, aos poucos, até 2033. Em 2026 é um teste: a CBS, que é federal, e o IBS, que é de estados e municípios, aparecem na nota, mas quem está em dia não paga. Pela regra de hoje, a cobrança da CBS começa em janeiro de 2027. Há uma proposta para passar para março, que ainda depende do Supremo Tribunal Federal (STF), a corte mais alta do país.
 confira: Expliquei cada sigla que usei
 confira: Falei o que vale hoje e separei do que é só proposta
 confira: Respondi se ele já está pagando

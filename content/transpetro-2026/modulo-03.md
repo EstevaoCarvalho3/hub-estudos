@@ -101,3 +101,49 @@ D) 0111
 - Esquecer de agrupar os quatro cantos.
 - Em questão de marcação X', confundir variável negada com a função negada.
 - Atualizar um flip-flop antes do outro: todos usam o estado anterior ao clock.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: binario
+unidade: (decimal)
+titulo: De binário e hexadecimal para decimal
+var: a = 0..1
+var: b = 0..1
+var: c = 0..1
+var: h = 1..9
+pedido: Converta para decimal o binário 1{a}{b}{c} e o hexadecimal {h}F.
+dica: No binário, as posições valem 8, 4, 2 e 1. No hexadecimal, a primeira vale 16 e F vale 15.
+pergunta: Binário 1{a}{b}{c} | 8+4*a+2*b+c | 8 + {4*a} + {2*b} + {c} = {8+4*a+2*b+c}
+pergunta: Hexadecimal {h}F | 16*h+15 | {h} × 16 + 15 = {16*h+15}
+```
+
+```pratica
+tipo: classificar
+id: portas
+titulo: Que porta resolve?
+pedido: Escolha a porta para cada regra.
+grupos: AND | OR | XOR | NOR
+item: A máquina liga só se a porta estiver fechada e o botão, apertado | AND | Todas as condições precisam ser 1.
+item: O alarme toca se qualquer sensor disparar | OR | Basta uma entrada em 1.
+item: A luz acende quando os dois interruptores estão em posições diferentes | XOR | Saída 1 com entradas diferentes.
+item: O sinal "livre" acende só quando nenhum sensor está ativo | NOR | Saída 1 quando todas são 0.
+```
+
+```pratica
+tipo: criar
+id: logica
+titulo: Crie um circuito lógico
+pedido: Invente uma regra do dia a dia com duas ou três entradas e transforme em expressão.
+campo: A regra em português | Ex.: a bomba liga se...
+campo: As entradas | O que significa 1 em cada uma?
+campo: A expressão | Use ·, + e '
+campo: Um teste | Entradas e saída esperada
+modelo: A bomba liga se o tanque está baixo e a emergência não foi acionada.
+modelo: N = 1: nível baixo. E = 1: emergência acionada.
+modelo: B = N·E'
+modelo: N = 1 e E = 1: B = 0. A bomba fica desligada.
+confira: Expliquei o que significa 1 em cada entrada
+confira: O teste usa o caso mais perigoso
+```

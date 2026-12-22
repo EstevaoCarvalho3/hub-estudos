@@ -90,3 +90,45 @@ Potência fornecida ao fluido por uma bomba: P = ρ g Q H; a potência no eixo �
 - Na mistura, a massa específica é a média ponderada **pelas vazões**, não a média simples.
 - Bernoulli ideal não tem perdas; se a questão citar perda de carga, some h_perdas.
 - A pressão menor fica onde a velocidade é maior.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: continuidade
+unidade: m/s
+titulo: O tubo afinou
+var: v = 1..5
+var: k = 2..4
+pedido: Água entra em um tubo a {v} m/s. Depois, a área fica {k} vezes menor.
+dica: A vazão é a mesma: área × velocidade. Em Bernoulli horizontal, Δp = 500 × (v₂² − v₁²), em Pa, para água.
+pergunta: Velocidade no trecho estreito | v*k | {v} × {k} = {v*k} m/s
+pergunta: Queda de pressão ideal | 0.5*(v*k*v*k-v*v) | 500 × ({v*k}² − {v}²) ÷ 1.000 = {0.5*(v*k*v*k-v*v)} kPa | kPa
+```
+
+```pratica
+tipo: classificar
+id: principios
+titulo: Que princípio explica?
+pedido: Ligue o fato ao princípio.
+grupos: Stevin | Pascal | Arquimedes | Continuidade
+item: O ouvido dói mais no fundo da piscina | Stevin | A pressão cresce com a profundidade.
+item: A prensa hidráulica levanta um carro | Pascal | A pressão se transmite por igual.
+item: O navio flutua | Arquimedes | O empuxo equilibra o peso.
+item: A água acelera quando você aperta a ponta da mangueira | Continuidade | Área menor, velocidade maior.
+```
+
+```pratica
+tipo: criar
+id: mangueira
+titulo: Explique um fato do dia a dia
+pedido: Escolha um fato com água ou ar e explique usando um princípio da aula.
+campo: O fato | O que acontece?
+campo: O princípio | Qual e por quê?
+campo: Uma previsão | O que muda se...?
+modelo: A água da caixa-d'água sai mais forte no térreo que no andar de cima.
+modelo: Stevin: a coluna de água é maior no térreo, então a pressão é maior.
+modelo: Se a caixa subir 1 m, a pressão aumenta cerca de 10 kPa em todos os pontos.
+confira: A previsão poderia ser testada
+confira: Usei o nome do princípio e o motivo
+```

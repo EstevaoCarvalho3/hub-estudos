@@ -40,7 +40,7 @@ Uma skill é uma pasta com `SKILL.md`, seguindo um [formato aberto](https://agen
 | --- | --- | --- |
 | Já existe CLI confiável | CLI | `gh`, `git` |
 | Acessar sistema sem CLI | MCP | Jira, Gmail, Sheets |
-| Repetir um procedimento | Skill | Triagem SUP |
+| Repetir um procedimento | Skill | Separar pedidos de clientes por assunto |
 | Regra sem exceção | Hook ou `deny` | Bloquear `.env` |
 | Empacotar para a equipe | Plugin | Conjunto de skills e hooks |
 

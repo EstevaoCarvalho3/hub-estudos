@@ -131,3 +131,45 @@ D) −0,1
 - Esquecer as duas quedas de diodo na ponte.
 - Tratar frequência de ondulação da onda completa como f, em vez de 2f.
 - Confundir o ganho do boost com o do buck: D no numerador é buck.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: ampop
+unidade: V
+titulo: Dois amplificadores, mesmos resistores
+var: k = 2..9
+var: v = 1..3
+pedido: Ri = 10 kΩ e Rf = {k*10} kΩ. A entrada é de {v} V. Considere amplificadores ideais, sem saturação.
+dica: Inversor: −(Rf/Ri) × Ve. Não inversor: (1 + Rf/Ri) × Ve. O sinal conta.
+pergunta: Saída do inversor | 0-k*v | −{k} × {v} = {0-k*v} V
+pergunta: Saída do não inversor | (1+k)*v | (1 + {k}) × {v} = {(1+k)*v} V
+```
+
+```pratica
+tipo: classificar
+id: conversores
+titulo: Que conversor é este?
+pedido: Use a posição das peças e o efeito na tensão.
+grupos: Buck | Boost | Buck-boost
+item: Chave em série e indutor em série com a saída | Buck | Abaixa a tensão: Vs = D × Ve.
+item: Indutor na entrada e diodo em série até a saída | Boost | Eleva a tensão: Vs = Ve ÷ (1 − D).
+item: Indutor ao terra e saída com polaridade invertida | Buck-boost | O sinal negativo é a marca dele.
+item: 24 V na entrada e 60 V na saída | Boost | A saída subiu sem inverter.
+```
+
+```pratica
+tipo: criar
+id: cola
+titulo: Sua cola de amp-op
+pedido: Monte uma cola curta, de memória. Depois confira na aula.
+campo: As duas regras do amp-op ideal | Com realimentação negativa
+campo: Como reconheço o inversor | Onde entra o sinal?
+campo: Quando as regras não valem | Dê um exemplo
+modelo: As duas entradas têm a mesma tensão e não recebem corrente.
+modelo: O sinal chega pela entrada negativa, passando por Ri.
+modelo: Sem realimentação negativa, como no comparador: a saída satura.
+confira: Fiz de memória antes de conferir
+confira: Cabe em um cartão
+```

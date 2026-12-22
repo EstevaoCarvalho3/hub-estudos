@@ -50,7 +50,7 @@ Algumas práticas conhecidas:
 ```questao
 Um curso cobra R$ 19,90 por mês ou R$ 199 por ano. O plano anual equivale a cerca de
 A) 12 meses pelo preço de 12
-*B) 10 meses pelo preço de 12, ou seja, 2 meses grátis
+*B) 12 meses pelo preço de 10, ou seja, 2 meses grátis
 C) 6 meses grátis
 D) um aumento de preço
 > 12 × R$ 19,90 = R$ 238,80. R$ 199 é cerca de 10 meses de mensalidade.
@@ -96,8 +96,7 @@ confira: O grátis é barato de manter
 confira: O preço tem um motivo além de "parece bom"
 ```
 
-### No seu Hub
+### Se quiser ir além
 
-1. Escreva o que fica grátis e o que fica pago, usando uma das duas abordagens.
-2. Pesquise o preço atual de três concorrentes e anote o que cada plano entrega.
-3. Estime o custo mensal por usuário quando houver IA, e defina a cota grátis com base nele.
+1. Pesquise o preço atual de três concorrentes e anote o que cada plano entrega.
+2. Estime o custo mensal por usuário e veja se a parte grátis cabe nele.

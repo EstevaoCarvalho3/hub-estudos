@@ -97,3 +97,44 @@ Exemplo: triângulo retângulo com hipotenusa 13 e cateto 5. O outro cateto é 1
 - Calcular o tempo de ida com velocidades médias erradas: use d = v·t para as duas viagens.
 - Em "x ≤ x²", lembrar que números entre 0 e 1 são maiores que seus quadrados.
 - Esquecer de dividir por 2 a área do triângulo.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: juros
+titulo: Simples ou compostos?
+var: c = 1000..5000 passo 1000
+var: i = 2..10 passo 2
+pedido: Você aplica R$ {c} a {i}% ao mês por 2 meses.
+dica: Simples: o juro é sempre sobre o valor inicial. Compostos: multiplique pelo fator duas vezes.
+pergunta: Total com juros simples | c*(1+2*i/100) | {c} × (1 + 2 × {i/100}) = R$ {c*(1+2*i/100)}
+pergunta: Total com juros compostos | c*(1+i/100)*(1+i/100) | {c} × {1+i/100} × {1+i/100} = R$ {c*(1+i/100)*(1+i/100)}
+```
+
+```pratica
+tipo: conta
+id: contagem
+unidade: formas
+titulo: A ordem importa?
+var: n = 5..10
+pedido: Em um grupo de {n} pessoas, conte as formas de escolher duas.
+dica: Se a ordem importa, multiplique n por n − 1. Se não importa, divida por 2.
+pergunta: Presidente e vice | n*(n-1) | A ordem importa: {n} × {n-1} = {n*(n-1)}
+pergunta: Dupla para uma comissão | n*(n-1)/2 | A ordem não importa: {n*(n-1)} ÷ 2 = {n*(n-1)/2}
+```
+
+```pratica
+tipo: criar
+id: problema
+titulo: Crie um problema do seu dia
+pedido: Invente um problema com porcentagem ou regra de três usando algo que você comprou ou fez.
+campo: O problema | Com números
+campo: A resolução | Passo a passo
+campo: Como confiro | Outro caminho para o mesmo resultado
+modelo: Um tênis de R$ 200 subiu 10% e depois teve 10% de desconto. Quanto custa agora?
+modelo: 200 × 1,10 = 220. 220 × 0,90 = 198.
+modelo: 1,10 × 0,90 = 0,99. E 200 × 0,99 = 198.
+confira: Resolvi por dois caminhos
+confira: Multipliquei os fatores em vez de somar porcentagens
+```

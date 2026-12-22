@@ -78,3 +78,43 @@ Exemplo: s³ + 10s² + 20s + K oscila com K = 200, na frequência de √20 ≈ 4
 - Calcular só uma das duas condições do pull-up.
 - Esquecer que comparador não tem curto virtual.
 - Atribuir à ação derivativa a eliminação do erro em regime.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: critico
+unidade: (valor de K)
+titulo: Ganho no limite
+var: a = 5..15 passo 5
+var: b = 10..40 passo 10
+pedido: Uma malha tem o polinômio s³ + {a}s² + {b}s + K.
+dica: No limite de estabilidade, K é o produto dos coeficientes de s² e s.
+pergunta: K no limite | a*b | {a} × {b} = {a*b}
+```
+
+```pratica
+tipo: classificar
+id: sintomas
+titulo: Que ação faltou?
+pedido: Leia o sintoma e escolha a ação do PID ligada a ele.
+grupos: Integral | Derivativa
+item: A temperatura para em 78 °C e nunca chega a 80 °C | Integral | Ela elimina o erro que fica.
+item: O sistema passa muito do valor antes de voltar | Derivativa | Ela antecipa e amortece.
+item: O nível fica sempre um pouco abaixo do desejado | Integral | É erro em regime.
+```
+
+```pratica
+tipo: criar
+id: pullup
+titulo: Dimensione e explique
+pedido: Explique como escolher um resistor de pull-up para a entrada de um CLP.
+campo: Se for grande demais | O que acontece?
+campo: Se for pequeno demais | O que acontece?
+campo: Minha regra | Como escolher?
+modelo: A tensão na entrada cai e o CLP pode não reconhecer nível alto.
+modelo: Passa muita corrente com a chave fechada e o resistor esquenta.
+modelo: Calculo o maior valor que garante nível alto e o menor que respeita a potência. Escolho um valor no meio.
+confira: Expliquei os dois lados
+confira: A regra tem limite máximo e mínimo
+```

@@ -87,3 +87,52 @@ Em compressores de vários estágios, o **resfriamento intermediário** reduz o 
 - Diesel admite só ar.
 - Na fórmula do trocador, converta kW para W antes de dividir.
 - Surge é problema de compressor dinâmico, não de alternativo.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: trocador
+unidade: m²
+titulo: Área do trocador
+var: a = 5..25 passo 5
+var: u = 400..800 passo 200
+pedido: Um trocador precisa trocar {a*u*50/1000} kW. U = {u} W/(m²·°C), F = 1 e ΔTml = 50 °C.
+dica: Passe kW para W: multiplique por 1.000. Depois divida por U × F × ΔTml.
+pergunta: Área necessária | a | {a*u*50} ÷ ({u} × 1 × 50) = {a} m²
+```
+
+```pratica
+tipo: ordenar
+id: tempos
+titulo: Os quatro tempos do motor
+pedido: Toque nos tempos na ordem certa.
+passo: Admissão
+passo: Compressão
+passo: Expansão, com a combustão
+passo: Escape
+```
+
+```pratica
+tipo: classificar
+id: otto-diesel
+titulo: Otto ou Diesel?
+pedido: Escolha o ciclo.
+grupos: Otto | Diesel
+item: A vela dá a centelha | Otto | A ignição vem da vela.
+item: Na admissão, entra só ar | Diesel | O combustível entra no fim da compressão.
+item: A taxa de compressão é maior | Diesel | Cerca de 15 a 22 para 1.
+```
+
+```pratica
+tipo: criar
+id: rankine
+titulo: Conte a viagem da água
+pedido: Explique o ciclo Rankine como uma viagem, na ordem dos equipamentos.
+campo: A viagem | Bomba, caldeira, turbina e condensador
+campo: Onde nasce o trabalho | E onde nasce o vapor?
+modelo: A bomba empurra a água. A caldeira a transforma em vapor. O vapor gira a turbina. O condensador o faz voltar a ser água.
+modelo: O vapor nasce na caldeira. O trabalho sai da turbina.
+confira: Não disse que a turbina gera vapor
+confira: O ciclo termina onde começou
+```

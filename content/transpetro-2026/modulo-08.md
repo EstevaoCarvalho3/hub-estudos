@@ -93,3 +93,48 @@ D) 8,5 dias
 - Confundir preditiva (condição) com preventiva (intervalo).
 - Escolher o caminho mais curto como crítico.
 - Trocar PCMSO (NR-7) por PGR (NR-1).
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: pert
+unidade: dias
+titulo: PERT e disponibilidade
+var: o = 2..5
+var: m = 6..9
+var: x = 10..19
+var: r = 5..20 passo 5
+pedido: Uma atividade tem estimativas de {o} dias (otimista), {m} (mais provável) e {x} (pessimista). Um equipamento tem MTBF de {100-r} h e MTTR de {r} h.
+dica: No PERT, o valor mais provável pesa 4 e a soma é dividida por 6. Disponibilidade é MTBF ÷ (MTBF + MTTR).
+pergunta: Duração esperada | (o+4*m+x)/6 | ({o} + 4 × {m} + {x}) ÷ 6 = {(o+4*m+x)/6} dias
+pergunta: Disponibilidade | 100-r | {100-r} ÷ 100 = {100-r}% | %
+```
+
+```pratica
+tipo: ordenar
+id: desenergizar
+titulo: Desenergização pela NR-10
+pedido: Toque nos passos na ordem da norma.
+passo: Seccionamento
+passo: Impedimento de reenergização
+passo: Constatação da ausência de tensão
+passo: Aterramento temporário com equipotencialização
+passo: Proteção dos elementos energizados na zona controlada
+passo: Sinalização de impedimento de reenergização
+```
+
+```pratica
+tipo: criar
+id: projeto
+titulo: Crie a sua rede PERT
+pedido: Escolha algo simples, como preparar um churrasco. Liste atividades, tempos e o que depende do quê.
+campo: Atividades e durações | Quatro ou cinco
+campo: O que depende do quê | Quem vem antes?
+campo: Caminho crítico | Some os caminhos
+modelo: A: comprar (60 min). B: acender o fogo (20). C: fazer a salada (30). D: assar (50).
+modelo: B e C dependem de A. D depende de B.
+modelo: A–B–D = 130 min. A–C = 90 min. O crítico é A–B–D.
+confira: Somei todos os caminhos
+confira: Escolhi o mais longo, não o mais curto
+```

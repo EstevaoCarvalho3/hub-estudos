@@ -25,8 +25,8 @@ function lerPratica(texto) {
     if (chave === 'campo') {
       p.campos.push({ rotulo: partes[0], exemplo: partes[1] || '', puxar: partes[2] || '' });
     } else if (chave === 'var') {
-      const v = valor.match(/^(\w+)\s*=\s*(\d+)\.\.(\d+)\s+passo\s+(\d+)$/);
-      p.vars.push({ nome: v[1], de: Number(v[2]), ate: Number(v[3]), passo: Number(v[4]) });
+      const v = valor.match(/^(\w+)\s*=\s*(\d+)\.\.(\d+)(?:\s+passo\s+(\d+))?$/);
+      p.vars.push({ nome: v[1], de: Number(v[2]), ate: Number(v[3]), passo: Number(v[4] || 1) });
     } else if (chave === 'pergunta') {
       p.perguntas.push({ rotulo: partes[0], conta: partes[1], explicacao: partes[2] || '', unidade: partes[3] || '' });
     } else if (chave === 'grupos') {
@@ -140,7 +140,7 @@ function numeroBr(n) {
 }
 
 function lerNumero(texto) {
-  let s = texto.replace(/[^\d.,-]/g, '');
+  let s = texto.replace(/[−–]/g, '-').replace(/[^\d.,-]/g, '');
   if (s.includes(',')) {
     s = s.replace(/\./g, '').replace(',', '.');
   } else if (/^-?\d{1,3}(\.\d{3})+$/.test(s)) {
@@ -155,7 +155,7 @@ function montarConta(caixa, p, { rotulo, aoTerminar }) {
   const texto = (s) => esc(s.replace(/\{([^}]+)\}/g, (_, e) => numeroBr(calcular(e, vars))));
   let erros = 0;
   caixa.innerHTML = `<span class="etiqueta">${esc(rotulo)}</span><h4>${esc(p.titulo)}</h4><p>${texto(p.pedido)}</p>
-    <form class="conta">${p.perguntas.map((q, k) => `<label>${esc(q.rotulo)}<span class="com-prefixo">${q.unidade || p.unidade ? '' : 'R$ '}<input type="text" inputmode="decimal" autocomplete="off" data-k="${k}">${esc(q.unidade || p.unidade)}</span></label>`).join('')}
+    <form class="conta">${p.perguntas.map((q, k) => `<label>${texto(q.rotulo)}<span class="com-prefixo">${q.unidade || p.unidade ? '' : 'R$ '}<input type="text" inputmode="${calcular(q.conta, vars) < 0 ? 'text' : 'decimal'}" autocomplete="off" data-k="${k}">${esc(q.unidade || p.unidade)}</span></label>`).join('')}
     <button class="principal">Conferir</button></form><div class="retorno" role="status"></div>`;
   const retorno = caixa.querySelector('.retorno');
   const fim = (certo) => {
@@ -173,7 +173,13 @@ function montarConta(caixa, p, { rotulo, aoTerminar }) {
       retorno.innerHTML = '<p class="aviso">Preencha todos os valores. Pode usar a calculadora.</p>';
       return;
     }
-    const certos = valores.map((v, k) => Math.abs(v - calcular(p.perguntas[k].conta, vars)) < 0.011);
+    // dinheiro e números inteiros são exatos; nas outras medidas, aceita arredondar até 1%
+    const certos = valores.map((v, k) => {
+      const q = p.perguntas[k];
+      const alvo = calcular(q.conta, vars);
+      const folga = (q.unidade || p.unidade) && !Number.isInteger(alvo) ? Math.max(0.0051, Math.abs(alvo) * 0.01) : 0.011;
+      return Math.abs(v - alvo) < folga;
+    });
     campos.forEach((c, k) => { c.className = certos[k] ? 'certo' : 'errado'; });
     if (certos.every(Boolean)) {
       fim(true);
@@ -332,7 +338,7 @@ function montarCriar(caixa, p, t, m, chave) {
     const rascunho = reg().rascunho || {};
     const ultima = ultimaVersao(chave);
     const valores = p.campos.map((c, k) => {
-      if (rascunho[k] !== undefined) {
+      if (rascunho[k] !== undefined && (rascunho[k] || !c.puxar)) {
         return { v: rascunho[k] };
       }
       if (ultima && ultima.campos[k]) {
@@ -345,7 +351,7 @@ function montarCriar(caixa, p, t, m, chave) {
       <form>${p.campos.map((c, k) => `<label class="campo"><b>${esc(c.rotulo)}</b>${valores[k].puxado ? '<small>Trouxemos o que você já criou. Ajuste à vontade.</small>' : ''}
         <textarea rows="${p.campos.length === 1 ? 4 : 2}" data-k="${k}" placeholder="${esc(c.exemplo).replace(/"/g, '&quot;')}">${esc(valores[k].v)}</textarea></label>`).join('')}
       <div class="dicas" role="status"></div>
-      <div class="acoes"><button class="principal">${ultima ? 'Guardar nova versão' : p.modelos.length ? 'Pronto, comparar com um exemplo' : 'Guardar'}</button>${ultima ? '<button type="button" data-voltar>Voltar</button>' : ''}</div></form>`;
+      <div class="acoes"><button class="principal">${ultima ? 'Guardar nova versão' : p.modelos.length ? 'Pronto, comparar com um exemplo' : 'Guardar'}</button>${ultima ? '<button type="button" data-voltar>Descartar mudanças</button>' : ''}</div></form>`;
     const areas = [...caixa.querySelectorAll('textarea')];
     const ajustar = (a) => { a.style.height = 'auto'; if (a.scrollHeight) { a.style.height = `${a.scrollHeight + 2}px`; } };
     const ler = () => areas.map((a, k) => ({ rotulo: p.campos[k].rotulo, valor: a.value.trim() }));
@@ -365,7 +371,15 @@ function montarCriar(caixa, p, t, m, chave) {
     avisar();
     const voltar = caixa.querySelector('[data-voltar]');
     if (voltar) {
-      voltar.onclick = () => { guardar({ rascunho: undefined }); mostrar(); };
+      voltar.onclick = () => {
+        if (reg().rascunho && !voltar.dataset.certeza) {
+          voltar.dataset.certeza = '1';
+          voltar.textContent = 'Descartar mesmo?';
+          return;
+        }
+        guardar({ rascunho: undefined });
+        mostrar();
+      };
     }
     caixa.querySelector('form').onsubmit = (evento) => {
       evento.preventDefault();
@@ -411,6 +425,7 @@ function montarCriar(caixa, p, t, m, chave) {
       x.onchange = () => {
         const k = Number(x.dataset.c);
         v.marcados = x.checked ? [...v.marcados, k] : v.marcados.filter((y) => y !== k);
+        ultimaVersao(chave).marcados = v.marcados;
         salvar();
         placar();
       };
@@ -766,7 +781,7 @@ async function telaColega(codigo) {
       <form><fieldset class="confira"><legend>Marque o que o texto já tem</legend>${pontos.map((c, k) => `<label><input type="checkbox" data-c="${k}"><span>${esc(c)}</span></label>`).join('')}</fieldset>
         <label class="campo"><b>Uma coisa boa</b><textarea rows="2" id="bom" placeholder="Ex.: o exemplo com números ajudou muito"></textarea></label>
         <label class="campo"><b>Uma pergunta que ficou</b><textarea rows="2" id="duvida" placeholder="Ex.: e se o cliente..."></textarea></label>
-        <p class="ruim" role="status" id="falta"></p><div class="acoes"><button class="principal">Copiar minha revisão</button><a class="botao" href="#/trilha/${esc(trilhaId)}/ler/${esc(moduloId)}/${esc(praticaId)}">Fazer este exercício também</a></div></form></section></div>`;
+        <p class="ruim" role="status" id="falta"></p><div class="acoes"><button class="principal">Copiar minha revisão</button></div><div id="depois" hidden><p>Revisão copiada. Agora cole na conversa com quem pediu.</p><a class="botao" href="#/trilha/${esc(trilhaId)}/ler/${esc(moduloId)}/${esc(praticaId)}">Fazer este exercício também</a></div></form></section></div>`;
   let contou = false;
   app.querySelector('form').onsubmit = (evento) => {
     evento.preventDefault();
@@ -778,6 +793,7 @@ async function telaColega(codigo) {
     }
     const marcas = [...app.querySelectorAll('[data-c]')].map((x) => `${x.checked ? '✓' : '○'} ${pontos[Number(x.dataset.c)]}`).join('\n');
     copiarTexto(`Revisei "${p.titulo}"\n${marcas}\n${bom ? `Gostei: ${bom}\n` : ''}Pergunta: ${duvida}`, app.querySelector('form .principal'));
+    document.getElementById('depois').hidden = false;
     if (!contou) {
       contou = true;
       registrar('pratica');

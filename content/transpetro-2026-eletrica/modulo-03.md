@@ -58,3 +58,43 @@ D) 3 vezes a corrente de fase
 - Usar a tensão de linha no ramo de uma carga em Y.
 - Esquecer o √3 na corrente de linha do triângulo.
 - Somar módulos de correntes com ângulos diferentes.
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: ligacao
+titulo: Estrela ou triângulo?
+pedido: Escolha a ligação de cada frase.
+grupos: Estrela | Triângulo
+item: A corrente de linha é igual à de fase | Estrela | A corrente da linha passa direto pelo ramo.
+item: A tensão de linha é igual à de fase | Triângulo | Cada ramo fica entre duas linhas.
+item: A corrente de linha é √3 vezes a de fase | Triângulo | No nó, duas correntes de fase se combinam.
+item: Com linha de 380 V, cada ramo recebe 220 V | Estrela | 380 ÷ √3 ≈ 220.
+```
+
+```pratica
+tipo: conta
+id: potencia-3f
+unidade: kW
+titulo: Potência trifásica
+var: i = 10..50 passo 10
+pedido: Um motor trifásico recebe 380 V de linha e {i} A de linha, com fator de potência 0,80. Use √3 = 1,73.
+dica: P = √3 × VL × IL × FP. Divida por 1.000 para ter kW.
+pergunta: Potência ativa | 1.73*380*i*0.8/1000 | 1,73 × 380 × {i} × 0,80 ÷ 1.000 = {1.73*380*i*0.8/1000} kW
+```
+
+```pratica
+tipo: criar
+id: explicar
+titulo: Explique de onde vem o √3
+pedido: Ensine a um amigo quando usar √3 na tensão e quando usar na corrente.
+campo: Na estrela | O que muda e o que fica igual?
+campo: No triângulo | O que muda e o que fica igual?
+campo: Meu truque para lembrar | Uma frase ou desenho em palavras
+modelo: A corrente é a mesma. A tensão de linha é √3 vezes a de fase.
+modelo: A tensão é a mesma. A corrente de linha é √3 vezes a de fase.
+modelo: Estrela tem um ponto no meio, que divide a tensão. Triângulo tem cantos, que juntam corrente.
+confira: Escrevi sem olhar a tabela
+confira: O truque ajuda a não trocar os dois
+```

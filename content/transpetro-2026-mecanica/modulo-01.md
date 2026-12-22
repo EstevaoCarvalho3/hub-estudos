@@ -100,3 +100,45 @@ A rugosidade média Ra é indicada em classes de N1 a N12. As que mais aparecem:
 - Incerteza se declara com intervalo e probabilidade de abrangência, não com "exatidão e precisão".
 - No furo-base, a letra do furo é H; no eixo-base, a letra do eixo é h.
 - Ao converter rpm, não esqueça a divisão por 60.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: folga
+unidade: µm
+titulo: Folga em milésimos
+var: a = 10..30 passo 5
+var: b = 5..15 passo 5
+var: c = 20..40 passo 5
+pedido: O furo máximo passa {a} µm da medida nominal. O eixo vai de {c} µm abaixo da nominal até {b} µm abaixo. O furo mínimo é igual à nominal.
+dica: Folga máxima: maior furo e menor eixo. Folga mínima: menor furo e maior eixo.
+pergunta: Folga máxima | a+c | {a} + {c} = {a+c} µm
+pergunta: Folga mínima | b | 0 + {b} = {b} µm
+```
+
+```pratica
+tipo: classificar
+id: ajustes
+titulo: Que ajuste é este?
+pedido: Compare o eixo com o furo.
+grupos: Com folga | Incerto | Com interferência
+item: O eixo é sempre menor que o furo | Com folga | Sobra espaço em qualquer combinação.
+item: O eixo é sempre maior que o furo | Com interferência | Entra sob pressão ou com temperatura.
+item: Pode sobrar ou faltar espaço | Incerto | Depende das medidas reais das peças.
+```
+
+```pratica
+tipo: criar
+id: medir
+titulo: Planeje uma medição
+pedido: Escolha um objeto da casa e planeje como medir com cuidado.
+campo: O que medir e a tolerância | Quanto pode variar?
+campo: Instrumento e motivo | Compare com a tolerância
+campo: Como reduzir a dúvida | Um cuidado
+modelo: O diâmetro de um pino, com tolerância de ± 0,5 mm.
+modelo: Paquímetro de 0,05 mm, porque a resolução é um décimo da tolerância.
+modelo: Medir três vezes em posições diferentes e tirar a média.
+confira: A resolução é no máximo um décimo da tolerância
+confira: Pensei em repetir a medida
+```

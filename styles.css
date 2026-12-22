@@ -90,6 +90,8 @@ a.trilha-cartao:hover { transform: translateY(-2px); border-color: var(--trilha,
 .modulo.lido .num { background: var(--certo-suave); color: var(--certo); }
 .modulo small { display: block; color: var(--suave); }
 
+[hidden] { display: none !important; }
+.expl:focus { outline: none; }
 button, .botao { font: inherit; cursor: pointer; border: 1px solid var(--linha); background: var(--superficie); color: var(--texto); border-radius: 10px; padding: 9px 16px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
 button:hover, .botao:hover { border-color: var(--destaque); }
 .principal { background: var(--destaque) !important; border-color: var(--destaque) !important; color: var(--superficie) !important; font-weight: 600; }

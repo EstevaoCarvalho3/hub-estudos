@@ -1,4 +1,4 @@
-**O IBS vai para o lugar do consumo, não para o lugar de quem vende.** Para o sistema, o endereço de quem compra passa a decidir o imposto.
+**O IBS vai para o lugar do consumo, não para o lugar de quem vende.** Para o sistema, o lugar da entrega, do imóvel ou de quem compra passa a decidir o imposto, conforme o tipo de venda.
 
 <figure class="desenho"><svg viewBox="0 0 620 340" role="img" aria-label="Na regra geral de hoje, o ISS fica onde está o prestador, com exceções. O IBS segue para o destino." font-family="Outfit,Inter,sans-serif">
 <defs><marker id="b8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
@@ -83,10 +83,4 @@ confira: O sistema não escolhe uma cidade por conta própria
 
 ### Em dupla
 
-Digam o destino de cada um: uma consultoria on-line para alguém que mora em Porto Alegre, uma geladeira entregue em Natal e um curso presencial em Florianópolis para funcionários de uma empresa paulista.
-
-<details><summary>Ver a resposta</summary>
-
-Consultoria: **Porto Alegre**. Geladeira: **Natal**. Curso presencial: **Florianópolis**.
-
-</details>
+Cada um inventa duas vendas. O outro diz para onde vai o IBS e qual linha da tabela usou.

@@ -129,3 +129,44 @@ D) 75 °C
 - Aplicar proporção direta de vazão com ΔP.
 - Confundir precisão com exatidão.
 - Dizer que calibrar é ajustar.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: sinal
+unidade: mA
+titulo: De pressão para corrente
+var: p = 0..10
+pedido: Um transmissor mede de 0 a 10 bar e envia de 4 a 20 mA. Agora ele mede {p} bar.
+dica: O zero já vale 4 mA. Os outros 16 mA se dividem pelos 10 bar.
+pergunta: Corrente enviada | 4+1.6*p | 4 + 16 × {p}/10 = {4+1.6*p} mA
+pergunta: Quanto da faixa já foi usado | p*10 | {p} ÷ 10 = {p*10}% | %
+```
+
+```pratica
+tipo: classificar
+id: metrologia
+titulo: Que termo é este?
+pedido: Escolha o termo da metrologia.
+grupos: Exatidão | Repetibilidade | Calibração | Ajuste
+item: Cinco leituras quase iguais, nas mesmas condições | Repetibilidade | As leituras concordam entre si.
+item: A leitura ficou muito perto do valor verdadeiro | Exatidão | Compara com o valor verdadeiro.
+item: Comparar com um padrão e registrar a diferença | Calibração | Compara e registra, mas não corrige.
+item: Mexer no instrumento para corrigir a indicação | Ajuste | É a intervenção.
+```
+
+```pratica
+tipo: criar
+id: sensor
+titulo: Escolha um sensor e defenda
+pedido: Um tanque de água, aberto, precisa enviar o nível para a sala de controle. Escolha como medir.
+campo: Minha escolha | Um medidor da aula
+campo: Por que serve | Ligue à situação
+campo: O que pode dar errado | Um cuidado
+modelo: Transmissor de pressão no fundo do tanque.
+modelo: A pressão cresce com a altura da água, e o sinal de 4–20 mA chega à sala.
+modelo: Se a massa específica do líquido mudar, a conta do nível muda. Preciso conferir.
+confira: Usei uma característica da situação
+confira: Escrevi um limite da minha escolha
+```

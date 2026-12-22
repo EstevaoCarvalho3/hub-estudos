@@ -86,8 +86,7 @@ confira: Há um convite só
 confira: Sei que número vou olhar
 ```
 
-### No seu Hub
+### Se quiser ir além
 
-1. Escolha dois canais para testar na fase pública e explique por que combinam com concursos técnicos.
-2. Planeje uma peça de conteúdo gratuito por semana que leve a uma trilha do site.
-3. Defina o orçamento do primeiro teste de anúncio e o CAC máximo aceitável, usando o LTV do módulo 2.
+1. Publique a peça que você escreveu e anote o resultado.
+2. Defina o CAC máximo aceitável, usando o LTV do módulo 2, antes de pagar um anúncio.

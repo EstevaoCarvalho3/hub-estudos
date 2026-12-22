@@ -89,3 +89,45 @@ E) 200 N/mm
 - A tensão máxima de flexão nunca está na linha neutra.
 - Molas: série funciona como resistores em paralelo, e vice-versa.
 - Flambagem afeta peças longas e esbeltas sob **compressão**, mesmo abaixo do escoamento.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: tensao
+unidade: MPa
+titulo: Tensão e segurança
+var: a = 100..400 passo 100
+var: t = 50..125 passo 25
+pedido: Um tirante com seção de {a} mm² recebe {a*t} N. O escoamento do material é de 250 MPa.
+dica: Newton dividido por mm² dá MPa. Segurança é o limite dividido pela tensão.
+pergunta: Tensão normal | t | {a*t} ÷ {a} = {t} MPa
+pergunta: Coeficiente de segurança | 250/t | 250 ÷ {t} = {250/t} | vezes
+```
+
+```pratica
+tipo: classificar
+id: material
+titulo: Dúctil ou frágil?
+pedido: Observe como o material se comporta.
+grupos: Dúctil | Frágil
+item: Estica bastante antes de romper | Dúctil | A deformação avisa antes da quebra.
+item: Quebra quase sem deformar | Frágil | Rompe sem aviso.
+item: Ferro fundido cinzento | Frágil | É um exemplo clássico.
+item: Aço de baixo carbono | Dúctil | Escoa e afina antes de romper.
+```
+
+```pratica
+tipo: criar
+id: regua
+titulo: Faça a experiência da régua
+pedido: Entorte de leve uma régua flexível, deitada e depois em pé. Explique o que sentiu.
+campo: O que observei | Qual posição resiste mais?
+campo: Por que acontece | Use a altura h
+campo: Onde isso é usado | Um exemplo
+modelo: Em pé, ela quase não dobra.
+modelo: O momento de inércia depende de h³. Em pé, h é muito maior.
+modelo: Vigas de madeira do telhado ficam em pé, não deitadas.
+confira: Expliquei com a altura, não só com "é mais forte"
+confira: Dei um exemplo real
+```

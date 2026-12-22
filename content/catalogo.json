@@ -3,7 +3,7 @@
   {
    "id": "transpetro-2026",
    "titulo": "Transpetro 2026 — Manutenção Eletrônica",
-   "descricao": "Processo seletivo de nível médio, Ênfase 9, banca Cesgranrio. Prova em 06/12/2026.",
+   "descricao": "Processo seletivo de nível médio, Ênfase 9, banca Cesgranrio. A prova foi em 06/12/2026; o conteúdo continua útil para treinar.",
    "status": "ativa",
    "materiais": [
     {
@@ -19,52 +19,62 @@
     {
      "id": "modulo-01",
      "titulo": "Módulo 1 — Circuitos elétricos",
-     "arquivo": "modulo-01.md"
+     "arquivo": "modulo-01.md",
+     "habilidade": "Calcular corrente, tensão e potência em um circuito"
     },
     {
      "id": "modulo-02",
      "titulo": "Módulo 2 — Eletrônica analógica e de potência",
-     "arquivo": "modulo-02.md"
+     "arquivo": "modulo-02.md",
+     "habilidade": "Reconhecer e calcular circuitos com amp-op e conversores"
     },
     {
      "id": "modulo-03",
      "titulo": "Módulo 3 — Eletrônica digital",
-     "arquivo": "modulo-03.md"
+     "arquivo": "modulo-03.md",
+     "habilidade": "Converter bases e montar uma lógica a partir de um pedido"
     },
     {
      "id": "modulo-04",
      "titulo": "Módulo 4 — Medições, instrumentação e metrologia",
-     "arquivo": "modulo-04.md"
+     "arquivo": "modulo-04.md",
+     "habilidade": "Converter um sinal de 4–20 mA e calcular o erro"
     },
     {
      "id": "modulo-05",
      "titulo": "Módulo 5 — Controle, CLP e SDCD",
-     "arquivo": "modulo-05.md"
+     "arquivo": "modulo-05.md",
+     "habilidade": "Escolher a ação do PID pelo sintoma e escrever uma partida com selo"
     },
     {
      "id": "modulo-06",
      "titulo": "Módulo 6 — Projeto industrial, ISA S5.1 e fluidos",
-     "arquivo": "modulo-06.md"
+     "arquivo": "modulo-06.md",
+     "habilidade": "Ler tags de instrumentos e calcular pressão de coluna"
     },
     {
      "id": "modulo-07",
      "titulo": "Módulo 7 — Redes e protocolos industriais",
-     "arquivo": "modulo-07.md"
+     "arquivo": "modulo-07.md",
+     "habilidade": "Escolher topologia e protocolo de rede"
     },
     {
      "id": "modulo-08",
      "titulo": "Módulo 8 — SIS, PERT/CPM, SST e manutenção",
-     "arquivo": "modulo-08.md"
+     "arquivo": "modulo-08.md",
+     "habilidade": "Achar o caminho crítico e calcular disponibilidade"
     },
     {
      "id": "modulo-09",
      "titulo": "Módulo 9 — Língua Portuguesa",
-     "arquivo": "modulo-09.md"
+     "arquivo": "modulo-09.md",
+     "habilidade": "Usar crase, conectivos e concordância num texto seu"
     },
     {
      "id": "modulo-10",
      "titulo": "Módulo 10 — Matemática",
-     "arquivo": "modulo-10.md"
+     "arquivo": "modulo-10.md",
+     "habilidade": "Resolver porcentagem, juros e contagem"
     },
     {
      "id": "fontes",
@@ -82,16 +92,17 @@
    "flashcards": "flashcards.json",
    "area": "Concursos",
    "cor": "azul",
-   "resumo": "Ênfase 9 · Cesgranrio · prova em 06/12/2026",
-   "tipo": "concurso"
+   "resumo": "Ênfase 9 · 37 exercícios · prova realizada em 06/12/2026",
+   "tipo": "concurso",
+   "praticas": true
   },
   {
    "id": "transpetro-2026-eletrica",
    "titulo": "Transpetro 2026 — Manutenção Elétrica",
-   "descricao": "Processo seletivo de nível médio, Ênfase 8, banca Cesgranrio. Prova em 06/12/2026.",
+   "descricao": "Processo seletivo de nível médio, Ênfase 8, banca Cesgranrio. A prova foi em 06/12/2026; o conteúdo continua útil para treinar.",
    "area": "Concursos",
    "cor": "ambar",
-   "resumo": "Ênfase 8 · Cesgranrio · prova em 06/12/2026",
+   "resumo": "Ênfase 8 · 50 exercícios · prova realizada em 06/12/2026",
    "status": "ativa",
    "materiais": [
     {
@@ -107,57 +118,68 @@
     {
      "id": "modulo-01",
      "titulo": "Módulo 1 — Circuitos CC e CA",
-     "arquivo": "modulo-01.md"
+     "arquivo": "modulo-01.md",
+     "habilidade": "Resolver circuitos em corrente contínua e alternada"
     },
     {
      "id": "modulo-02",
      "titulo": "Módulo 2 — Energia, potência e fator de potência",
-     "arquivo": "modulo-02.md"
+     "arquivo": "modulo-02.md",
+     "habilidade": "Montar o triângulo de potências e corrigir o fator"
     },
     {
      "id": "modulo-03",
      "titulo": "Módulo 3 — Sistemas trifásicos",
-     "arquivo": "modulo-03.md"
+     "arquivo": "modulo-03.md",
+     "habilidade": "Passar de linha para fase em estrela e triângulo"
     },
     {
      "id": "modulo-04",
      "titulo": "Módulo 4 — Eletromagnetismo, transformadores e máquinas",
-     "arquivo": "modulo-04.md"
+     "arquivo": "modulo-04.md",
+     "habilidade": "Calcular transformador e velocidade de motor"
     },
     {
      "id": "modulo-05",
      "titulo": "Módulo 5 — Proteção, acionamentos e diagramas",
-     "arquivo": "modulo-05.md"
+     "arquivo": "modulo-05.md",
+     "habilidade": "Escolher proteção e método de partida"
     },
     {
      "id": "modulo-06",
      "titulo": "Módulo 6 — Medidas elétricas, retificadores, baterias e no-breaks",
-     "arquivo": "modulo-06.md"
+     "arquivo": "modulo-06.md",
+     "habilidade": "Escolher o instrumento e montar um banco de baterias"
     },
     {
      "id": "modulo-07",
      "titulo": "Módulo 7 — Instalações, aterramento, SPDA e NBR 5410",
-     "arquivo": "modulo-07.md"
+     "arquivo": "modulo-07.md",
+     "habilidade": "Calcular queda de tensão e reconhecer o aterramento"
     },
     {
      "id": "modulo-08",
      "titulo": "Módulo 8 — Eletrônica, automação, CLP e controle",
-     "arquivo": "modulo-08.md"
+     "arquivo": "modulo-08.md",
+     "habilidade": "Analisar comparador, lógica e malha de controle"
     },
     {
      "id": "modulo-09",
      "titulo": "Módulo 9 — NR-10, segurança e manutenção elétrica",
-     "arquivo": "modulo-09.md"
+     "arquivo": "modulo-09.md",
+     "habilidade": "Colocar a segurança na ordem certa"
     },
     {
      "id": "modulo-10",
      "titulo": "Módulo 10 — Língua Portuguesa",
-     "arquivo": "modulo-10.md"
+     "arquivo": "modulo-10.md",
+     "habilidade": "Usar crase, conectivos e concordância num texto seu"
     },
     {
      "id": "modulo-11",
      "titulo": "Módulo 11 — Matemática",
-     "arquivo": "modulo-11.md"
+     "arquivo": "modulo-11.md",
+     "habilidade": "Resolver porcentagem, juros e contagem"
     },
     {
      "id": "fontes",
@@ -173,7 +195,8 @@
     }
    ],
    "flashcards": "flashcards.json",
-   "tipo": "concurso"
+   "tipo": "concurso",
+   "praticas": true
   },
   {
    "id": "transpetro-2026-mecanica",
@@ -182,8 +205,8 @@
    "cor": "magenta",
    "status": "ativa",
    "titulo": "Transpetro 2026 — Manutenção Mecânica",
-   "descricao": "Processo seletivo de nível médio, Ênfase 11, banca Cesgranrio. Prova em 06/12/2026.",
-   "resumo": "Ênfase 11 · Cesgranrio · prova em 06/12/2026",
+   "descricao": "Processo seletivo de nível médio, Ênfase 11, banca Cesgranrio. A prova foi em 06/12/2026; o conteúdo continua útil para treinar.",
+   "resumo": "Ênfase 11 · 77 exercícios · prova realizada em 06/12/2026",
    "materiais": [
     {
      "id": "resumo",
@@ -198,82 +221,98 @@
     {
      "id": "modulo-01",
      "titulo": "Módulo 1 — Metrologia, SI e ajustes",
-     "arquivo": "modulo-01.md"
+     "arquivo": "modulo-01.md",
+     "habilidade": "Calcular resolução, conversões e folga"
     },
     {
      "id": "modulo-02",
      "titulo": "Módulo 2 — Medição de pressão, nível, temperatura e vazão",
-     "arquivo": "modulo-02.md"
+     "arquivo": "modulo-02.md",
+     "habilidade": "Escolher o medidor certo para cada processo"
     },
     {
      "id": "modulo-03",
      "titulo": "Módulo 3 — Mecânica geral",
-     "arquivo": "modulo-03.md"
+     "arquivo": "modulo-03.md",
+     "habilidade": "Calcular alavanca, torque e potência"
     },
     {
      "id": "modulo-04",
      "titulo": "Módulo 4 — Resistência dos materiais",
-     "arquivo": "modulo-04.md"
+     "arquivo": "modulo-04.md",
+     "habilidade": "Calcular tensão e comparar rigidez"
     },
     {
      "id": "modulo-05",
      "titulo": "Módulo 5 — Elementos de máquinas",
-     "arquivo": "modulo-05.md"
+     "arquivo": "modulo-05.md",
+     "habilidade": "Escolher elementos de máquina e calcular relação de transmissão"
     },
     {
      "id": "modulo-06",
      "titulo": "Módulo 6 — Mecânica dos fluidos",
-     "arquivo": "modulo-06.md"
+     "arquivo": "modulo-06.md",
+     "habilidade": "Usar continuidade e pressão de coluna"
     },
     {
      "id": "modulo-07",
      "titulo": "Módulo 7 — Lubrificação",
-     "arquivo": "modulo-07.md"
+     "arquivo": "modulo-07.md",
+     "habilidade": "Ler classificações de óleo e escolher o lubrificante"
     },
     {
      "id": "modulo-08",
      "titulo": "Módulo 8 — Hidráulica, pneumática, bombas e válvulas",
-     "arquivo": "modulo-08.md"
+     "arquivo": "modulo-08.md",
+     "habilidade": "Calcular força hidráulica e escolher válvula"
     },
     {
      "id": "modulo-09",
      "titulo": "Módulo 9 — Trocadores, ciclos, motores e compressores",
-     "arquivo": "modulo-09.md"
+     "arquivo": "modulo-09.md",
+     "habilidade": "Dimensionar um trocador e comparar motores"
     },
     {
      "id": "modulo-10",
      "titulo": "Módulo 10 — Materiais e tratamentos térmicos",
-     "arquivo": "modulo-10.md"
+     "arquivo": "modulo-10.md",
+     "habilidade": "Ler o código do aço e escolher o tratamento térmico"
     },
     {
      "id": "modulo-11",
      "titulo": "Módulo 11 — Ensaios destrutivos e não destrutivos",
-     "arquivo": "modulo-11.md"
+     "arquivo": "modulo-11.md",
+     "habilidade": "Escolher o ensaio certo e calcular estricção"
     },
     {
      "id": "modulo-12",
      "titulo": "Módulo 12 — Fabricação e soldagem",
-     "arquivo": "modulo-12.md"
+     "arquivo": "modulo-12.md",
+     "habilidade": "Calcular velocidade de corte e reconhecer soldas"
     },
     {
      "id": "modulo-13",
      "titulo": "Módulo 13 — Desenho técnico e normas",
-     "arquivo": "modulo-13.md"
+     "arquivo": "modulo-13.md",
+     "habilidade": "Ler escala, linhas e vistas de um desenho"
     },
     {
      "id": "modulo-14",
      "titulo": "Módulo 14 — Manutenção, segurança e eletrotécnica",
-     "arquivo": "modulo-14.md"
+     "arquivo": "modulo-14.md",
+     "habilidade": "Escolher o tipo de manutenção e medir disponibilidade"
     },
     {
      "id": "modulo-15",
      "titulo": "Módulo 15 — Língua Portuguesa",
-     "arquivo": "modulo-15.md"
+     "arquivo": "modulo-15.md",
+     "habilidade": "Usar crase, conectivos e concordância num texto seu"
     },
     {
      "id": "modulo-16",
      "titulo": "Módulo 16 — Matemática",
-     "arquivo": "modulo-16.md"
+     "arquivo": "modulo-16.md",
+     "habilidade": "Resolver porcentagem, juros e contagem"
     },
     {
      "id": "fontes",
@@ -288,7 +327,8 @@
      "arquivo": "simulado.json"
     }
    ],
-   "flashcards": "flashcards.json"
+   "flashcards": "flashcards.json",
+   "praticas": true
   },
   {
    "id": "ia-agentes",
@@ -296,7 +336,7 @@
    "descricao": "Como um LLM funciona, engenharia de contexto, agentes, workflows, MCP, Skills e tendências de 2026.",
    "area": "Tecnologia",
    "cor": "violeta",
-   "resumo": "6 módulos conceituais · flashcards",
+   "resumo": "6 módulos · 18 exercícios · flashcards",
    "status": "ativa",
    "materiais": [
     {
@@ -354,7 +394,7 @@
    "status": "ativa",
    "titulo": "Produto digital: da ideia à venda",
    "descricao": "Validação, métricas, preço, marketing, retenção, LGPD e priorização, aplicados a um projeto real.",
-   "resumo": "7 módulos · testes rápidos · avaliação final",
+   "resumo": "7 módulos · 30 exercícios · um plano seu · avaliação final",
    "materiais": [
     {
      "id": "comece-aqui",

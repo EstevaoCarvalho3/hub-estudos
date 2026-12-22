@@ -71,3 +71,46 @@ D) 12 V e 60 Ah
 - Trocar megôhmetro (isolação) por microhmímetro (contatos).
 - Abrir o secundário de um TC energizado.
 - Somar a capacidade em Ah de baterias ligadas em série.
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: instrumentos
+titulo: Que instrumento usar?
+pedido: Escolha o instrumento para cada medida.
+grupos: Megôhmetro | Microhmímetro | Terrômetro | Alicate amperímetro
+item: A isolação do enrolamento de um motor | Megôhmetro | Mede resistências muito altas, em MΩ.
+item: O contato fechado de um disjuntor | Microhmímetro | Mede resistências muito baixas.
+item: A resistência do aterramento | Terrômetro | Usa estacas e o método da queda de potencial.
+item: A corrente de um cabo sem abrir o circuito | Alicate amperímetro | Abraça um só condutor.
+```
+
+```pratica
+tipo: conta
+id: baterias
+unidade: V
+titulo: Monte o banco
+var: s = 2..4
+var: p = 2..4
+var: c = 50..150 passo 50
+pedido: Um banco tem {p} conjuntos em paralelo. Cada conjunto tem {s} baterias de 12 V e {c} Ah em série.
+dica: Série soma tensão. Paralelo soma capacidade.
+pergunta: Tensão do banco | 12*s | {s} × 12 = {12*s} V
+pergunta: Capacidade do banco | p*c | {p} × {c} = {p*c} Ah | Ah
+```
+
+```pratica
+tipo: criar
+id: nobreak
+titulo: Escolha um no-break
+pedido: Um computador não pode desligar nem por um instante. Escolha o tipo e estime a autonomia.
+campo: Tipo e motivo | Off-line, interactive ou on-line?
+campo: Banco de baterias | Tensão e Ah
+campo: Autonomia aproximada | Mostre a conta
+modelo: On-line de dupla conversão, porque não há transferência na falta da rede.
+modelo: 24 V e 100 Ah, ou seja, 2.400 Wh.
+modelo: Para 400 W e rendimento de 0,9: 2.400 × 0,9 ÷ 400 = 5,4 h.
+confira: O motivo fala do tempo de transferência
+confira: Descontei o rendimento do inversor
+```

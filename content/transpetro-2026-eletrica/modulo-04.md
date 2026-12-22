@@ -84,3 +84,45 @@ Exemplo: 220 V, 30 A da rede, Rf = 110 Ω, Ra = 0,5 Ω e perdas rotacionais de 3
 - Dizer que laminar o núcleo reduz histerese; ela reduz correntes parasitas.
 - Esquecer de subtrair a corrente de campo no motor shunt.
 - Usar p como pares de polos em 120f/p; aqui p é o número de polos.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: motor
+unidade: rpm
+titulo: Velocidade do motor
+var: p = 2..8 passo 2
+var: s = 2..5
+pedido: Um motor de indução de {p} polos está em 60 Hz, com escorregamento de {s}%.
+dica: ns = 120 × f ÷ polos. O rotor gira um pouco abaixo: tire o escorregamento.
+pergunta: Velocidade síncrona | 7200/p | 120 × 60 ÷ {p} = {7200/p} rpm
+pergunta: Velocidade do rotor | 7200/p*(1-s/100) | {7200/p} × (1 − {s/100}) = {7200/p*(1-s/100)} rpm
+```
+
+```pratica
+tipo: classificar
+id: perdas
+titulo: Onde está a perda?
+pedido: Ligue a frase à perda do transformador.
+grupos: Histerese | Correntes parasitas | Cobre
+item: Diminui quando o núcleo é feito de chapas isoladas | Correntes parasitas | Laminar corta o caminho dessas correntes.
+item: Medida no ensaio em curto-circuito | Cobre | Nesse ensaio, a corrente nos enrolamentos é a nominal.
+item: Diminui com aço-silício de grão orientado | Histerese | O material magnetiza com menos perda.
+item: Cresce com o quadrado da corrente | Cobre | É o efeito Joule: R × I².
+```
+
+```pratica
+tipo: criar
+id: diagnostico
+titulo: Escolha o motor
+pedido: Escolha entre motor CC shunt, CC série e indução trifásico para uma máquina que você imaginar.
+campo: A máquina | O que ela precisa fazer?
+campo: O motor | Qual e por quê?
+campo: O cuidado | O que não pode acontecer?
+modelo: Um guindaste que parte com carga pesada.
+modelo: CC série, porque tem alto torque de partida.
+modelo: Não pode partir a vazio, porque dispara.
+confira: O motivo usa uma característica do motor
+confira: Escrevi um risco real
+```

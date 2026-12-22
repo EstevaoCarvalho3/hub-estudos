@@ -55,3 +55,43 @@ D) todos a todos
 - Dizer que a malha tem n(n − 1) enlaces. Esse número conta cada enlace duas vezes.
 - Associar Foundation Fieldbus H1 a alta velocidade.
 - Esquecer que barramento precisa de terminadores.
+
+### Agora é com você
+
+```pratica
+tipo: conta
+id: enlaces
+unidade: enlaces
+titulo: Quantos enlaces tem a malha?
+var: n = 4..12
+pedido: Uma rede em malha completa liga {n} dispositivos, cada um a todos os outros.
+dica: Cada enlace serve a dois dispositivos. Por isso, n × (n − 1) precisa ser dividido por 2.
+pergunta: Total de enlaces | n*(n-1)/2 | {n} × {n-1} ÷ 2 = {n*(n-1)/2}
+```
+
+```pratica
+tipo: classificar
+id: protocolos
+titulo: Que protocolo é este?
+pedido: Procure o traço que identifica cada um.
+grupos: HART | Profibus PA | Profibus DP | Modbus RTU
+item: Sinal digital que viaja junto com o 4–20 mA | HART | Mantém o analógico e acrescenta o digital.
+item: Automação de processo, com energia pelo próprio barramento | Profibus PA | PA é de processo, a 31,25 kbit/s.
+item: Periferia descentralizada em RS-485, até 12 Mbit/s | Profibus DP | DP é a versão rápida.
+item: Mestre-escravo em serial, com endereços de 1 a 247 | Modbus RTU | É aberto e simples.
+```
+
+```pratica
+tipo: criar
+id: rede
+titulo: Desenhe uma rede em palavras
+pedido: Uma área tem 10 instrumentos e muito ruído elétrico. Proponha a rede.
+campo: Topologia e motivo | Qual e por quê?
+campo: Meio físico e motivo | Pense no ruído
+campo: O que acontece se um cabo romper | Seja específico
+modelo: Estrela. É fácil achar o defeito e tirar um ponto sem parar os outros.
+modelo: Fibra óptica no trecho longo, porque é imune à interferência eletromagnética.
+modelo: Só aquele instrumento sai da rede. Se o nó central falhar, todos param.
+confira: Cada escolha tem um motivo
+confira: Falei do ponto fraco da minha rede
+```

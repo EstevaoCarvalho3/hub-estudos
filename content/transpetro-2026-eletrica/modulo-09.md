@@ -67,3 +67,45 @@ Ferramentas para trabalho perto de partes energizadas devem ter isolação certi
 - Dizer que o EPI vem antes da proteção coletiva.
 - Confundir perigo com risco.
 - Esquecer o teste de ausência de tensão antes do aterramento temporário.
+
+### Agora é com você
+
+```pratica
+tipo: ordenar
+id: desenergizar
+titulo: Desenergização pela NR-10
+pedido: Toque nos passos na ordem da norma.
+passo: Seccionamento
+passo: Impedimento de reenergização
+passo: Constatação da ausência de tensão
+passo: Aterramento temporário com equipotencialização
+passo: Proteção dos elementos energizados na zona controlada
+passo: Sinalização de impedimento de reenergização
+```
+
+```pratica
+tipo: classificar
+id: pessoas
+titulo: Quem é quem na NR-10?
+pedido: Escolha a melhor classificação para cada pessoa.
+grupos: Qualificado | Habilitado | Capacitado | Autorizado
+item: Concluiu curso técnico reconhecido na área elétrica | Qualificado | O curso reconhecido qualifica.
+item: Tem o curso e o registro no conselho de classe | Habilitado | Qualificado mais registro.
+item: Foi treinado sob orientação de profissional habilitado e autorizado | Capacitado | Vale nas condições em que foi capacitado.
+item: Tem a condição exigida e a anuência formal da empresa | Autorizado | A anuência formal é a marca.
+```
+
+```pratica
+tipo: criar
+id: risco
+titulo: Perigo, risco e controle
+pedido: Escolha uma situação da casa ou do trabalho e separe as três ideias. É só um exercício de análise.
+campo: O perigo | A fonte do dano
+campo: O risco | Probabilidade e gravidade
+campo: O controle | O coletivo vem antes do EPI
+modelo: Extensão com o fio descascado.
+modelo: Alguém encosta e leva um choque. É provável, porque fica no corredor, e pode ser grave.
+modelo: Tirar da tomada e de uso, e trocar. Só colocar um aviso não basta.
+confira: Não confundi perigo com risco
+confira: Comecei por eliminar o risco
+```

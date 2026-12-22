@@ -87,8 +87,8 @@ confira: Todo dado tem uma finalidade
 confira: Uma pessoa leiga entende o aviso
 ```
 
-### No seu Hub
+### Se quiser ir além
 
-1. Liste os dados que o login da fase 1 vai coletar e a finalidade de cada um. Tire tudo o que não tiver finalidade.
-2. Revise as fontes das trilhas atuais e marque o que é autoral, o que é ato oficial e o que precisa de cuidado.
-3. Anote as perguntas para levar a um contador antes de cobrar o primeiro real.
+1. Mostre a sua lista de dados a alguém e tire o que a pessoa achar desnecessário.
+2. Liste os textos e imagens que você usa e anote quem é o autor de cada um.
+3. Anote as perguntas para levar a um contador antes da primeira venda.

@@ -63,7 +63,7 @@ Um para o caminho em que tudo dá certo e um para cada exceção que custaria di
 
 ### Armadilhas
 
-- Dois resultados num critério só: separe, para saber qual falhou.
+- Duas ações num critério só: separe, para saber qual falhou.
 - "Em todas as telas": diga quais.
 - "Rápido": vira "em até 2 segundos com 1.000 pedidos".
 

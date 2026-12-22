@@ -92,3 +92,45 @@ E) 3.600 rpm
 - Disponibilidade usa o tempo total no denominador: disponível ÷ (disponível + parado).
 - NR-13 trata de vasos de pressão e caldeiras; NR-12, de máquinas.
 - EPI é a última opção na hierarquia de controle, não a primeira.
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: tipos
+titulo: Que manutenção é esta?
+pedido: Veja o que decidiu a ação.
+grupos: Corretiva | Preventiva | Preditiva | Detectiva
+item: Trocar o óleo a cada 2.000 horas | Preventiva | O intervalo decide.
+item: Trocar o rolamento porque a vibração subiu | Preditiva | A condição medida decide.
+item: Testar se o alarme ainda funciona | Detectiva | Procura uma falha oculta.
+item: Consertar a bomba que quebrou | Corretiva | Age depois da falha.
+```
+
+```pratica
+tipo: conta
+id: disponibilidade
+unidade: h
+titulo: Indicadores do mês
+var: n = 2..5
+var: r = 2..8 passo 2
+pedido: Em um mês, a máquina operou {n*100-n*r} h, falhou {n} vezes e ficou {n*r} h em reparo.
+dica: MTBF divide as horas de operação pelas falhas. Disponibilidade divide a operação pelo tempo total.
+pergunta: MTBF | 100-r | {n*100-n*r} ÷ {n} = {100-r} h
+pergunta: Disponibilidade | 100-r | {n*100-n*r} ÷ {n*100} = {100-r}% | %
+```
+
+```pratica
+tipo: criar
+id: plano
+titulo: Crie um plano de manutenção
+pedido: Escolha algo que você usa, como uma bicicleta, e monte um plano simples.
+campo: Preventiva | O que fazer e quando?
+campo: Preditiva | Que sinal observar?
+campo: Se falhar | O que fazer primeiro?
+modelo: Limpar e lubrificar a corrente a cada duas semanas.
+modelo: Medir o desgaste da pastilha e trocar quando chegar ao limite.
+modelo: Parar de usar se o freio falhar. Segurança vem antes do conserto.
+confira: A preventiva tem um intervalo
+confira: A preditiva depende de um sinal, não do calendário
+```

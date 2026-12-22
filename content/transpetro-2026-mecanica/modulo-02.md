@@ -85,3 +85,44 @@ E) 160 m³/h
 - O eletromagnético não funciona com hidrocarbonetos, que não conduzem eletricidade.
 - Termopar mede **diferença** de temperatura entre junções; por isso precisa de compensação da junta de referência.
 - Pressão manométrica pode ser negativa (vácuo); a absoluta nunca.
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: medidores
+titulo: Que medidor de vazão?
+pedido: Use a pista de cada processo.
+grupos: Coriolis | Eletromagnético | Placa de orifício | Rotâmetro
+item: Preciso da vazão mássica direta | Coriolis | Mede massa e densidade diretamente.
+item: Água condutora, e não quero perda de carga | Eletromagnético | Funciona com fluidos condutores.
+item: Solução barata que usa diferença de pressão | Placa de orifício | A vazão varia com a raiz de Δp.
+item: Leitura local com flutuador em tubo vertical | Rotâmetro | O flutuador sobe com a vazão.
+```
+
+```pratica
+tipo: conta
+id: raiz
+unidade: m³/h
+titulo: Pressão e vazão na placa
+var: q = 40..200 passo 20
+pedido: Uma placa de orifício indica {q} m³/h.
+dica: A vazão varia com a raiz de Δp. A raiz de 4 é 2.
+pergunta: Vazão se Δp ficar 4 vezes maior | 2*q | {q} × 2 = {2*q} m³/h
+pergunta: Vazão se Δp cair para um quarto | q/2 | {q} ÷ 2 = {q/2} m³/h
+```
+
+```pratica
+tipo: criar
+id: escolha
+titulo: Escolha e defenda
+pedido: Escolha um sensor de temperatura para um forno a 1.000 °C.
+campo: O sensor | Um da aula
+campo: Por que serve | Use a faixa
+campo: O cuidado | O que ele exige?
+modelo: Termopar tipo K.
+modelo: Trabalha até cerca de 1.250 °C.
+modelo: Cabo de compensação e compensação da junta de referência.
+confira: Usei um número da tabela
+confira: Descartei pelo menos uma opção na minha cabeça
+```

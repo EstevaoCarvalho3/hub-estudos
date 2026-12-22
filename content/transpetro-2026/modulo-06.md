@@ -116,3 +116,44 @@ D) programa
 - Incluir a área da base em ρ·g·h: é um dado distrator.
 - Confundir diagrama de malha (uma malha) com diagrama de interligação (cabos e bornes).
 - Trocar sinal pneumático por elétrico.
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: tags
+titulo: O que mede cada tag?
+pedido: Leia pela primeira letra.
+grupos: Pressão | Temperatura | Vazão | Nível
+item: FT-101 | Vazão | F é vazão. T, depois, é transmissor.
+item: LAH-30 | Nível | L é nível. AH é alarme de alto.
+item: PIC-7 | Pressão | P é pressão. IC é controlador indicador.
+item: TE-12 | Temperatura | T, na primeira posição, é temperatura. E é elemento primário.
+```
+
+```pratica
+tipo: conta
+id: stevin
+unidade: kPa
+titulo: Pressão no fundo do tanque
+var: h = 2..12
+var: r = 700..1000 passo 100
+pedido: Um tanque aberto tem {h} m de líquido com {r} kg/m³. Use g = 10 m/s².
+dica: P = ρ × g × h dá em pascal. Divida por 1.000 para ter kPa.
+pergunta: Pressão manométrica no fundo | r*10*h/1000 | {r} × 10 × {h} ÷ 1.000 = {r*10*h/1000} kPa
+```
+
+```pratica
+tipo: criar
+id: malha
+titulo: Crie uma malha com tags
+pedido: Imagine uma malha que controla a temperatura de um tanque. Dê nome às peças pela ISA.
+campo: Quem mede | Tag e função
+campo: Quem decide | Tag e função
+campo: Quem age | Tag e função
+modelo: TT-10: transmissor de temperatura.
+modelo: TIC-10: controlador indicador de temperatura.
+modelo: TCV-10 ou TV-10: válvula da malha de temperatura.
+confira: Todas as tags começam com a letra da variável medida
+confira: O número é o mesmo na malha inteira
+```

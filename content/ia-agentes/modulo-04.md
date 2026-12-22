@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Encadeamento | A saída de um passo alimenta o próximo | Card → diagnóstico → rascunho de resposta |
 | Roteamento | Classifica e envia para o caminho certo | Chamado de dados, bug ou melhoria |
-| Paralelização | Várias partes ao mesmo tempo | Revisar web, Java e dashboard separados |
+| Paralelização | Várias partes ao mesmo tempo | Revisar três partes de um site ao mesmo tempo |
 | Orquestrador e trabalhadores | Um coordenador divide tarefas imprevisíveis | Mudança que cruza três repositórios |
 | Avaliador e otimizador | Um cria e outro avalia em ciclo | Ajustar uma skill com casos de teste |
 

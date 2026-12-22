@@ -1,4 +1,4 @@
-A prova é em 06/12/2026, e as inscrições terminaram em 21/09/2026. Esta apostila segue a Ênfase 9, Manutenção – Eletrônica, do Edital nº 03 (Transpetro/PSP/Terra/Nível Médio 2026.3), aplicado pela Fundação Cesgranrio. Esta apostila usa a versão do edital consolidada com as retificações até o DOU de 17/09/2026.
+A prova foi em 06/12/2026, e as inscrições terminaram em 21/09/2026. Esta apostila segue a Ênfase 9, Manutenção – Eletrônica, do Edital nº 03 (Transpetro/PSP/Terra/Nível Médio 2026.3), aplicado pela Fundação Cesgranrio. Esta apostila usa a versão do edital consolidada com as retificações até o DOU de 17/09/2026.
 
 | Item | O que vale |
 | --- | --- |

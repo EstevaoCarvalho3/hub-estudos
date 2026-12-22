@@ -64,3 +64,45 @@ Reversão de sentido: dois contatores trocam duas fases. Use intertravamento el�
 - Dizer que a estrela-triângulo reduz a corrente pela metade; ela reduz a um terço.
 - Usar estrela-triângulo em motor que só tem 3 terminais.
 - Confundir relé térmico, que protege o motor, com disjuntor, que protege o circuito.
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: protecao
+titulo: Quem protege?
+pedido: Escolha o dispositivo principal para cada situação.
+grupos: Disjuntor | DR | DPS | Relé térmico
+item: Uma pessoa toca em uma parte energizada e há fuga para a terra | DR | Ele percebe a corrente que não voltou.
+item: Um raio causa um surto na rede | DPS | Ele desvia o surto para a terra.
+item: Um motor trabalha um pouco acima da corrente nominal por muito tempo | Relé térmico | É ajustado para o motor.
+item: Dois fios se encostam e causam um curto na tomada | Disjuntor | A parte magnética atua rápido.
+```
+
+```pratica
+tipo: conta
+id: partida
+unidade: A
+titulo: Corrente de partida
+var: n = 12..30 passo 6
+var: k = 6..8
+pedido: Um motor tem corrente nominal de {n} A e parte com {k} vezes esse valor.
+dica: Em estrela-triângulo, a corrente de partida cai para um terço.
+pergunta: Partida direta | n*k | {n} × {k} = {n*k} A
+pergunta: Partida estrela-triângulo | n*k/3 | {n*k} ÷ 3 = {n*k/3} A
+```
+
+```pratica
+tipo: criar
+id: reversao
+titulo: Escreva uma reversão segura
+pedido: Descreva como inverter o giro de um motor trifásico sem causar um curto.
+campo: O que troca | Como o sentido muda?
+campo: O que impede o acidente | Elétrico e mecânico
+campo: Como eu testaria | Um teste e o resultado
+modelo: Dois contatores. O segundo troca duas fases.
+modelo: O contato NF de um fica em série com a bobina do outro, mais uma trava mecânica.
+modelo: Com K1 ligado, aperto o botão de K2. K2 não pode ligar.
+confira: Expliquei o intertravamento
+confira: O teste mostra que os dois não ligam juntos
+```

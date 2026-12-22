@@ -109,3 +109,43 @@ D) liga-desliga
 - Usar D em sinal com muito ruído.
 - Pegar ζ = 3/4 em vez de ζ = 3/5: divida por ωn, não pela parte imaginária.
 - Confundir SCADA, que supervisiona, com CLP, que executa a lógica.
+
+### Agora é com você
+
+```pratica
+tipo: classificar
+id: pid
+titulo: Que ação do PID é esta?
+pedido: Escolha a ação ligada a cada frase.
+grupos: Proporcional | Integral | Derivativa
+item: Olha para o erro deste instante | Proporcional | A resposta acompanha o erro presente.
+item: Tira a diferença que insiste em ficar | Integral | Soma o erro ao longo do tempo.
+item: Reage à velocidade com que o erro muda | Derivativa | Antecipa pela tendência.
+item: Piora quando o sinal tem muito ruído | Derivativa | Ela amplifica as variações rápidas.
+```
+
+```pratica
+tipo: ordenar
+id: varredura
+titulo: O ciclo do CLP
+pedido: Toque nos passos na ordem em que o CLP repete.
+passo: Lê as entradas
+passo: Guarda a imagem delas
+passo: Executa o programa com essa imagem
+passo: Atualiza as saídas
+```
+
+```pratica
+tipo: criar
+id: selo
+titulo: Escreva a partida de um motor
+pedido: Descreva uma partida com botão de ligar, botão de desligar e selo.
+campo: O que acontece ao apertar LIGA | E ao soltar?
+campo: A expressão lógica | Use K, LIGA e DESL
+campo: O teste de segurança | O que não pode acontecer?
+modelo: O motor liga. Ao soltar, continua ligado, porque o contato de K mantém o caminho.
+modelo: K = (LIGA + K)·DESL'
+modelo: Com LIGA e DESL apertados juntos, o motor deve ficar desligado.
+confira: Expliquei o papel do selo
+confira: O desligar vence o ligar
+```
