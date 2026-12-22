@@ -896,7 +896,13 @@ async function telaLeitura(id, materialId, praticaId) {
   desenharPassos();
   aoSalvar = desenharPassos;
   if (praticaId && document.getElementById(`pratica-${praticaId}`)) {
-    aoAbrir = () => document.getElementById(`pratica-${praticaId}`).scrollIntoView({ block: 'start' });
+    aoAbrir = () => {
+      const alvo = document.getElementById(`pratica-${praticaId}`);
+      alvo.scrollIntoView({ block: 'start' });
+      if (alvo.matches('.rabiscando > *')) {
+        focar(alvo.querySelector('strong'));
+      }
+    };
   }
 }
 
@@ -1412,8 +1418,10 @@ function limparBackup(dados) {
   });
   ['tentativas', 'treinos'].forEach((c) => { limpo[c] = (limpo[c] || []).filter((x) => x && typeof x === 'object'); });
   Object.entries(limpo.desenhos || {}).forEach(([k, d]) => {
-    if (![d.primeiro, d.ultimo].every((x) => x && typeof x === 'object' && Array.isArray(x.tracos) && x.tracos.every(Array.isArray))) {
+    if (![d.primeiro, d.ultimo].every((x) => x && typeof x === 'object' && typeof x.data === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(x.data) && Array.isArray(x.tracos) && x.tracos.every(Array.isArray))) {
       delete limpo.desenhos[k];
+    } else {
+      d.vezes = Math.max(1, Math.floor(Number(d.vezes)) || 1);
     }
   });
   Object.values(limpo.erros || {}).forEach((e) => {
