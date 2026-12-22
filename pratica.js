@@ -780,6 +780,42 @@ function meusRabiscosHtml(d) {
     <div><small>${mudou ? 'Último' : 'Seu desenho'}, ${esc(formatarData(d.ultimo.data))}</small>${rabiscoSvg(d.ultimo.tracos, 'Seu último desenho')}</div></div>`;
 }
 
+/** Vira imagem para o amigo adivinhar de que aula é: compartilha no celular, baixa no computador. */
+async function mandarRabisco(tracos, botao) {
+  const escala = 3;
+  const tela = document.createElement('canvas');
+  tela.width = QUADRO.w * escala;
+  tela.height = (QUADRO.h + 40) * escala;
+  const c = tela.getContext('2d');
+  c.scale(escala, escala);
+  c.fillStyle = '#fff';
+  c.fillRect(0, 0, QUADRO.w, QUADRO.h + 40);
+  c.fillStyle = '#1d2125';
+  c.font = '600 17px sans-serif';
+  c.textAlign = 'center';
+  c.fillText('O que eu desenhei?', QUADRO.w / 2, 27);
+  c.translate(0, 40);
+  c.strokeStyle = '#1d2125';
+  c.lineWidth = 3;
+  c.lineCap = 'round';
+  c.lineJoin = 'round';
+  tracos.forEach((x) => c.stroke(new Path2D(caminhoDoTraco(x))));
+  const imagem = await new Promise((ok) => { tela.toBlob(ok, 'image/png'); });
+  const arquivo = new File([imagem], 'adivinhe-o-desenho.png', { type: 'image/png' });
+  if (navigator.maxTouchPoints && navigator.canShare && navigator.canShare({ files: [arquivo] })) {
+    try {
+      await navigator.share({ files: [arquivo] });
+      return;
+    } catch (erro) {
+      if (erro.name === 'AbortError') {
+        return;
+      }
+    }
+  }
+  baixarArquivo(arquivo.name, imagem, 'image/png');
+  botao.textContent = 'Imagem baixada. Mande para seu amigo';
+}
+
 /** Depois de cada desenho da aula: esconder, desenhar o que lembra e comparar. É opcional e não conta nos passos da aula. */
 function prepararRabiscos(artigo, t, m, abrir) {
   artigo.querySelectorAll('figure.desenho').forEach((figura, k) => {
@@ -791,9 +827,12 @@ function prepararRabiscos(artigo, t, m, abrir) {
     const convite = () => {
       figura.classList.remove('rabiscando');
       const meu = estado.desenhos[chave];
-      area.innerHTML = `${meu ? `<details><summary>Ver o que você desenhou</summary>${meusRabiscosHtml(meu)}</details>` : ''}
+      area.innerHTML = `${meu ? `<details><summary>Ver o que você desenhou</summary>${meusRabiscosHtml(meu)}<button type="button" class="link" data-mandar>Mandar para um amigo adivinhar</button></details>` : ''}
         <button type="button" class="link" data-abrir>${meu ? 'Desenhar de novo, de memória' : 'Desenhe de memória'}</button>`;
       area.querySelector('[data-abrir]').onclick = desenhar;
+      if (meu) {
+        area.querySelector('[data-mandar]').onclick = (e) => mandarRabisco(meu.ultimo.tracos, e.currentTarget);
+      }
     };
     const desenhar = () => {
       const tracos = [];
