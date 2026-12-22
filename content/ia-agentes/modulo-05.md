@@ -80,6 +80,18 @@ Uma skill é uma pasta com `SKILL.md`, seguindo um [formato aberto](https://agen
 2. **Ativação:** lê o `SKILL.md` quando a tarefa combina.
 3. **Execução:** segue as instruções e usa scripts ou referências.
 
+```pratica
+tipo: ordenar
+id: skill-acorda
+titulo: A skill acorda
+pedido: Existe uma skill que transforma receita em lista de compras. Ponha em ordem o que acontece.
+passo: O agente conhece só o nome e a descrição da skill
+passo: Você envia uma receita de bolo
+passo: Ele percebe que a descrição combina com o pedido
+passo: Lê o arquivo SKILL.md inteiro
+passo: Segue os passos e mostra a lista
+```
+
 ```questao
 Você quer que o agente leia seus e-mails e escreva o resumo sempre no mesmo formato. O que usar?
 *A) MCP para chegar aos e-mails e Skill para o formato do resumo

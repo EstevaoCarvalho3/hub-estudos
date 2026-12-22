@@ -79,6 +79,32 @@ C) montar o fluxo completo e cortar etapas quando o custo subir
 > Mais agentes e mais passos custam mais e erram de formas novas. Só vale quando o ganho é medido.
 ```
 
+```questao
+Para planejar uma viagem, um agente pesquisa hotéis, outro pesquisa passagens e outro, passeios. No fim, um passo junta tudo em um roteiro. Que combinação é esta?
+A) Roteamento e depois avaliador
+B) Avaliador e depois paralelização
+*C) Paralelização e depois encadeamento
+D) Só roteamento, porque são três assuntos
+> As três buscas não dependem uma da outra, então correm em paralelo. O roteiro usa a saída delas, o que é encadeamento.
+```
+
+### Por que menos passos
+
+Cada passo pode errar, e os erros se somam no caminho. Exemplo: com 50% de acerto em cada passo, dois passos seguidos dão certo em 0,5 × 0,5 = 0,25, ou 25% das vezes.
+
+```pratica
+tipo: conta
+id: passos-seguidos
+titulo: A corrente e os elos
+var: p = 70..90 passo 10
+pedido: Cada passo de um fluxo acerta {p}% das vezes. Um passo não conserta o erro do outro.
+dica: Comece com a porcentagem do 1º passo. Multiplique por ela, em decimal, uma vez para cada passo seguinte.
+pergunta: Chance de 2 passos darem certo | p*p/100 | {p} × {p/100} = {p*p/100}% | %
+pergunta: Chance de 3 passos darem certo | p*p*p/10000 | {p*p/100} × {p/100} = {p*p*p/10000}% | %
+```
+
+Uma conferência no meio do caminho quebra essa conta: o erro é corrigido antes de seguir.
+
 ### Limites que evitam desperdício
 
 - Não paralelize partes que tocam os mesmos arquivos.

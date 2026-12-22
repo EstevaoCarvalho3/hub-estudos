@@ -49,6 +49,23 @@ modelo: O salto de 68% para 88% veio de 25 tarefas. Ele se repete com outras tar
 confira: A pergunta pode ser respondida com um teste ou um dado
 ```
 
+### Faça um eval na ponta do lápis
+
+Um eval é uma contagem: os mesmos casos, antes e depois da mudança.
+
+```pratica
+tipo: conta
+id: meu-eval
+titulo: A regra nova ajudou?
+var: a = 8..12
+var: d = 2..5
+pedido: Você testou 20 pedidos. Sem a regra nova, a IA acertou {a}. Com a regra, acertou {a+d}.
+dica: Porcentagem é acertos divididos por 20, vezes 100.
+pergunta: Acertos sem a regra | a*5 | {a} ÷ 20 × 100 = {a*5}% | %
+pergunta: Acertos com a regra | (a+d)*5 | {a+d} ÷ 20 × 100 = {(a+d)*5}% | %
+pergunta: Quantos pedidos a mais deram certo | d | {a+d} − {a} = {d}. Em 20 pedidos, cada um vale 5 pontos: teste mais casos antes de comemorar. | pedidos
+```
+
 ### Quanto a IA aumenta a produtividade?
 
 **Ninguém tem uma resposta limpa para desenvolvedores experientes.** Os dados do METR ajudam a evitar conclusões fáceis:

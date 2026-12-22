@@ -68,6 +68,27 @@ item: O sistema busca o manual e entrega o trecho para ela responder | RAG | Bus
 item: Tudo que ela consegue ver nesta conversa | Janela de contexto | O que ficou de fora, ela não vê.
 ```
 
+### Quanto custa um pedido
+
+Token é um pedaço de palavra. Quem usa a IA por API, a conexão feita por programas, paga pelo que envia (**entrada**) e pelo que recebe (**saída**).
+
+Exemplo: 200 pedidos de 5 mil tokens cada, a US$ 2 por milhão.
+
+1. Tokens: 200 × 5 mil = 1.000 mil, ou 1 milhão.
+2. Custo: 1 × US$ 2 = US$ 2.
+
+```pratica
+tipo: conta
+id: custo
+titulo: A conta do mês
+var: e = 10..50 passo 10
+var: s = 1..5
+pedido: Um modelo cobra US$ 2 por milhão de tokens de entrada e US$ 10 por milhão de saída. Você faz 100 pedidos. Cada um envia {e} mil tokens e recebe {s} mil.
+dica: 100 pedidos de 10 mil tokens são 1.000 mil, ou 1 milhão. Calcule a entrada e a saída separadas e depois some.
+pergunta: Milhões de tokens enviados | e/10 | 100 × {e} mil = {e*100} mil = {e/10} milhões | milhões
+pergunta: Custo total, em dólares | e/5+s | Entrada: {e/10} × 2 = {e/5}. Saída: {s/10} × 10 = {s}. Total: {e/5+s} | US$
+```
+
 <details><summary>Para quem já usa a API: modelos, preços e o que mudou</summary>
 
 **Modelos atuais**

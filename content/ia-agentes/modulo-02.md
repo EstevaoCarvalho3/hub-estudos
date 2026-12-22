@@ -64,6 +64,19 @@ item: O total de Ana deve dar 12 horas | Verificação | É o teste que diz se d
 item: Mostre a fórmula usada e o total de cada pessoa | Evidência | É a prova que volta para você.
 ```
 
+```pratica
+tipo: classificar
+id: teste-ou-desejo
+titulo: Teste ou desejo?
+pedido: Uma boa verificação tem resposta de sim ou não. Separe as que servem.
+grupos: Dá para conferir | É só um desejo
+item: O texto tem no máximo 100 palavras | Dá para conferir | Basta contar.
+item: O texto ficou agradável | É só um desejo | Cada pessoa responderia uma coisa.
+item: Toda receita usa só o que está na lista | Dá para conferir | Compare item por item.
+item: A planilha ficou mais organizada | É só um desejo | Organizada como? Falta um critério.
+item: A soma da coluna é igual ao total do extrato | Dá para conferir | Os números batem ou não batem.
+```
+
 ```questao
 Na sigla OCRVE desta trilha, a letra V significa
 A) Velocidade

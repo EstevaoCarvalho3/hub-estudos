@@ -28,6 +28,19 @@ A qualidade depende desse ciclo terminar com uma checagem real. Sem verificaçã
 <text x="309" y="184" text-anchor="middle" font-weight="700">pronto</text>
 </g></svg><figcaption>O agente repete o ciclo e só sai quando passa no teste.</figcaption></figure>
 
+```pratica
+tipo: ordenar
+id: ciclo
+titulo: O ciclo em ação
+pedido: Um agente vai consertar a soma errada de uma planilha. Ponha os passos em ordem.
+passo: Lê o pedido e a planilha
+passo: Corrige a fórmula que parece errada
+passo: Compara o novo total com o extrato
+passo: Vê que ainda não bate e acha uma linha repetida
+passo: Tira a repetição, e o total bate
+passo: Mostra a prova e para
+```
+
 ### Palavras que você vai encontrar
 
 | Palavra | Em português simples |
@@ -107,6 +120,15 @@ campo: Controle | O limite que não depende da vontade dele
 modelo: Separar as fotos em pastas por ano e mês.
 modelo: Sem permissão para apagar arquivos, nem mesmo as fotos repetidas.
 confira: O controle evita um estrago sem volta
+```
+
+```questao
+Você quer ter certeza de que o agente não vai apagar as suas fotos. O que protege mais?
+A) Escrever "NUNCA apague" em letras maiúsculas nas instruções
+*B) Tirar dele a permissão de apagar arquivos
+C) Pedir que ele confirme que entendeu a regra
+D) Repetir a regra no começo de cada conversa
+> Instrução é um pedido, e o modelo pode falhar. Sem a permissão, ele não consegue apagar, mesmo que erre.
 ```
 
 ### Três ritmos de autonomia
