@@ -34,6 +34,8 @@
 </g>
 </svg><figcaption>Um exemplo de fluxo com agentes de IA. Cada empresa monta o seu, mas as paradas são parecidas.</figcaption></figure>
 
+O **coordenador** do desenho distribui as tarefas e decide o próximo passo. Pode ser uma pessoa ou uma IA.
+
 ### As paradas
 
 | Parada | Quem faz | O que precisa de você |
@@ -65,9 +67,9 @@ Você pode usar o mesmo truque no seu texto. Peça para alguém ler a tarefa sem
 
 ```questao
 Para que serve um revisor que não viu a conversa anterior?
-A) Para terminar mais rápido
+A) Para repetir a revisão de quem já conhece a tarefa
 *B) Para achar o que ficou subentendido e não foi escrito
-C) Para substituir o teste do produto
+C) Para que o teste do produto não seja necessário
 > Quem participou da conversa completa as lacunas de cabeça. Quem não participou tropeça nelas.
 ```
 
@@ -83,8 +85,8 @@ Uma tarefa só termina quando a versão que está **com o cliente** contém a mu
 
 ```questao
 Quando uma tarefa está de fato terminada?
-A) Quando o código é escrito
-B) Quando a revisão aprova
+A) Quando o código foi escrito e enviado para revisão
+B) Quando a revisão aprovou e ninguém pediu mudança
 *C) Quando está funcionando na versão que o cliente usa
 > Aprovação é uma etapa. O resultado só existe quando chega a quem pediu.
 ```

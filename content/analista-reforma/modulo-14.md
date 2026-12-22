@@ -20,11 +20,11 @@
 Com padrão de 25% e redução de 60%: 25% × 40% = **10%**.
 
 ```questao
-A alíquota padrão do exemplo é 25% e o item tem redução de 60%. Qual é a alíquota final?
-A) 15%
-B) 60%
-*C) 10%
-> Reduzir 60% é pagar os 40% restantes: 25% × 0,4 = 10%.
+A alíquota padrão é 30%, só como exemplo, e o item tem redução de 30%. Qual é a alíquota final?
+A) 9%
+*B) 21%
+C) 0%
+> Reduzir 30% é pagar os 70% restantes: 30% × 0,7 = 21%. Quem respondeu 9% calculou o desconto, não o que sobra.
 ```
 
 ```pratica
@@ -52,8 +52,8 @@ pergunta: Imposto do copo | b*0.25 | Copo: 25% de {b} = R$ {b*0.25}
 ```questao
 Como saber se um alimento tem redução?
 *A) Conferindo se ele está nas listas da lei
-B) Todo alimento tem 60%
-C) O caixa decide na hora da venda
+B) Vendo se ele é vendido em mercado
+C) Perguntando ao fornecedor qual ele usa
 > A redução vem do enquadramento legal, registrado no cadastro do produto.
 ```
 
@@ -63,7 +63,19 @@ Um item com alíquota zero continua aparecendo na nota, com o código que explic
 
 ### Cashback
 
-Famílias do CadÚnico com renda de até meio salário mínimo por pessoa recebem parte do imposto de volta. Em contas como energia, água e gás de cozinha, a devolução prevista é de 100% da CBS e 20% do IBS. Nos demais casos, a regra geral é de 20% de cada um. Começa em 2027 para a CBS e em 2029 para o IBS.
+Famílias inscritas no CadÚnico, o cadastro do governo para programas sociais, com renda de até meio salário mínimo por pessoa recebem parte do imposto de volta. Em contas como energia, água e gás de cozinha, a devolução prevista é de 100% da CBS e 20% do IBS. Nos demais casos, a regra geral é de 20% de cada um. A lei prevê o início em 2027 para a CBS e em 2029 para o IBS.
+
+```pratica
+tipo: conta
+id: cashback
+titulo: Quanto a família recebe de volta?
+var: a = 10..40 passo 10
+var: b = 50..100 passo 10
+pedido: Uma família com direito ao cashback pagou R$ {a} de CBS na conta de luz e R$ {b} de CBS em outras compras. Quanto volta de CBS?
+dica: Na conta de luz volta tudo. No resto, volta 20%.
+pergunta: Da conta de luz | a | Luz: 100% de {a} = R$ {a}
+pergunta: Das outras compras | b*0.2 | Outras: 20% de {b} = R$ {b*0.2}
+```
 
 ```pratica
 tipo: classificar
@@ -96,12 +108,4 @@ confira: A mensagem diz qual é o produto e o próximo passo
 
 ### Em dupla
 
-Com padrão de 25%, calculem o imposto de: arroz da cesta básica por R$ 30, sabonete com redução de 60% por R$ 10 e um copo de vidro sem redução por R$ 8.
-
-<details><summary>Ver a resposta</summary>
-
-Arroz: **R$ 0**. Sabonete: 10% de 10 = **R$ 1**. Copo: 25% de 8 = **R$ 2**. Total: **R$ 3**.
-
-Se o sabonete fosse cadastrado sem redução, sairia com R$ 2,50. O erro nasce no cadastro, não no caixa.
-
-</details>
+Cada um inventa um carrinho com três itens: um sem redução, um com 60% e um com 100%. O outro calcula o imposto com padrão de 25%. Depois respondam: quanto mudaria se o item de 60% fosse cadastrado sem redução?

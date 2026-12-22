@@ -7,17 +7,17 @@
 <rect x="20" y="40" width="110" height="46" rx="8" opacity=".2"/><text x="75" y="68" font-weight="700">Cliente</text>
 <line x1="132" y1="63" x2="236" y2="63" stroke="currentColor" stroke-width="3" marker-end="url(#b4)"/><text x="184" y="54">paga 110</text>
 <rect x="240" y="40" width="130" height="46" rx="8" opacity=".2"/><text x="305" y="60" font-weight="700">Empresa</text><text x="305" y="77" font-size="11">fica com 110</text>
-<path d="M372 63 C420 63 440 63 470 63" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#b4)"/><text x="420" y="54" font-size="11">guia, dias depois</text>
-<rect x="474" y="40" width="120" height="46" rx="8" opacity=".2"/><text x="534" y="68" font-weight="700">Fisco: 10</text>
+<path d="M372 63 C420 63 440 63 470 63" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#b4)"/><text x="420" y="54" font-size="11">paga dias depois</text>
+<rect x="474" y="40" width="120" height="46" rx="8" opacity=".2"/><text x="534" y="68" font-weight="700">Governo: 10</text>
 <line x1="20" y1="118" x2="600" y2="118" stroke="currentColor" stroke-dasharray="4 5" opacity=".5"/>
 <text x="20" y="150" text-anchor="start" font-size="16" font-weight="700">Com split payment</text>
 <rect x="20" y="200" width="110" height="50" rx="8" opacity=".2"/><text x="75" y="230" font-weight="700">Cliente</text>
 <line x1="132" y1="225" x2="226" y2="225" stroke="currentColor" stroke-width="3" marker-end="url(#b4)"/><text x="179" y="216">paga 110</text>
-<rect x="230" y="186" width="150" height="78" rx="10" fill="#ff7a1a"/><text x="305" y="214" font-weight="700" fill="#10223a">Banco / PSP</text><text x="305" y="234" font-size="12" fill="#10223a">Pix · boleto · cartão</text><text x="305" y="252" font-size="12" fill="#10223a">separa na liquidação</text>
+<rect x="230" y="186" width="150" height="78" rx="10" fill="#ff7a1a"/><text x="305" y="214" font-weight="700" fill="#10223a">Banco/maquininha</text><text x="305" y="234" font-size="12" fill="#10223a">Pix · boleto · cartão</text><text x="305" y="252" font-size="12" fill="#10223a">separa ao pagar</text>
 <path d="M382 206 C430 190 440 176 470 176" stroke="currentColor" stroke-width="3" fill="none" marker-end="url(#b4)"/><text x="430" y="172">100</text>
 <path d="M382 246 C430 262 440 276 470 276" stroke="currentColor" stroke-width="3" fill="none" marker-end="url(#b4)"/><text x="430" y="290">10</text>
 <rect x="474" y="152" width="120" height="46" rx="8" opacity=".2"/><text x="534" y="180" font-weight="700">Empresa: 100</text>
-<rect x="474" y="254" width="120" height="46" rx="8" opacity=".2"/><text x="534" y="276" font-weight="700">Fisco: 10</text><text x="534" y="292" font-size="11">na hora (D+1)</text>
+<rect x="474" y="254" width="120" height="46" rx="8" opacity=".2"/><text x="534" y="276" font-weight="700">Governo: 10</text><text x="534" y="292" font-size="11">sem passar pela loja</text>
 <text x="310" y="340" font-size="13">A empresa nunca "segura" o imposto: ele sai do caminho antes</text>
 </g>
 </svg><figcaption>Valores ilustrativos: venda de 100 mais 10 de imposto.</figcaption></figure>
@@ -51,9 +51,9 @@ pergunta: Cai na conta da loja | v | Loja: R$ {v}
 
 ```questao
 O que o modelo padrão exige de um sistema?
-A) Emitir a nota em papel
+A) Aplicar um percentual fixo em toda venda
 *B) Ligar cada pagamento à sua nota fiscal
-C) Cobrar o imposto duas vezes
+C) Calcular o imposto só no fim do mês
 > Sem esse vínculo, não dá para saber qual imposto pertence àquele pagamento.
 ```
 
@@ -67,8 +67,8 @@ A conta era de R$ 110 e entraram R$ 100 no banco. Os R$ 10 não são desconto, t
 
 ```questao
 A conta era de R$ 110 e o banco depositou R$ 100, com R$ 10 separados de imposto. Como fica a conta do cliente?
-A) Em aberto, faltando R$ 10
-B) Quitada, com desconto de R$ 10
+A) Em aberto, com R$ 10 ainda a receber do cliente
+B) Quitada, com R$ 10 registrados como desconto dado
 *C) Quitada, com R$ 10 registrados como imposto recolhido
 > O cliente pagou tudo. A diferença foi para o governo.
 ```

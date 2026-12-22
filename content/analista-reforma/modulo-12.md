@@ -21,10 +21,11 @@
 </g>
 </svg><figcaption>Exemplo com alíquota de 10%. Cada um recolhe só a diferença, e a soma dá 10% do preço final.</figcaption></figure>
 
-### Duas palavras
+### Três palavras
 
 - **Débito:** o imposto das suas vendas.
 - **Crédito:** o imposto das suas compras.
+- **Destacar:** mostrar na nota, em separado, quanto há de imposto. É desse valor que sai o crédito.
 
 Na figura, o distribuidor comprou por 100 (crédito de 10) e vendeu por 150 (débito de 15). Ele paga 5.
 
@@ -68,15 +69,15 @@ O sistema precisa estar preparado para separar três situações:
 
 ```questao
 Por que o crédito ainda não exige prova de que o fornecedor pagou?
-A) Porque a lei nunca exigiu isso
-B) Porque só vale para exportação
+A) Porque a lei dá o crédito mesmo que o imposto nunca seja pago
+B) Porque a exigência só vale para empresas do Simples Nacional
 *C) Porque há uma dispensa enquanto o recolhimento automático não estiver implantado
 > É o artigo 48 da LC 214, que suspende por enquanto a condição do artigo 47.
 ```
 
 ### Prazo de pagamento em 2027
 
-De janeiro a outubro de 2027, a empresa paga um valor **estimado** até o último dia útil do mês seguinte e acerta o saldo depois. A regra muda o prazo, não o cálculo. Esse calendário foi publicado antes de a cobrança passar para março. Até 22/12/2026, não achamos um calendário novo.
+A cobrança começa em 01/03/2027. Antes dessa mudança, o governo tinha publicado um calendário para janeiro a outubro: a empresa pagaria um valor **estimado** até o último dia útil do mês seguinte e acertaria o saldo depois. Até 22/12/2026, não achamos um calendário novo. Por isso, o prazo também deve ficar em cadastro.
 
 ### Agora é com você
 
@@ -100,10 +101,4 @@ confira: A regra não inventa um valor quando falta dado
 
 ### Em dupla
 
-Com alíquota de 10%, a Loja Aurora comprou R$ 40.000 em mercadorias, gastou R$ 5.000 com aluguel e energia e vendeu R$ 70.000. Tudo com imposto destacado e direito a crédito. Quanto recolhe?
-
-<details><summary>Ver a resposta</summary>
-
-Débito: R$ 7.000. Crédito: 4.000 + 500 = R$ 4.500. Recolhe **R$ 2.500**.
-
-</details>
+Cada um inventa três compras da Loja Aurora, e uma delas não deve dar crédito. O outro diz qual é e por quê.

@@ -41,6 +41,9 @@ A Parte 1 não exige saber programar. A Parte 2 não exige saber de imposto.
 | PR | Pacote de mudanças no código, à espera de revisão |
 | QA | Teste do produto antes de ir para o cliente |
 | Homologação | Cópia do sistema usada só para testar |
+| Estornar | Desfazer um pagamento que já foi registrado |
+| Faturar | Emitir a nota de um pedido |
+| Deploy | Colocar a versão nova no ar |
 | Baixa | Registrar que uma conta foi paga ou recebida |
 | CBS e IBS | Os dois impostos novos sobre consumo |
 | Crédito | Imposto pago na compra, que você desconta do imposto da venda |

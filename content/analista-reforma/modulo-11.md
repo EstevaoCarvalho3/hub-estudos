@@ -28,6 +28,14 @@
 | Incide sobre | Quase tudo que é vendido | Quase tudo que é vendido | Itens listados em lei, uma vez só |
 | A partir de 01/03/2027 | 10,4% | 0,05% estadual + 0,05% municipal | Conforme o produto |
 
+```questao
+Quem administra o IBS?
+A) A Receita Federal
+B) Cada prefeitura, separadamente
+*C) O Comitê Gestor do IBS
+> A Receita cuida da CBS. O Comitê Gestor reúne estados e municípios para administrar o IBS.
+```
+
 A alíquota de referência da CBS para 2027 foi fixada em 10,5% pela Resolução do Senado 61/2026. Com o redutor de 0,1 ponto, fica em 10,4%.
 
 ### Por fora: a conta fica visível
@@ -58,17 +66,20 @@ pergunta: Total que o cliente paga | v*1.105 | Total: {v} + {v*0.104} + {v*0.001
 
 A alíquota do IBS é a do **estado** mais a do **município** de destino. Por isso o sistema precisa saber para onde vai a venda.
 
+```pratica
+tipo: conta
+id: dividir-ibs
+titulo: Quem recebe quanto?
+var: v = 2000..20000 passo 2000
+pedido: Em abril de 2027, a Loja Aurora vende R$ {v} para um cliente de outra cidade. O IBS é de 0,05% para o estado e 0,05% para o município de destino.
+dica: 0,1% é dividir por 1.000. 0,05% é a metade disso.
+pergunta: Parte do estado | v*0.0005 | Estado: 0,05% de {v} = R$ {v*0.0005}
+pergunta: Parte do município | v*0.0005 | Município: 0,05% de {v} = R$ {v*0.0005}
+```
+
 ### O Imposto Seletivo
 
 É conhecido como "imposto do pecado". Alcança, entre outros, cigarros, bebidas alcoólicas e açucaradas, veículos e apostas. As regras de 2027 estão na Lei 15.588/2026. A cobrança também começa em 01/03/2027, pela decisão explicada no módulo 10.
-
-```questao
-Quem administra o IBS?
-A) A Receita Federal
-B) Cada prefeitura, separadamente
-*C) O Comitê Gestor do IBS
-> A Receita cuida da CBS. O Comitê Gestor reúne estados e municípios para administrar o IBS.
-```
 
 ```pratica
 tipo: classificar
@@ -98,10 +109,4 @@ livre: sim
 
 ### Em dupla
 
-Em abril de 2027, a Loja Aurora vende um produto de R$ 500, sem redução nem Imposto Seletivo. Calculem CBS, IBS e o total, considerando só esses dois.
-
-<details><summary>Ver a resposta</summary>
-
-CBS: 10,4% de 500 = **R$ 52,00**. IBS: 0,1% de 500 = **R$ 0,50**. Total: **R$ 552,50**.
-
-</details>
+Cada um inventa uma venda de abril de 2027 com um erro escondido na conta de CBS, IBS ou total. O outro acha o erro e explica.

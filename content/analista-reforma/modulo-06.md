@@ -29,7 +29,7 @@
 | --- | --- | --- |
 | Título | O que vai mudar? | Verbo + resultado |
 | Problema | Onde dói hoje? | Um exemplo que dê para repetir |
-| O que fazer | Qual é a regra? | Já decidida, sem "avaliar" |
+| O que fazer | Qual é a regra? | Já decidida, com as exceções, sem "avaliar" |
 | Critérios de aceite | Como provo? | Dado, quando, então |
 | Fora do escopo | O que não mexer? | A cerca da tarefa |
 | Impacto fiscal | Mexe em imposto ou nota? | "Nenhum" também é resposta |
@@ -53,9 +53,9 @@ A IA gosta de melhorar o que está perto. Você pede uma mensagem nova e recebe 
 
 ```questao
 Para que serve a parte "Fora do escopo"?
-A) Para guardar ideias futuras
+A) Para guardar ideias que ficam para a próxima tarefa
 *B) Para dizer o que não deve ser alterado nesta tarefa
-C) Para listar quem não participa
+C) Para listar as pessoas que não participam da entrega
 > Ela limita a mudança e dá um motivo claro para recusar alterações extras.
 ```
 
@@ -73,13 +73,15 @@ C) Para listar quem não participa
 
 ```questao
 Qual título está melhor?
-A) Bug no filtro
-B) Melhorias na lista de pedidos
+A) Corrigir o problema que aparece no filtro da lista
+B) Melhorar a experiência de quem usa a lista de pedidos
 *C) Mostrar por que a lista de pedidos ficou vazia ao filtrar
 > Começa com um verbo e já diz o resultado que a pessoa vai ver.
 ```
 
 ### Agora é com você: a tarefa completa
+
+No formulário, as exceções têm um campo só delas, para você não esquecer nenhuma. Na tarefa pronta, elas entram em **O que fazer**.
 
 ```pratica
 tipo: criar
@@ -99,7 +101,7 @@ modelo: Dar 5% de desconto automático ao cliente frequente
 modelo: Hoje cada vendedor decide o desconto. Na mesma semana, um cliente recebeu 3% e depois 10%.
 modelo: Quando o vendedor escolhe o cliente, se ele comprou R$ 5.000 ou mais em 90 dias e não tem conta vencida, então o sistema aplica 5% e avisa. Senão, usa o preço normal.
 modelo: Produto em promoção usa só o maior desconto. Clique duplo não aplica duas vezes. Conta vencida no meio do pedido retira o desconto.
-modelo: Com R$ 5.200 em compras, um pedido de R$ 100 fica R$ 95. Com R$ 4.900, fica R$ 100.
+modelo: Dado um cliente com R$ 5.200 em compras e sem conta vencida, quando crio um pedido de R$ 100, então o total é R$ 95. Dado um cliente com R$ 4.900 em compras, quando crio um pedido de R$ 100, então o total é R$ 100.
 modelo: Mudar o desconto manual do gerente e os preços promocionais.
 modelo: Sim. O desconto muda o valor da venda e pode mudar a base do imposto. Confirmar com o responsável fiscal como ele sai na nota.
 modelo: Um cliente com R$ 5.200, um com R$ 4.900 e um com conta vencida. Usuário vendedor.

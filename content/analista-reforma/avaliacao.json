@@ -40,10 +40,10 @@
    "modulo": "modulo-01",
    "enunciado": "Sua tarefa diz \"melhorar a tela de cobrança\". Qual é o maior risco ao entregá-la a uma IA?",
    "alternativas": {
-    "A": "Ela pedir detalhes demais",
+    "A": "Ela pedir detalhes que você não tem",
     "B": "Ela escolher sozinha o que é \"melhorar\"",
-    "C": "Ela recusar a tarefa",
-    "D": "Ela demorar mais que uma pessoa"
+    "C": "Ela se recusar a mexer na tela",
+    "D": "Ela mudar só a cor dos botões"
    },
    "resposta": "B",
    "explicacao": "Pedido vago vira palpite. Diga o que acontece, quando não e como provar."
@@ -83,9 +83,9 @@
    "enunciado": "O sistema do banco avisa o mesmo Pix duas vezes. O que a regra deve garantir?",
    "alternativas": {
     "A": "Que o recebimento seja registrado uma vez só",
-    "B": "Que os dois avisos sejam somados",
-    "C": "Que o Pix seja devolvido",
-    "D": "Que o cliente pague de novo"
+    "B": "Que os dois avisos sejam somados no caixa",
+    "C": "Que o segundo Pix seja devolvido ao cliente",
+    "D": "Que o primeiro aviso seja sempre ignorado"
    },
    "resposta": "A",
    "explicacao": "É a idempotência: repetir o aviso não duplica o dinheiro."
@@ -96,8 +96,8 @@
    "modulo": "modulo-05",
    "enunciado": "Qual critério de aceite dá para verificar?",
    "alternativas": {
-    "A": "A busca deve ser boa",
-    "B": "A busca deve ser intuitiva",
+    "A": "Dado um cliente qualquer, quando busco, então a busca funciona bem",
+    "B": "Quando digito um nome, então a tela responde de forma intuitiva",
     "C": "Dado 3 clientes chamados Ana, quando busco \"Ana\", então aparecem os 3",
     "D": "A busca deve funcionar em qualquer caso"
    },
@@ -124,9 +124,9 @@
    "modulo": "modulo-07",
    "enunciado": "Qual é a melhor devolução?",
    "alternativas": {
-    "A": "Não gostei do resultado",
-    "B": "Está quase bom, revisa",
-    "C": "Faltou capricho",
+    "A": "O botão habilita na hora errada; revisar a regra e mandar de novo",
+    "B": "Testei várias vezes nesta versão e o botão ainda não ficou bom",
+    "C": "O texto do botão ficou estranho e o usuário pode se confundir",
     "D": "Com 14 letras o botão habilitou; o critério pede 15 (versão b2, imagem 1)"
    },
    "resposta": "D",
@@ -166,10 +166,10 @@
    "modulo": "modulo-10",
    "enunciado": "O que acontece entre 2029 e 2032?",
    "alternativas": {
-    "A": "PIS e Cofins voltam",
+    "A": "PIS e Cofins voltam a ser cobrados",
     "B": "ICMS e ISS diminuem e o IBS cresce",
-    "C": "A CBS acaba",
-    "D": "O Simples deixa de existir"
+    "C": "A CBS diminui e o IPI cresce",
+    "D": "O Simples acaba e o IBS para"
    },
    "resposta": "B",
    "explicacao": "A troca dos impostos estaduais e municipais é gradual e termina em 2033."
@@ -236,10 +236,10 @@
    "modulo": "modulo-15",
    "enunciado": "Uma empresa do Simples vende quase só para outras empresas. Por que ela pode estudar pagar CBS e IBS por fora?",
    "alternativas": {
-    "A": "Para sair do Simples",
+    "A": "Para sair do Simples mais depressa",
     "B": "Para dar crédito maior aos clientes",
-    "C": "Para não emitir nota",
-    "D": "Para não pagar IBS"
+    "C": "Para vender sem emitir a nota",
+    "D": "Para deixar de pagar o IBS"
    },
    "resposta": "B",
    "explicacao": "Por fora, o cliente empresa aproveita o imposto cheio destacado."

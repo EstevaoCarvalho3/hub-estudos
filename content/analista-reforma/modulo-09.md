@@ -6,8 +6,8 @@
 <g font-weight="700" font-size="15"><text x="30" y="290">2021–22</text><text x="130" y="240">2023</text><text x="240" y="190">2024</text><text x="350" y="140">2025</text><text x="460" y="90">2026</text></g>
 <text x="30" y="270" font-size="12">completa a linha</text>
 <text x="130" y="222" font-size="12">chat escreve</text><text x="130" y="236" font-size="12" dy="0"></text>
-<text x="240" y="172" font-size="12">agente na IDE</text><text x="240" y="195" font-size="12" dy="22">+ MCP</text>
-<text x="350" y="122" font-size="12">agente abre PR</text><text x="350" y="169" font-size="12">+ spec-driven</text>
+<text x="240" y="172" font-size="12">agente no editor</text><text x="240" y="195" font-size="12" dy="22">+ MCP</text>
+<text x="350" y="122" font-size="12">agente entrega</text><text x="350" y="169" font-size="12">+ spec-driven</text>
 <rect x="455" y="20" width="155" height="56" rx="8" fill="#ff7a1a"/><text x="532" y="44" text-anchor="middle" fill="#10223a" font-weight="700">equipes de agentes</text><text x="532" y="62" text-anchor="middle" fill="#10223a" font-size="12">por horas ou dias</text>
 <g opacity=".6" font-size="12"><text x="30" y="318">humano digita</text><text x="600" y="318" text-anchor="end" font-weight="700">humano especifica e verifica</text></g>
 <line x1="120" y1="314" x2="418" y2="314" stroke="currentColor" stroke-dasharray="4 4" opacity=".5"/>
@@ -16,18 +16,18 @@
 
 ### Três sinais
 
-- **De um assistente para vários agentes.** Um relatório de 2026 da Anthropic descreve equipes de agentes trabalhando por horas. Em pesquisa da JetBrains, também de 2026, 90% dos profissionais disseram usar agentes de código pelo menos toda semana.
-- **A IA amplifica o que já existe.** É a conclusão do relatório DORA 2025, do Google: ela aumenta as forças e também as fraquezas. Processo confuso com IA vira confusão mais rápida.
-- **A especificação ganha valor.** Ferramentas como o GitHub Spec Kit começam pelo texto do que se quer, e só depois chegam ao código.
+- **De um assistente para vários agentes.** Em pesquisa da JetBrains de 2026, 90% dos profissionais disseram usar agentes de código pelo menos toda semana.
+- **A IA amplifica o que já existe.** É a conclusão do relatório DORA 2025, do Google, sobre equipes de software: ela aumenta as forças e também as fraquezas. Processo confuso com IA vira confusão mais rápida.
+- **O texto do pedido ganha valor.** Já há ferramentas que começam pela especificação, o texto do que se quer, e só depois chegam ao código. Esse jeito de trabalhar se chama **spec-driven**.
 
-Anthropic, JetBrains, Google e GitHub vendem ferramentas da área. Leia os números como sinal, não como prova.
+JetBrains e Google vendem ferramentas da área. Leia os números como sinal, não como prova.
 
 ```questao
-Segundo o relatório DORA 2025, o que a IA faz com uma equipe?
-*A) Amplifica as forças e as fraquezas que ela já tem
-B) Corrige sozinha os processos ruins
-C) Elimina a necessidade de revisão
-> Por isso, texto claro e revisão importam mais, não menos.
+A Loja Aurora publica sem revisar e resolve usar IA para escrever mais rápido. O que deve acontecer?
+A) A IA corrige o processo aos poucos
+*B) Os erros chegam mais rápido ao cliente
+C) A revisão deixa de ser necessária
+> A IA amplifica o que já existe. Sem revisão, ela acelera também os erros.
 ```
 
 ### Quatro jeitos de organizar o trabalho

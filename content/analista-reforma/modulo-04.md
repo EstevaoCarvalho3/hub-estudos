@@ -62,8 +62,8 @@ Não sabe o que o sistema deveria fazer? Então é uma decisão em aberto. Resol
 
 ```questao
 Você achou uma exceção e não sabe qual deve ser o comportamento. O que fazer?
-A) Deixar a IA escolher
-B) Tirar a exceção do texto
+A) Deixar a IA escolher o mais comum e conferir no teste
+B) Tirar a exceção do texto e tratar se um cliente reclamar
 *C) Perguntar a quem conhece o negócio antes de liberar a tarefa
 > Decisão em aberto dentro da tarefa vira palpite dentro do sistema.
 ```

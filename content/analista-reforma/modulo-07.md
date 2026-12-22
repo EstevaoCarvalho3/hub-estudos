@@ -4,13 +4,13 @@
 <g fill="currentColor" font-size="13">
 <text x="20" y="28" font-weight="700" font-size="15">Critério</text><text x="300" y="28" font-weight="700" font-size="15">Evidência</text><text x="560" y="28" font-weight="700" font-size="15" text-anchor="middle">Bate?</text>
 <line x1="20" y1="40" x2="600" y2="40" stroke="currentColor" stroke-width="2"/>
-<rect x="20" y="52" width="260" height="56" rx="8" opacity=".14"/><text x="32" y="76">1. Título liquidado é</text><text x="32" y="94">bloqueado com motivo</text>
+<rect x="20" y="52" width="260" height="56" rx="8" opacity=".14"/><text x="32" y="76">1. Conta já paga é</text><text x="32" y="94">bloqueada com motivo</text>
 <rect x="300" y="52" width="220" height="56" rx="8" opacity=".14"/><text x="312" y="76">print 1 · SHA a1b2c3</text><text x="312" y="94" font-size="12">mensagem com o motivo</text>
 <circle cx="560" cy="80" r="18" fill="#ff7a1a"/><path d="M551 80 l6 6 l12 -13" stroke="#10223a" stroke-width="3" fill="none"/>
-<rect x="20" y="120" width="260" height="56" rx="8" opacity=".14"/><text x="32" y="144">2. Títulos livres são</text><text x="32" y="162">excluídos no mesmo lote</text>
+<rect x="20" y="120" width="260" height="56" rx="8" opacity=".14"/><text x="32" y="144">2. Contas livres são</text><text x="32" y="162">excluídas no mesmo lote</text>
 <rect x="300" y="120" width="220" height="56" rx="8" opacity=".14"/><text x="312" y="144">teste automatizado</text><text x="312" y="162" font-size="12">SHA a1b2c3 · passou</text>
 <circle cx="560" cy="148" r="18" fill="#ff7a1a"/><path d="M551 148 l6 6 l12 -13" stroke="#10223a" stroke-width="3" fill="none"/>
-<rect x="20" y="188" width="260" height="56" rx="8" opacity=".14"/><text x="32" y="212">3. Lista mostra todos</text><text x="32" y="230">os bloqueados e o motivo</text>
+<rect x="20" y="188" width="260" height="56" rx="8" opacity=".14"/><text x="32" y="212">3. Lista mostra todos</text><text x="32" y="230">as bloqueadas e o motivo</text>
 <rect x="300" y="188" width="220" height="56" rx="8" opacity=".14" /><text x="312" y="212">print 3 · SHA 9f8e7d</text><text x="312" y="230" font-size="12">versão anterior!</text>
 <circle cx="560" cy="216" r="18" fill="none" stroke="currentColor" stroke-width="3"/><path d="M552 208 l16 16 M568 208 l-16 16" stroke="currentColor" stroke-width="3"/>
 <rect x="20" y="266" width="580" height="54" rx="10" fill="#ff7a1a"/>
@@ -55,8 +55,8 @@ C) Sim, se a mudança for pequena
 
 ```questao
 A entrega fez exatamente o que a tarefa pedia, mas faltou um caso que ninguém escreveu. O que fazer?
-A) Devolver como erro
-B) Aprovar e não comentar
+A) Devolver como erro, porque o caso era importante
+B) Aprovar e contar o caso só se alguém reclamar
 *C) Abrir uma nova tarefa com o caso que faltou
 > Devolução é para desvio do que foi pedido. O que não foi pedido vira tarefa nova.
 ```

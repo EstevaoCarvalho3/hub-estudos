@@ -8,7 +8,7 @@
 <text x="310" y="86" text-anchor="middle">1 · Vigência: desde quando? até quando?</text>
 <text x="310" y="116" text-anchor="middle">2 · Escopo: quem, qual operação, qual regime?</text>
 <text x="310" y="146" text-anchor="middle">3 · Dados: o que preciso ter cadastrado?</text>
-<text x="310" y="176" text-anchor="middle">4 · Cálculo: qual fórmula e qual arredondamento?</text>
+<text x="310" y="176" text-anchor="middle">4 · Cálculo: qual conta? um exemplo?</text>
 <text x="310" y="206" text-anchor="middle">5 · Exceções: e quando falta dado?</text>
 <text x="310" y="236" text-anchor="middle">6 · Documento: qual campo da nota?</text>
 <text x="310" y="266" text-anchor="middle">7 · Evidência: como provo depois?</text>
@@ -24,10 +24,12 @@
 | 1. Vigência | Vale desde quando e até quando? |
 | 2. Escopo | Para qual empresa, operação e produto? |
 | 3. Dados | O que preciso ter cadastrado? |
-| 4. Cálculo | Qual é a conta? Como arredonda? |
+| 4. Cálculo | Qual é a conta? Dê um exemplo com números. |
 | 5. Exceções | E se faltar um dado? |
 | 6. Documento | Em qual campo da nota aparece? |
 | 7. Evidência | Como explico isso daqui a dois anos? |
+
+A lei principal da reforma é a **Lei Complementar 214/2025**, ou LC 214. Os artigos usados aqui: 11 (destino da venda), 41 (Simples), 47 e 48 (crédito) e 125 a 128 (reduções). Os links estão em [Fontes](#/trilha/analista-reforma/ler/fontes).
 
 ```questao
 Qual data define a alíquota de uma venda?
@@ -39,25 +41,26 @@ C) A data em que o contador confere
 
 ### Um exemplo completo
 
-**Regra:** a CBS padrão de 2027 é de 10,4%.
+**Regra:** a CBS padrão, no começo da cobrança, é de 10,4%.
 
 1. **Vigência:** operações a partir de 01/03/2027. A data fica em cadastro, porque o Plenário do STF ainda vai votar.
 2. **Escopo:** empresas que pagam CBS fora do DAS, em itens tributados.
 3. **Dados:** data, valor e classificação do item.
 4. **Cálculo:** R$ 1.000 × 10,4% = R$ 104.
-5. **Exceções:** sem alíquota cadastrada para o ano, bloquear e avisar. Nunca usar zero.
+5. **Exceções:** sem alíquota cadastrada para a data da operação, bloquear e avisar. Nunca usar zero.
 6. **Documento:** bloco IBSCBS do item.
 7. **Evidência:** gravar a alíquota, a data e a versão da tabela.
 
 **Critérios de aceite:**
 
 - Dado um item comum de R$ 1.000 em abril de 2027, quando emito a nota, então a CBS é R$ 104,00.
-- Dado um ano sem alíquota cadastrada, quando tento emitir, então o sistema bloqueia e diz qual alíquota falta.
+- Dado o mesmo item em fevereiro de 2027, quando emito a nota, então os 10,4% não são cobrados.
+- Dada uma data sem alíquota cadastrada, quando tento emitir, então o sistema bloqueia e diz qual alíquota falta.
 
 ```questao
-A alíquota do ano não está cadastrada. Qual comportamento é mais seguro?
+Falta a alíquota para a data da venda. Qual comportamento é mais seguro?
 A) Calcular com zero
-B) Repetir a do ano anterior sem avisar
+B) Repetir a última alíquota sem avisar
 *C) Bloquear a emissão e dizer o que falta
 > Parar com uma mensagem clara custa menos que emitir centenas de notas erradas.
 ```
@@ -67,15 +70,16 @@ B) Repetir a do ano anterior sem avisar
 | Situação | O que fazer |
 | --- | --- |
 | Regra publicada e com data próxima | Fazer agora |
+| Já vale, mas ainda pode mudar, como a cobrança em 01/03/2027 | Fazer agora, com a data em cadastro |
 | Regra publicada, mas alcança poucos clientes | Planejar |
 | Anunciada, mas ainda não vale | Deixar preparada e anotar o que destrava |
 | Sem data nem formato | Acompanhar |
 
 ```questao
-Uma mudança foi anunciada, mas ainda depende de aprovação. Como tratar?
-*A) Registrar a fonte e a data, seguir a regra atual e se preparar para a mudança
-B) Implementar já como regra definitiva
-C) Ignorar até o último dia
+Um projeto de lei foi anunciado, mas ainda não foi aprovado. Como tratar?
+*A) Seguir a regra atual e anotar a fonte e o que falta
+B) Trocar a regra agora, para o sistema sair na frente
+C) Não registrar nada até a lei sair no Diário Oficial
 > Você não aposta na notícia nem é pego de surpresa por ela.
 ```
 
@@ -87,7 +91,7 @@ pedido: Decida como tratar cada notícia.
 grupos: Fazer agora | Planejar | Deixar preparada | Acompanhar
 item: Regra publicada, vale em 30 dias para todos os clientes | Fazer agora | Publicada, próxima e com alcance grande.
 item: Regra publicada, mas só dois clientes usam | Planejar | É certa, mas pode esperar a vez.
-item: Mudança de data anunciada, à espera de aprovação | Deixar preparada | Siga a regra atual e anote o que destrava a mudança.
+item: Projeto de lei que muda uma data, ainda não aprovado | Deixar preparada | Ainda não vale. Siga a regra atual e anote o que destrava a mudança.
 item: Ideia em discussão, sem data nem formato | Acompanhar | Ainda não há o que construir.
 ```
 
@@ -133,7 +137,7 @@ campo: Testes | Quais dados?
 modelo: Aplicar a redução de 60% nos itens classificados
 modelo: Sem a redução, o cliente paga mais imposto do que deve e a nota sai errada.
 modelo: Ao emitir a nota, se o item tem classificação com redução de 60%, usar 40% da alíquota padrão da data. Senão, usar a alíquota padrão. Sem classificação, bloquear.
-modelo: Item de R$ 50 com redução, padrão de 25%: imposto de R$ 5. Item de R$ 50 sem redução: imposto de R$ 12,50.
+modelo: Com padrão de 25%: dado um item de R$ 50 com redução de 60%, quando emito a nota, então o imposto é R$ 5. Dado um item de R$ 50 sem redução, quando emito a nota, então o imposto é R$ 12,50.
 modelo: Cashback, itens com alíquota zero e regimes especiais.
 modelo: Um produto com redução, um sem e um sem classificação.
 confira: Uma pessoa que não fez o curso conseguiria testar
@@ -145,12 +149,4 @@ Compare esta tarefa com o que você escreveu em **Comece aqui**. As duas estão 
 
 ### Em dupla: o desafio final
 
-Escolham uma regra dos módulos 10 a 17. Um passa a regra pelos sete filtros. O outro escreve a tarefa completa do módulo 6 a partir do resultado. Depois, façam o papel de revisor sem contexto e procurem o que faltou.
-
-<details><summary>Ver ideias de regra</summary>
-
-- A opção do Simples muda a cada semestre (módulo 15).
-- O destino de um serviço ligado a um imóvel (módulo 16).
-- Um item com redução de 60% (módulo 14).
-
-</details>
+Troquem as tarefas finais e façam o papel de revisor sem contexto. Cada um escreve duas perguntas que a tarefa do outro não responde. O autor corrige e guarda uma nova versão. Ela está pronta quando o colega conseguir dizer, sem ajuda, como testaria.

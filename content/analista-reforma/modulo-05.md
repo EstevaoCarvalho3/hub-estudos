@@ -30,8 +30,8 @@
 ```questao
 Qual destes é um critério verificável?
 *A) Dado estoque 3, quando reservo 5, então a reserva é recusada e aparece "disponível: 3"
-B) A reserva deve funcionar direito
-C) A tela de reserva precisa ser mais bonita
+B) Quando o estoque for baixo, a reserva deve se comportar da forma mais adequada
+C) Dado um pedido grande, quando reservo, então o sistema trata bem o cliente
 > Tem cenário, ação e um resultado que qualquer pessoa consegue conferir.
 ```
 
@@ -69,8 +69,8 @@ Um para o caminho em que tudo dá certo e um para cada exceção que custaria di
 
 ```questao
 "A lista deve abrir rápido" fica melhor como
-A) A lista deve abrir muito rápido
-B) A lista não pode travar
+A) A lista abre bem rápido mesmo com muitos pedidos
+B) A lista nunca pode travar no computador do cliente
 *C) Com 1.000 pedidos, a lista abre em até 2 segundos
 > Número e cenário transformam opinião em algo que se mede.
 ```

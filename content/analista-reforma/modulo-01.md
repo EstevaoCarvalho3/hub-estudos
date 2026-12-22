@@ -32,6 +32,14 @@ Antes, alguém pedia "arruma o pagamento de contas" e o programador abria o cód
 
 A IA quase nunca para. Ela preenche a lacuna com um palpite razoável. Em dinheiro ou imposto, um palpite razoável é um erro que só aparece no cliente.
 
+```questao
+Por que um pedido vago ficou mais perigoso com a IA?
+*A) Ela completa o que falta com um palpite, sem avisar
+B) Ela para e devolve uma lista longa de perguntas
+C) Ela só trabalha com pedidos escritos em inglês técnico
+> Uma pessoa costuma parar e perguntar. A IA tende a decidir sozinha e seguir em frente.
+```
+
 ### As três perguntas
 
 Antes de entregar qualquer tarefa, responda:
@@ -47,14 +55,6 @@ Antes de entregar qualquer tarefa, responda:
 | O que acontece? | O pedido acima do limite nasce bloqueado |
 | Quando não? | O gerente pode liberar, e o sistema grava quem liberou |
 | Como eu provo? | Limite de R$ 1.000, pedido de R$ 1.200: nasce bloqueado. Com o usuário gerente, aparece o botão Liberar |
-
-```questao
-Por que um pedido vago ficou mais perigoso com a IA?
-*A) Ela completa o que falta com um palpite, sem avisar
-B) Ela se recusa a trabalhar sem detalhes
-C) Ela demora mais que uma pessoa
-> Uma pessoa costuma parar e perguntar. A IA tende a decidir sozinha e seguir em frente.
-```
 
 ```pratica
 tipo: classificar
@@ -78,8 +78,8 @@ Muito. Quem sabe como um sistema funciona por dentro enxerga a exceção que o c
 
 ```questao
 Qual destas é uma devolução bem feita?
-A) Não ficou bom, refaz
-B) Testa melhor antes de mandar
+A) Paguei uma conta e o sistema não se comportou como eu esperava; favor corrigir
+B) O pagamento de contas está com erro no valor; testar de novo antes de mandar
 *C) Paguei R$ 600 numa conta de R$ 500 e o sistema aceitou; deveria recusar
 > Ela mostra o que foi feito, o que aconteceu e o que era esperado.
 ```

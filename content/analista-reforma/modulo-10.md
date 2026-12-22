@@ -1,6 +1,13 @@
-**Cinco tributos sobre consumo dão lugar a três, aos poucos, entre 2026 e 2033.** PIS e Cofins viram CBS. ICMS e ISS viram IBS. Parte do IPI dá lugar ao Imposto Seletivo.
+**Cinco tributos sobre consumo dão lugar a três, aos poucos, entre 2026 e 2033.** PIS e Cofins, que são federais, viram a **CBS**, também federal. ICMS, do estado, e ISS, do município, viram o **IBS**, de estados e municípios. Parte do IPI, federal, dá lugar ao **Imposto Seletivo**.
 
-<figure class="desenho"><svg viewBox="0 0 620 360" role="img" aria-label="Em 2026, quem cumpre as obrigações acessórias está dispensado de recolher CBS e IBS." font-family="Outfit,Inter,sans-serif">
+Quatro palavras para esta parte do curso:
+
+- **Alíquota:** a porcentagem do imposto.
+- **Base:** o valor sobre o qual ela é calculada.
+- **Recolher:** pagar o imposto ao governo.
+- **Regime normal:** o das empresas que não estão no Simples (módulo 15).
+
+<figure class="desenho"><svg viewBox="0 0 620 360" role="img" aria-label="Em 2026, quem preenche as notas e declarações exigidas não precisa pagar CBS nem IBS. A cobrança da CBS começa em março de 2027." font-family="Outfit,Inter,sans-serif">
 <g fill="currentColor" font-size="13">
 <text x="20" y="28" font-size="15" font-weight="700">Sai</text>
 <rect x="60" y="14" width="96" height="22" rx="11" opacity=".2"/><text x="108" y="30" text-anchor="middle">PIS · Cofins</text>
@@ -14,12 +21,12 @@
 <g font-weight="700" text-anchor="middle" font-size="15"><text x="60" y="216">2026</text><text x="160" y="216">2027</text><text x="250" y="216">2028</text><text x="330" y="216">2029</text><text x="400" y="216">2030</text><text x="470" y="216">2031</text><text x="540" y="216">2032</text><text x="590" y="216">2033</text></g>
 <circle cx="60" cy="190" r="9" fill="#ff7a1a"/><circle cx="160" cy="190" r="9" fill="#ff7a1a"/><circle cx="330" cy="190" r="7"/><circle cx="590" cy="190" r="9" fill="#ff7a1a"/>
 <line x1="60" y1="180" x2="60" y2="104" stroke="currentColor"/><text x="66" y="104" font-weight="700">Teste</text><text x="66" y="122">CBS 0,9% + IBS 0,1%</text><text x="66" y="140">na nota, sem recolher*</text>
-<line x1="160" y1="200" x2="160" y2="240" stroke="currentColor"/><text x="166" y="252" font-weight="700">CBS cheia</text><text x="166" y="270">fim de PIS/Cofins</text><text x="166" y="288">IS começa</text>
+<line x1="160" y1="200" x2="160" y2="240" stroke="currentColor"/><text x="166" y="252" font-weight="700">CBS cobrada</text><text x="166" y="270">fim de PIS/Cofins</text><text x="166" y="288">a partir de março</text>
 <rect x="330" y="150" width="210" height="30" rx="6" opacity=".18"/><text x="435" y="170" text-anchor="middle">ICMS/ISS −10% ao ano</text>
 <line x1="330" y1="200" x2="330" y2="300" stroke="currentColor" stroke-dasharray="3 3"/><text x="336" y="312">IBS sobe enquanto</text><text x="336" y="330">ICMS e ISS descem</text>
 <line x1="590" y1="180" x2="590" y2="104" stroke="currentColor"/><text x="584" y="104" text-anchor="end" font-weight="700">Só CBS + IBS + IS</text><text x="584" y="122" text-anchor="end">ICMS e ISS extintos</text>
 </g>
-</svg><figcaption>Em 2026, quem cumpre as obrigações acessórias está dispensado de recolher CBS e IBS.</figcaption></figure>
+</svg><figcaption>Em 2026, quem preenche as notas e declarações exigidas não precisa pagar CBS nem IBS. A cobrança da CBS começa em março de 2027.</figcaption></figure>
 
 ### Por que mudar
 
@@ -35,6 +42,7 @@ Hoje cada governo cobra do seu jeito, com regras próprias, e parte do imposto f
 | Período | O que acontece |
 | --- | --- |
 | 2026 | Teste: CBS de 0,9% e IBS de 0,1% aparecem na nota |
+| Janeiro e fevereiro de 2027 | Continuam os impostos de hoje: PIS, Cofins, IPI, ICMS e ISS |
 | Março de 2027 a 2028 | CBS cobrada de verdade, fim de PIS e Cofins, começo do Imposto Seletivo. IBS simbólico de 0,1% |
 | 2029 a 2032 | ICMS e ISS diminuem a cada ano e o IBS cresce |
 | 2033 | ICMS e ISS acabam |
@@ -61,12 +69,7 @@ dica: 2026, 2027, 2029 a 2032 e 2033.
 
 ### Atenção: a data de 2027 mudou
 
-A lei previa a cobrança da CBS a partir de 01/01/2027. Em **21/12/2026**, um ministro do STF aceitou um acordo entre o governo e entidades empresariais. A cobrança da CBS, do IBS de 0,1% e do Imposto Seletivo passou para **01/03/2027**.
-
-| Período | O que vale |
-| --- | --- |
-| Janeiro e fevereiro de 2027 | Continuam os impostos de hoje, como PIS, Cofins, IPI, ICMS e ISS |
-| A partir de 01/03/2027 | Começa a cobrança da CBS, do IBS de 0,1% e do Imposto Seletivo |
+A lei previa a cobrança da CBS a partir de 01/01/2027. Em **21/12/2026**, um ministro do Supremo Tribunal Federal (STF), a corte mais alta do país, aceitou um acordo entre o governo e entidades empresariais. A cobrança da CBS, do IBS de 0,1% e do Imposto Seletivo passou para **01/03/2027**. Até lá, seguem os impostos de hoje.
 
 A decisão já vale, mas o Plenário do STF ainda vai votar se a mantém. Em 22/12/2026, essa votação não tinha data. O adiamento é da **cobrança**: ele não dispensa a empresa de preencher a nota.
 
@@ -110,10 +113,4 @@ livre: sim
 
 ### Em dupla
 
-Em 15/12/2026, a Loja Aurora, do regime normal e em dia com as obrigações, vende R$ 2.000 (considerem esse valor como base). Quanto aparece de CBS e de IBS na nota? Ela paga?
-
-<details><summary>Ver a resposta</summary>
-
-CBS: 0,9% de 2.000 = **R$ 18**. IBS: 0,1% de 2.000 = **R$ 2**. Os valores aparecem na nota, mas ela está dispensada de recolher em 2026. Os impostos antigos continuam normais.
-
-</details>
+Um faz o papel do dono da loja e só pergunta: "E em janeiro?", "E em março?", "E em 2033?". O outro responde sem olhar. Depois, troquem.

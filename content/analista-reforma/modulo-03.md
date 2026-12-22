@@ -64,8 +64,8 @@ Uma boa mensagem mostra o próximo passo. "Erro 409" não ajuda. "Estorne o paga
 ```questao
 Por que escrever o "senão"?
 *A) Porque é o caminho esquecido, e sem ele a IA decide sozinha
-B) Porque deixa o texto mais longo
-C) Porque toda linguagem de programação exige
+B) Porque a regra só funciona se tiver quatro linhas
+C) Porque ele repete a condição com outras palavras
 > Muitos erros nascem no caminho que ninguém descreveu.
 ```
 
