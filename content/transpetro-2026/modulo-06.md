@@ -39,6 +39,12 @@ pergunta: Pressão manométrica no fundo | r*10*h/1000 | {r} × 10 × {h} ÷ 1.0
 
 A primeira letra diz a variável medida. As seguintes dizem a função. O número identifica a malha.
 
+**Tag** é o nome do instrumento no desenho. **Malha** é o grupo de peças que cuida da mesma medida.
+
+Leia um antes de ver a tabela: em **PT-101**, P é pressão, T é transmissor e 101 é o número da malha.
+
+Não decore tudo de uma vez. Comece por P, T, L e F: pressão, temperatura, nível e vazão.
+
 | Letra | Como primeira letra | Como letra seguinte |
 | --- | --- | --- |
 | A | Análise | Alarme |

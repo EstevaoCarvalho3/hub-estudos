@@ -17,6 +17,11 @@ P_{3\varphi} = \sqrt{3}\, V_L I_L \cos\varphi \qquad S_{3\varphi} = \sqrt{3}\, V
 
 **P** é a potência ativa e **S**, a aparente. A última fórmula troca uma carga em triângulo (ZΔ) por uma equivalente em estrela (ZY).
 
+Exemplo: motor em 380 V, com 20 A de linha e fator de potência 0,85.
+
+1. P = 1,73 × 380 × 20 × 0,85 ≈ 11.180 W.
+2. Divida por 1.000: cerca de 11,2 kW.
+
 No Brasil, as redes de baixa tensão mais comuns são 220/127 V e 380/220 V. O primeiro número é a tensão de linha; o segundo, a de fase.
 
 ```questao
@@ -66,7 +71,6 @@ confira: O fator de potência ficou entre 0 e 1
 - Em carga equilibrada em Y, a corrente de neutro é zero.
 - A mesma carga ligada em Δ consome 3 vezes a potência que consumiria em Y na mesma rede.
 
-Exemplo de potência: 380 V, 20 A e FP 0,85 dão P = 1,732 × 380 × 20 × 0,85 ≈ 11,2 kW.
 
 ```pratica
 tipo: classificar

@@ -34,6 +34,14 @@ confira: Separei quem mede de quem age
 
 ### Controle PID
 
+Pense em você ajustando a água do chuveiro.
+
+- **P, proporcional:** a água está muito fria, então você gira bastante.
+- **I, integral:** ela continua um pouco fria há um tempo, então você gira mais um pouco.
+- **D, derivativa:** ela está esquentando rápido, então você alivia antes de passar do ponto.
+
+A fórmula abaixo só soma essas três ações. Não é preciso resolvê-la para entender a aula.
+
 ```latex
 u(t) = K_p e(t) + K_i \int e(t)\,dt + K_d \frac{de(t)}{dt}
 ```
@@ -71,19 +79,29 @@ item: Piora quando o sinal tem muito ruído | Derivativa | Ela amplifica as vari
 
 ### Dinâmica dos sistemas
 
-Primeira ordem: G(s) = K/(τs + 1). Com τ atinge 63,2% do valor final. A saída estabiliza em cerca de 5τ.
+Dinâmica é o jeito como a saída muda com o tempo.
 
-Segunda ordem:
+**Primeira ordem:** muda rápido no começo e devagar no fim, como o café que esfria. **τ** (tau) é a constante de tempo. Depois de 1τ, a saída já fez 63,2% da mudança. Depois de cerca de 5τ, ela estabiliza.
+
+Exemplo: com τ = 2 min, a saída faz 63,2% da mudança em 2 min e estabiliza em cerca de 10 min.
+
+Na prova, a fórmula é G(s) = K/(τs + 1). **G(s)** liga a entrada à saída. **K** é o ganho: quanto a saída muda para cada unidade de entrada.
+
+**Segunda ordem:** pode passar do ponto e balançar, como um carro com amortecedor gasto depois da lombada.
 
 ```latex
 G(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2} \qquad s = -\zeta\omega_n \pm j\omega_n\sqrt{1-\zeta^2}
 ```
 
-**ω_n** é a frequência natural e **ζ**, o amortecimento: quanto maior, menos o sistema balança. Os valores de s são os polos: eles dizem como o sistema responde.
+**ωn** é a frequência natural e **ζ**, o amortecimento: quanto maior, menos o sistema balança. Os valores de s são os polos: eles dizem como o sistema responde.
 
 Para polos complexos s = −σ ± jωd, valem ωn = √(σ² + ωd²) e ζ = σ/ωn.
 
-Exemplo: polos em −3 ± j4. ωn = 5 rad/s e ζ = 3/5 = 0,6.
+Exemplo: polos em −3 ± j4. O **j** só marca a parte imaginária.
+
+1. σ é o 3 e ωd é o 4.
+2. ωn = √(3² + 4²) = √25 = 5 rad/s.
+3. ζ = 3 ÷ 5 = 0,6. O sistema é subamortecido.
 
 | ζ | Comportamento |
 | --- | --- |
@@ -130,6 +148,15 @@ passo: Atualiza as saídas
 
 ### Ladder
 
+Ladder é um programa desenhado como uma escada. Cada degrau é uma regra: se o caminho de contatos se fecha, a bobina liga.
+
+- **Bit:** um valor que só pode ser 0 ou 1.
+- **NA:** contato normalmente aberto. **NF:** contato normalmente fechado.
+- **Bobina:** o resultado da linha, como ligar o motor.
+- **Selo:** um contato da própria saída que a mantém ligada depois que você solta o botão.
+
+Campainha não tem selo: soltou, parou. O motor com selo continua ligado até alguém apertar DESL.
+
 | Elemento | Função |
 | --- | --- |
 | Contato NA | Passa quando o bit é 1 |
@@ -141,7 +168,7 @@ passo: Atualiza as saídas
 | TOF | Desliga a saída após atraso |
 | CTU | Conta bordas para cima |
 
-Exemplo de partida e parada com selo: K = (LIGA + K)·DESL'. Na linha, LIGA fica em paralelo com o contato de K, e ambos em série com DESL NF. Por segurança, a botoeira física de parada costuma ser NF.
+Exemplo de partida e parada com selo: K = (LIGA + K)·DESL'. Na linha, LIGA fica em paralelo com o contato de K, e ambos em série com DESL NF. Esse exemplo supõe uma botoeira de parada NA. Por segurança, a botoeira física costuma ser NF. Nesse caso, a entrada vale 1 em repouso, e o contato de DESL no programa passa a ser NA.
 
 Módulo analógico: resolução = faixa / 2ⁿ. Com 12 bits em 4–20 mA, cada passo vale 16 mA / 4096 ≈ 3,9 µA.
 

@@ -22,6 +22,11 @@ item: Só apoiar uma roda, sem transmitir torque | Eixo | Quem transmite torque 
 
 ### Mancais e rolamentos
 
+**Mancal** é o apoio onde o eixo gira. **Rolamento** é um mancal com esferas ou rolos dentro.
+
+- **Carga radial:** empurra o eixo de lado. É o peso da bicicleta sobre a roda.
+- **Carga axial:** empurra ao longo do eixo. É o seu peso sobre um banco giratório.
+
 | Tipo | Carga | Uso típico |
 | --- | --- | --- |
 | Rígido de esferas | Radial e axial moderada | Motores elétricos, uso geral |

@@ -39,7 +39,13 @@ item: volt | Derivada | É W/A.
 
 No osciloscópio, a tela é dividida em divisões. Multiplique divisões pela escala.
 
-Exemplo: um ciclo ocupa 4 divisões a 5 ms/div, e a onda tem 6 divisões de pico a pico a 2 V/div. T = 20 ms e f = 50 Hz. Vpp = 12 V, Vp = 6 V e Vef ≈ 4,24 V.
+Exemplo: uma onda senoidal ocupa 4 divisões por ciclo, a 5 ms cada. De pico a pico, são 6 divisões, a 2 V cada.
+
+1. Período, o tempo de um ciclo: 4 × 5 = 20 ms, ou 0,020 s.
+2. Frequência: 1 ÷ 0,020 = 50 Hz.
+3. Pico a pico (Vpp): 6 × 2 = 12 V.
+4. Pico (Vp): metade, 6 V.
+5. Eficaz (Vef): 6 ÷ 1,414 ≈ 4,24 V.
 
 Acoplamento CA bloqueia o nível CC. Ponta ×10 divide o sinal por 10 e carrega menos o circuito.
 
@@ -144,6 +150,14 @@ I = 4 + 16 \cdot \frac{PV - LRV}{URV - LRV}
 **PV** é o valor medido. **LRV** é o começo da faixa e **URV**, o fim.
 
 Exemplo: faixa de 0 a 10 bar e 7,5 bar medidos. I = 4 + 16 × 0,75 = 16 mA. Em um resistor de 250 Ω, o sinal vira 1 a 5 V.
+
+Para voltar da corrente à medida, tire 4 e divida por 16.
+
+Exemplo: chegaram 8 mA de um transmissor de 0 a 10 bar.
+
+1. 8 − 4 = 4.
+2. 4 ÷ 16 = 0,25, ou 25% da faixa.
+3. 25% de 10 bar = 2,5 bar.
 
 ```questao
 Um transmissor de 0 a 100 °C com saída de 4 a 20 mA indica 12 mA. A temperatura é

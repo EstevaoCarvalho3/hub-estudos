@@ -58,8 +58,8 @@ confira: O outro fala de velocidade ou limpeza
 | Deslocamento positivo (engrenagens, parafusos, pistão, diafragma) | Desloca um volume fixo por ciclo | Nunca operar com a descarga fechada; precisa de válvula de alívio |
 
 - **Escorva:** encher a carcaça e a sucção com o líquido para retirar o ar antes da partida.
-- **Cavitação:** a pressão na sucção cai abaixo da pressão de vapor, formam-se bolhas que implodem no rotor. Causa ruído de "cascalho", vibração e erosão. NPSH é a folga de pressão na sucção, em metros de líquido. O disponível vem da instalação; o requerido, da bomba. Para evitar a cavitação, o disponível deve ser maior.
-- **Leis de afinidade** (mesma bomba, mudando a rotação): Q ∝ n, H ∝ n², P ∝ n³. O sinal ∝ quer dizer "proporcional a". Q é a vazão, H a altura, P a potência e n a rotação.
+- **Cavitação:** a pressão na sucção cai abaixo da pressão de vapor, o ponto em que o líquido ferve mesmo sem esquentar. Formam-se bolhas, que implodem no rotor. Causa ruído de "cascalho", vibração e erosão. NPSH é a folga de pressão na sucção, em metros de líquido. O disponível vem da instalação; o requerido, da bomba. Para evitar a cavitação, o disponível deve ser maior.
+- **Leis de afinidade** (mesma bomba, mudando a rotação): Q ∝ n, H ∝ n², P ∝ n³. O sinal ∝ quer dizer "proporcional a". Q é a vazão, H a altura, P a potência e n a rotação. Exemplo: com a rotação 3 vezes maior, a vazão fica 3 vezes maior, a altura 3² = 9 vezes e a potência 3³ = 27 vezes.
 - **Associação:** em série, somam-se as alturas; em paralelo, as vazões.
 - **Vedação do eixo:** gaxeta precisa gotejar um pouco para se refrigerar; selo mecânico não deve vazar.
 

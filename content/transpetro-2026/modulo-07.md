@@ -71,6 +71,14 @@ item: Computadores da mesma sala, até 100 m | Par trançado Ethernet | É a red
 
 ### Protocolos do edital
 
+**Protocolo** é a língua combinada entre os aparelhos. Cinco termos ajudam a ler a tabela:
+
+- **Mestre-escravo:** um aparelho pergunta, e os outros só respondem.
+- **kbit/s e Mbit/s:** a velocidade. 1 Mbit/s é igual a 1.000 kbit/s.
+- **Periferia descentralizada:** entradas e saídas do controlador instaladas longe dele, perto das máquinas.
+- **Área classificada:** local com risco de explosão.
+- **FSK:** cada bit vira um tom, um para o 0 e outro para o 1.
+
 | Protocolo | Traço que identifica |
 | --- | --- |
 | Ethernet | Rede local; par trançado com até 100 m por segmento, em geral com TCP/IP |

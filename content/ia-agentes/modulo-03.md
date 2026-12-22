@@ -86,8 +86,8 @@ confira: O controle evita um estrago sem volta
 ### Três ritmos de autonomia
 
 1. **Acompanhada:** esforço baixo, você revisa cada passo.
-2. **Delimitada:** plano aprovado, permissão Auto ou Smart, verificação no fim.
-3. **Em segundo plano:** worktree ou nuvem, critério forte e PR como entrega.
+2. **Delimitada:** você aprova o plano, ele trabalha com menos pedidos de permissão, e você confere a prova no fim. Esse modo se chama Auto no Claude Code e Smart no Devin.
+3. **Em segundo plano:** ele trabalha em uma cópia separada ou na nuvem, enquanto você faz outra coisa. O teste de "pronto" é definido antes, e você revisa a entrega antes de ela valer.
 
 ```pratica
 tipo: criar

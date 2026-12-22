@@ -39,6 +39,14 @@ Q = U \cdot A \cdot F \cdot \Delta T_{ml} \qquad \Delta T_{ml} = \frac{\Delta T_
 
 **U** é o coeficiente global de troca, **A** a área, **F** o fator de correção para arranjos que não são contracorrente pura e ΔT_ml a diferença de temperatura média logarítmica. ΔT₁ e ΔT₂ são as diferenças entre os dois fluidos em cada ponta do trocador, e ln é o logaritmo natural. Aqui, **Q** é o calor trocado por segundo, em watts.
 
+Pense no radiador do carro: a água quente passa por dentro e o ar passa por fora. Mais área troca mais calor.
+
+Exemplo: trocar 240 kW com U = 400 W/(m²·°C), F = 1 e ΔT_ml = 30 °C.
+
+1. Passe para watts: 240 × 1.000 = 240.000 W.
+2. Multiplique U × F × ΔT_ml: 400 × 1 × 30 = 12.000.
+3. Divida: A = 240.000 ÷ 12.000 = 20 m².
+
 | Tipo | Destaque |
 | --- | --- |
 | Casco e tubos | O mais comum na indústria do petróleo; um fluido nos tubos e outro no casco, com chicanas |

@@ -98,7 +98,14 @@ O diagrama de força mostra o caminho da energia até o motor. O diagrama de com
 | M | Motor |
 | H | Sinaleiro |
 
-Contator é uma chave acionada por uma bobina. Contato NA é aberto em repouso; NF é fechado em repouso. Partida direta com selo: o contato auxiliar NA de K1 fica em paralelo com a botoeira de liga e mantém o motor ligado depois que você solta o botão. A botoeira de desliga, NF, fica em série.
+**Contator** é uma chave acionada por uma bobina. Contato **NA** é aberto em repouso. Contato **NF** é fechado em repouso.
+
+Partida direta com selo, passo a passo:
+
+1. Alguém aperta LIGA. A bobina do contator K1 recebe energia, e o motor gira.
+2. Um contato NA de K1 se fecha, em paralelo com o botão LIGA. É o **selo**.
+3. O botão é solto. A energia continua passando pelo selo.
+4. Alguém aperta DESLIGA, um contato NF em série. O caminho se abre, e o motor para.
 
 Reversão de sentido: dois contatores trocam duas fases. Use intertravamento elétrico (contato NF de cada contator em série com a bobina do outro) e, de preferência, mecânico.
 

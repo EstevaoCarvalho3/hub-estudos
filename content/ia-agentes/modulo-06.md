@@ -1,5 +1,13 @@
 **A tendência mais útil para você é trocar instrução longa por contexto mínimo, verificação e controle real.** A área muda rápido e parte da evidência é preliminar, então trate os números como sinais.
 
+Antes da tabela, três ajudas:
+
+- **Eval:** um conjunto de casos de teste, repetido para ver se a IA melhorou.
+- **Classificador:** um programa que avalia cada ação e decide se ela pode seguir.
+- **Como ler um número:** de 68% para 88% em 25 tarefas são 17 acertos contra 22. É uma boa pista, mas são poucas tarefas.
+
+Leia uma linha por vez. Escolha só uma tendência para testar.
+
 | Tendência | O que observar | Evidência | O que fazer |
 | --- | --- | --- | --- |
 | Harness engineering | O ambiente em volta do modelo muda muito o resultado | Levantamento cita [68% para 88% de sucesso com o mesmo modelo em 25 tarefas](https://marmelab.com/blog/2026/09/24/the-state-of-ai-harness-engineering-2026.html). Fonte secundária de quem também vende harness | Medir uma mudança por vez |

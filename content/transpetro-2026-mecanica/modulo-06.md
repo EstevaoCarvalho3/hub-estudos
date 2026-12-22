@@ -55,6 +55,12 @@ Q = A\,v \qquad A_1 v_1 = A_2 v_2 \qquad \dot m = \rho\, Q
 
 Se a área cai pela metade, a velocidade dobra. Em mistura de correntes, some as **vazões mássicas**: ρ_mistura = (ρ₁Q₁ + ρ₂Q₂)/(Q₁ + Q₂) para fluidos incompressíveis.
 
+Exemplo: 3 L/s de água (1.000 kg/m³) se juntam a 1 L/s de óleo (800 kg/m³).
+
+1. Em cima: 1.000 × 3 + 800 × 1 = 3.800.
+2. Embaixo: 3 + 1 = 4.
+3. Mistura: 3.800 ÷ 4 = 950 kg/m³. Fica mais perto da água, porque há mais água.
+
 Lembre: área do círculo = π d²/4. Se o diâmetro cai pela metade, a área cai a um quarto e a velocidade quadruplica.
 
 ```pratica
@@ -84,6 +90,12 @@ p_1 - p_2 = \frac{\rho}{2}\,(v_2^2 - v_1^2)
 ```
 
 Roteiro de prova: use a continuidade para escrever v₂ em função de v₁; substitua em Bernoulli; isole v₁.
+
+Exemplo: a água entra a 1 m/s, e a garganta tem área 3 vezes menor.
+
+1. Continuidade: v₂ = 3 × 1 = 3 m/s.
+2. Quadrados: 3² − 1² = 9 − 1 = 8.
+3. Queda de pressão: 1.000 ÷ 2 × 8 = 4.000 Pa = 4 kPa.
 
 ```questao
 Água (1.000 kg/m³) escoa num Venturi horizontal em que a área da entrada é o dobro da garganta. A velocidade na entrada é 2 m/s. A queda de pressão entre a entrada e a garganta é de

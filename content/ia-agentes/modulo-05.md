@@ -2,9 +2,13 @@
 
 ### Primitivas do MCP
 
+MCP é como uma tomada padrão: o mesmo encaixe serve para vários aparelhos. O **servidor MCP** é o programa que liga o agente a um sistema, como o seu calendário.
+
+**Primitiva** é um tipo de coisa que esse servidor oferece. São três.
+
 | Primitiva | O que é | Exemplo |
 | --- | --- | --- |
-| Tool | Ação executada pelo agente | Buscar issues no Jira |
+| Tool | Ação executada pelo agente | Buscar tarefas no Jira, um sistema de controle de tarefas |
 | Resource | Dado usado como contexto | Conteúdo de um documento |
 | Prompt | Modelo de instrução do servidor | Fluxo padronizado de ticket |
 

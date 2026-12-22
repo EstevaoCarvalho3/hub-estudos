@@ -14,7 +14,10 @@ F = B I L \,\text{sen}\,\theta \qquad e = -N\frac{d\Phi}{dt} \qquad \Phi = B A
 - **Faraday:** variação de fluxo induz tensão.
 - **Lenz:** a corrente induzida se opõe à variação que a criou; daí o sinal negativo.
 
-Exemplo: condutor de 0,5 m no eixo y, 20 A no sentido +y, campo de 0,8 T entrando na página (−z). F = 0,8 × 20 × 0,5 = 8 N. Pelo produto vetorial, ŷ × (−ẑ) = −x̂: a força aponta para −x.
+Exemplo: um fio de 0,5 m leva 20 A para cima na página. O campo de 0,8 T entra na página.
+
+1. Tamanho da força: F = 0,8 × 20 × 0,5 = 8 N.
+2. Direção: abra polegar, indicador e médio da mão esquerda, em ângulo reto entre si. O indicador aponta o campo. O médio aponta a corrente. O polegar mostra a força: para a esquerda.
 
 ```pratica
 tipo: conta
@@ -128,7 +131,13 @@ E = V - I_a R_a \qquad P_{desenv} = E\, I_a \qquad P_{saída} = P_{desenv} - P_{
 
 No motor shunt, a corrente da rede divide-se em corrente de campo (If = V/Rf) e corrente de armadura (Ia = IL − If).
 
-Exemplo: 220 V, 30 A da rede, Rf = 110 Ω, Ra = 0,5 Ω e perdas rotacionais de 368 W. If = 2 A, Ia = 28 A, E = 220 − 14 = 206 V, Pdesenv = 5.768 W e Psaída = 5.400 W.
+Exemplo: 220 V, 30 A da rede, Rf = 110 Ω, Ra = 0,5 Ω e perdas rotacionais de 368 W.
+
+1. Corrente de campo: If = 220 ÷ 110 = 2 A.
+2. Corrente de armadura: Ia = 30 − 2 = 28 A.
+3. Tensão gerada: E = 220 − 28 × 0,5 = 206 V.
+4. Potência desenvolvida: 206 × 28 = 5.768 W.
+5. Potência na saída: 5.768 − 368 = 5.400 W.
 
 | Excitação | Traço marcante |
 | --- | --- |

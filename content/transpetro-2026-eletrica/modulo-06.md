@@ -76,6 +76,12 @@ Baterias em série somam tensão; em paralelo, somam capacidade (Ah). Exemplo: d
 
 A célula de chumbo-ácido tem 2 V nominais. A autonomia aproximada é a energia do banco (V × Ah) dividida pela potência da carga, descontado o rendimento do inversor.
 
+Exemplo: banco de 48 V e 200 Ah, carga de 1.000 W e rendimento de 0,9.
+
+1. Energia do banco: 48 × 200 = 9.600 Wh.
+2. Energia que chega à carga: 9.600 × 0,9 = 8.640 Wh.
+3. Autonomia: 8.640 ÷ 1.000 ≈ 8,6 h.
+
 ```questao
 Duas baterias de 12 V e 60 Ah ligadas em série formam um banco de
 A) 12 V e 120 Ah
