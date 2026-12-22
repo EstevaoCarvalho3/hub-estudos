@@ -17,6 +17,18 @@ Votação MooN significa que M de N canais precisam atuar. Em 2oo3, dois de trê
 
 O ciclo de vida de segurança vai da análise de risco à especificação, projeto, instalação, operação, testes periódicos e descomissionamento.
 
+```pratica
+tipo: classificar
+id: sis
+titulo: Certo ou errado?
+pedido: Pense no que o SIS e o SIL realmente dizem.
+grupos: Certo | Errado
+item: O SIL vai de 1 a 4 | Certo | E 4 é o mais rigoroso.
+item: O SIL mede a resistência física da peça | Errado | Ele classifica a redução de risco.
+item: Em 2oo3, dois de três sensores precisam concordar | Certo | Equilibra segurança e paradas falsas.
+item: O SIS deve ficar dentro do controle básico | Errado | Ele é separado, para agir quando o outro falha.
+```
+
 ### PERT/CPM
 
 ```latex
@@ -35,6 +47,30 @@ Exemplo: A(3) precede B(5) e C(2). B precede E(4). C precede D(6). E e D precede
 | A–C–D–F | 3 + 2 + 6 + 1 = 12 |
 
 O caminho crítico é A–B–E–F, com 13 dias. A atividade D tem folga de 1 dia.
+
+```questao
+No PERT, uma atividade tem estimativas otimista de 4, mais provável de 6 e pessimista de 14 dias. A duração esperada é
+A) 6 dias
+*B) 7 dias
+C) 8 dias
+D) 8,5 dias
+> te = (o + 4m + p) / 6 = (4 + 24 + 14) / 6 = 7 dias.
+```
+
+```pratica
+tipo: criar
+id: projeto
+titulo: Crie a sua rede PERT
+pedido: Escolha algo simples, como preparar um churrasco. Liste atividades, tempos e o que depende do quê.
+campo: Atividades e durações | Quatro ou cinco
+campo: O que depende do quê | Quem vem antes?
+campo: Caminho crítico | Some os caminhos
+modelo: A: comprar (60 min). B: acender o fogo (20). C: fazer a salada (30). D: assar (50).
+modelo: B e C dependem de A. D depende de B.
+modelo: A–B–D = 130 min. A–C = 90 min. O crítico é A–B–D.
+confira: Somei todos os caminhos
+confira: Escolhi o mais longo, não o mais curto
+```
 
 ### Saúde e segurança do trabalho
 
@@ -62,6 +98,31 @@ Desenergização pela NR-10, nesta ordem:
 5. Proteção dos elementos energizados na zona controlada.
 6. Instalação da sinalização de impedimento de reenergização.
 
+```pratica
+tipo: ordenar
+id: desenergizar
+titulo: Desenergização pela NR-10
+pedido: Toque nos passos na ordem da norma.
+passo: Seccionamento
+passo: Impedimento de reenergização
+passo: Constatação da ausência de tensão
+passo: Aterramento temporário com equipotencialização
+passo: Proteção dos elementos energizados na zona controlada
+passo: Sinalização de impedimento de reenergização
+```
+
+```pratica
+tipo: classificar
+id: normas
+titulo: Que NR vale aqui?
+pedido: Uma situação, uma norma principal.
+grupos: NR-10 | NR-12 | NR-33 | NR-35
+item: Entrar em um tanque para limpar | NR-33 | É espaço confinado.
+item: Trocar um disjuntor no painel | NR-10 | É serviço em eletricidade.
+item: Pintar uma torre a 12 metros | NR-35 | É trabalho em altura.
+item: Instalar a proteção de uma prensa | NR-12 | É segurança em máquinas.
+```
+
 ### Manutenção e comissionamento
 
 | Tipo | Quando atua | Exemplo |
@@ -78,23 +139,17 @@ D = \frac{MTBF}{MTBF + MTTR}
 
 Exemplo: MTBF = 95 h e MTTR = 5 h dão disponibilidade de 95%.
 
-```questao
-No PERT, uma atividade tem estimativas otimista de 4, mais provável de 6 e pessimista de 14 dias. A duração esperada é
-A) 6 dias
-*B) 7 dias
-C) 8 dias
-D) 8,5 dias
-> te = (o + 4m + p) / 6 = (4 + 24 + 14) / 6 = 7 dias.
+```pratica
+tipo: classificar
+id: manutencao
+titulo: Que manutenção é esta?
+pedido: Veja o que disparou o serviço.
+grupos: Corretiva | Preventiva | Preditiva
+item: A vibração da bomba subiu, e a troca foi marcada | Preditiva | A condição medida mandou agir.
+item: Todo mês de junho, o filtro é trocado | Preventiva | O intervalo mandou agir.
+item: O transmissor queimou e foi trocado | Corretiva | A falha veio antes.
+item: A termografia mostrou um borne quente | Preditiva | O defeito foi visto antes da falha.
 ```
-
-### Armadilhas de prova
-
-- Dizer que SIL vai de 0 a 5. Vai de 1 a 4.
-- Confundir preditiva (condição) com preventiva (intervalo).
-- Escolher o caminho mais curto como crítico.
-- Trocar PCMSO (NR-7) por PGR (NR-1).
-
-### Agora é com você
 
 ```pratica
 tipo: conta
@@ -111,30 +166,26 @@ pergunta: Duração esperada | (o+4*m+x)/6 | ({o} + 4 × {m} + {x}) ÷ 6 = {(o+4
 pergunta: Disponibilidade | 100-r | {100-r} ÷ 100 = {100-r}% | %
 ```
 
-```pratica
-tipo: ordenar
-id: desenergizar
-titulo: Desenergização pela NR-10
-pedido: Toque nos passos na ordem da norma.
-passo: Seccionamento
-passo: Impedimento de reenergização
-passo: Constatação da ausência de tensão
-passo: Aterramento temporário com equipotencialização
-passo: Proteção dos elementos energizados na zona controlada
-passo: Sinalização de impedimento de reenergização
-```
+### Armadilhas de prova
+
+- Dizer que SIL vai de 0 a 5. Vai de 1 a 4.
+- Confundir preditiva (condição) com preventiva (intervalo).
+- Escolher o caminho mais curto como crítico.
+- Trocar PCMSO (NR-7) por PGR (NR-1).
+
+### Agora é com você
 
 ```pratica
 tipo: criar
-id: projeto
-titulo: Crie a sua rede PERT
-pedido: Escolha algo simples, como preparar um churrasco. Liste atividades, tempos e o que depende do quê.
-campo: Atividades e durações | Quatro ou cinco
-campo: O que depende do quê | Quem vem antes?
-campo: Caminho crítico | Some os caminhos
-modelo: A: comprar (60 min). B: acender o fogo (20). C: fazer a salada (30). D: assar (50).
-modelo: B e C dependem de A. D depende de B.
-modelo: A–B–D = 130 min. A–C = 90 min. O crítico é A–B–D.
-confira: Somei todos os caminhos
-confira: Escolhi o mais longo, não o mais curto
+id: armadilha
+titulo: Crie uma questão com armadilha
+pedido: Escolha uma das armadilhas acima. Monte uma questão em que a resposta errada é a de quem cai nela. Depois, mande para o seu colega resolver.
+campo: A questão | Com números ou uma situação
+campo: A resposta certa | E como chegar nela
+campo: A resposta da armadilha | Que erro leva até ela?
+modelo: A–B–D dura 12 dias e A–C–D dura 9. Em quantos dias, no mínimo, o projeto termina?
+modelo: 12 dias. O caminho crítico é o mais longo: tudo precisa terminar.
+modelo: 9 dias: quem escolhe o caminho mais curto.
+confira: A resposta errada vem de um erro comum, não de um chute
+confira: Resolvi a minha própria questão
 ```

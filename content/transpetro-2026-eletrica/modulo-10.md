@@ -6,6 +6,21 @@ Para cada texto, responda a três perguntas: qual é o tema, qual é a tese e qu
 
 Se a questão pede o objetivo principal, escolha a alternativa que cobre o texto inteiro, não a que acerta um detalhe.
 
+```pratica
+tipo: criar
+id: tese
+titulo: Ache o tema e a tese
+pedido: Leia: "Muita gente diz que não tem tempo para estudar. Mas dez minutos por dia somam mais de sessenta horas em um ano. O difícil não é o tempo: é começar todo dia."
+campo: Tema | Sobre o que é?
+campo: Tese do autor | O que ele defende?
+campo: O que ele só relata | Fala de outras pessoas
+modelo: O tempo para estudar.
+modelo: O problema não é falta de tempo, e sim começar todo dia.
+modelo: "Muita gente diz que não tem tempo." O autor cita essa ideia para discordar.
+confira: A tese é uma opinião, não só um assunto
+confira: Separei a voz do autor da voz dos outros
+```
+
 ### Ortografia oficial
 
 | Dica | Exemplos corretos |
@@ -16,6 +31,18 @@ Se a questão pede o objetivo principal, escolha a alternativa que cobre o texto
 | Grupos frequentes | Privilégio, cabeleireiro, beneficente, ansioso, exceção, vultoso |
 
 Homofônimos frequentes: sessão (reunião), seção (parte) e cessão (ato de ceder).
+
+```pratica
+tipo: classificar
+id: homofonos
+titulo: Sessão, seção ou cessão?
+pedido: Complete cada frase.
+grupos: Sessão | Seção | Cessão
+item: A ___ da câmara durou três horas | Sessão | É reunião.
+item: Procure na ___ de ferramentas | Seção | É parte de um lugar.
+item: Assinaram a ___ do terreno | Cessão | Vem de ceder.
+item: A próxima ___ de cinema é às 20h | Sessão | É o tempo de uma apresentação.
+```
 
 ### Coesão textual
 
@@ -35,6 +62,18 @@ Coesão é a costura entre as partes do texto. Ela se faz por pronomes, sinônim
 Diferença que cai: oposição nega ou contrasta uma ideia; concessão admite um obstáculo que não impede o fato.
 
 Em questão de referente, substitua a palavra pelo termo sugerido e veja se o sentido se mantém.
+
+```pratica
+tipo: classificar
+id: conectivos
+titulo: Que relação é esta?
+pedido: Descubra o que o conectivo faz na frase.
+grupos: Causa | Concessão | Conclusão | Condição
+item: Embora chovesse, a obra continuou | Concessão | Há um obstáculo que não impede.
+item: A obra parou porque choveu | Causa | Explica o motivo.
+item: Choveu muito; portanto, a obra parou | Conclusão | É o resultado do que foi dito.
+item: Se chover, a obra para | Condição | Uma coisa depende da outra.
+```
 
 ### Classes de palavras
 
@@ -56,6 +95,18 @@ São dez: substantivo, adjetivo, artigo, numeral, pronome, verbo, advérbio, pre
 
 Exemplo do estilo da banca em 2023: dois substantivos de gênero diferente pedem particípio no masculino plural. "Os estudos e a busca são indicativos do progresso."
 
+```pratica
+tipo: classificar
+id: concordancia
+titulo: A frase está certa?
+pedido: Olhe para o verbo e para o sujeito.
+grupos: Certa | Errada
+item: Houveram falhas no sistema | Errada | Haver, no sentido de existir, fica no singular: houve falhas.
+item: Faz dois anos que ele estuda | Certa | Fazer, indicando tempo, fica no singular.
+item: Existem dúvidas sobre o edital | Certa | Existir concorda com dúvidas.
+item: Vende-se peças usadas | Errada | Peças são vendidas: vendem-se peças.
+```
+
 ### Crase
 
 Crase é a junção da preposição a com o artigo a. Teste trocando por um nome masculino: se aparecer "ao", há crase.
@@ -64,18 +115,6 @@ Crase é a junção da preposição a com o artigo a. Teste trocando por um nome
 - **Vai:** em locuções femininas, como à medida que e à noite.
 - **Não vai:** antes de verbo, de pronome como "ela" ou "esta", ou de masculino.
 - **Não vai:** depois de preposição ou antes de palavra feminina no plural com "a" singular, como "a situações".
-
-### Pontuação
-
-Não se separa sujeito de verbo nem verbo de complemento por vírgula. Esse é o erro mais usado nas alternativas.
-
-Use vírgula para isolar adjunto deslocado, aposto, vocativo, oração intercalada e itens de enumeração. Antes de "mas", ela é a regra.
-
-### Significação das palavras
-
-Sinônimo tem sentido parecido; antônimo, oposto. Parônimos se parecem na forma: ratificar (confirmar) e retificar (corrigir), descriminação (inocentar) e discriminação (separar). Sempre teste o sinônimo dentro da frase, pois o contexto define o sentido.
-
-### Agora é com você
 
 ```pratica
 tipo: classificar
@@ -89,17 +128,29 @@ item: O técnico trabalha (a) noite | Tem crase | "À noite" é locução femini
 item: Refiro-me (a) situações difíceis | Não tem crase | "A" no singular antes de plural: só há preposição.
 ```
 
+### Pontuação
+
+Não se separa sujeito de verbo nem verbo de complemento por vírgula. Esse é o erro mais usado nas alternativas.
+
+Use vírgula para isolar adjunto deslocado, aposto, vocativo, oração intercalada e itens de enumeração. Antes de "mas", ela é a regra.
+
 ```pratica
 tipo: classificar
-id: conectivos
-titulo: Que relação é esta?
-pedido: Descubra o que o conectivo faz na frase.
-grupos: Causa | Concessão | Conclusão | Condição
-item: Embora chovesse, a obra continuou | Concessão | Há um obstáculo que não impede.
-item: A obra parou porque choveu | Causa | Explica o motivo.
-item: Choveu muito; portanto, a obra parou | Conclusão | É o resultado do que foi dito.
-item: Se chover, a obra para | Condição | Uma coisa depende da outra.
+id: virgula
+titulo: A vírgula está certa?
+pedido: Procure uma vírgula entre sujeito e verbo ou entre verbo e complemento.
+grupos: Certa | Errada
+item: O técnico, chegou cedo | Errada | Separou o sujeito do verbo.
+item: Ontem à tarde, o técnico chegou | Certa | O adjunto foi deslocado para o começo.
+item: A equipe comprou, peças novas | Errada | Separou o verbo do complemento.
+item: Queria sair, mas choveu | Certa | Antes de "mas", a vírgula é a regra.
 ```
+
+### Significação das palavras
+
+Sinônimo tem sentido parecido; antônimo, oposto. Parônimos se parecem na forma: ratificar (confirmar) e retificar (corrigir), descriminação (inocentar) e discriminação (separar). Sempre teste o sinônimo dentro da frase, pois o contexto define o sentido.
+
+### Agora é com você
 
 ```pratica
 tipo: criar

@@ -12,6 +12,26 @@ Este módulo cobre os itens 6.2 e 6.3 do edital e valeu 3 questões em 2023. A p
 
 Na malha completa com n dispositivos, o número de enlaces é n(n − 1)/2. Com 8 dispositivos, são 28.
 
+```questao
+Na topologia em estrela, os dispositivos de rede se ligam
+A) em um anel fechado
+*B) a um nó central
+C) a um barramento comum
+D) todos a todos
+> Na estrela tudo passa por um nó central, como um switch. Se ele falha, a rede para.
+```
+
+```pratica
+tipo: conta
+id: enlaces
+unidade: enlaces
+titulo: Quantos enlaces tem a malha?
+var: n = 4..12
+pedido: Uma rede em malha completa liga {n} dispositivos, cada um a todos os outros.
+dica: Cada enlace serve a dois dispositivos. Por isso, n × (n − 1) precisa ser dividido por 2.
+pergunta: Total de enlaces | n*(n-1)/2 | {n} × {n-1} ÷ 2 = {n*(n-1)/2}
+```
+
 ### Modelo OSI
 
 As camadas são Física, Enlace, Rede, Transporte, Sessão, Apresentação e Aplicação. Redes de campo costumam usar só Física, Enlace e Aplicação.
@@ -24,6 +44,17 @@ As camadas são Física, Enlace, Rede, Transporte, Sessão, Apresentação e Apl
 | Coaxial | Instalações antigas e sinais de RF | Bom contra interferência |
 | Fibra óptica | Longas distâncias e áreas com ruído | Imune a interferência eletromagnética |
 | RS-485 | Campo, multiponto | Diferencial; exige terminação nas pontas |
+
+```pratica
+tipo: classificar
+id: meios
+titulo: Que meio físico?
+pedido: Escolha o que melhor atende.
+grupos: Fibra óptica | RS-485 | Par trançado Ethernet
+item: Trecho longo ao lado de motores grandes | Fibra óptica | É imune à interferência eletromagnética.
+item: Vários instrumentos no mesmo par de fios, com terminação nas pontas | RS-485 | É diferencial e multiponto.
+item: Computadores da mesma sala, até 100 m | Par trançado Ethernet | É a rede local comum.
+```
 
 ### Protocolos do edital
 
@@ -40,35 +71,6 @@ As camadas são Física, Enlace, Rede, Transporte, Sessão, Apresentação e Apl
 
 HART é o único da lista que mantém o sinal analógico junto do digital. Por isso entrou fácil em instalações de 4–20 mA.
 
-```questao
-Na topologia em estrela, os dispositivos de rede se ligam
-A) em um anel fechado
-*B) a um nó central
-C) a um barramento comum
-D) todos a todos
-> Na estrela tudo passa por um nó central, como um switch. Se ele falha, a rede para.
-```
-
-### Armadilhas de prova
-
-- Confundir DP (manufatura e periferia) com PA (processo).
-- Dizer que a malha tem n(n − 1) enlaces. Esse número conta cada enlace duas vezes.
-- Associar Foundation Fieldbus H1 a alta velocidade.
-- Esquecer que barramento precisa de terminadores.
-
-### Agora é com você
-
-```pratica
-tipo: conta
-id: enlaces
-unidade: enlaces
-titulo: Quantos enlaces tem a malha?
-var: n = 4..12
-pedido: Uma rede em malha completa liga {n} dispositivos, cada um a todos os outros.
-dica: Cada enlace serve a dois dispositivos. Por isso, n × (n − 1) precisa ser dividido por 2.
-pergunta: Total de enlaces | n*(n-1)/2 | {n} × {n-1} ÷ 2 = {n*(n-1)/2}
-```
-
 ```pratica
 tipo: classificar
 id: protocolos
@@ -80,6 +82,15 @@ item: Automação de processo, com energia pelo próprio barramento | Profibus P
 item: Periferia descentralizada em RS-485, até 12 Mbit/s | Profibus DP | DP é a versão rápida.
 item: Mestre-escravo em serial, com endereços de 1 a 247 | Modbus RTU | É aberto e simples.
 ```
+
+### Armadilhas de prova
+
+- Confundir DP (manufatura e periferia) com PA (processo).
+- Dizer que a malha tem n(n − 1) enlaces. Esse número conta cada enlace duas vezes.
+- Associar Foundation Fieldbus H1 a alta velocidade.
+- Esquecer que barramento precisa de terminadores.
+
+### Agora é com você
 
 ```pratica
 tipo: criar

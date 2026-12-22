@@ -19,6 +19,18 @@ P_1 + \tfrac{1}{2}\rho v_1^2 + \rho g z_1 = P_2 + \tfrac{1}{2}\rho v_2^2 + \rho 
 
 Exemplo: fluido de 800 kg/m³ e coluna de 5 m, com g = 10 m/s². P = 800 × 10 × 5 = 40 kPa.
 
+```pratica
+tipo: conta
+id: stevin
+unidade: kPa
+titulo: Pressão no fundo do tanque
+var: h = 2..12
+var: r = 700..1000 passo 100
+pedido: Um tanque aberto tem {h} m de líquido com {r} kg/m³. Use g = 10 m/s².
+dica: P = ρ × g × h dá em pascal. Divida por 1.000 para ter kPa.
+pergunta: Pressão manométrica no fundo | r*10*h/1000 | {r} × 10 × {h} ÷ 1.000 = {r*10*h/1000} kPa
+```
+
 ### Identificação ISA S5.1
 
 A primeira letra diz a variável medida. As seguintes dizem a função. O número identifica a malha.
@@ -54,6 +66,42 @@ Decifre sempre pela primeira letra:
 | LAH-30 | Alarme de nível alto |
 | PSV-7 | Válvula de segurança de pressão |
 
+```questao
+Pela ISA S5.1, a primeira letra P em um tag como PT indica
+A) potência
+B) posição
+*C) pressão
+D) programa
+> A primeira letra é a variável medida. PT é um transmissor de pressão.
+```
+
+```pratica
+tipo: classificar
+id: tags
+titulo: O que mede cada tag?
+pedido: Leia pela primeira letra.
+grupos: Pressão | Temperatura | Vazão | Nível
+item: FT-101 | Vazão | F é vazão. T, depois, é transmissor.
+item: LAH-30 | Nível | L é nível. AH é alarme de alto.
+item: PIC-7 | Pressão | P é pressão. IC é controlador indicador.
+item: TE-12 | Temperatura | T, na primeira posição, é temperatura. E é elemento primário.
+```
+
+```pratica
+tipo: criar
+id: malha
+titulo: Crie uma malha com tags
+pedido: Imagine uma malha que controla a temperatura de um tanque. Dê nome às peças pela ISA.
+campo: Quem mede | Tag e função
+campo: Quem decide | Tag e função
+campo: Quem age | Tag e função
+modelo: TT-10: transmissor de temperatura.
+modelo: TIC-10: controlador indicador de temperatura.
+modelo: TCV-10 ou TV-10: válvula da malha de temperatura.
+confira: Todas as tags começam com a letra da variável medida
+confira: O número é o mesmo na malha inteira
+```
+
 ### Símbolos de linha e de instrumento
 
 | Representação | Significado |
@@ -74,6 +122,18 @@ Decifre sempre pela primeira letra:
 
 A notação varia entre edições e empresas. Confira esses símbolos em uma tabela ilustrada da norma, porque aqui eles estão só descritos, e a prova de 2023 os cobrou como figura.
 
+```pratica
+tipo: classificar
+id: linhas
+titulo: Que sinal passa na linha?
+pedido: Lembre do desenho de cada linha.
+grupos: Elétrico | Pneumático | Hidráulico | Software
+item: Linha tracejada | Elétrico | É o caminho do 4–20 mA.
+item: Linha com traços cruzados | Pneumático | O sinal é ar comprimido.
+item: Linha com a letra L | Hidráulico | O sinal é um líquido.
+item: Linha com círculos | Software | É ligação por dados.
+```
+
 ### Documentos de instrumentação
 
 | Documento | Responde a |
@@ -88,6 +148,18 @@ A notação varia entre edições e empresas. Confira esses símbolos em uma tab
 | Matriz de causa e efeito | Qual evento dispara qual ação? |
 | Planta de instrumentação | Onde cada instrumento fica? |
 
+```pratica
+tipo: classificar
+id: documentos
+titulo: Que documento eu abro?
+pedido: Cada pergunta tem um documento que responde melhor.
+grupos: Fluxograma (P&ID) | Folha de dados | Diagrama de malha | Causa e efeito
+item: Qual a faixa e o material deste transmissor? | Folha de dados | Ela traz a especificação da peça.
+item: Por onde passa o sinal, do sensor à válvula? | Diagrama de malha | Mostra o caminho completo de uma malha.
+item: Que equipamentos existem e como se ligam? | Fluxograma (P&ID) | É a visão do processo.
+item: Se a pressão passar do limite, o que desliga? | Causa e efeito | Liga cada evento à sua ação.
+```
+
 ### Tubulação e diagramas elétricos
 
 - **Planta de tubulação:** vista de cima, com a posição das linhas.
@@ -101,15 +173,6 @@ A notação varia entre edições e empresas. Confira esses símbolos em uma tab
 
 Ferramentas CAD organizam o desenho em camadas (layers), blocos reutilizáveis e escalas de plotagem. Os formatos usuais são DWG e DXF. O desenho é feito em escala real e ajustado na folha de impressão.
 
-```questao
-Pela ISA S5.1, a primeira letra P em um tag como PT indica
-A) potência
-B) posição
-*C) pressão
-D) programa
-> A primeira letra é a variável medida. PT é um transmissor de pressão.
-```
-
 ### Armadilhas de prova
 
 - Ler o tag pela última letra. FT é transmissor de vazão, não o contrário.
@@ -120,40 +183,16 @@ D) programa
 ### Agora é com você
 
 ```pratica
-tipo: classificar
-id: tags
-titulo: O que mede cada tag?
-pedido: Leia pela primeira letra.
-grupos: Pressão | Temperatura | Vazão | Nível
-item: FT-101 | Vazão | F é vazão. T, depois, é transmissor.
-item: LAH-30 | Nível | L é nível. AH é alarme de alto.
-item: PIC-7 | Pressão | P é pressão. IC é controlador indicador.
-item: TE-12 | Temperatura | T, na primeira posição, é temperatura. E é elemento primário.
-```
-
-```pratica
-tipo: conta
-id: stevin
-unidade: kPa
-titulo: Pressão no fundo do tanque
-var: h = 2..12
-var: r = 700..1000 passo 100
-pedido: Um tanque aberto tem {h} m de líquido com {r} kg/m³. Use g = 10 m/s².
-dica: P = ρ × g × h dá em pascal. Divida por 1.000 para ter kPa.
-pergunta: Pressão manométrica no fundo | r*10*h/1000 | {r} × 10 × {h} ÷ 1.000 = {r*10*h/1000} kPa
-```
-
-```pratica
 tipo: criar
-id: malha
-titulo: Crie uma malha com tags
-pedido: Imagine uma malha que controla a temperatura de um tanque. Dê nome às peças pela ISA.
-campo: Quem mede | Tag e função
-campo: Quem decide | Tag e função
-campo: Quem age | Tag e função
-modelo: TT-10: transmissor de temperatura.
-modelo: TIC-10: controlador indicador de temperatura.
-modelo: TCV-10 ou TV-10: válvula da malha de temperatura.
-confira: Todas as tags começam com a letra da variável medida
-confira: O número é o mesmo na malha inteira
+id: ditar
+titulo: Dite um P&ID
+pedido: Descreva uma malha de pressão para um colega desenhar, usando os símbolos da aula.
+campo: No campo | O instrumento e o símbolo
+campo: Na sala de controle | O instrumento e o símbolo
+campo: As linhas | Que tipo liga cada parte?
+modelo: PT-20, transmissor de pressão: círculo sem traço.
+modelo: PIC-20, controlador indicador: círculo com traço cheio.
+modelo: Linha cheia e fina do tubo ao PT-20. Linha tracejada, de sinal elétrico, do PT-20 ao PIC-20.
+confira: Dá para desenhar só com o meu texto
+confira: O número da malha se repete
 ```

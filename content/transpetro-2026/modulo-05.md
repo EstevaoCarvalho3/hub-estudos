@@ -15,6 +15,21 @@ Cadeia da malha: sensor e transmissor, controlador, elemento final e processo.
 
 Ação reversa: se a PV sobe, a saída desce. Ação direta: se a PV sobe, a saída sobe.
 
+```pratica
+tipo: criar
+id: malha-casa
+titulo: Ache uma malha na sua casa
+pedido: Geladeira, ferro de passar, ar-condicionado: escolha um aparelho que se corrige sozinho.
+campo: O aparelho e o valor desejado | O set point
+campo: Quem mede e quem age | As duas peças
+campo: E se quem mede quebrar? | O que acontece?
+modelo: Geladeira. O valor desejado é cerca de 4 °C.
+modelo: O sensor de temperatura mede. O compressor age, tirando calor.
+modelo: O controle fica cego: pode gelar sem parar ou deixar esquentar.
+confira: O aparelho mede o resultado e corrige
+confira: Separei quem mede de quem age
+```
+
 ### Controle PID
 
 ```latex
@@ -28,6 +43,27 @@ u(t) = K_p e(t) + K_i \int e(t)\,dt + K_d \frac{de(t)}{dt}
 | D | Tendência do erro | Antecipa e amortece | Amplifica ruído |
 
 Diagnóstico rápido: erro permanente pede mais I. Sobressinal e reação lenta a distúrbios pedem ajuste de D. Em vazão, com sinal ruidoso, costuma-se evitar D.
+
+```questao
+No controlador PID, a ação que responde à taxa de variação do erro é a
+A) proporcional
+B) integral
+*C) derivativa
+D) liga-desliga
+> A derivativa olha a tendência do erro e antecipa a correção. A integral elimina o erro permanente.
+```
+
+```pratica
+tipo: classificar
+id: pid
+titulo: Que ação do PID é esta?
+pedido: Escolha a ação ligada a cada frase.
+grupos: Proporcional | Integral | Derivativa
+item: Olha para o erro deste instante | Proporcional | A resposta acompanha o erro presente.
+item: Tira a diferença que insiste em ficar | Integral | Soma o erro ao longo do tempo.
+item: Reage à velocidade com que o erro muda | Derivativa | Antecipa pela tendência.
+item: Piora quando o sinal tem muito ruído | Derivativa | Ela amplifica as variações rápidas.
+```
 
 ### Dinâmica dos sistemas
 
@@ -52,6 +88,17 @@ Exemplo: polos em −3 ± j4. ωn = 5 rad/s e ζ = 3/5 = 0,6.
 
 O sistema é estável quando todos os polos têm parte real negativa.
 
+```pratica
+tipo: conta
+id: polos
+titulo: Dos polos ao amortecimento
+var: k = 1..4
+pedido: Os polos de um sistema são −{3*k} ± j{4*k}.
+dica: ωn = √(σ² + ωd²). Depois, ζ = σ ÷ ωn.
+pergunta: Frequência natural | 5*k | √({3*k}² + {4*k}²) = {5*k} rad/s | rad/s
+pergunta: Razão de amortecimento | 0.6 | {3*k} ÷ {5*k} = 0,6: subamortecido | (sem unidade)
+```
+
 ### CLP
 
 O CLP tem fonte, CPU, módulos de entrada e saída e comunicação. Seu ciclo de varredura repete três etapas:
@@ -63,6 +110,17 @@ O CLP tem fonte, CPU, módulos de entrada e saída e comunicação. Seu ciclo de
 Um evento curto pode cair entre duas leituras. Para garantir a detecção, mantenha cada estado por pelo menos dois tempos de varredura. Na prova de 2023, com 300 ms, o gabarito foi 600 ms.
 
 As linguagens da IEC 61131-3 são Ladder (LD), Diagrama de Blocos (FBD), Texto Estruturado (ST), Lista de Instruções (IL) e Sequenciamento Gráfico (SFC). O edital cita Ladder e diagrama de blocos.
+
+```pratica
+tipo: ordenar
+id: varredura
+titulo: O ciclo do CLP
+pedido: Toque nos passos na ordem em que o CLP repete.
+passo: Lê as entradas
+passo: Guarda a imagem delas
+passo: Executa o programa com essa imagem
+passo: Atualiza as saídas
+```
 
 ### Ladder
 
@@ -81,60 +139,6 @@ Exemplo de partida e parada com selo: K = (LIGA + K)·DESL'. Na linha, LIGA fica
 
 Módulo analógico: resolução = faixa / 2ⁿ. Com 12 bits em 4–20 mA, cada passo vale 16 mA / 4096 ≈ 3,9 µA.
 
-### SDCD e supervisório
-
-| Sistema | Uso típico | Ideia central |
-| --- | --- | --- |
-| CLP | Lógica discreta e máquinas | Robústo e veloz em intertravamento |
-| SDCD | Processos contínuos grandes | Controle distribuído com banco de dados único e redundância |
-| SCADA | Supervisão de sistemas extensos | Coleta, mostra e comanda; a lógica fica nos CLPs e RTUs |
-| IHM | Operação local | Interface junto à máquina |
-
-Um supervisório trabalha com tags, telas, alarmes, tendências e histórico.
-
-O SIS não deve depender do controle regular. Isso está no Módulo 8.
-
-```questao
-No controlador PID, a ação que responde à taxa de variação do erro é a
-A) proporcional
-B) integral
-*C) derivativa
-D) liga-desliga
-> A derivativa olha a tendência do erro e antecipa a correção. A integral elimina o erro permanente.
-```
-
-### Armadilhas de prova
-
-- Dizer que a ação P elimina o erro permanente.
-- Usar D em sinal com muito ruído.
-- Pegar ζ = 3/4 em vez de ζ = 3/5: divida por ωn, não pela parte imaginária.
-- Confundir SCADA, que supervisiona, com CLP, que executa a lógica.
-
-### Agora é com você
-
-```pratica
-tipo: classificar
-id: pid
-titulo: Que ação do PID é esta?
-pedido: Escolha a ação ligada a cada frase.
-grupos: Proporcional | Integral | Derivativa
-item: Olha para o erro deste instante | Proporcional | A resposta acompanha o erro presente.
-item: Tira a diferença que insiste em ficar | Integral | Soma o erro ao longo do tempo.
-item: Reage à velocidade com que o erro muda | Derivativa | Antecipa pela tendência.
-item: Piora quando o sinal tem muito ruído | Derivativa | Ela amplifica as variações rápidas.
-```
-
-```pratica
-tipo: ordenar
-id: varredura
-titulo: O ciclo do CLP
-pedido: Toque nos passos na ordem em que o CLP repete.
-passo: Lê as entradas
-passo: Guarda a imagem delas
-passo: Executa o programa com essa imagem
-passo: Atualiza as saídas
-```
-
 ```pratica
 tipo: criar
 id: selo
@@ -148,4 +152,53 @@ modelo: K = (LIGA + K)·DESL'
 modelo: Com LIGA e DESL apertados juntos, o motor deve ficar desligado.
 confira: Expliquei o papel do selo
 confira: O desligar vence o ligar
+```
+
+### SDCD e supervisório
+
+| Sistema | Uso típico | Ideia central |
+| --- | --- | --- |
+| CLP | Lógica discreta e máquinas | Robústo e veloz em intertravamento |
+| SDCD | Processos contínuos grandes | Controle distribuído com banco de dados único e redundância |
+| SCADA | Supervisão de sistemas extensos | Coleta, mostra e comanda; a lógica fica nos CLPs e RTUs |
+| IHM | Operação local | Interface junto à máquina |
+
+Um supervisório trabalha com tags, telas, alarmes, tendências e histórico.
+
+O SIS não deve depender do controle regular. Isso está no Módulo 8.
+
+```pratica
+tipo: classificar
+id: sistemas
+titulo: Quem faz isso na planta?
+pedido: Escolha o sistema típico de cada situação.
+grupos: CLP | SDCD | SCADA | IHM
+item: Intertravamento rápido de uma máquina | CLP | É lógica discreta e veloz.
+item: Controle contínuo e redundante de uma refinaria | SDCD | É feito para processos contínuos grandes.
+item: Supervisão de um duto com centenas de quilômetros | SCADA | Coleta dados e comanda à distância.
+item: Tela ao lado da máquina, para o operador | IHM | É a interface local.
+```
+
+### Armadilhas de prova
+
+- Dizer que a ação P elimina o erro permanente.
+- Usar D em sinal com muito ruído.
+- Pegar ζ = 3/4 em vez de ζ = 3/5: divida por ωn, não pela parte imaginária.
+- Confundir SCADA, que supervisiona, com CLP, que executa a lógica.
+
+### Agora é com você
+
+```pratica
+tipo: criar
+id: armadilha
+titulo: Crie uma questão com armadilha
+pedido: Escolha uma das armadilhas acima. Monte uma questão em que a resposta errada é a de quem cai nela. Depois, mande para o seu colega resolver.
+campo: A questão | Com números ou uma situação
+campo: A resposta certa | E como chegar nela
+campo: A resposta da armadilha | Que erro leva até ela?
+modelo: Os polos de um sistema são −6 ± j8. Qual é a razão de amortecimento?
+modelo: ωn = √(36 + 64) = 10. ζ = 6 ÷ 10 = 0,6.
+modelo: 0,75: quem divide pela parte imaginária, 6 ÷ 8, em vez de dividir por ωn.
+confira: A resposta errada vem de um erro comum, não de um chute
+confira: Resolvi a minha própria questão
 ```

@@ -14,6 +14,15 @@ R = \frac{\rho L}{A}
 
 Exemplo: um cabo de cobre tem ρ = 0,0172 Ω·mm²/m, 50 m e 2,5 mm². Então R = 0,0172 × 50 / 2,5 = 0,344 Ω. Com 10 A, a queda é de 3,44 V.
 
+```questao
+Um resistor de 1 kΩ percorrido por 5 mA dissipa
+A) 5 mW
+*B) 25 mW
+C) 250 mW
+D) 5 W
+> P = I² × R = (0,005)² × 1.000 = 0,025 W = 25 mW.
+```
+
 ### Componentes
 
 | Componente | Série | Paralelo | Em CC, regime permanente | Energia |
@@ -29,6 +38,20 @@ O transformador ideal conserva potência. A impedância do secundário aparece n
 ```
 
 Exemplo: 240 V no primário, relação 4:1 e carga de 6 Ω. O secundário tem 60 V e 10 A. O primário tem 2,5 A e enxerga 96 Ω.
+
+```pratica
+tipo: conta
+id: ohm
+unidade: V
+titulo: Dois resistores em série
+var: i = 2..5
+var: a = 2..10 passo 2
+var: b = 3..9 passo 3
+pedido: Uma fonte alimenta um resistor de {a} Ω em série com outro de {b} Ω. A corrente é de {i} A.
+dica: Em série, as resistências somam e a corrente é a mesma. V = R × I e P = R × I².
+pergunta: Tensão da fonte | (a+b)*i | V = ({a} + {b}) × {i} = {(a+b)*i} V
+pergunta: Potência só no resistor de {a} Ω | a*i*i | P = {a} × {i}² = {a*i*i} W | W
+```
 
 ### Kirchhoff, Thévenin e Norton
 
@@ -53,6 +76,33 @@ Exemplo: fonte de 12 V, 6 Ω em série e 3 Ω em derivação, seguidos de 2 Ω e
 
 A máxima transferência de potência ocorre com RL = Rth. Neste exemplo, RL = 4 Ω recebe P = Vth² / (4·Rth) = 1 W.
 
+```pratica
+tipo: criar
+id: thevenin
+titulo: Ensine Thévenin em quatro passos
+pedido: Explique o método para um amigo que nunca ouviu esse nome. Tente sem olhar a aula e confira depois.
+campo: Para que serve | Uma frase
+campo: Os quatro passos | Do seu jeito
+campo: O erro que eu cometeria | E como evitar
+modelo: Troca um circuito grande por uma fonte e um resistor, para calcular a carga com facilidade.
+modelo: 1. Tiro a carga e acho a tensão entre os terminais. 2. Anulo as fontes. 3. Acho a resistência vista dos terminais. 4. Devolvo a carga e aplico a Lei de Ohm.
+modelo: Trocar a regra ao anular: fonte de tensão vira curto e fonte de corrente vira aberto.
+confira: Escrevi os passos antes de olhar a aula
+confira: Um amigo conseguiria seguir a ordem
+```
+
+```pratica
+tipo: conta
+id: thevenin-conta
+titulo: Thévenin com números
+var: v = 12..36 passo 12
+pedido: Uma fonte de {v} V tem 6 Ω em série e 3 Ω entre os terminais de saída. Ache o equivalente visto da saída.
+dica: Vth é a tensão no resistor de 3 Ω sem carga. Para Rth, a fonte vira curto e os dois ficam em paralelo.
+pergunta: Vth | v/3 | Vth = {v} × 3 ÷ 9 = {v/3} V | V
+pergunta: Rth | 2 | Rth = 6 × 3 ÷ 9 = 2 Ω | Ω
+pergunta: Potência máxima na carga | v*v/72 | P = Vth² ÷ (4 × Rth) = {v/3}² ÷ 8 = {v*v/72} W | W
+```
+
 ### Corrente alternada e fasores
 
 ```latex
@@ -68,6 +118,18 @@ No paralelo, some admitâncias: Y = 1/R + jωC − j/(ωL).
 Exemplo: R = 5 Ω, L = 10 mH e C = 300 µF em paralelo, com ω = 1000 rad/s. Y = 0,2 + j0,3 − j0,1 = 0,2 + j0,2 S. Logo Z = 1/Y = 2,5 − j2,5 Ω.
 
 Exemplo de corrente: v(t) = 100 sen(ωt) sobre Z = 10 + j10 Ω. |Z| = 10√2 e o ângulo é +45°. Então i(t) = 5√2 sen(ωt − 45°). A corrente atrasa porque a carga é indutiva.
+
+```pratica
+tipo: classificar
+id: carga
+titulo: Que carga é esta?
+pedido: Use o ângulo entre tensão e corrente.
+grupos: Indutiva | Capacitiva | Resistiva
+item: A corrente atrasa em relação à tensão | Indutiva | O indutor resiste à mudança da corrente.
+item: A corrente adianta em relação à tensão | Capacitiva | No capacitor, a tensão é que demora.
+item: Tensão e corrente sobem e descem juntas | Resistiva | O ângulo é zero.
+item: Z = 10 + j10 Ω | Indutiva | A parte imaginária positiva vem do indutor.
+```
 
 ### Ressonância
 
@@ -94,6 +156,17 @@ Exemplo: v = 100 cos(200t) V e i = 4 cos(200t − 60°) A. Como os valores são 
 
 Exemplo com carga fora da fonte: em um filtro com L e C ideais, toda a potência ativa da fonte chega ao resistor. L e C ideais não dissipam.
 
+```pratica
+tipo: conta
+id: potencia
+titulo: O triângulo das potências
+var: k = 1..5
+pedido: Um motor consome {300*k} W de potência ativa e {400*k} var de reativa.
+dica: S = √(P² + Q²). Lembre do triângulo 3, 4 e 5.
+pergunta: Potência aparente | 500*k | S = √({300*k}² + {400*k}²) = {500*k} VA | VA
+pergunta: Fator de potência | 0.6 | FP = {300*k} ÷ {500*k} = 0,6 | (sem unidade)
+```
+
 ### Bateria com resistência interna
 
 Exemplo: bateria de 12 V com r = 2 Ω e carga de 4 Ω. I = 12 / 6 = 2 A. Na carga, P = 4 × 2² = 16 W. A tensão nos terminais cai para 8 V.
@@ -108,6 +181,18 @@ A tensão do capacitor e a corrente do indutor não saltam. Logo após fechar a 
 
 Exemplo: 10 V, 1 kΩ e 100 µF. τ = 0,1 s. Em t = τ, o capacitor tem 6,32 V. Em t = 5τ, está praticamente em 10 V.
 
+```pratica
+tipo: classificar
+id: chave
+titulo: Curto ou aberto?
+pedido: A fonte é contínua. Diga como a peça se comporta em cada momento.
+grupos: Age como curto | Age como aberto
+item: Capacitor descarregado, logo ao fechar a chave | Age como curto | A tensão dele não salta: começa em zero.
+item: Capacitor depois de muito tempo | Age como aberto | Já carregou, e a corrente parou.
+item: Indutor sem corrente, logo ao fechar a chave | Age como aberto | A corrente dele não salta: começa em zero.
+item: Indutor depois de muito tempo | Age como curto | A corrente ficou constante.
+```
+
 ### Resposta em frequência
 
 Um filtro RC tem corte em ωc = 1/(RC). Nesse ponto o ganho é 0,707, ou −3 dB. Saída no capacitor dá passa-baixas; saída no resistor dá passa-altas.
@@ -121,15 +206,6 @@ Exemplo: 1 kΩ e 1 µF dão ωc = 1000 rad/s e fc ≈ 159 Hz. Ganho em decibéis
 - **Diagramas:** o multifilar mostra todos os condutores, o unifilar simplifica e o funcional mostra a lógica.
 - **Motor CC:** a força contraeletromotriz vale E = Ke·ω. Portanto Ke se expressa em V/(rad/s).
 
-```questao
-Um resistor de 1 kΩ percorrido por 5 mA dissipa
-A) 5 mW
-*B) 25 mW
-C) 250 mW
-D) 5 W
-> P = I² × R = (0,005)² × 1.000 = 0,025 W = 25 mW.
-```
-
 ### Armadilhas de prova
 
 - Trocar valor de pico por eficaz na potência.
@@ -141,30 +217,16 @@ D) 5 W
 ### Agora é com você
 
 ```pratica
-tipo: conta
-id: ohm
-unidade: V
-titulo: Dois resistores em série
-var: i = 2..5
-var: a = 2..10 passo 2
-var: b = 3..9 passo 3
-pedido: Uma fonte alimenta um resistor de {a} Ω em série com outro de {b} Ω. A corrente é de {i} A.
-dica: Em série, as resistências somam e a corrente é a mesma. V = R × I e P = R × I².
-pergunta: Tensão da fonte | (a+b)*i | V = ({a} + {b}) × {i} = {(a+b)*i} V
-pergunta: Potência só no resistor de {a} Ω | a*i*i | P = {a} × {i}² = {a*i*i} W | W
-```
-
-```pratica
 tipo: criar
-id: thevenin
-titulo: Ensine Thévenin em quatro passos
-pedido: Explique o método para um amigo que nunca ouviu esse nome. Tente sem olhar a aula e confira depois.
-campo: Para que serve | Uma frase
-campo: Os quatro passos | Do seu jeito
-campo: O erro que eu cometeria | E como evitar
-modelo: Troca um circuito grande por uma fonte e um resistor, para calcular a carga com facilidade.
-modelo: 1. Tiro a carga e acho a tensão entre os terminais. 2. Anulo as fontes. 3. Acho a resistência vista dos terminais. 4. Devolvo a carga e aplico a Lei de Ohm.
-modelo: Trocar a regra ao anular: fonte de tensão vira curto e fonte de corrente vira aberto.
-confira: Escrevi os passos antes de olhar a aula
-confira: Um amigo conseguiria seguir a ordem
+id: armadilha
+titulo: Crie uma questão com armadilha
+pedido: Escolha uma das armadilhas acima. Monte uma questão em que a resposta errada é a de quem cai nela. Depois, mande para o seu colega resolver.
+campo: A questão | Com números ou uma situação
+campo: A resposta certa | E como chegar nela
+campo: A resposta da armadilha | Que erro leva até ela?
+modelo: Uma tensão de 100 V de pico alimenta um resistor de 10 Ω. Qual é a potência média?
+modelo: Vef = 100 ÷ √2. P = Vef² ÷ R = 5.000 ÷ 10 = 500 W.
+modelo: 1.000 W: quem usa o valor de pico no lugar do eficaz.
+confira: A resposta errada vem de um erro comum, não de um chute
+confira: Resolvi a minha própria questão
 ```

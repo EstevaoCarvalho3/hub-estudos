@@ -12,6 +12,17 @@ Exemplo: 3 torneiras enchem 180 m³ em 8 h, ou seja, 7,5 m³/h cada. Com 5 torne
 
 Aumentos sucessivos multiplicam. Exemplo: +10% e depois +10% dão fator 1,21, ou +21%.
 
+```pratica
+tipo: conta
+id: aumento
+titulo: Dois aumentos seguidos
+var: p = 10..50 passo 10
+pedido: Um produto de R$ 100 subiu {p}% e depois subiu {p}% de novo.
+dica: O segundo aumento incide sobre o preço já aumentado. Multiplique pelo fator duas vezes.
+pergunta: Preço final | 100*(1+p/100)*(1+p/100) | 100 × {1+p/100} × {1+p/100} = R$ {100*(1+p/100)*(1+p/100)}
+pergunta: Aumento total | 100*(1+p/100)*(1+p/100)-100 | Foi de 100 para {100*(1+p/100)*(1+p/100)}. Não é {2*p}% | %
+```
+
 ### Funções e equações
 
 ```latex
@@ -28,6 +39,18 @@ Exemplo de sistema: x + y = 11 e 3x + 2y = 28. Da primeira, y = 11 − x. Substi
 
 Trigonometria essencial: sen 30° = 1/2, cos 60° = 1/2, cos 30° = √3/2, sen 45° = √2/2 e tan 45° = 1. Sempre, sen²x + cos²x = 1.
 
+```pratica
+tipo: conta
+id: sistema
+titulo: Dois preços escondidos
+var: x = 6..12
+var: y = 2..5
+pedido: Um caderno e uma caneta custam R$ {x+y}. Três cadernos e duas canetas custam R$ {3*x+2*y}.
+dica: Dois cadernos e duas canetas custam o dobro da primeira compra. A diferença é um caderno.
+pergunta: Preço do caderno | x | {3*x+2*y} − 2 × {x+y} = R$ {x}
+pergunta: Preço da caneta | y | {x+y} − {x} = R$ {y}
+```
+
 ### Análise combinatória
 
 ```latex
@@ -38,11 +61,35 @@ A ordem importa? Se sim, arranjo. Se não, combinação.
 
 Exemplo: escolher presidente e vice entre 5 pessoas dá 5 × 4 = 20. Escolher 2 entre 5 para uma comissão dá 10.
 
+```pratica
+tipo: conta
+id: contagem
+unidade: formas
+titulo: A ordem importa?
+var: n = 5..10
+pedido: Em um grupo de {n} pessoas, conte as formas de escolher duas.
+dica: Se a ordem importa, multiplique n por n − 1. Se não importa, divida por 2.
+pergunta: Presidente e vice | n*(n-1) | A ordem importa: {n} × {n-1} = {n*(n-1)}
+pergunta: Dupla para uma comissão | n*(n-1)/2 | A ordem não importa: {n*(n-1)} ÷ 2 = {n*(n-1)/2}
+```
+
 ### Probabilidade
 
 Probabilidade = casos favoráveis / casos possíveis. Eventos independentes multiplicam; excludentes somam.
 
 Exemplo: dois dados somam 8 em 5 de 36 casos.
+
+```pratica
+tipo: conta
+id: urna
+unidade: %
+titulo: Qual é a chance?
+var: a = 1..9
+pedido: Uma caixa tem 10 bolas, e {a} são azuis. Você tira uma, devolve e tira outra.
+dica: Favoráveis ÷ possíveis. Como você devolve, os sorteios são independentes: multiplique.
+pergunta: A primeira ser azul | a*10 | {a} ÷ 10 = {a*10}%
+pergunta: As duas serem azuis | a*a | {a}/10 × {a}/10 = {a*a}/100 = {a*a}%
+```
 
 ### Estatística
 
@@ -59,6 +106,19 @@ Exemplo: 2, 4, 6. Média = 4. Desvios: −2, 0 e 2. Variância = 8/3. Desvio pad
 
 Se todos os valores são iguais, o desvio padrão é zero.
 
+```pratica
+tipo: conta
+id: medidas
+unidade: pontos
+titulo: Resuma três números
+var: a = 1..3
+pedido: As notas foram {a+7}, {a} e {a+2}.
+dica: Para a mediana, coloque em ordem primeiro.
+pergunta: Média | a+3 | ({a+7} + {a} + {a+2}) ÷ 3 = {a+3}
+pergunta: Mediana | a+2 | Em ordem: {a}, {a+2}, {a+7}. No meio: {a+2}
+pergunta: Amplitude | 7 | {a+7} − {a} = 7
+```
+
 ### Matemática financeira
 
 ```latex
@@ -68,6 +128,18 @@ J = C\,i\,t \qquad M = C(1 + i\,t) \qquad M_{comp} = C(1 + i)^t
 Exemplo: R$ 2.000 a 5% ao mês por 2 meses. Simples: M = 2.200. Compostos: M = 2.205.
 
 Taxa mensal equivalente, com M/C conhecido e n meses: i = (M/C)^(1/n) − 1. Para achar k em porcentagem, multiplique i por 100.
+
+```pratica
+tipo: conta
+id: juros
+titulo: Simples ou compostos?
+var: c = 1000..5000 passo 1000
+var: i = 2..10 passo 2
+pedido: Você aplica R$ {c} a {i}% ao mês por 2 meses.
+dica: Simples: o juro é sempre sobre o valor inicial. Compostos: multiplique pelo fator duas vezes.
+pergunta: Total com juros simples | c*(1+2*i/100) | {c} × (1 + 2 × {i/100}) = R$ {c*(1+2*i/100)}
+pergunta: Total com juros compostos | c*(1+i/100)*(1+i/100) | {c} × {1+i/100} × {1+i/100} = R$ {c*(1+i/100)*(1+i/100)}
+```
 
 ### Geometria
 
@@ -91,6 +163,17 @@ a^2 = b^2 + c^2 \qquad b \cdot c = a \cdot h \qquad h^2 = m \cdot n
 
 Exemplo: triângulo retângulo com hipotenusa 13 e cateto 5. O outro cateto é 12 e a área é 30.
 
+```pratica
+tipo: conta
+id: triangulo
+titulo: O lado que falta
+var: k = 1..3
+pedido: Um triângulo retângulo tem hipotenusa de {13*k} cm e um cateto de {5*k} cm.
+dica: a² = b² + c². Lembre do trio 5, 12 e 13. A área é metade do produto dos catetos.
+pergunta: O outro cateto | 12*k | √({13*k}² − {5*k}²) = {12*k} cm | cm
+pergunta: Área | 30*k*k | {5*k} × {12*k} ÷ 2 = {30*k*k} cm² | cm²
+```
+
 ### Armadilhas de prova
 
 - Somar porcentagens sucessivas em vez de multiplicar fatores.
@@ -99,30 +182,6 @@ Exemplo: triângulo retângulo com hipotenusa 13 e cateto 5. O outro cateto é 1
 - Esquecer de dividir por 2 a área do triângulo.
 
 ### Agora é com você
-
-```pratica
-tipo: conta
-id: juros
-titulo: Simples ou compostos?
-var: c = 1000..5000 passo 1000
-var: i = 2..10 passo 2
-pedido: Você aplica R$ {c} a {i}% ao mês por 2 meses.
-dica: Simples: o juro é sempre sobre o valor inicial. Compostos: multiplique pelo fator duas vezes.
-pergunta: Total com juros simples | c*(1+2*i/100) | {c} × (1 + 2 × {i/100}) = R$ {c*(1+2*i/100)}
-pergunta: Total com juros compostos | c*(1+i/100)*(1+i/100) | {c} × {1+i/100} × {1+i/100} = R$ {c*(1+i/100)*(1+i/100)}
-```
-
-```pratica
-tipo: conta
-id: contagem
-unidade: formas
-titulo: A ordem importa?
-var: n = 5..10
-pedido: Em um grupo de {n} pessoas, conte as formas de escolher duas.
-dica: Se a ordem importa, multiplique n por n − 1. Se não importa, divida por 2.
-pergunta: Presidente e vice | n*(n-1) | A ordem importa: {n} × {n-1} = {n*(n-1)}
-pergunta: Dupla para uma comissão | n*(n-1)/2 | A ordem não importa: {n*(n-1)} ÷ 2 = {n*(n-1)/2}
-```
 
 ```pratica
 tipo: criar

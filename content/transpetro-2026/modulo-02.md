@@ -16,6 +16,17 @@ Exemplo de resistor de LED: fonte de 12 V, 3 LEDs de 2 V em série e 20 mA. R = 
 
 Exemplo de regulador Zener: entrada de 15 V, Zener de 9 V e resistor de 300 Ω. A corrente no resistor é de 20 mA. Com carga de 10 mA, sobram 10 mA no Zener.
 
+```pratica
+tipo: conta
+id: led
+titulo: Que resistor o LED pede?
+var: n = 1..4
+pedido: Uma fonte de 12 V alimenta {n} LED(s) de 2 V em série. A corrente deve ser de 20 mA.
+dica: Tire da fonte a queda dos LEDs. O que sobra fica no resistor. 20 mA é 0,02 A.
+pergunta: Tensão que sobra no resistor | 12-2*n | 12 − {n} × 2 = {12-2*n} V | V
+pergunta: Resistor | (12-2*n)/0.02 | {12-2*n} ÷ 0,02 = {(12-2*n)/0.02} Ω | Ω
+```
+
 ### Transistor bipolar (TJB)
 
 ```latex
@@ -44,6 +55,17 @@ Exemplo de fonte de corrente para LEDs: VCC = 12 V, base fixa em 2,7 V e RE = 20
 | Emissor comum | Base | Coletor | Alto, invertido | Mais usada como amplificador |
 | Coletor comum | Base | Emissor | Cerca de 1 | Seguidor, boa impedância de entrada |
 | Base comum | Emissor | Coletor | Alto, sem inversão | Baixa impedância de entrada |
+
+```pratica
+tipo: conta
+id: tjb
+titulo: Polarize o transistor
+var: b = 10..20 passo 5
+pedido: VCC = 15 V, RC = 5 kΩ e β = 100. A corrente de base é de {b} µA. Considere a região ativa.
+dica: IC = β × IB. Depois, VCE = VCC − IC × RC. Miliampere vezes quilo-ohm dá volt.
+pergunta: IC | b/10 | 100 × {b} µA = {b/10} mA | mA
+pergunta: VCE | 15-b/2 | 15 − {b/10} × 5 = {15-b/2} V | V
+```
 
 ### MOSFET
 
@@ -77,6 +99,43 @@ No diferencial, R1 liga a entrada inversora, R2 realimenta, R3 liga a entrada n�
 
 Produto ganho-banda: se GBW = 1 MHz e o ganho é 20, a banda é 50 kHz.
 
+```questao
+Um amplificador inversor com amp-op tem Rf = 100 kΩ e Rin = 10 kΩ. O ganho é
+A) +10
+*B) −10
+C) +11
+D) −0,1
+> No inversor, G = −Rf/Rin = −100/10 = −10. O não inversor teria 1 + Rf/Rin = 11.
+```
+
+```pratica
+tipo: conta
+id: ampop
+unidade: V
+titulo: Dois amplificadores, mesmos resistores
+var: k = 2..9
+var: v = 1..3
+pedido: Ri = 10 kΩ e Rf = {k*10} kΩ. A entrada é de {v} V. Considere amplificadores ideais, sem saturação.
+dica: Inversor: −(Rf/Ri) × Ve. Não inversor: (1 + Rf/Ri) × Ve. O sinal conta.
+pergunta: Saída do inversor | 0-k*v | −{k} × {v} = {0-k*v} V
+pergunta: Saída do não inversor | (1+k)*v | (1 + {k}) × {v} = {(1+k)*v} V
+```
+
+```pratica
+tipo: criar
+id: cola
+titulo: Sua cola de amp-op
+pedido: Monte uma cola curta, de memória. Depois confira na aula.
+campo: As duas regras do amp-op ideal | Com realimentação negativa
+campo: Como reconheço o inversor | Onde entra o sinal?
+campo: Quando as regras não valem | Dê um exemplo
+modelo: As duas entradas têm a mesma tensão e não recebem corrente.
+modelo: O sinal chega pela entrada negativa, passando por Ri.
+modelo: Sem realimentação negativa, como no comparador: a saída satura.
+confira: Fiz de memória antes de conferir
+confira: Cabe em um cartão
+```
+
 ### Transdutores
 
 Transdutor converte uma grandeza física em outra, em geral elétrica. Exemplos: extensômetro (deformação em resistência), termopar (temperatura em tensão), Pt100 (temperatura em resistência), LVDT (deslocamento em tensão) e piezoelétrico (força em carga).
@@ -92,6 +151,18 @@ A ponte de Wheatstone equilibra quando R1·R4 = R2·R3. Ela é o circuito típic
 | DIAC | Dois sentidos | Tensão de ruptura | Tensão cai; usado para disparar TRIAC |
 
 Um retificador de meia onda com SCR e ângulo de disparo α entrega Vméd = Vp·(1 + cos α) / (2π).
+
+```pratica
+tipo: classificar
+id: tiristores
+titulo: SCR, TRIAC ou DIAC?
+pedido: Veja o sentido da corrente e o que dispara a peça.
+grupos: SCR | TRIAC | DIAC
+item: Conduz em um só sentido e dispara por pulso no gatilho | SCR | É como um diodo com hora para ligar.
+item: Conduz nos dois sentidos e dispara por pulso no gatilho | TRIAC | Serve para controlar carga em corrente alternada.
+item: Conduz quando a tensão passa da ruptura | DIAC | Ele não tem gatilho.
+item: Costuma ser usado para disparar o TRIAC | DIAC | Dá um disparo firme no gatilho do outro.
+```
 
 ### Conversores e nobreaks
 
@@ -109,44 +180,6 @@ O nobreak online tem dupla conversão: retificador, banco de baterias, inversor 
 
 Conversores CA/CA variam tensão por controle de fase (gradador com TRIAC) ou também frequência (cicloconversor). O inversor de frequência usa estágio CC: CA → CC → CA, com PWM.
 
-### Leitura de esquemas
-
-1. Ache as alimentações e o terra.
-2. Marque entrada e saída do sinal.
-3. Separe polarização (CC) de sinal (CA): capacitores de acoplamento bloqueiam CC.
-4. Para cada transistor, identifique por qual terminal o sinal entra e sai.
-
-```questao
-Um amplificador inversor com amp-op tem Rf = 100 kΩ e Rin = 10 kΩ. O ganho é
-A) +10
-*B) −10
-C) +11
-D) −0,1
-> No inversor, G = −Rf/Rin = −100/10 = −10. O não inversor teria 1 + Rf/Rin = 11.
-```
-
-### Armadilhas de prova
-
-- Aplicar IC = β·IB em saturação.
-- Esquecer as duas quedas de diodo na ponte.
-- Tratar frequência de ondulação da onda completa como f, em vez de 2f.
-- Confundir o ganho do boost com o do buck: D no numerador é buck.
-
-### Agora é com você
-
-```pratica
-tipo: conta
-id: ampop
-unidade: V
-titulo: Dois amplificadores, mesmos resistores
-var: k = 2..9
-var: v = 1..3
-pedido: Ri = 10 kΩ e Rf = {k*10} kΩ. A entrada é de {v} V. Considere amplificadores ideais, sem saturação.
-dica: Inversor: −(Rf/Ri) × Ve. Não inversor: (1 + Rf/Ri) × Ve. O sinal conta.
-pergunta: Saída do inversor | 0-k*v | −{k} × {v} = {0-k*v} V
-pergunta: Saída do não inversor | (1+k)*v | (1 + {k}) × {v} = {(1+k)*v} V
-```
-
 ```pratica
 tipo: classificar
 id: conversores
@@ -159,17 +192,33 @@ item: Indutor ao terra e saída com polaridade invertida | Buck-boost | O sinal 
 item: 24 V na entrada e 60 V na saída | Boost | A saída subiu sem inverter.
 ```
 
+### Leitura de esquemas
+
+1. Ache as alimentações e o terra.
+2. Marque entrada e saída do sinal.
+3. Separe polarização (CC) de sinal (CA): capacitores de acoplamento bloqueiam CC.
+4. Para cada transistor, identifique por qual terminal o sinal entra e sai.
+
+### Armadilhas de prova
+
+- Aplicar IC = β·IB em saturação.
+- Esquecer as duas quedas de diodo na ponte.
+- Tratar frequência de ondulação da onda completa como f, em vez de 2f.
+- Confundir o ganho do boost com o do buck: D no numerador é buck.
+
+### Agora é com você
+
 ```pratica
 tipo: criar
-id: cola
-titulo: Sua cola de amp-op
-pedido: Monte uma cola curta, de memória. Depois confira na aula.
-campo: As duas regras do amp-op ideal | Com realimentação negativa
-campo: Como reconheço o inversor | Onde entra o sinal?
-campo: Quando as regras não valem | Dê um exemplo
-modelo: As duas entradas têm a mesma tensão e não recebem corrente.
-modelo: O sinal chega pela entrada negativa, passando por Ri.
-modelo: Sem realimentação negativa, como no comparador: a saída satura.
-confira: Fiz de memória antes de conferir
-confira: Cabe em um cartão
+id: esquema
+titulo: Dite um circuito
+pedido: Escolha um circuito da aula e descreva só com palavras. Se puder, leia para um colega e peça que desenhe.
+campo: O circuito | Nome e função
+campo: As ligações | O que liga em quê?
+campo: O que acontece na saída | Compare com a entrada
+modelo: Amplificador inversor. Aumenta o sinal e troca a polaridade.
+modelo: Ri vai do sinal à entrada negativa. Rf vai da saída à entrada negativa. A entrada positiva vai ao terra.
+modelo: A saída é a entrada vezes −Rf/Ri. Com 10 kΩ e 47 kΩ, 0,2 V vira −0,94 V.
+confira: Dá para desenhar só com o meu texto
+confira: Falei do terra
 ```
