@@ -710,7 +710,7 @@ async function telaTrilha(id) {
     ${projetosHtml(t)}
     ${jaPraticou() ? missoesHtml() : ''}
     ${modulos.length ? `<h2>Módulos</h2><p class="aviso legenda-nivel">Três marcas por aula: começou, praticou tudo e domina (lembrou no treino em três dias diferentes).</p><div class="modulos cor-${esc(t.cor || 'azul')}">${modulos.map((m) => { const st = situacaoAula(t, m, indice); return `<a class="modulo ${st.nivel >= 2 ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
-      <span class="num">${st.nivel >= 2 ? '✓' : esc(numeroModulo(m.titulo))}</span><span>${esc(subtituloModulo(m.titulo))}${seloNivel(st)}${st.feitos && st.faltam ? `<small>${st.feitos} de ${st.total} exercícios</small>` : ''}</span></a>`; }).join('')}</div>` : ''}
+      <span class="num">${st.nivel >= 2 ? '✓' : esc(numeroModulo(m.titulo))}</span><span>${esc(subtituloModulo(m.titulo))}${seloNivel(st)}${st.feitos && st.faltam ? `<small>${st.feitos} de ${st.total} ${st.total === 1 ? 'exercício' : 'exercícios'}</small>` : ''}</span></a>`; }).join('')}</div>` : ''}
     ${apoio.length ? `<h2>Apoio</h2><div class="modulos cor-${esc(t.cor || 'azul')}">${apoio.map((m) => `<a class="modulo ${lido(m) ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
       <span class="num">${lido(m) ? '✓' : '•'}</span><span>${esc(m.titulo)}</span></a>`).join('')}</div>` : ''}
     <div class="cor-${esc(t.cor || 'azul')}">${desempenhoHtml(t)}</div>`;
@@ -850,7 +850,7 @@ async function telaLeitura(id, materialId, praticaId) {
     desenhado = agora;
     const alvo = document.getElementById('passos-aula');
     alvo.innerHTML = s.total ? `<div class="passos-aula">${m.habilidade ? `<p><small>Ao terminar, você vai saber</small><strong>${esc(m.habilidade)}</strong></p>` : ''}
-      <div><span class="bolinhas" aria-hidden="true">${passosDaAula(t, m, indice).map((feito) => `<i class="${feito ? 'feito' : ''}"></i>`).join('')}</span><small>${s.feitos} de ${s.total} exercícios</small></div></div>` : '';
+      <div><span class="bolinhas" aria-hidden="true">${passosDaAula(t, m, indice).map((feito) => `<i class="${feito ? 'feito' : ''}"></i>`).join('')}</span><small>${s.feitos} de ${s.total} ${s.total === 1 ? 'exercício' : 'exercícios'}</small></div></div>` : '';
     const fim = document.getElementById('fim-aula');
     const meu = criacoes(id).filter((x) => x.modulo === m.id);
     const pronta = !s.faltam;
@@ -1447,8 +1447,8 @@ async function telaProgresso() {
       <div class="numero"><b>${sequencia()}</b><span>${sequencia() === 1 ? 'dia seguido' : 'dias seguidos'}</span></div>
       <div class="numero"><b>${totais.ativos}</b><span>${totais.ativos === 1 ? 'dia estudado' : 'dias estudados'}</span></div>
       <div class="numero"><b>${totais.pontos}</b><span>pontos no total</span></div>
-      <div class="numero"><b>${totais.cartas}</b><span>cartões revisados</span></div>
-      <div class="numero"><b>${totais.exercicios}</b><span>exercícios feitos</span></div>
+      ${totais.cartas ? `<div class="numero"><b>${totais.cartas}</b><span>${totais.cartas === 1 ? 'cartão revisado' : 'cartões revisados'}</span></div>` : ''}
+      <div class="numero"><b>${totais.exercicios}</b><span>${totais.exercicios === 1 ? 'exercício feito' : 'exercícios feitos'}</span></div>
       <div class="numero"><b>${criacoes().length}</b><span>${criacoes().length === 1 ? 'criação sua' : 'criações suas'}</span></div>
     </div>
     ${semanas ? `<h2>Você contra você</h2>${semanas}<div class="acoes"><button id="copiar-semana">Copiar para mandar ao meu parceiro de estudo</button></div>` : ''}
@@ -1460,11 +1460,10 @@ async function telaProgresso() {
     <h2>Seus dados</h2>
     <label for="nome">Seu nome, usado na saudação e no resultado copiado</label><br>
     <input type="text" id="nome" value="${esc(estado.nome)}" maxlength="60">
-    <h2>Trilhas</h2>
-    <div class="grade">${ativas.map((t) => { const p = progressoTrilha(t); const n = melhorNota(t.id); return `<a class="trilha-cartao cor-${esc(t.cor || 'azul')}" href="#/trilha/${esc(t.id)}">
-      <h3>${esc(t.titulo)}</h3>${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} lidos</span><span>${n ? `Melhor: ${esc(n.total)}/${esc(n.de)}` : 'Sem simulado'}</span></div></a>`; }).join('')}</div>
-    <h2>Simulados entregues</h2>
-    ${linhas ? `<div class="hist-caixa"><table class="hist"><thead><tr><th>Data</th><th>Trilha</th><th>Nota</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>` :'<p class="aviso">Nenhum simulado entregue ainda.</p>'}
+    ${emOrdem.length ? `<h2>Seus cursos</h2>
+    <div class="grade">${emOrdem.map((t) => { const p = progressoTrilha(t); const n = melhorNota(t.id); return `<a class="trilha-cartao cor-${esc(t.cor || 'azul')}" href="#/trilha/${esc(t.id)}">
+      <h3>${esc(t.titulo)}</h3>${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} lidos</span><span>${n ? `Melhor: ${esc(n.total)}/${esc(n.de)}` : 'Sem simulado'}</span></div></a>`; }).join('')}</div>` : ''}
+    ${linhas ? `<h2>Simulados entregues</h2><div class="hist-caixa"><table class="hist"><thead><tr><th>Data</th><th>Trilha</th><th>Nota</th><th></th></tr></thead><tbody>${linhas}</tbody></table></div>` : ''}
     <h2>Backup</h2>
     <div class="acoes"><button id="exportar">Baixar backup</button><button id="restaurar">Restaurar backup</button><input type="file" id="importar" accept="application/json,.json" hidden></div>
     <p class="alerta" id="msg" role="status"></p>`;

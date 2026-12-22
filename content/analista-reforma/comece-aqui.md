@@ -31,7 +31,7 @@ Os exercícios ficam aqui mesmo, sem abrir outro site. O que você criar fica gu
 
 A Parte 1 não exige saber programar. A Parte 2 não exige saber de imposto.
 
-### Palavras que vão aparecer
+<details><summary>Palavras que vão aparecer. Consulte quando precisar</summary>
 
 | Palavra | Em português claro |
 | --- | --- |
@@ -50,6 +50,8 @@ A Parte 1 não exige saber programar. A Parte 2 não exige saber de imposto.
 | Título | Uma conta a pagar ou a receber |
 | Conciliação | Comparar o sistema com o extrato do banco |
 | SHA | Código que identifica uma versão do programa |
+
+</details>
 
 ### Como estudar em dupla
 

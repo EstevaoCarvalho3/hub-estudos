@@ -831,7 +831,7 @@ async function resumoEvolucao(cat) {
   ];
   const perto = aulas.filter((x) => x.s.nivel === 1 && x.s.feitos && x.s.faltam).sort((a, b) => a.s.faltam - b.s.faltam || b.s.feitos - a.s.feitos)[0];
   return `<section class="resumo-evolucao"><h2>Sua evolução</h2>
-    <div class="numeros">${numeros.map(([n, rotulo, semana]) => `<div><b>${n}</b><span>${rotulo}</span><small>${semana ? `+${semana} em 7 dias` : ''}</small></div>`).join('')}</div>
+    <div class="numeros">${numeros.filter(([n]) => n).map(([n, rotulo, semana]) => `<div><b>${n}</b><span>${rotulo}</span><small>${semana ? `+${semana} em 7 dias` : ''}</small></div>`).join('')}</div>
     ${perto ? `<a class="perto" href="#/trilha/${esc(perto.t.id)}/ler/${esc(perto.m.id)}"><small>Mais perto de subir</small><strong>${esc(perto.m.habilidade || subtituloModulo(perto.m.titulo))}</strong><span class="trilho"><i style="width:${Math.round((perto.s.feitos / perto.s.total) * 100)}%"></i></span><small>${proximoPasso(perto.s)}</small></a>` : ''}
     <p><a href="#/progresso">Ver toda a minha evolução</a></p></section>`;
 }
