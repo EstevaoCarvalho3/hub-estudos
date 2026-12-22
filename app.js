@@ -487,6 +487,16 @@ async function tarefasDaTrilha(t) {
   return tarefas;
 }
 
+/** Quem ainda não fez nada vê só por onde começar. Metas e missões aparecem depois do primeiro exercício. */
+function jaPraticou() {
+  return Object.keys(estado.dias).some(pontosDoDia) || estado.tentativas.length > 0;
+}
+
+function comoFuncionaHtml() {
+  const passos = [['1', 'Leia um pouco', 'Uma ideia por vez, com desenho.'], ['2', 'Faça na hora', 'Você cria algo seu dentro da aula.'], ['3', 'Veja que melhorou', 'O site guarda o que você criou e o que já sabe.']];
+  return `<ol class="como-funciona">${passos.map(([n, titulo, texto]) => `<li><i aria-hidden="true">${n}</i><span><b>${titulo}</b><small>${texto}</small></span></li>`).join('')}</ol>`;
+}
+
 async function painelHoje(cat) {
   const hoje = dataLocal();
   const pontos = pontosDoDia(hoje);
@@ -517,7 +527,7 @@ async function painelHoje(cat) {
   const aberta = cat.trilhas.find((t) => t.id === atual && t.status === 'ativa');
   const parou = aberta && aberta.materiais.find((m) => m.id === estado.ultima.material);
   const vazio = parou ? `<p>Você abriu <strong>${esc(parou.titulo)}</strong>. Faça o primeiro exercício e a sua evolução começa a aparecer aqui.</p>
-    <p><a class="botao principal" href="#/trilha/${esc(aberta.id)}/ler/${esc(parou.id)}">Continuar de onde parou</a></p>` : `<p><strong>Primeira vez aqui?</strong> Faça a primeira aula. Leva uns 10 minutos e você já escreve a sua primeira criação.</p>
+    <p><a class="botao principal" href="#/trilha/${esc(aberta.id)}/ler/${esc(parou.id)}">Continuar de onde parou</a></p>` : `<p><strong>Primeira vez aqui?</strong> Comece pela primeira aula de <b>${esc(primeira.titulo)}</b>. Leva uns 10 minutos, e você já sai com uma criação sua.</p>${comoFuncionaHtml()}
     <p><a class="botao principal" href="#/trilha/${esc(primeira.id)}/ler/${esc(primeira.materiais[0].id)}">Começar agora</a></p>
     <p class="aviso">Prefere outro assunto? Os cursos estão logo abaixo. Não precisa de cadastro: tudo fica salvo neste navegador.</p>`;
   const ultimoDia = Object.keys(estado.dias).filter((d) => d < hoje && pontosDoDia(d)).sort().pop();
@@ -534,6 +544,9 @@ async function painelHoje(cat) {
   const ultimaCriacao = pontos ? null : criacoes().sort((a, b) => (a.ultima.data < b.ultima.data ? 1 : -1))[0];
   const trecho = ultimaCriacao ? ultimaCriacao.ultima.campos[0].valor.replace(/\s+/g, ' ') : '';
   const lembranca = !ultimaCriacao ? '' : `<p class="lembranca"><small>Da última vez, você escreveu</small>“${esc(trecho.length > 110 ? `${trecho.slice(0, 110).replace(/\s\S*$/, '')}…` : trecho)}” <a href="#/trilha/${esc(ultimaCriacao.trilha)}/ler/${esc(ultimaCriacao.chave.split('/').slice(1).join('/'))}">Rever</a></p>`;
+  if (!jaPraticou() && !tarefas.length) {
+    return `<section class="painel so-comecar"><div class="painel-tarefas"><h2>O que fazer agora</h2>${vazio}</div></section>`;
+  }
   return `<section class="painel">
       <div class="painel-meta">
         <div class="anel" style="--pct:${pct}"><div><b>${pontos}</b><small>de ${estado.meta}</small></div></div>
@@ -568,7 +581,7 @@ async function telaInicio() {
     const ativa = t.status === 'ativa';
     const corpo = `<span class="etiqueta">${esc(ativa ? t.area : 'Em construção')}</span>
       <h3>${esc(t.titulo)}</h3><p>${esc(t.descricao)}</p>
-      ${ativa ? `<small class="aviso">${esc(t.resumo || '')}</small>${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} lidos</span><span>${nota ? `Melhor nota: ${esc(nota.total)}/${esc(nota.de)}` : `${p.pct}%`}</span></div>` : ''}`;
+      ${ativa ? `<small class="aviso">${esc(t.resumo || '')}</small>${p.lidos || nota || trilhaIniciada(t) ? `${barra(p.pct)}<div class="meta"><span>${p.lidos} de ${p.total} lidos</span><span>${nota ? `Melhor nota: ${esc(nota.total)}/${esc(nota.de)}` : `${p.pct}%`}</span></div>` : ''}` : ''}`;
     return ativa
       ? `<a class="trilha-cartao cor-${esc(t.cor || 'azul')}" href="#/trilha/${esc(t.id)}">${corpo}</a>`
       : `<div class="trilha-cartao cor-${esc(t.cor || 'cinza')}" aria-disabled="true">${corpo}</div>`;
@@ -584,22 +597,23 @@ async function telaInicio() {
       <p class="sub">Leia pouco, faça na hora e guarde o que você criar. O site mostra o que você já sabe fazer e o que vale rever.</p>
     </section>
     ${await painelHoje(cat)}
-    <label class="combinado" for="combinado"><span>Meu combinado de estudo</span><input type="text" id="combinado" maxlength="120" placeholder="Ex.: depois do café, às 7h30, na mesa da sala, eu faço uma aula" value="${esc(estado.combinado).replace(/"/g, '&quot;')}"></label>
+    ${jaPraticou() ? `<label class="combinado" for="combinado"><span>Meu combinado de estudo</span><input type="text" id="combinado" maxlength="120" placeholder="Ex.: depois do café, às 7h30, na mesa da sala, eu faço uma aula" value="${esc(estado.combinado).replace(/"/g, '&quot;')}"></label>
     <details class="lembrete"><summary>Quero um lembrete todo dia</summary><p class="aviso">Escolha a hora, baixe o arquivo e abra: ele cria um aviso diário no seu calendário. Para parar, apague o evento lá.</p>
       <div class="acoes"><label>Hora <input type="time" id="hora-lembrete" value="07:30"></label><button id="baixar-lembrete">Baixar lembrete</button></div></details>
     ${document.querySelector('link[rel=manifest]') && !window.matchMedia('(display-mode: standalone)').matches ? `<details class="lembrete" id="instalar"><summary>Quero o ícone no meu celular</summary>
       <p>O hub abre como um aplicativo. As aulas que você já abriu funcionam até sem internet.</p>
       <ul><li><b>Android (Chrome):</b> menu ⋮, depois "Adicionar à tela inicial".</li><li><b>iPhone (Safari):</b> botão Compartilhar, depois "Adicionar à Tela de Início".</li></ul>
       <p class="aviso">No iPhone, o ícone pode começar com o progresso zerado. Se você já estudou aqui, baixe o backup em Evolução e restaure lá.</p>
-      <div class="acoes" id="instalar-agora"></div></details>` : ''}
+      <div class="acoes" id="instalar-agora"></div></details>` : ''}` : ''}
     <nav class="abas" aria-label="Tipos de trilha">${TIPOS.map((tipo) => `<a href="#/" data-ancora="${tipo.id}">${esc(tipo.titulo)}</a>`).join('')}</nav>
     ${secoes}`;
-  document.getElementById('baixar-lembrete').onclick = () => {
+  const aoExistir = (alvo, evento, acao) => { const x = document.getElementById(alvo); if (x) { x[evento] = acao; } };
+  aoExistir('baixar-lembrete', 'onclick', () => {
     const hora = document.getElementById('hora-lembrete').value;
     if (hora) {
       baixarArquivo('lembrete-de-estudo.ics', lembreteDiario(hora, estado.combinado), 'text/calendar');
     }
-  };
+  });
   const instalar = document.getElementById('instalar');
   if (instalar) {
     instalar.ontoggle = () => {
@@ -614,12 +628,12 @@ async function telaInicio() {
       }
     };
   }
-  document.getElementById('combinado').oninput = (evento) => { estado.combinado = evento.target.value; salvar(); };
-  document.getElementById('meta').onchange = (evento) => {
+  aoExistir('combinado', 'oninput', (evento) => { estado.combinado = evento.target.value; salvar(); });
+  aoExistir('meta', 'onchange', (evento) => {
     estado.meta = Number(evento.target.value);
     salvar();
     telaInicio();
-  };
+  });
   app.querySelectorAll('[data-ancora]').forEach((link) => {
     link.onclick = (evento) => {
       evento.preventDefault();
@@ -694,7 +708,7 @@ async function telaTrilha(id) {
     </section>
     ${acoes.length ? `<div class="acoes-rapidas cor-${esc(t.cor || 'azul')}">${acoes.join('')}</div>` : ''}
     ${projetosHtml(t)}
-    ${p.lidos || Object.keys(estado.dias).length ? missoesHtml() : ''}
+    ${jaPraticou() ? missoesHtml() : ''}
     ${modulos.length ? `<h2>Módulos</h2><p class="aviso legenda-nivel">Três marcas por aula: começou, praticou tudo e domina (lembrou no treino em três dias diferentes).</p><div class="modulos cor-${esc(t.cor || 'azul')}">${modulos.map((m) => { const st = situacaoAula(t, m, indice); return `<a class="modulo ${st.nivel >= 2 ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">
       <span class="num">${st.nivel >= 2 ? '✓' : esc(numeroModulo(m.titulo))}</span><span>${esc(subtituloModulo(m.titulo))}${seloNivel(st)}${st.feitos && st.faltam ? `<small>${st.feitos} de ${st.total} exercícios</small>` : ''}</span></a>`; }).join('')}</div>` : ''}
     ${apoio.length ? `<h2>Apoio</h2><div class="modulos cor-${esc(t.cor || 'azul')}">${apoio.map((m) => `<a class="modulo ${lido(m) ? 'lido' : ''}" href="#/trilha/${esc(id)}/ler/${esc(m.id)}">

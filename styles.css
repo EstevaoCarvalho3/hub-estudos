@@ -507,3 +507,10 @@ html:has(.tela-desenho[open]) { overflow: hidden; }
 @media print { #faixa-marco { display: none; } }
 #nao-salvou { position: sticky; top: 0; z-index: 25; padding: 12px 18px; background: var(--superficie); color: var(--texto); border-bottom: 3px solid var(--errado); text-align: center; }
 [tabindex="-1"]:focus { outline: none; }
+.painel.so-comecar { display: block; }
+.como-funciona { display: grid; gap: 14px; margin: 18px 0; padding: 0; list-style: none; }
+.como-funciona li { display: flex; gap: 12px; align-items: flex-start; }
+.como-funciona i { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--destaque); color: var(--superficie); font-style: normal; font-weight: 700; }
+.como-funciona b, .como-funciona small { display: block; }
+.como-funciona small { color: var(--suave); }
+@media (min-width: 720px) { .como-funciona { grid-template-columns: repeat(3, 1fr); } }

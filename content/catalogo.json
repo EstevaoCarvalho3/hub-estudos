@@ -438,212 +438,13 @@
    ]
   },
   {
-   "id": "ia-agentes",
-   "titulo": "IA, Agentes, LLM e MCP",
-   "descricao": "Como um LLM funciona, engenharia de contexto, agentes, workflows, MCP, Skills e tendências de 2026.",
-   "area": "Tecnologia",
-   "cor": "violeta",
-   "resumo": "6 módulos · 24 exercícios · flashcards",
-   "status": "ativa",
-   "materiais": [
-    {
-     "id": "modulo-01",
-     "titulo": "Módulo 1 — Como um LLM funciona",
-     "arquivo": "modulo-01.md",
-     "habilidade": "Explicar o que um LLM sabe, o que não sabe e por que ele inventa"
-    },
-    {
-     "id": "modulo-02",
-     "titulo": "Módulo 2 — De prompt a engenharia de contexto",
-     "arquivo": "modulo-02.md",
-     "habilidade": "Escrever um pedido completo para uma IA"
-    },
-    {
-     "id": "modulo-03",
-     "titulo": "Módulo 3 — Agentes e harness",
-     "arquivo": "modulo-03.md",
-     "habilidade": "Montar o que deixa um agente confiável"
-    },
-    {
-     "id": "modulo-04",
-     "titulo": "Módulo 4 — Workflows de agentes",
-     "arquivo": "modulo-04.md",
-     "habilidade": "Escolher o fluxo de trabalho mais simples que resolve"
-    },
-    {
-     "id": "modulo-05",
-     "titulo": "Módulo 5 — MCP e Skills",
-     "arquivo": "modulo-05.md",
-     "habilidade": "Decidir entre CLI, MCP, skill, hook e plugin"
-    },
-    {
-     "id": "modulo-06",
-     "titulo": "Módulo 6 — Tendências de 2026 e evidências",
-     "arquivo": "modulo-06.md",
-     "habilidade": "Testar uma mudança antes de acreditar nela"
-    },
-    {
-     "id": "fontes",
-     "titulo": "Fontes",
-     "arquivo": "fontes.md"
-    }
-   ],
-   "avaliacoes": [],
-   "flashcards": "flashcards.json",
-   "tipo": "curso",
-   "praticas": true,
-   "projetos": [
-    {
-     "id": "fluxo",
-     "titulo": "Seu jeito de trabalhar com IA",
-     "para": "Um guia seu, para usar no trabalho de verdade.",
-     "pecas": [
-      {
-       "pratica": "modulo-01/pedido-hoje",
-       "nome": "Como você pedia no começo"
-      },
-      {
-       "pratica": "modulo-02/ocrve",
-       "nome": "O pedido com OCRVE"
-      },
-      {
-       "pratica": "modulo-03/plano",
-       "nome": "O plano antes de executar"
-      },
-      {
-       "pratica": "modulo-04/fluxo",
-       "nome": "O seu fluxo"
-      },
-      {
-       "pratica": "modulo-05/skill",
-       "nome": "A sua skill"
-      },
-      {
-       "pratica": "modulo-06/experimento",
-       "nome": "O seu experimento"
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "produto-digital",
-   "tipo": "curso",
-   "area": "Negócios",
-   "cor": "verde",
-   "status": "ativa",
-   "titulo": "Produto digital: da ideia à venda",
-   "descricao": "Validação, métricas, preço, marketing, retenção, LGPD e priorização, aplicados a um projeto real.",
-   "resumo": "7 módulos · 36 exercícios · um plano seu · avaliação final",
-   "materiais": [
-    {
-     "id": "comece-aqui",
-     "titulo": "Comece aqui",
-     "arquivo": "comece-aqui.md"
-    },
-    {
-     "id": "modulo-01",
-     "titulo": "Módulo 1 — Do problema ao produto",
-     "arquivo": "modulo-01.md",
-     "habilidade": "Descobrir se um problema vale a pena antes de construir"
-    },
-    {
-     "id": "modulo-02",
-     "titulo": "Módulo 2 — Métricas que importam",
-     "arquivo": "modulo-02.md",
-     "habilidade": "Escolher números que mudam decisões"
-    },
-    {
-     "id": "modulo-03",
-     "titulo": "Módulo 3 — Modelo de negócio e preço",
-     "arquivo": "modulo-03.md",
-     "habilidade": "Montar um preço que faz sentido"
-    },
-    {
-     "id": "modulo-04",
-     "titulo": "Módulo 4 — Aquisição e marketing",
-     "arquivo": "modulo-04.md",
-     "habilidade": "Testar um canal para trazer pessoas"
-    },
-    {
-     "id": "modulo-05",
-     "titulo": "Módulo 5 — Retenção e hábito",
-     "arquivo": "modulo-05.md",
-     "habilidade": "Ajudar a pessoa a voltar no dia seguinte"
-    },
-    {
-     "id": "modulo-06",
-     "titulo": "Módulo 6 — Regras do jogo no Brasil",
-     "arquivo": "modulo-06.md",
-     "habilidade": "Cuidar de dados, venda e direito autoral"
-    },
-    {
-     "id": "modulo-07",
-     "titulo": "Módulo 7 — Roteiro e priorização",
-     "arquivo": "modulo-07.md",
-     "habilidade": "Decidir o que fazer agora e o que deixar de fora"
-    },
-    {
-     "id": "fontes",
-     "titulo": "Fontes",
-     "arquivo": "fontes.md"
-    }
-   ],
-   "avaliacoes": [
-    {
-     "id": "avaliacao",
-     "titulo": "Avaliação final",
-     "arquivo": "avaliacao.json"
-    }
-   ],
-   "flashcards": "flashcards.json",
-   "praticas": true,
-   "projetos": [
-    {
-     "id": "produto",
-     "titulo": "O plano do seu produto",
-     "para": "Da ideia ao plano de uma página, para mostrar a alguém.",
-     "pecas": [
-      {
-       "pratica": "modulo-01/problema",
-       "nome": "O problema"
-      },
-      {
-       "pratica": "modulo-02/metricas",
-       "nome": "Os três números"
-      },
-      {
-       "pratica": "modulo-03/oferta",
-       "nome": "A oferta"
-      },
-      {
-       "pratica": "modulo-04/post",
-       "nome": "A peça que traz a primeira pessoa"
-      },
-      {
-       "pratica": "modulo-05/primeiro-dia",
-       "nome": "O primeiro dia e a volta"
-      },
-      {
-       "pratica": "modulo-06/dados",
-       "nome": "Os dados que você coleta"
-      },
-      {
-       "pratica": "modulo-07/plano",
-       "nome": "O plano de uma página"
-      }
-     ]
-    }
-   ]
-  },
-  {
    "id": "analista-reforma",
    "tipo": "curso",
    "area": "Sistemas",
    "cor": "ambar",
    "status": "ativa",
    "titulo": "Analista de sistemas na era da IA e a reforma tributária",
-   "descricao": "Como transformar pedidos em tarefas claras para a IA, conferir a entrega e entender CBS, IBS, crédito, Simples e nota fiscal.",
+   "descricao": "Como transformar um pedido vago em uma tarefa clara para a IA e conferir a entrega. Depois, a reforma tributária explicada com uma loja de exemplo.",
    "praticas": true,
    "resumo": "18 aulas curtas · 97 exercícios · um projeto seu · avaliação final",
    "materiais": [
@@ -847,6 +648,205 @@
       {
        "pratica": "modulo-18/card-final",
        "nome": "A tarefa final"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ia-agentes",
+   "titulo": "IA, Agentes, LLM e MCP",
+   "descricao": "Como a IA funciona por dentro, como pedir melhor e como deixar um agente trabalhar com segurança. Do zero até MCP e Skills.",
+   "area": "Tecnologia",
+   "cor": "violeta",
+   "resumo": "6 módulos · 24 exercícios · flashcards",
+   "status": "ativa",
+   "materiais": [
+    {
+     "id": "modulo-01",
+     "titulo": "Módulo 1 — Como um LLM funciona",
+     "arquivo": "modulo-01.md",
+     "habilidade": "Explicar o que um LLM sabe, o que não sabe e por que ele inventa"
+    },
+    {
+     "id": "modulo-02",
+     "titulo": "Módulo 2 — De prompt a engenharia de contexto",
+     "arquivo": "modulo-02.md",
+     "habilidade": "Escrever um pedido completo para uma IA"
+    },
+    {
+     "id": "modulo-03",
+     "titulo": "Módulo 3 — Agentes e harness",
+     "arquivo": "modulo-03.md",
+     "habilidade": "Montar o que deixa um agente confiável"
+    },
+    {
+     "id": "modulo-04",
+     "titulo": "Módulo 4 — Workflows de agentes",
+     "arquivo": "modulo-04.md",
+     "habilidade": "Escolher o fluxo de trabalho mais simples que resolve"
+    },
+    {
+     "id": "modulo-05",
+     "titulo": "Módulo 5 — MCP e Skills",
+     "arquivo": "modulo-05.md",
+     "habilidade": "Decidir entre CLI, MCP, skill, hook e plugin"
+    },
+    {
+     "id": "modulo-06",
+     "titulo": "Módulo 6 — Tendências de 2026 e evidências",
+     "arquivo": "modulo-06.md",
+     "habilidade": "Testar uma mudança antes de acreditar nela"
+    },
+    {
+     "id": "fontes",
+     "titulo": "Fontes",
+     "arquivo": "fontes.md"
+    }
+   ],
+   "avaliacoes": [],
+   "flashcards": "flashcards.json",
+   "tipo": "curso",
+   "praticas": true,
+   "projetos": [
+    {
+     "id": "fluxo",
+     "titulo": "Seu jeito de trabalhar com IA",
+     "para": "Um guia seu, para usar no trabalho de verdade.",
+     "pecas": [
+      {
+       "pratica": "modulo-01/pedido-hoje",
+       "nome": "Como você pedia no começo"
+      },
+      {
+       "pratica": "modulo-02/ocrve",
+       "nome": "O pedido com OCRVE"
+      },
+      {
+       "pratica": "modulo-03/plano",
+       "nome": "O plano antes de executar"
+      },
+      {
+       "pratica": "modulo-04/fluxo",
+       "nome": "O seu fluxo"
+      },
+      {
+       "pratica": "modulo-05/skill",
+       "nome": "A sua skill"
+      },
+      {
+       "pratica": "modulo-06/experimento",
+       "nome": "O seu experimento"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "produto-digital",
+   "tipo": "curso",
+   "area": "Negócios",
+   "cor": "verde",
+   "status": "ativa",
+   "titulo": "Produto digital: da ideia à venda",
+   "descricao": "Como descobrir se a ideia presta, quanto cobrar, como atrair e manter clientes. Você sai com um plano de uma página.",
+   "resumo": "7 módulos · 36 exercícios · um plano seu · avaliação final",
+   "materiais": [
+    {
+     "id": "comece-aqui",
+     "titulo": "Comece aqui",
+     "arquivo": "comece-aqui.md"
+    },
+    {
+     "id": "modulo-01",
+     "titulo": "Módulo 1 — Do problema ao produto",
+     "arquivo": "modulo-01.md",
+     "habilidade": "Descobrir se um problema vale a pena antes de construir"
+    },
+    {
+     "id": "modulo-02",
+     "titulo": "Módulo 2 — Métricas que importam",
+     "arquivo": "modulo-02.md",
+     "habilidade": "Escolher números que mudam decisões"
+    },
+    {
+     "id": "modulo-03",
+     "titulo": "Módulo 3 — Modelo de negócio e preço",
+     "arquivo": "modulo-03.md",
+     "habilidade": "Montar um preço que faz sentido"
+    },
+    {
+     "id": "modulo-04",
+     "titulo": "Módulo 4 — Aquisição e marketing",
+     "arquivo": "modulo-04.md",
+     "habilidade": "Testar um canal para trazer pessoas"
+    },
+    {
+     "id": "modulo-05",
+     "titulo": "Módulo 5 — Retenção e hábito",
+     "arquivo": "modulo-05.md",
+     "habilidade": "Ajudar a pessoa a voltar no dia seguinte"
+    },
+    {
+     "id": "modulo-06",
+     "titulo": "Módulo 6 — Regras do jogo no Brasil",
+     "arquivo": "modulo-06.md",
+     "habilidade": "Cuidar de dados, venda e direito autoral"
+    },
+    {
+     "id": "modulo-07",
+     "titulo": "Módulo 7 — Roteiro e priorização",
+     "arquivo": "modulo-07.md",
+     "habilidade": "Decidir o que fazer agora e o que deixar de fora"
+    },
+    {
+     "id": "fontes",
+     "titulo": "Fontes",
+     "arquivo": "fontes.md"
+    }
+   ],
+   "avaliacoes": [
+    {
+     "id": "avaliacao",
+     "titulo": "Avaliação final",
+     "arquivo": "avaliacao.json"
+    }
+   ],
+   "flashcards": "flashcards.json",
+   "praticas": true,
+   "projetos": [
+    {
+     "id": "produto",
+     "titulo": "O plano do seu produto",
+     "para": "Da ideia ao plano de uma página, para mostrar a alguém.",
+     "pecas": [
+      {
+       "pratica": "modulo-01/problema",
+       "nome": "O problema"
+      },
+      {
+       "pratica": "modulo-02/metricas",
+       "nome": "Os três números"
+      },
+      {
+       "pratica": "modulo-03/oferta",
+       "nome": "A oferta"
+      },
+      {
+       "pratica": "modulo-04/post",
+       "nome": "A peça que traz a primeira pessoa"
+      },
+      {
+       "pratica": "modulo-05/primeiro-dia",
+       "nome": "O primeiro dia e a volta"
+      },
+      {
+       "pratica": "modulo-06/dados",
+       "nome": "Os dados que você coleta"
+      },
+      {
+       "pratica": "modulo-07/plano",
+       "nome": "O plano de uma página"
       }
      ]
     }
