@@ -775,17 +775,18 @@ function rabiscoSvg(tracos, rotulo) {
 }
 
 function meusRabiscosHtml(d) {
-  const mudou = d.vezes > 1;
+  const mudou = JSON.stringify(d.primeiro.tracos) !== JSON.stringify(d.ultimo.tracos);
   return `<div class="rabiscos-lado">${mudou ? `<div><small>Primeiro, ${esc(formatarData(d.primeiro.data))}</small>${rabiscoSvg(d.primeiro.tracos, 'Seu primeiro desenho')}</div>` : ''}
     <div><small>${mudou ? 'Último' : 'Seu desenho'}, ${esc(formatarData(d.ultimo.data))}</small>${rabiscoSvg(d.ultimo.tracos, 'Seu último desenho')}</div></div>`;
 }
 
 /** Depois de cada desenho da aula: esconder, desenhar o que lembra e comparar. É opcional e não conta nos passos da aula. */
-function prepararRabiscos(artigo, t, m) {
+function prepararRabiscos(artigo, t, m, abrir) {
   artigo.querySelectorAll('figure.desenho').forEach((figura, k) => {
     const chave = `${t.id}/${m.id}/${k}`;
     const area = document.createElement('div');
     area.className = 'rabisco';
+    area.id = `pratica-desenho-${k}`;
     figura.append(area);
     const convite = () => {
       figura.classList.remove('rabiscando');
@@ -862,8 +863,9 @@ function prepararRabiscos(artigo, t, m) {
       area.querySelector('[data-guardar]').onclick = () => {
         const agora = { data: dataLocal(), tracos };
         const antes = estado.desenhos[chave];
-        estado.desenhos[chave] = { primeiro: antes ? antes.primeiro : agora, ultimo: agora, vezes: antes ? antes.vezes + 1 : 1 };
-        if (!antes) {
+        estado.desenhos[chave] = { primeiro: antes ? antes.primeiro : agora, ultimo: agora, vezes: antes ? antes.vezes + (antes.ultimo.data < agora.data ? 1 : 0) : 1 };
+        // refazer dias depois vale; repetir na hora, não
+        if (!antes || antes.ultimo.data <= somarDias(agora.data, -3)) {
           registrar('pratica');
         }
         salvar();
@@ -874,7 +876,20 @@ function prepararRabiscos(artigo, t, m) {
       figura.scrollIntoView({ block: 'start' });
     };
     convite();
+    // veio do lembrete: a folha abre antes de a pessoa rever o desenho
+    if (abrir === `desenho-${k}`) {
+      desenhar();
+    }
   });
+}
+
+/** O desenho mais atrasado do curso. Volta em 3, 7 e 16 dias; depois de quatro vezes, já ficou. */
+function desenhoParaRefazer(t) {
+  const hoje = dataLocal();
+  return Object.entries(estado.desenhos).map(([chave, d]) => {
+    const [trilha, modulo, k] = chave.split('/');
+    return { trilha, k, m: t.materiais.find((x) => x.id === modulo), vezes: d.vezes, volta: d.vezes < 4 ? somarDias(d.ultimo.data, [3, 7, 16][d.vezes - 1] || 16) : '' };
+  }).filter((x) => x.trilha === t.id && x.m && x.volta && x.volta <= hoje).sort((a, b) => (a.volta < b.volta ? -1 : 1))[0];
 }
 
 /** Galeria em Criações, na ordem do curso. */
@@ -882,7 +897,7 @@ function galeriaHtml(cat) {
   const itens = cat.trilhas.flatMap((t) => t.materiais.flatMap((m) => Object.entries(estado.desenhos)
     .filter(([chave]) => chave.startsWith(`${t.id}/${m.id}/`))
     .map(([, d]) => ({ t, m, d }))));
-  return itens.length ? `<section class="galeria"><h2>Meus desenhos</h2><p class="sub">Feitos de memória. Abra a aula para refazer e comparar.</p><div>${itens.map(({ t, m, d }) => `<a href="#/trilha/${esc(t.id)}/ler/${esc(m.id)}">${rabiscoSvg(d.ultimo.tracos, `Seu desenho da aula ${subtituloModulo(m.titulo)}`)}<b>${esc(subtituloModulo(m.titulo))}</b><small>${esc(formatarData(d.ultimo.data))}${d.vezes > 1 ? ` · ${Number(d.vezes)} vezes` : ''}</small></a>`).join('')}</div></section>` : '';
+  return itens.length ? `<section class="galeria"><h2>Meus desenhos</h2><p class="sub">Feitos de memória. Abra a aula para refazer e comparar.</p><div>${itens.map(({ t, m, d }) => `<a href="#/trilha/${esc(t.id)}/ler/${esc(m.id)}">${rabiscoSvg(d.ultimo.tracos, `Seu desenho da aula ${subtituloModulo(m.titulo)}`)}<b>${esc(subtituloModulo(m.titulo))}</b><small>${esc(formatarData(d.ultimo.data))}${d.vezes > 1 ? ` · ${Number(d.vezes)} dias` : ''}</small></a>`).join('')}</div></section>` : '';
 }
 
 /* ---------- Evolução ---------- */

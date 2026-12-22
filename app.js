@@ -317,7 +317,7 @@ function progressoTrilha(t) {
 }
 
 function trilhaIniciada(t) {
-  return progressoTrilha(t).lidos > 0 || (estado.cartoes[t.id] || []).length > 0 || Object.keys(estado.srs[t.id] || {}).length > 0 || [...Object.keys(estado.inicioAula), ...Object.keys(estado.praticas)].some((x) => x.startsWith(`${t.id}/`)) || estado.tentativas.some((x) => x.trilha === t.id);
+  return progressoTrilha(t).lidos > 0 || (estado.cartoes[t.id] || []).length > 0 || Object.keys(estado.srs[t.id] || {}).length > 0 || [...Object.keys(estado.inicioAula), ...Object.keys(estado.praticas), ...Object.keys(estado.desenhos)].some((x) => x.startsWith(`${t.id}/`)) || estado.tentativas.some((x) => x.trilha === t.id);
 }
 
 function melhorNota(trilhaId, avaliacaoId) {
@@ -477,6 +477,10 @@ async function tarefasDaTrilha(t) {
   if (velha) {
     tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/ler/${esc(velha.modulo)}/${esc(velha.chave.split('/')[2])}"><b>+1</b><span>Melhore uma criação sua<small>${esc(velha.titulo)} · ${velha.faltam} ${velha.faltam === 1 ? 'ponto' : 'pontos'} para conferir</small></span></a>`);
   }
+  const rabisco = desenhoParaRefazer(t);
+  if (rabisco) {
+    tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/ler/${esc(rabisco.m.id)}/desenho-${Number(rabisco.k)}"><b>✎</b><span>Desenhe de novo, sem olhar<small>${esc(subtituloModulo(rabisco.m.titulo))}</small></span></a>`);
+  }
   if (t.flashcards) {
     const fila = filaDeHoje(t.id, await cartoesDaTrilha(t));
     const total = fila.devidas.length + fila.novas.length;
@@ -521,7 +525,7 @@ async function painelHoje(cat) {
     errosHtml.push(`<a class="tarefa erros" href="#/revisar"><b>${erros}</b><span>Questões no caderno de erros<small>Refaça até acertar</small></span></a>`);
   }
   for (const [k, t] of iniciadas.entries()) {
-    tarefas.push(...(await tarefasDaTrilha(t)).slice(0, k ? 1 : 4), ...(k ? [] : errosHtml));
+    tarefas.push(...(await tarefasDaTrilha(t)).slice(0, k ? 1 : 5), ...(k ? [] : errosHtml));
   }
   const primeira = cat.trilhas.find((t) => t.id === 'analista-reforma') || cat.trilhas.find((t) => t.status === 'ativa');
   const aberta = cat.trilhas.find((t) => t.id === atual && t.status === 'ativa');
@@ -805,7 +809,7 @@ async function telaLeitura(id, materialId, praticaId) {
   renderizarQuestoes(artigo, t, m);
   renderizarPraticas(artigo, t, m);
   prepararDesenhos(artigo);
-  prepararRabiscos(artigo, t, m);
+  prepararRabiscos(artigo, t, m, praticaId);
   artigo.querySelectorAll('input[type=checkbox]:not([data-c])').forEach((caixa) => { caixa.disabled = true; });
   const sumario = document.getElementById('sumario');
   artigo.querySelectorAll('h3').forEach((h, k) => {
