@@ -96,7 +96,7 @@ modelo: Pessoas que trabalham o dia todo e estudam à noite para concurso.
 modelo: "Eu começo animado, perco o ritmo em uma semana e não sei o que revisar."
 modelo: PDFs, planilha e um grupo de mensagens.
 modelo: Como foi a sua última semana de estudo? O que você fez quando parou? Quanto já gastou com isso?
-modelo: Seis de dez pessoas contarem que já tentaram resolver isso.
+modelo: Três de cinco pessoas contarem que já tentaram resolver isso.
 confira: Consigo encontrar cinco dessas pessoas nesta semana
 confira: Nenhuma pergunta usa "você usaria" ou "você pagaria"
 confira: O critério para seguir tem um número

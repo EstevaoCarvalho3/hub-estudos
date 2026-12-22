@@ -58,7 +58,7 @@ confira: Uma pessoa sem contato com impostos entende
 | Modelo | Como calcula | Consequência |
 | --- | --- | --- |
 | Padrão | Liga o pagamento à nota | Usa o imposto daquela venda |
-| Simplificado | Percentual fixo | O valor separado não gera crédito para quem compra |
+| Simplificado | Percentual fixo | O valor separado não gera crédito para quem compra (LC 214, art. 33, § 7º) |
 
 ```questao
 O que o modelo padrão exige de um sistema?

@@ -113,10 +113,10 @@ campo: Se a métrica norte cair, eu | A decisão que esse número muda
 campo: Quantos voltam | De cada 10 pessoas, quantas quero ver de novo em 7 dias?
 modelo: Respondeu 3 questões e criou 1 texto no primeiro dia.
 modelo: Dias de estudo por pessoa, por semana.
-modelo: Converso com 3 pessoas que pararam antes de criar função nova.
+modelo: Antes de criar função nova, converso com 3 pessoas que pararam.
 modelo: 4 de cada 10 pessoas voltam 7 dias depois do primeiro uso.
 confira: Os números dependem do que a pessoa faz, não só de visitas
-confira: Sei que decisão cada número muda
+confira: Sei o que faço se a métrica norte cair
 ```
 
 ### Se quiser ir além

@@ -16,7 +16,7 @@
 
 ### Três sinais
 
-- **De um assistente para vários agentes.** Em pesquisa da JetBrains de 2026, 90% dos profissionais disseram usar agentes de código pelo menos toda semana.
+- **Agentes viraram rotina.** Em pesquisa da JetBrains de 2026, 90% dos profissionais disseram usar agentes de código pelo menos toda semana.
 - **A IA amplifica o que já existe.** É a conclusão do relatório DORA 2025, do Google, sobre equipes de software: ela aumenta as forças e também as fraquezas. Processo confuso com IA vira confusão mais rápida.
 - **O texto do pedido ganha valor.** Já há ferramentas que começam pela especificação, o texto do que se quer, e só depois chegam ao código. Esse jeito de trabalhar se chama **spec-driven**.
 

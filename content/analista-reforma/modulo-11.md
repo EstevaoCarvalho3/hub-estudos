@@ -100,7 +100,7 @@ pedido: Escolha o tributo de cada frase.
 grupos: CBS | IBS | Seletivo
 item: Substitui PIS e Cofins | CBS | É o tributo federal sobre o consumo.
 item: Soma a parte do estado e a do município | IBS | Por isso o destino da venda importa.
-item: Pesa sobre cigarros e bebidas alcoólicas | Seletivo | Alcança o que faz mal à saúde ou ao meio ambiente.
+item: Só alcança itens listados em lei, como cigarros e bebidas alcoólicas | Seletivo | Alcança o que faz mal à saúde ou ao meio ambiente.
 item: É administrado pelo Comitê Gestor | IBS | O comitê reúne estados e municípios.
 ```
 
@@ -112,7 +112,7 @@ id: cupom
 titulo: O texto do cupom
 pedido: Um cliente vai estranhar o imposto separado no cupom. Escreva a mensagem que o sistema mostra ao lado dos valores, em até duas frases.
 campo: Mensagem para o cliente | Curta e sem juridiquês
-modelo: O imposto agora aparece separado do preço. CBS vai para a União e IBS vai para o estado e o município.
+modelo: O imposto agora aparece separado do preço. A CBS é a parte do governo federal, e o IBS é a parte do estado e do município.
 confira: Tem no máximo duas frases
 confira: Uma pessoa sem contato com impostos entende
 livre: sim

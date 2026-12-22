@@ -72,12 +72,12 @@
  {
   "frente": "Permissão `deny`",
   "verso": "Regra que bloqueia em todos os modos",
-  "modulo": "modulo-03"
+  "modulo": "modulo-05"
  },
  {
   "frente": "Modo Auto",
   "verso": "Classificador revisa ações antes de executar",
-  "modulo": "modulo-03"
+  "modulo": "modulo-06"
  },
  {
   "frente": "Subagente",

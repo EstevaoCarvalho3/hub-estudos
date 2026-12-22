@@ -58,7 +58,7 @@ A Parte 1 não exige saber programar. A Parte 2 não exige saber de imposto.
 3. Sigam a seção **Em dupla**, no fim da aula, e comparem o que cada um criou. A diferença entre os dois textos é a melhor parte do estudo.
 4. No domingo, copiem o resumo em **Evolução** e mandem um para o outro.
 
-Um ou dois módulos por dia bastam: em duas semanas vocês terminam.
+Um ou dois módulos por dia bastam: vocês terminam em 9 a 18 dias.
 
 Terminou um treino? Use **Desafiar meu colega**: o link leva às mesmas perguntas, e no fim aparecem os dois placares.
 

@@ -67,7 +67,7 @@ Enquanto ISS e IBS convivem, o mesmo serviço pode ter ISS para uma cidade e IBS
 Um endereço errado antes atrasava a entrega. Agora também manda imposto para a cidade errada.
 
 ```questao
-Um técnico de Curitiba conserta o ar-condicionado de um prédio em Joinville. O dono do prédio tem sede em São Paulo. Para onde vai o IBS?
+Um pintor de Curitiba pinta a fachada de um prédio em Joinville. O dono do prédio tem sede em São Paulo. Para onde vai o IBS?
 A) Curitiba
 B) São Paulo
 *C) Joinville

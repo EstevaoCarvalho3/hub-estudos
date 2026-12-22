@@ -74,7 +74,7 @@ confira: Um é geral e o outro é exato
 confira: Meu colega entenderia sem abrir a tabela
 ```
 
-### Quando passou a valer
+### Quando passa a valer
 
 | Nota | Campos novos exigidos a partir de |
 | --- | --- |

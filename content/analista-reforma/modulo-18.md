@@ -29,7 +29,7 @@
 | 6. Documento | Em qual campo da nota aparece? |
 | 7. Evidência | Como explico isso daqui a dois anos? |
 
-A lei principal da reforma é a **Lei Complementar 214/2025**, ou LC 214. Os artigos usados aqui: 11 (destino da venda), 41 (Simples), 47 e 48 (crédito) e 125 a 128 (reduções). Os links estão em [Fontes](#/trilha/analista-reforma/ler/fontes).
+A lei principal da reforma é a **Lei Complementar 214/2025**, ou LC 214. Os artigos usados aqui: 11 (destino da venda), 41 (Simples), 47 e 48 (crédito), 125 (alíquota zero), 127 (redução de 30%) e 128 (redução de 60%). Os links estão em [Fontes](#/trilha/analista-reforma/ler/fontes).
 
 ```questao
 Qual data define a alíquota de uma venda?
@@ -53,7 +53,7 @@ C) A data em que o contador confere
 
 **Critérios de aceite:**
 
-- Dado um item comum de R$ 1.000 em abril de 2027, quando emito a nota, então a CBS é R$ 104,00.
+- Dado um item comum de R$ 1.000, vendido por empresa do regime normal em abril de 2027, quando emito a nota, então a CBS é R$ 104,00.
 - Dado o mesmo item em fevereiro de 2027, quando emito a nota, então os 10,4% não são cobrados.
 - Dada uma data sem alíquota cadastrada, quando tento emitir, então o sistema bloqueia e diz qual alíquota falta.
 
@@ -110,8 +110,8 @@ campo: 4. Cálculo | Um exemplo com números
 campo: 5. Exceções | E se faltar um dado?
 campo: 6. Documento | Onde aparece na nota?
 campo: 7. Evidência | O que fica gravado?
-modelo: Alguns itens têm redução de 60% na alíquota. LC 214, artigos 125 a 128.
-modelo: Operações feitas a partir do início da cobrança. Usar a data da operação.
+modelo: Alguns itens têm redução de 60% na alíquota. LC 214, artigo 128.
+modelo: Operações a partir de 01/03/2027, com a data em cadastro. Vale a data da operação.
 modelo: Produtos que estão nas listas da lei. Não vale para todo alimento.
 modelo: Classificação do produto, valor, data e alíquota padrão.
 modelo: Com padrão de 25% (exemplo), a alíquota fica 10%. Item de R$ 50: imposto de R$ 5.

@@ -115,7 +115,7 @@ campo: Se algo falhar | Quem ele avisa e como?
 modelo: Toda segunda, procura mudanças nas páginas oficiais sobre nota fiscal.
 modelo: Só as três páginas oficiais da lista.
 modelo: Alterar o sistema, criar tarefa ou mandar mensagem para cliente.
-modelo: Quando tiver verificado as três páginas e escrito o resumo, com link e data.
+modelo: Quando tiver tentado abrir as três páginas e escrito o resumo, com link e data.
 modelo: Escreve no resumo qual página não abriu e me avisa. Não inventa o conteúdo.
 confira: A condição de parada não depende de opinião
 confira: Listei pelo menos uma ação proibida

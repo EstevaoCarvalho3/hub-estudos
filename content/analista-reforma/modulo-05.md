@@ -51,7 +51,7 @@ item: O sistema calcula o desconto corretamente | Está vago | Falta dizer qual 
 
 | O critério fala de | A prova é |
 | --- | --- |
-| Cálculo | Teste automatizado |
+| Cálculo | Teste automatizado ou imagem com os valores |
 | Mensagem ou botão | Imagem da tela |
 | Dado gravado | Consulta ou registro do sistema |
 

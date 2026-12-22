@@ -70,7 +70,7 @@ campo: O que decido depois | Se melhorar... Se não...
 modelo: Escrever a verificação antes de cada pedido.
 modelo: Cinco pedidos com verificação e cinco sem, de tamanho parecido.
 modelo: Quantas correções precisei pedir em cada um.
-modelo: Se cair pela metade, vira regra. Se cair menos ou não mudar, paro de fazer.
+modelo: Se cair pela metade, vira regra. Se cair menos, não mudar ou subir, paro de fazer.
 confira: Mudei uma coisa só
 confira: Vou medir um número, não uma sensação
 confira: Já sei o que faço com cada resultado

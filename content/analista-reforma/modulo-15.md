@@ -58,7 +58,7 @@ confira: A resposta pode vir com números
 
 ### Os prazos
 
-- A escolha para janeiro a junho de 2027 terminou em **30/10/2026**.
+- A escolha para janeiro a junho de 2027 terminou em **30/10/2026**. A cobrança de CBS e IBS, porém, só começa em 01/03/2027.
 - O cancelamento dessa escolha terminou em **20/12/2026**.
 - A próxima janela esperada é março de 2027, para o segundo semestre. Confirmem no ato oficial.
 

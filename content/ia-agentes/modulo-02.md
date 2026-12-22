@@ -57,7 +57,7 @@ pedido: O pedido é: "Faça a lista de compras da semana." Escreva a verificaç�
 campo: Verificação | Um teste de sim ou não
 campo: Evidência | O que a IA mostra para você conferir
 modelo: A lista tem no máximo 20 itens e custa até R$ 200.
-modelo: O preço estimado de cada item e a soma no fim.
+modelo: O preço de cada item, com o link de onde veio, e a soma no fim.
 confira: A verificação tem um número ou um limite
 confira: Consigo conferir sem confiar na palavra da IA
 ```
