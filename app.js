@@ -371,6 +371,11 @@ function marcarNav(nome) {
 function proximoModulo(t, indice) {
   const comecou = t.materiais.some((m) => m.id.startsWith('modulo') && estado.lidos[`${t.id}/${m.id}`]);
   const modulos = t.materiais.filter((m) => m.id.startsWith('modulo') || indice[m.id].praticas.length || (m.id === 'comece-aqui' && !comecou));
+  // quem parou no meio de uma aula continua nela
+  const aberta = (estado.ultima || {}).trilha === t.id && modulos.find((m) => m.id === estado.ultima.material);
+  if (aberta && !estado.lidos[`${t.id}/${aberta.id}`] && situacaoAula(t, aberta, indice).feitos) {
+    return aberta;
+  }
   // quem já concluiu uma aula antes dos exercícios existirem não volta para ela à força
   return modulos.find((m) => !estado.lidos[`${t.id}/${m.id}`]) || modulos.find((m) => situacaoAula(t, m, indice).nivel < 2 && situacaoAula(t, m, indice).total) || null;
 }
@@ -468,7 +473,7 @@ async function tarefasDaTrilha(t) {
   if (prox) {
     const s = situacaoAula(t, prox, indice);
     const legenda = s.total && !s.faltam ? 'Exercícios feitos. Falta só concluir a aula' : s.feitos ? `Continue de onde parou · ${s.faltam} ${s.faltam === 1 ? 'exercício' : 'exercícios'}` : `Próxima aula${s.total ? ` · ${s.total} ${s.total === 1 ? 'exercício' : 'exercícios'}` : ''}`;
-    tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/ler/${esc(prox.id)}"><b>${esc(numeroModulo(prox.titulo))}</b><span>${esc(subtituloModulo(prox.titulo))}<small>${legenda}</small></span></a>`);
+    tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/ler/${esc(prox.id)}${s.feitos && s.faltam ? '/continuar' : ''}"><b>${esc(numeroModulo(prox.titulo))}</b><span>${esc(subtituloModulo(prox.titulo))}<small>${legenda}</small></span></a>`);
   }
   if ((await itensDeTreino(t)).length) {
     tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/treino"><b>5'</b><span>Treino rápido, com o que você já viu<small>${esc(t.titulo)}</small></span></a>`);
@@ -796,7 +801,7 @@ async function telaLeitura(id, materialId, praticaId) {
         <ol>${t.materiais.map((x) => `<li><a href="#/trilha/${esc(id)}/ler/${esc(x.id)}" ${x.id === m.id ? 'aria-current="page"' : ''}>${estado.lidos[`${id}/${x.id}`] ? '✓ ' : ''}${esc(x.titulo)}</a></li>`).join('')}</ol>
       </aside>
       <div>
-        <article class="leitura"><h1>${esc(m.titulo)}</h1><div id="passos-aula"></div>${emMarkdown(texto)}</article>
+        <article class="leitura"><h1>${esc(m.titulo)}</h1><div id="passos-aula"></div><div id="retomar"></div>${emMarkdown(texto)}</article>
         <section class="fim-aula" id="fim-aula"></section>
         <nav class="navegacao" aria-label="Materiais vizinhos">
           ${ant ? `<a href="#/trilha/${esc(id)}/ler/${esc(ant.id)}"><small>Anterior</small>${esc(ant.titulo)}</a>` : '<span></span>'}
@@ -895,6 +900,26 @@ async function telaLeitura(id, materialId, praticaId) {
   };
   desenharPassos();
   aoSalvar = desenharPassos;
+  // volta para o texto logo depois do último exercício feito, para não pular a explicação
+  const continuar = () => {
+    const blocos = [...artigo.querySelectorAll('.questao-inline'), ...artigo.querySelectorAll('.pratica')];
+    const feitos = passosDaAula(t, m, indice);
+    const emOrdem = blocos.map((b, k) => ({ b, feito: feitos[k] })).sort((a, b) => a.b.offsetTop - b.b.offsetTop);
+    const ultimo = emOrdem.map((x) => x.feito).lastIndexOf(true);
+    // se depois do último não falta nada, o que falta foi pulado lá atrás
+    const alvo = ultimo < emOrdem.length - 1 ? ultimo >= 0 && emOrdem[ultimo].b.nextElementSibling : (emOrdem.find((x) => !x.feito) || {}).b;
+    if (alvo) {
+      alvo.scrollIntoView({ block: 'start' });
+    }
+  };
+  const aoEntrar = situacaoAula(t, m, indice);
+  if (aoEntrar.feitos && aoEntrar.faltam && !praticaId) {
+    document.getElementById('retomar').innerHTML = '<button type="button" class="principal">Continuar de onde parei</button>';
+    document.querySelector('#retomar button').onclick = continuar;
+  }
+  if (praticaId === 'continuar') {
+    aoAbrir = continuar;
+  }
   if (praticaId && document.getElementById(`pratica-${praticaId}`)) {
     aoAbrir = () => {
       const alvo = document.getElementById(`pratica-${praticaId}`);

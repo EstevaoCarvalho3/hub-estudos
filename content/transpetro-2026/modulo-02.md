@@ -59,7 +59,7 @@ titulo: Quanto sobra no Zener?
 var: e = 18..27 passo 3
 pedido: Um regulador recebe {e} V. O Zener é de 9 V, o resistor é de 300 Ω e a carga consome 10 mA.
 dica: O resistor fica com o que sobra da entrada: {e} − 9. A corrente dele se divide entre a carga e o Zener.
-pergunta: Corrente no resistor | (e-9)*10/3 | ({e} − 9) ÷ 300 = {(e-9)*10/3} mA
+pergunta: Corrente no resistor | (e-9)*10/3 | ({e} − 9) ÷ 300 = {(e-9)/300} A = {(e-9)*10/3} mA
 pergunta: Corrente no Zener | (e-9)*10/3-10 | {(e-9)*10/3} − 10 = {(e-9)*10/3-10} mA
 ```
 
@@ -121,8 +121,8 @@ id: mosfet
 unidade: mA
 titulo: Quanto o MOSFET conduz?
 var: g = 5..7
-pedido: Um MOSFET canal N tem k = 2 mA/V² e Vt = 2 V. Considere a saturação.
-dica: Primeiro VGS − Vt. Eleve ao quadrado e multiplique por ½ × k, que aqui é 1.
+pedido: Um MOSFET canal N tem k = 2 mA/V² e Vt = 2 V. Quando ele conduz, está na saturação.
+dica: Primeiro veja se VGS passa de Vt. Se passar, faça VGS − Vt, eleve ao quadrado e multiplique por ½ × k, que aqui é 1.
 pergunta: Corrente com VGS = {g} V | (g-2)*(g-2) | ½ × 2 × ({g} − 2)² = {(g-2)*(g-2)} mA
 pergunta: Corrente com VGS = 1 V | 0 | VGS está abaixo de Vt: o MOSFET não conduz.
 ```

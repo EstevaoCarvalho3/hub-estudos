@@ -546,3 +546,5 @@ html:has(.tela-desenho[open]) { overflow: hidden; }
 .subida circle { fill: var(--certo); stroke: var(--superficie); stroke-width: 2; }
 .subida small { color: var(--suave); }
 @media (max-width: 640px) { .numeros:has(.numero) { display: grid; grid-template-columns: 1fr 1fr; } }
+#retomar:not(:empty) { margin: 0 0 18px; }
+.leitura > * { scroll-margin-top: 76px; }

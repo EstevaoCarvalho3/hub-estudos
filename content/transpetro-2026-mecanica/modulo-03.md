@@ -57,6 +57,8 @@ Aqui, **P** é o peso da carga. Exemplo: carga de 480 N a 0,2 m do apoio e forç
 2. Lado da força: F × 0,8 = 96.
 3. F = 96 ÷ 0,8 = 120 N.
 
+Quando cada polia móvel fica presa ao cabo da anterior, cada uma divide a força por 2: com n polias móveis, F = P/2ⁿ. Se as n polias móveis ficam no mesmo bloco, F = P/(2n).
+
 ```pratica
 tipo: conta
 id: polias
@@ -68,8 +70,6 @@ dica: Uma presa ao cabo da outra: P ÷ 2³, e 2³ = 8. Todas no mesmo bloco: P �
 pergunta: Cada polia presa ao cabo da anterior | p/8 | {p} ÷ 8 = {p/8} N
 pergunta: As três no mesmo bloco | p/6 | {p} ÷ 6 = {p/6} N
 ```
-
-Quando cada polia móvel fica presa ao cabo da anterior, cada uma divide a força por 2: com n polias móveis, F = P/2ⁿ. Se as n polias móveis ficam no mesmo bloco, F = P/(2n).
 
 ```questao
 Uma barra apoiada no meio tem uma carga de 600 N a 0,5 m do apoio. A força para equilibrá-la, aplicada do outro lado a 1,5 m do apoio, é de
