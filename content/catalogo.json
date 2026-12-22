@@ -92,7 +92,7 @@
    "flashcards": "flashcards.json",
    "area": "Concursos",
    "cor": "azul",
-   "resumo": "Ênfase 9 · 74 exercícios · prova realizada em 06/12/2026",
+   "resumo": "Ênfase 9 · 75 exercícios · prova realizada em 06/12/2026",
    "tipo": "concurso",
    "praticas": true
   },
@@ -102,7 +102,7 @@
    "descricao": "Processo seletivo de nível médio, Ênfase 8, banca Cesgranrio. A prova foi em 06/12/2026; o conteúdo continua útil para treinar.",
    "area": "Concursos",
    "cor": "ambar",
-   "resumo": "Ênfase 8 · 59 exercícios · prova realizada em 06/12/2026",
+   "resumo": "Ênfase 8 · 60 exercícios · prova realizada em 06/12/2026",
    "status": "ativa",
    "materiais": [
     {
@@ -206,7 +206,7 @@
    "status": "ativa",
    "titulo": "Transpetro 2026 — Manutenção Mecânica",
    "descricao": "Processo seletivo de nível médio, Ênfase 11, banca Cesgranrio. A prova foi em 06/12/2026; o conteúdo continua útil para treinar.",
-   "resumo": "Ênfase 11 · 86 exercícios · prova realizada em 06/12/2026",
+   "resumo": "Ênfase 11 · 87 exercícios · prova realizada em 06/12/2026",
    "materiais": [
     {
      "id": "resumo",

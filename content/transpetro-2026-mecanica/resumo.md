@@ -1,5 +1,7 @@
 A prova da Ênfase 11, Manutenção – Mecânica, foi em 06/12/2026. Ela faz parte do Edital nº 03 da Transpetro (Terra, nível médio 2026.3), aplicado pela Cesgranrio; as inscrições fecharam em 21/09/2026. O conteúdo segue o Anexo IV do edital.
 
+**A prova já passou.** Os dados abaixo são daquele edital e servem de referência. Para um próximo concurso, confira o edital novo.
+
 | Item | O que vale |
 | --- | --- |
 | Cargo | Profissional Transpetro de Nível Médio – Júnior, Ênfase 11: Manutenção – Mecânica |

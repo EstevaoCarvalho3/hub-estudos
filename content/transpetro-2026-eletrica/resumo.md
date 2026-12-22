@@ -1,5 +1,7 @@
 A prova da Ênfase 8, Manutenção – Elétrica, foi em 06/12/2026. Ela vale para o Edital nº 03 da Transpetro (Terra, nível médio 2026.3), aplicado pela Cesgranrio, e as inscrições fecharam em 21/09/2026. O conteúdo segue o Anexo IV do edital, na versão consolidada até o DOU de 17/09/2026.
 
+**A prova já passou.** Os dados abaixo são daquele edital e servem de referência. Para um próximo concurso, confira o edital novo.
+
 | Item | O que vale |
 | --- | --- |
 | Cargo | Profissional Transpetro de Nível Médio – Júnior, Ênfase 8: Manutenção – Elétrica |
@@ -43,6 +45,6 @@ As 20 questões gerais têm o mesmo conteúdo para todas as ênfases. Os módulo
 
 ### Dúvidas em aberto
 
-- Não achei retificação posterior a 17/09/2026. Confira o site da Cesgranrio antes da viagem.
+- Não achei retificação posterior a 17/09/2026. Confira o site da Cesgranrio.
 - O horário da prova não está no edital; ele sai no cartão de confirmação.
 - Não há número oficial de inscritos por ênfase.

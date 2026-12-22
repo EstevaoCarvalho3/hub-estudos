@@ -16,25 +16,42 @@ Classificação feita nesta apostila a partir da Prova 6 (Manutenção – Elét
 
 Uma prova só não define tendência. Nas provas de Elétrica da Transpetro 2018 e da Petrobras 2017, 2014 e 2005, motores, sistemas trifásicos, aterramento e fator de potência aparecem em todas, e motores são o termo mais frequente. Por isso, não subestime o Módulo 5, mesmo com 1 questão em 2023.
 
-### Cronograma semanal
+### Agora é com você
 
-O plano supõe cerca de 20 horas por semana, metade em teoria e metade em questões.
+```pratica
+tipo: criar
+id: meu-plano
+titulo: Monte o seu plano de estudo
+pedido: Um plano pequeno que você cumpre vale mais que um grande que você abandona. Escreva o seu.
+campo: Quando e onde | Dia, hora e lugar
+campo: Por onde começo e por quê | Um módulo
+campo: Se eu perder um dia, então eu | Um plano B simples
+campo: Como sei que melhorei em 2 semanas | Algo que dá para contar
+modelo: Segunda a sexta, às 7h, na mesa da cozinha, por 20 minutos. Sábado, 1 hora com um colega.
+modelo: Módulo 1, circuitos. Junto com instalações, foi o que mais caiu em 2023.
+modelo: Faço só um exercício no dia seguinte e volto ao horário normal.
+modelo: Refaço 10 questões sem olhar a aula. Hoje acerto 4. Quero acertar 7.
+confira: Escrevi um horário e um lugar de verdade
+confira: O plano B é tão pequeno que não tem desculpa
+confira: Dá para saber, com um número, se melhorei
+```
+
+### Um exemplo de cinco semanas
+
+A prova de 2026 já passou. Este ritmo serve para um próximo concurso, com cerca de 20 horas por semana, metade em teoria e metade em questões. Com menos tempo, estique as semanas em vez de pular a prática.
 
 | Semana | Foco principal | Gerais | Entrega da semana |
 | --- | --- | --- | --- |
-| 05 a 11/11 | Diagnóstico, Módulos 1 e 2 | Interpretação; proporção | Prova de Elétrica de 2023 feita em 4 horas |
-| 12 a 18/11 | Módulos 3, 4 e 5 | Coesão, crase; funções | Prova da Transpetro 2018 feita |
-| 19 a 25/11 | Módulos 6, 7 e 8 | Concordância; estatística | Prova da Petrobras 2017 feita |
-| 26/11 a 02/12 | Módulo 9 e revisão dos erros | Pontuação; financeira | Simulado desta apostila feito em 4 horas |
-| 03 a 06/12 | Flashcards e revisão leve | Revisão geral | Prova |
+| 1 | Diagnóstico, módulos 1 e 2 | Interpretação; proporção | Prova de Elétrica de 2023 feita em 4 horas |
+| 2 | Módulos 3, 4 e 5 | Coesão, crase; funções | Prova da Transpetro 2018 feita |
+| 3 | Módulos 6, 7 e 8 | Concordância; estatística | Prova da Petrobras 2017 feita |
+| 4 | Módulo 9 e revisão dos erros | Pontuação; financeira | Simulado desta trilha feito em 4 horas |
+| 5 | Flashcards e revisão leve | Revisão geral | As questões que você errou, refeitas |
 
-### Checklist
+### O que mais ajuda
 
-- [ ] Conferir inscrição, polo e cidade de prova na área do candidato
-- [ ] Fazer a prova de Elétrica de 2023 sem calculadora e corrigir com o gabarito oficial (anuladas: 28 e 30)
-- [ ] Fazer a prova de Elétrica da Transpetro 2018
-- [ ] Fazer a prova de Elétrica da Petrobras 2017
-- [ ] Montar um caderno de erros por módulo
-- [ ] Fazer o simulado desta apostila em 4 horas
-- [ ] Baixar o cartão de confirmação em 01/12/2026
-- [ ] Separar documento original com foto e caneta preta transparente
+- Fazer a prova de Elétrica de 2023 sem calculadora e corrigir com o gabarito oficial (anuladas: 28 e 30)
+- Fazer a prova de Elétrica da Transpetro 2018
+- Fazer a prova de Elétrica da Petrobras 2017
+- Montar um caderno de erros por módulo
+- Fazer o simulado desta trilha em 4 horas
