@@ -491,8 +491,16 @@ async function telaInicio() {
     </section>
     ${await painelHoje(cat)}
     <label class="combinado" for="combinado"><span>Meu combinado de estudo</span><input type="text" id="combinado" maxlength="120" placeholder="Ex.: depois do café, às 7h30, na mesa da sala, eu faço uma aula" value="${esc(estado.combinado).replace(/"/g, '&quot;')}"></label>
+    <details class="lembrete"><summary>Quero um lembrete todo dia</summary><p class="aviso">Escolha a hora, baixe o arquivo e abra: ele cria um aviso diário no seu calendário. Para parar, apague o evento lá.</p>
+      <div class="acoes"><label>Hora <input type="time" id="hora-lembrete" value="07:30"></label><button id="baixar-lembrete">Baixar lembrete</button></div></details>
     <nav class="abas" aria-label="Tipos de trilha">${TIPOS.map((tipo) => `<a href="#/" data-ancora="${tipo.id}">${esc(tipo.titulo)}</a>`).join('')}</nav>
     ${secoes}`;
+  document.getElementById('baixar-lembrete').onclick = () => {
+    const hora = document.getElementById('hora-lembrete').value;
+    if (hora) {
+      baixarArquivo('lembrete-de-estudo.ics', lembreteDiario(hora, estado.combinado), 'text/calendar');
+    }
+  };
   document.getElementById('combinado').oninput = (evento) => { estado.combinado = evento.target.value; salvar(); };
   document.getElementById('meta').onchange = (evento) => {
     estado.meta = Number(evento.target.value);
@@ -618,7 +626,7 @@ async function telaLeitura(id, materialId, praticaId) {
   renderizarFormulas(artigo);
   renderizarQuestoes(artigo, t, m);
   renderizarPraticas(artigo, t, m);
-  artigo.querySelectorAll('input[type=checkbox]').forEach((caixa) => { caixa.disabled = true; });
+  artigo.querySelectorAll('input[type=checkbox]:not([data-c])').forEach((caixa) => { caixa.disabled = true; });
   const sumario = document.getElementById('sumario');
   artigo.querySelectorAll('h3').forEach((h, k) => {
     h.id = `secao-${k + 1}`;
@@ -1142,7 +1150,8 @@ async function telaProgresso() {
     habilidades.push(`<h3>${esc(t.titulo)}</h3>${await evolucaoHtml(t)}`);
   }
   const semana = resumoDaSemana();
-  const antesDepois = melhorAntesDepois(await Promise.all(ativas.filter(trilhaIniciada).map(async (t) => ({ t, indice: await indiceTrilha(t) }))));
+  const iniciadas = await Promise.all(ativas.filter(trilhaIniciada).map(async (t) => ({ t, indice: await indiceTrilha(t) })));
+  const antesDepois = melhorAntesDepois(iniciadas);
   const precisao = precisaoHtml();
   app.innerHTML = `<h1>Minha evolução</h1>
     <p class="sub">Tudo aqui fica só neste navegador. Para usar em outro aparelho, baixe o backup e restaure lá.</p>
@@ -1155,6 +1164,7 @@ async function telaProgresso() {
       <div class="numero"><b>${criacoes().length}</b><span>criações suas</span></div>
     </div>
     ${habilidades.length ? `<h2>O que eu já sei fazer</h2>${habilidades.join('')}` : '<h2>O que eu já sei fazer</h2><p class="aviso">Faça os exercícios da primeira aula e a sua lista começa aqui.</p>'}
+    ${marcosHtml(iniciadas)}
     ${antesDepois ? `<h2>Seu antes e depois</h2><p class="aviso">O mesmo pedido, escrito por você em dois momentos do curso.</p><div class="pratica criar">${antesDepois}</div>` : ''}
     ${precisao}
     <h2>Minha semana</h2>

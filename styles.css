@@ -392,3 +392,9 @@ table.medidas td:last-child { font-weight: 700; }
   .navegacao { grid-template-columns: 1fr; }
   .navegacao .prox { grid-column: 1; }
 }
+
+.lembrete { margin: 10px 0 0; }
+.lembrete summary { cursor: pointer; color: var(--destaque); }
+.lembrete input { font: inherit; padding: 7px 10px; border: 1px solid var(--linha); border-radius: 10px; background: var(--superficie); color: var(--texto); }
+.marcos { background: var(--superficie); border: 1px solid var(--linha); border-radius: 14px; padding: 14px 18px; }
+.marcos h3 { margin: 12px 0 4px; font-size: 15px; }

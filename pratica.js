@@ -412,7 +412,7 @@ function montarCriar(caixa, p, t, m, chave) {
       ${p.modelos.length ? `<div class="comparar">${v.campos.map((c, k) => `<div class="par"><h5>${esc(c.rotulo)}</h5><div><small>Você</small><p>${esc(c.valor).replace(/\n/g, '<br>')}</p></div><div class="modelo"><small>Uma resposta possível</small><p>${esc(p.modelos[k] || '')}</p></div></div>`).join('')}</div>` : camposHtml(v.campos)}
       ${p.confira.length ? `<fieldset class="confira"><legend>Confira o seu texto</legend>${p.confira.map((c, k) => `<label><input type="checkbox" data-c="${k}" ${v.marcados.includes(k) ? 'checked' : ''}><span>${esc(c)}</span></label>`).join('')}<p class="aviso" data-placar></p></fieldset>` : ''}
       ${antes ? `<details class="evolucao" ${p.antes ? 'open' : ''}><summary>Veja o quanto você evoluiu</summary>${antesDepoisHtml(antes, v)}</details>` : ''}
-      <div class="acoes"><button type="button" data-melhorar>Melhorar minha versão</button><button type="button" data-colega>Pedir revisão a um colega</button><button type="button" data-copiar>Copiar</button></div>
+      <div class="acoes"><button type="button" data-melhorar>Melhorar minha versão</button><button type="button" data-colega>Pedir revisão a um colega</button><button type="button" data-ia>Pedir revisão a uma IA</button><button type="button" data-copiar>Copiar</button></div>
       <p class="aviso" data-aviso-colega></p>`;
     const placar = () => {
       const alvo = caixa.querySelector('[data-placar]');
@@ -435,6 +435,10 @@ function montarCriar(caixa, p, t, m, chave) {
     caixa.querySelector('[data-colega]').onclick = (e) => {
       copiarTexto(linkParaColega(chave, v), e.currentTarget);
       caixa.querySelector('[data-aviso-colega]').textContent = 'Link copiado. Quem abrir vê este texto, confere os pontos e devolve um comentário. O texto vai dentro do link: não inclua dado de cliente.';
+    };
+    caixa.querySelector('[data-ia]').onclick = (e) => {
+      copiarTexto(pedidoParaIa(p, v), e.currentTarget);
+      caixa.querySelector('[data-aviso-colega]').textContent = 'Pedido copiado. Cole na IA que você usa, responda às perguntas e volte para guardar uma versão melhor. Não envie dado de cliente.';
     };
     caixa.querySelector('[data-copiar]').onclick = (e) => copiarTexto(`${p.titulo}\n${textoDaVersao(v)}`, e.currentTarget);
   };
@@ -658,12 +662,14 @@ async function telaCriacoes() {
   const grupos = cat.trilhas.map((t) => ({ t, itens: t.materiais.flatMap((m) => lista.filter((x) => x.trilha === t.id && x.modulo === m.id).map((x) => ({ ...x, m }))) })).filter((g) => g.itens.length);
   app.innerHTML = `<h1>Minhas criações</h1>
     <p class="sub">${lista.length} ${lista.length === 1 ? 'coisa que você criou' : 'coisas que você criou'}. Volte aqui para melhorar uma versão ou mostrar para alguém.</p>
-    <div class="acoes"><button id="copiar-tudo">Copiar tudo</button></div>
+    <div class="acoes"><button id="copiar-tudo">Copiar tudo</button><button id="baixar-tudo">Baixar em um arquivo</button></div>
     ${grupos.map(({ t, itens }) => `<h2>${esc(t.titulo)}</h2><div class="criacoes cor-${esc(t.cor)}">${itens.map((x) => `<article class="criacao">
       <span class="etiqueta">${esc(subtituloModulo(x.m.titulo))}</span><h3>${esc(x.titulo)}</h3>${camposHtml(x.ultima.campos)}
       ${x.versoes.length > 1 ? `<details><summary>Primeira e última versão</summary>${antesDepoisHtml(x.versoes[0], x.ultima)}</details>` : ''}
       <div class="meta"><span>${esc(formatarData(x.ultima.data))} · ${x.versoes.length} ${x.versoes.length === 1 ? 'versão' : 'versões'}</span><a href="#/trilha/${esc(t.id)}/ler/${esc(x.m.id)}/${esc(x.chave.split('/')[2])}">Abrir e melhorar</a></div></article>`).join('')}</div>`).join('')}`;
-  document.getElementById('copiar-tudo').onclick = (e) => copiarTexto(grupos.flatMap(({ itens }) => itens.map((x) => `## ${x.titulo}\n${textoDaVersao(x.ultima)}`)).join('\n\n'), e.currentTarget);
+  const tudo = grupos.map(({ t, itens }) => `# ${t.titulo}\n\n${itens.map((x) => `## ${x.titulo}\n\n${x.ultima.campos.map((c) => `**${c.rotulo}**\n\n${c.valor}`).join('\n\n')}`).join('\n\n')}`).join('\n\n');
+  document.getElementById('copiar-tudo').onclick = (e) => copiarTexto(tudo, e.currentTarget);
+  document.getElementById('baixar-tudo').onclick = () => baixarArquivo('minhas-criacoes.md', tudo, 'text/markdown');
 }
 
 /* ---------- Evolução ---------- */
@@ -809,4 +815,80 @@ function criacaoParaMelhorar(trilhaId, indice) {
     const p = indice[x.modulo] && indice[x.modulo].praticas.find((y) => y.id === x.chave.split('/')[2]);
     return { ...x, faltam: p ? p.confira.length - x.ultima.marcados.length : 0 };
   }).filter((x) => x.faltam > 0).sort((a, b) => b.faltam - a.faltam)[0];
+}
+
+/** Pede perguntas, não uma resposta pronta: quem melhora o texto é quem está estudando. */
+function pedidoParaIa(p, versao) {
+  return `Estou estudando e escrevi o texto abaixo como exercício. Revise como um colega exigente.
+
+Exercício: ${p.titulo}
+O que foi pedido: ${p.pedido}
+${p.confira.length ? `\nO texto deveria cumprir:\n${p.confira.map((c) => `- ${c}`).join('\n')}\n` : ''}
+Meu texto:
+"""
+${versao.campos.map((c) => `${c.rotulo}: ${c.valor}`).join('\n')}
+"""
+
+Responda em português simples:
+1. Uma coisa que ficou clara.
+2. O trecho mais vago, citando as minhas palavras.
+3. Até três perguntas que o meu texto não responde.
+
+Não reescreva por mim. Se algo estiver errado, diga o que é e por quê. Se não tiver certeza, avise.`;
+}
+
+/* ---------- Marcos ---------- */
+
+function baixarArquivo(nome, texto, tipo) {
+  const url = URL.createObjectURL(new Blob([texto], { type: tipo }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = nome;
+  link.click();
+  URL.revokeObjectURL(url);
+}
+
+/** Cada marco nasce de algo que a pessoa fez, e mostra quanto falta para o próximo. */
+function marcos(trilhas) {
+  const dias = Object.values(estado.dias);
+  const soma = (campo) => dias.reduce((s, d) => s + (d[campo] || 0), 0);
+  const niveis = trilhas.flatMap(({ t, indice }) => t.materiais.filter((m) => m.id.startsWith('modulo')).map((m) => situacaoAula(t, m, indice).nivel));
+  const exercicios = soma('questoes') + soma('praticas');
+  const feitas = criacoes().length;
+  return [
+    ['Fez o primeiro exercício', exercicios, 1],
+    ['Criou a primeira coisa', feitas, 1],
+    ['Voltou e melhorou um texto seu', soma('versoes'), 1],
+    ['Fez um treino sem olhar a aula', soma('treinos'), 1],
+    ['Praticou uma aula inteira', niveis.filter((n) => n >= 2).length, 1],
+    ['Estudou em 7 dias diferentes', dias.filter((d) => d.pontos > 0).length, 7],
+    ['Criou 5 coisas', feitas, 5],
+    ['Lembrou depois: dominou uma habilidade', niveis.filter((n) => n >= 3).length, 1],
+    ['Praticou 5 aulas inteiras', niveis.filter((n) => n >= 2).length, 5],
+    ['Respondeu 100 exercícios', exercicios, 100],
+    ['Foi aprovado em uma avaliação final', estado.tentativas.filter((x) => x.aprovado).length, 1],
+    ['Estudou em 30 dias diferentes', dias.filter((d) => d.pontos > 0).length, 30],
+    ['Criou 20 coisas', feitas, 20],
+    ['Dominou 10 habilidades', niveis.filter((n) => n >= 3).length, 10],
+  ].map(([texto, tem, precisa]) => ({ texto, tem: Math.min(tem, precisa), precisa, feito: tem >= precisa }));
+}
+
+function marcosHtml(trilhas) {
+  const lista = marcos(trilhas);
+  const feitos = lista.filter((x) => x.feito);
+  const proximos = lista.filter((x) => !x.feito).slice(0, 3);
+  return `<h2>Marcos <small>${feitos.length} de ${lista.length}</small></h2><div class="missoes marcos">
+    ${feitos.length ? `<ul>${feitos.map((x) => `<li class="feito"><i>✓</i><span>${x.texto}</span></li>`).join('')}</ul>` : ''}
+    ${proximos.length ? `<h3>${feitos.length ? 'Os próximos' : 'Comece por estes'}</h3><ul>${proximos.map((x) => `<li><i></i><span>${x.texto}</span><small>${x.tem}/${x.precisa}</small></li>`).join('')}</ul>` : ''}</div>`;
+}
+
+/** Evento diário para o calendário do celular ou do computador. */
+function lembreteDiario(hora, combinado) {
+  const limpar = (x) => x.replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\s+/g, ' ');
+  const inicio = `${somarDias(dataLocal(), 1).replace(/-/g, '')}T${hora.replace(':', '')}00`;
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Hub de Estudos//PT-BR', 'BEGIN:VEVENT',
+    `UID:estudo-${Date.now()}@hub-estudos`, `DTSTAMP:${new Date().toISOString().replace(/[-:]|\.\d+/g, '')}`,
+    `DTSTART:${inicio}`, 'DURATION:PT10M', 'RRULE:FREQ=DAILY', 'SUMMARY:Estudar 10 minutos',
+    `DESCRIPTION:${limpar(`${combinado ? `${combinado}. ` : ''}Um exercício já conta o dia. ${ENDERECO_PUBLICO}`)}`,
+    'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Hora de estudar', 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR', ''].join('\r\n');
 }
