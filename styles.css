@@ -437,3 +437,21 @@ table.medidas td:last-child { font-weight: 700; }
 .certeza button[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); color: var(--superficie); opacity: 1; }
 .certeza-resumo { margin: 12px 0; padding: 12px 16px; background: var(--superficie); border: 1px solid var(--linha); border-radius: 12px; }
 .certeza-resumo p { margin: 4px 0; }
+
+/* ---------- Início: um passo por vez e a evolução à vista ---------- */
+.tarefas.primeira .tarefa { border: 2px solid var(--azul); }
+.tarefas.primeira .tarefa span { font-weight: 600; }
+.tarefas.primeira .tarefa small { font-weight: 400; }
+.mais-tarefas { margin: 10px 0; }
+.mais-tarefas summary { cursor: pointer; padding: 8px 0; color: var(--suave); }
+.resumo-evolucao { border-top: 1px solid var(--linha); margin-top: 14px; padding-top: 14px; }
+.resumo-evolucao h2 { margin-top: 0; }
+.resumo-evolucao .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.resumo-evolucao .numeros b { display: block; font-size: 1.7rem; line-height: 1.2; }
+.resumo-evolucao .numeros span, .resumo-evolucao .numeros small { display: block; font-size: 0.85rem; color: var(--suave); }
+.resumo-evolucao .numeros small { color: var(--certo); font-weight: 600; min-height: 1.3em; }
+.resumo-evolucao .perto { display: block; margin-top: 12px; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 10px; color: var(--texto); text-decoration: none; }
+.resumo-evolucao .perto:hover { border-color: var(--azul); }
+.resumo-evolucao .perto small { display: block; color: var(--suave); }
+.resumo-evolucao .trilho { display: block; height: 8px; margin: 8px 0 6px; border-radius: 99px; background: var(--linha); overflow: hidden; }
+.resumo-evolucao .trilho i { display: block; height: 100%; background: var(--certo); }

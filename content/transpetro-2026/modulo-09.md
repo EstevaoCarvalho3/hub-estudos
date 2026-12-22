@@ -30,7 +30,7 @@ confira: Separei a voz do autor da voz dos outros
 | Sufixo -izar quando o radical não tem s | Realizar, organizar; mas analisar e pesquisar |
 | Grupos frequentes | Privilégio, cabeleireiro, beneficente, ansioso, exceção, vultoso |
 
-Homofônimos frequentes: sessão (reunião), seção (parte) e cessão (ato de ceder).
+Homófonos frequentes: sessão (reunião), seção (parte) e cessão (ato de ceder).
 
 ```pratica
 tipo: classificar

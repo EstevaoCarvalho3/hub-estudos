@@ -107,7 +107,7 @@ confira: O número é o mesmo na malha inteira
 | Representação | Significado |
 | --- | --- |
 | Linha cheia e fina | Conexão ao processo |
-| Linha com traços cruzados | Sinal pneumático |
+| Linha cortada por pares de traços inclinados (//) | Sinal pneumático |
 | Linha tracejada | Sinal elétrico |
 | Linha com a letra L | Sinal hidráulico |
 | Linha com X | Tubo capilar |
@@ -129,7 +129,7 @@ titulo: Que sinal passa na linha?
 pedido: Lembre do desenho de cada linha.
 grupos: Elétrico | Pneumático | Hidráulico | Software
 item: Linha tracejada | Elétrico | É o caminho do 4–20 mA.
-item: Linha com traços cruzados | Pneumático | O sinal é ar comprimido.
+item: Linha cortada por pares de traços inclinados (//) | Pneumático | O sinal é ar comprimido.
 item: Linha com a letra L | Hidráulico | O sinal é um líquido.
 item: Linha com círculos | Software | É ligação por dados.
 ```
@@ -186,13 +186,13 @@ Ferramentas CAD organizam o desenho em camadas (layers), blocos reutilizáveis e
 tipo: criar
 id: ditar
 titulo: Dite um P&ID
-pedido: Descreva uma malha de pressão para um colega desenhar, usando os símbolos da aula.
+pedido: Descreva uma malha que mede a pressão de um tubo e mostra o valor na sala de controle. Um colega vai desenhar, usando os símbolos da aula.
 campo: No campo | O instrumento e o símbolo
 campo: Na sala de controle | O instrumento e o símbolo
 campo: As linhas | Que tipo liga cada parte?
 modelo: PT-20, transmissor de pressão: círculo sem traço.
-modelo: PIC-20, controlador indicador: círculo com traço cheio.
-modelo: Linha cheia e fina do tubo ao PT-20. Linha tracejada, de sinal elétrico, do PT-20 ao PIC-20.
+modelo: PI-20, indicador de pressão: círculo com traço cheio.
+modelo: Linha cheia e fina do tubo ao PT-20. Linha tracejada, de sinal elétrico, do PT-20 ao PI-20.
 confira: Dá para desenhar só com o meu texto
 confira: O número da malha se repete
 ```

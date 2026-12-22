@@ -20,7 +20,7 @@ var: p = 10..50 passo 10
 pedido: Um produto de R$ 100 subiu {p}% e depois subiu {p}% de novo.
 dica: O segundo aumento incide sobre o preço já aumentado. Multiplique pelo fator duas vezes.
 pergunta: Preço final | 100*(1+p/100)*(1+p/100) | 100 × {1+p/100} × {1+p/100} = R$ {100*(1+p/100)*(1+p/100)}
-pergunta: Aumento total | 100*(1+p/100)*(1+p/100)-100 | Foi de 100 para {100*(1+p/100)*(1+p/100)}. Não é {2*p}% | %
+pergunta: Aumento total | 100*(1+p/100)*(1+p/100)-100 | Foi de 100 para {100*(1+p/100)*(1+p/100)}: subiu {100*(1+p/100)*(1+p/100)-100}%, e não {2*p}% | %
 ```
 
 ### Funções e equações

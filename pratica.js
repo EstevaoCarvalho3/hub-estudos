@@ -775,6 +775,33 @@ async function evolucaoHtml(t) {
     ${futuras.length ? `<details><summary>${futuras.length === 1 ? 'Falta 1 habilidade' : `Faltam ${futuras.length} habilidades`}</summary><ul>${futuras.map(linha).join('')}</ul></details>` : '<p class="selo ok">Você já começou todas.</p>'}</div>`;
 }
 
+/** Na tela inicial: o que a pessoa já construiu, o ganho da semana e a habilidade mais perto de subir. */
+async function resumoEvolucao(cat) {
+  const trilhas = cat.trilhas.filter((t) => t.status === 'ativa' && trilhaIniciada(t));
+  if (!trilhas.length) {
+    return '';
+  }
+  const aulas = [];
+  for (const t of trilhas) {
+    const indice = await indiceTrilha(t);
+    aulas.push(...t.materiais.filter((m) => m.id.startsWith('modulo')).map((m) => ({ t, m, s: situacaoAula(t, m, indice) })));
+  }
+  const inicio = somarDias(dataLocal(), -6);
+  const total = (campos, desde = '') => Object.entries(estado.dias).filter(([dia]) => dia >= desde).reduce((s, [, d]) => s + campos.reduce((x, c) => x + (d[c] || 0), 0), 0);
+  const praticadas = aulas.filter((x) => x.s.nivel >= 2);
+  const novas = praticadas.filter((x) => estado.completas[`${x.t.id}/${x.m.id}`] >= inicio).length;
+  const numeros = [
+    [praticadas.length, praticadas.length === 1 ? 'habilidade praticada' : 'habilidades praticadas', novas],
+    [criacoes().length, criacoes().length === 1 ? 'coisa criada' : 'coisas criadas', criacoes().filter((x) => x.versoes[0].data >= inicio).length],
+    [total(['questoes', 'praticas']), 'exercícios feitos', total(['questoes', 'praticas'], inicio)],
+  ];
+  const perto = aulas.filter((x) => x.s.nivel === 1 && x.s.feitos && x.s.faltam).sort((a, b) => a.s.faltam - b.s.faltam || b.s.feitos - a.s.feitos)[0];
+  return `<section class="resumo-evolucao"><h2>Sua evolução</h2>
+    <div class="numeros">${numeros.map(([n, rotulo, semana]) => `<div><b>${n}</b><span>${rotulo}</span><small>${semana ? `+${semana} em 7 dias` : ''}</small></div>`).join('')}</div>
+    ${perto ? `<a class="perto" href="#/trilha/${esc(perto.t.id)}/ler/${esc(perto.m.id)}"><small>Mais perto de subir</small><strong>${esc(perto.m.habilidade || subtituloModulo(perto.m.titulo))}</strong><span class="trilho"><i style="width:${Math.round((perto.s.feitos / perto.s.total) * 100)}%"></i></span><small>${proximoPasso(perto.s)}</small></a>` : ''}
+    <p><a href="#/progresso">Ver toda a minha evolução</a></p></section>`;
+}
+
 /** O par mais marcante: um exercício que refaz outro do começo do curso. */
 function melhorAntesDepois(trilhas) {
   for (const { t, indice } of trilhas) {

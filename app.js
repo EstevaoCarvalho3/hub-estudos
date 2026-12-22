@@ -507,8 +507,9 @@ async function painelHoje(cat) {
       </div>
       <div class="painel-tarefas">
         <h2>O que fazer agora</h2>
-        ${tarefas.length ? `<div class="tarefas">${tarefas.slice(0, 7).join('')}</div>` : vazio}
+        ${tarefas.length ? `<div class="tarefas primeira">${tarefas[0]}</div>${tarefas.length > 1 ? `<details class="mais-tarefas"><summary>Prefiro outra coisa (${tarefas.length - 1})</summary><div class="tarefas">${tarefas.slice(1).join('')}</div></details>` : ''}` : vazio}
         <p class="aviso pontos-legenda">Fazer vale mais que ler: criação ${PONTOS.criacao} pontos, exercício ${PONTOS.pratica}, leitura ${PONTOS.leitura}, pergunta ${PONTOS.questao}, cartão ${PONTOS.carta}.</p>
+        ${await resumoEvolucao(cat)}
       </div>
     </section>`;
 }

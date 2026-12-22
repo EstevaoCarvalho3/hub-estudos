@@ -214,7 +214,7 @@ campo: Por que serve | Ligue à situação
 campo: O que pode dar errado | Um cuidado
 modelo: Transmissor de pressão no fundo do tanque.
 modelo: A pressão cresce com a altura da água, e o sinal de 4–20 mA chega à sala.
-modelo: Se a massa específica do líquido mudar, a conta do nível muda. Preciso conferir.
+modelo: Se a densidade do líquido mudar, a conta do nível muda. Preciso conferir.
 confira: Usei uma característica da situação
 confira: Escrevi um limite da minha escolha
 ```

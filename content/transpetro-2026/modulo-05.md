@@ -158,7 +158,7 @@ confira: O desligar vence o ligar
 
 | Sistema | Uso típico | Ideia central |
 | --- | --- | --- |
-| CLP | Lógica discreta e máquinas | Robústo e veloz em intertravamento |
+| CLP | Lógica discreta e máquinas | Robusto e veloz em intertravamento |
 | SDCD | Processos contínuos grandes | Controle distribuído com banco de dados único e redundância |
 | SCADA | Supervisão de sistemas extensos | Coleta, mostra e comanda; a lógica fica nos CLPs e RTUs |
 | IHM | Operação local | Interface junto à máquina |
@@ -175,7 +175,7 @@ pedido: Escolha o sistema típico de cada situação.
 grupos: CLP | SDCD | SCADA | IHM
 item: Intertravamento rápido de uma máquina | CLP | É lógica discreta e veloz.
 item: Controle contínuo e redundante de uma refinaria | SDCD | É feito para processos contínuos grandes.
-item: Supervisão de um duto com centenas de quilômetros | SCADA | Coleta dados e comanda à distância.
+item: Supervisão de um duto com centenas de quilômetros | SCADA | Coleta dados e comanda a distância.
 item: Tela ao lado da máquina, para o operador | IHM | É a interface local.
 ```
 

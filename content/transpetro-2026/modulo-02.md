@@ -160,7 +160,7 @@ pedido: Veja o sentido da corrente e o que dispara a peça.
 grupos: SCR | TRIAC | DIAC
 item: Conduz em um só sentido e dispara por pulso no gatilho | SCR | É como um diodo com hora para ligar.
 item: Conduz nos dois sentidos e dispara por pulso no gatilho | TRIAC | Serve para controlar carga em corrente alternada.
-item: Conduz quando a tensão passa da ruptura | DIAC | Ele não tem gatilho.
+item: Não tem gatilho e conduz quando a tensão passa da ruptura | DIAC | Por isso serve para disparar outra peça.
 item: Costuma ser usado para disparar o TRIAC | DIAC | Dá um disparo firme no gatilho do outro.
 ```
 
@@ -189,7 +189,7 @@ grupos: Buck | Boost | Buck-boost
 item: Chave em série e indutor em série com a saída | Buck | Abaixa a tensão: Vs = D × Ve.
 item: Indutor na entrada e diodo em série até a saída | Boost | Eleva a tensão: Vs = Ve ÷ (1 − D).
 item: Indutor ao terra e saída com polaridade invertida | Buck-boost | O sinal negativo é a marca dele.
-item: 24 V na entrada e 60 V na saída | Boost | A saída subiu sem inverter.
+item: 24 V na entrada e 60 V na saída, com a mesma polaridade | Boost | A saída subiu sem inverter.
 ```
 
 ### Leitura de esquemas
