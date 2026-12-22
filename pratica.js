@@ -107,7 +107,7 @@ function proximoPasso(s) {
     const n = s.faltam === 1 ? '1 exercício' : `${s.faltam} exercícios`;
     return s.nivel === 1 ? `${s.faltam === 1 ? 'Falta' : 'Faltam'} ${n} para chegar a Praticou` : `A aula ganhou ${n} ${s.faltam === 1 ? 'novo' : 'novos'}`;
   }
-  return s.nivel === 2 ? `Lembre em outros dias, no treino, para chegar a Domina: ${s.retidos} de ${ACERTOS_PARA_DOMINAR}` : '';
+  return s.nivel === 2 ? `Lembrou no treino: ${s.retidos} de ${ACERTOS_PARA_DOMINAR}` : '';
 }
 
 function seloNivel(s) {
@@ -1087,10 +1087,11 @@ async function evolucaoHtml(t) {
   const conta = (n) => aulas.filter((x) => x.s.nivel >= n).length;
   const linha = ({ m, s }) => `<li class="n${s.nivel}"><a href="#/trilha/${esc(t.id)}/ler/${esc(m.id)}">${esc(m.habilidade || subtituloModulo(m.titulo))}${proximoPasso(s) ? `<small>${proximoPasso(s)}</small>` : ''}</a>${seloNivel(s)}</li>`;
   // o que já foi conquistado aparece primeiro; o resto fica recolhido
-  const comecadas = aulas.filter((x) => x.s.nivel).sort((a, b) => b.s.nivel - a.s.nivel || a.s.faltam - b.s.faltam);
+  const comecadas = aulas.filter((x) => x.s.nivel).sort((a, b) => b.s.nivel - a.s.nivel || b.s.retidos - a.s.retidos || a.s.faltam - b.s.faltam);
   const futuras = aulas.filter((x) => !x.s.nivel);
   const mostrar = comecadas.length > 6 ? 5 : comecadas.length;
   return `<div class="habilidades cor-${esc(t.cor || 'azul')}"><div class="meta"><span>${conta(2)} de ${aulas.length} praticadas</span><span>${conta(3)} ${conta(3) === 1 ? 'dominada' : 'dominadas'}</span></div>
+    ${comecadas.some((x) => x.s.nivel === 2) ? `<p class="aviso">Para chegar a Domina, lembre a habilidade no treino em ${ACERTOS_PARA_DOMINAR} dias diferentes.</p>` : ''}
     ${comecadas.length ? `<ul>${comecadas.slice(0, mostrar).map(linha).join('')}</ul>` : ''}
     ${comecadas.length > mostrar ? `<details><summary>Ver mais ${comecadas.length - mostrar} em andamento</summary><ul>${comecadas.slice(mostrar).map(linha).join('')}</ul></details>` : ''}
     ${futuras.length ? `<details><summary>${futuras.length === 1 ? 'Falta 1 habilidade' : `Faltam ${futuras.length} habilidades`}</summary><ul>${futuras.map(linha).join('')}</ul></details>` : '<p class="selo ok">Você já começou todas.</p>'}</div>`;

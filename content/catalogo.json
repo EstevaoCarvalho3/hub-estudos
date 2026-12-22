@@ -92,7 +92,7 @@
    "flashcards": "flashcards.json",
    "area": "Concursos",
    "cor": "azul",
-   "resumo": "Ênfase 9 · 78 exercícios · um caderno seu · prova realizada em 06/12/2026",
+   "resumo": "Ênfase 9 · 85 exercícios · um caderno seu · prova realizada em 06/12/2026",
    "tipo": "concurso",
    "praticas": true,
    "projetos": [
@@ -135,7 +135,7 @@
    "descricao": "Processo seletivo de nível médio, Ênfase 8, banca Cesgranrio. A prova foi em 06/12/2026; o conteúdo continua útil para treinar.",
    "area": "Concursos",
    "cor": "ambar",
-   "resumo": "Ênfase 8 · 72 exercícios · um caderno seu · prova realizada em 06/12/2026",
+   "resumo": "Ênfase 8 · 74 exercícios · um caderno seu · prova realizada em 06/12/2026",
    "status": "ativa",
    "materiais": [
     {
@@ -276,7 +276,7 @@
    "status": "ativa",
    "titulo": "Transpetro 2026 — Manutenção Mecânica",
    "descricao": "Processo seletivo de nível médio, Ênfase 11, banca Cesgranrio. A prova foi em 06/12/2026; o conteúdo continua útil para treinar.",
-   "resumo": "Ênfase 11 · 107 exercícios · um caderno seu · prova realizada em 06/12/2026",
+   "resumo": "Ênfase 11 · 115 exercícios · um caderno seu · prova realizada em 06/12/2026",
    "materiais": [
     {
      "id": "resumo",
@@ -659,7 +659,7 @@
    "descricao": "Como a IA funciona por dentro, como pedir melhor e como deixar um agente trabalhar com segurança. Do zero até MCP e Skills.",
    "area": "Tecnologia",
    "cor": "violeta",
-   "resumo": "6 módulos · 24 exercícios · flashcards",
+   "resumo": "6 módulos · 32 exercícios · flashcards",
    "status": "ativa",
    "materiais": [
     {
@@ -750,7 +750,7 @@
    "status": "ativa",
    "titulo": "Produto digital: da ideia à venda",
    "descricao": "Como descobrir se a ideia presta, quanto cobrar, como atrair e manter clientes. Você sai com um plano de uma página.",
-   "resumo": "7 módulos · 36 exercícios · um plano seu · avaliação final",
+   "resumo": "7 módulos · 43 exercícios · um plano seu · avaliação final",
    "materiais": [
     {
      "id": "comece-aqui",

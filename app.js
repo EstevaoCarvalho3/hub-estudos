@@ -477,6 +477,16 @@ async function tarefasDaTrilha(t) {
     const legenda = s.total && !s.faltam ? 'Exercícios feitos. Falta só concluir a aula' : s.feitos ? `Continue de onde parou · ${s.faltam} ${s.faltam === 1 ? 'exercício' : 'exercícios'}` : `Próxima aula${s.total ? ` · ${s.total} ${s.total === 1 ? 'exercício' : 'exercícios'}` : ''}`;
     tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/ler/${esc(prox.id)}${s.feitos && s.faltam ? '/continuar' : ''}"><b>${esc(numeroModulo(prox.titulo))}</b><span>${esc(subtituloModulo(prox.titulo))}<small>${legenda}</small></span></a>`);
   }
+  // terminou as aulas: o próximo passo é a avaliação, ou mostrar o projeto quando o curso não tem uma
+  if (!prox) {
+    const prova = t.avaliacoes.find((a) => !estado.tentativas.some((r) => r.trilha === t.id && r.avaliacao === a.id));
+    const projeto = (t.projetos || [])[0];
+    if (prova) {
+      tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/avaliacao/${esc(prova.id)}"><b>★</b><span>${esc(prova.titulo)}<small>Você terminou as aulas. Veja o que você já aprendeu</small></span></a>`);
+    } else if (projeto && !t.avaliacoes.length) {
+      tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/projeto/${esc(projeto.id)}"><b>★</b><span>Mostre o seu projeto a alguém<small>${esc(projeto.titulo)}</small></span></a>`);
+    }
+  }
   if ((await itensDeTreino(t)).length) {
     tarefas.push(`<a class="tarefa ${cor}" href="#/trilha/${esc(t.id)}/treino"><b>5'</b><span>Treino rápido, com o que você já viu<small>${esc(t.titulo)}</small></span></a>`);
   }

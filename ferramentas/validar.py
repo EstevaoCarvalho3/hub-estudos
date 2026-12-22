@@ -60,6 +60,9 @@ for trilha in json.loads((CONTEUDO / 'catalogo.json').read_text(encoding='utf-8'
         for ref in d.get('antes', []) + puxados:
             if ref not in praticas:
                 erros.append(f"{trilha['id']}/{nome}: referência inexistente {ref}")
+    anunciado = re.search(r'(\d+) exercícios', trilha.get('resumo', ''))
+    if anunciado and int(anunciado[1]) != questoes + len(praticas):
+        erros.append(f"{trilha['id']}: o resumo do catálogo diz {anunciado[1]} exercícios, mas são {questoes + len(praticas)}")
     print(f"{trilha['id']}: {questoes} questões, {len(praticas)} práticas")
 
 print('PROBLEMAS:' if erros else 'Tudo certo.', *erros, sep='\n')
