@@ -1,3 +1,5 @@
+Sem medir pressão, temperatura, nível e vazão, ninguém sabe se um duto está seguro.
+
 Cobre o item 3 do edital. Em 2023 caíram 2 questões: identificar um medidor de vazão pela figura e o tipo de termopar.
 
 ### Pressão
@@ -53,6 +55,8 @@ Medição direta: visor de vidro, régua, boia. Medição indireta: pressão dif
 ```latex
 Q = A \cdot v \qquad \text{placa de orifício: } Q \propto \sqrt{\Delta p}
 ```
+
+**Q** é a vazão, **A** a área do tubo, **v** a velocidade e **Δp** a diferença de pressão. Perda de carga é a energia que o fluido perde no caminho, vista como queda de pressão.
 
 | Medidor | Princípio | Destaque |
 | --- | --- | --- |

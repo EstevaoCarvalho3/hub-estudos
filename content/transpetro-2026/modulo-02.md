@@ -1,3 +1,5 @@
+É a eletrônica que está no carregador do celular, na lâmpada de LED e no no-break.
+
 Este módulo cobre os itens 2.1, 2.2, 2.3 e 2.5 do edital e valeu 5 questões em 2023. A prova pediu polarização de transistor, amplificador operacional e reconhecimento de esquemas.
 
 ### Diodos e retificadores
@@ -32,6 +34,8 @@ pergunta: Resistor | (12-2*n)/0.02 | {12-2*n} ÷ 0,02 = {(12-2*n)/0.02} Ω | Ω
 ```latex
 I_E = I_C + I_B \qquad I_C = \beta I_B \qquad V_{BE} \approx 0{,}7\ \text{V}
 ```
+
+**B** é a base, **C** o coletor e **E** o emissor. **β** é o ganho: quantas vezes a corrente do coletor é maior que a da base.
 
 | Região | Junção BE | Junção BC | Uso |
 | --- | --- | --- | --- |
@@ -82,6 +86,8 @@ Comparação rápida: o TJB é controlado por corrente e o MOSFET por tensão. E
 ### Amplificador operacional ideal
 
 Use duas regras na realimentação negativa: tensão igual nas duas entradas e corrente zero nas entradas.
+
+**Ve** é a entrada e **Vs**, a saída. **Rf** é o resistor que traz a saída de volta. **Ri** é o resistor por onde o sinal entra.
 
 | Circuito | Saída | Observação |
 | --- | --- | --- |

@@ -1,3 +1,5 @@
+É o que mantém o ar-condicionado na temperatura certa e uma fábrica funcionando sozinha.
+
 Este módulo cobre os itens 4.1 a 4.4 do edital e valeu 3 questões em 2023: tempo de varredura, diagnóstico de PID e razão de amortecimento.
 
 ### Malha aberta e malha fechada
@@ -35,6 +37,8 @@ confira: Separei quem mede de quem age
 ```latex
 u(t) = K_p e(t) + K_i \int e(t)\,dt + K_d \frac{de(t)}{dt}
 ```
+
+**u** é a saída do controlador e **e** é o erro. Kp, Ki e Kd são os pesos de cada ação.
 
 | Ação | Olha para | Efeito | Risco se exagerada |
 | --- | --- | --- | --- |
@@ -74,6 +78,8 @@ Segunda ordem:
 ```latex
 G(s) = \frac{\omega_n^2}{s^2 + 2\zeta\omega_n s + \omega_n^2} \qquad s = -\zeta\omega_n \pm j\omega_n\sqrt{1-\zeta^2}
 ```
+
+**ω_n** é a frequência natural e **ζ**, o amortecimento: quanto maior, menos o sistema balança. Os valores de s são os polos: eles dizem como o sistema responde.
 
 Para polos complexos s = −σ ± jωd, valem ωn = √(σ² + ωd²) e ζ = σ/ωn.
 

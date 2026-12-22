@@ -1,3 +1,5 @@
+Ler e escrever bem ajuda na prova, no e-mail e na entrevista.
+
 São 10 questões, e zerar elimina. Na prova de 2023, todas partiram de um texto único ou de frases sobre o mesmo tema. Os itens do edital estão abaixo.
 
 ### Compreensão de texto

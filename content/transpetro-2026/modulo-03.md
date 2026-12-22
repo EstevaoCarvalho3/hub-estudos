@@ -1,3 +1,5 @@
+É a lógica de 0 e 1 que decide se a porta do elevador abre ou se um alarme toca.
+
 Este módulo cobre os itens 2.4 e 2.6 do edital e valeu 3 questões em 2023: Karnaugh, circuito lógico a partir de uma especificação e sequência de flip-flops.
 
 ### Bases numéricas
@@ -33,6 +35,8 @@ pergunta: Hexadecimal {h}F | 16*h+15 | {h} × 16 + 15 = {16*h+15}
 ```
 
 ### Portas lógicas
+
+Aqui, · é E, + é OU e ' é NÃO.
 
 | Porta | Expressão | Saída 1 quando |
 | --- | --- | --- |

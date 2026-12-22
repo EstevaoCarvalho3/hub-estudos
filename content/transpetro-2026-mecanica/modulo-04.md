@@ -1,3 +1,5 @@
+Serve para saber se um gancho, uma viga ou uma mola aguenta a carga antes de quebrar.
+
 Cobre o item 7 do edital. Em 2023 foram 3 questões: deformação específica, ponto de maior tensão numa viga e rigidez de mola.
 
 ### Tensão e deformação
@@ -5,6 +7,8 @@ Cobre o item 7 do edital. Em 2023 foram 3 questões: deformação específica, p
 ```latex
 \sigma = \frac{F}{A} \qquad \tau = \frac{V}{A} \qquad \varepsilon = \frac{\Delta L}{L} \qquad \sigma = E\,\varepsilon \qquad \Delta L = \frac{F L}{E A}
 ```
+
+**F** é a força, **A** a área da seção, **V** a força cortante, **L** o comprimento inicial e **ΔL** quanto a peça alongou.
 
 | Grandeza | Unidade | Observação |
 | --- | --- | --- |
@@ -42,7 +46,7 @@ pergunta: Coeficiente de segurança | 250/t | 250 ÷ {t} = {250/t} | vezes
 
 ### Diagrama tensão-deformação
 
-1. **Regime elástico:** a deformação desaparece quando a carga é retirada. Vale a Lei de Hooke até o limite de proporcionalidade.
+1. **Regime elástico:** a deformação desaparece quando a carga é retirada. Vale a Lei de Hooke (σ = E·ε) até o limite de proporcionalidade.
 2. **Escoamento:** o material deforma sem aumento significativo de carga. Quando não há patamar visível, usa-se o limite convencional de 0,2%.
 3. **Encruamento:** a tensão volta a subir até o limite de resistência (máximo do gráfico).
 4. **Estricção e ruptura:** a seção afina localmente até romper.
@@ -67,6 +71,8 @@ item: Aço de baixo carbono | Dúctil | Escoa e afina antes de romper.
 \sigma = \frac{M\,c}{I} \qquad I_{retângulo} = \frac{b\,h^3}{12} \qquad I_{círculo} = \frac{\pi d^4}{64}
 ```
 
+**M** é o momento fletor, o esforço que dobra a viga. **c** é a distância até a linha neutra, a linha no meio que não estica nem encolhe. **I** é o momento de inércia da seção, **b** a base, **h** a altura e **d** o diâmetro.
+
 A maior tensão de flexão ocorre na seção de **maior momento fletor**, nas **fibras mais afastadas** da linha neutra. Na linha neutra a tensão normal é zero. De um lado a fibra é tracionada; do outro, comprimida.
 
 | Viga | Momento máximo |
@@ -82,6 +88,8 @@ Como I depende de h³, uma viga retangular é muito mais rígida "em pé" do que
 ```latex
 \tau_{máx} = \frac{T\,r}{J} = \frac{16\,T}{\pi d^3} \qquad J_{eixo\ maciço} = \frac{\pi d^4}{32}
 ```
+
+**T** é o torque, **r** o raio, **d** o diâmetro e **J** o momento polar de inércia, que mede a resistência da seção a torcer.
 
 Dobrar o diâmetro de um eixo maciço reduz a tensão de torção 8 vezes.
 

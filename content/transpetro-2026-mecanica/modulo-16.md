@@ -1,3 +1,5 @@
+Estas contas aparecem no desconto da loja, no juro do cartão e na divisão da conta do bar.
+
 São 10 questões, e zerar elimina. Em 2023, a prova misturou proporção, sistema de equações, desvio padrão, juros compostos e geometria, com problemas curtos.
 
 ### Conjuntos e proporção
@@ -56,6 +58,8 @@ pergunta: Preço da caneta | y | {x+y} − {x} = R$ {y}
 ```latex
 P_n = n! \qquad A_{n,p} = \frac{n!}{(n-p)!} \qquad C_{n,p} = \frac{n!}{p!\,(n-p)!}
 ```
+
+**n** é o total de elementos e **p**, quantos você escolhe. O ! é o fatorial: 4! = 4 × 3 × 2 × 1.
 
 A ordem importa? Se sim, arranjo. Se não, combinação.
 
@@ -124,6 +128,8 @@ pergunta: Amplitude | 7 | {a+7} − {a} = 7
 ```latex
 J = C\,i\,t \qquad M = C(1 + i\,t) \qquad M_{comp} = C(1 + i)^t
 ```
+
+**C** é o capital (o valor inicial), **i** a taxa, **t** o tempo, **J** os juros e **M** o montante (o valor final).
 
 Exemplo: R$ 2.000 a 5% ao mês por 2 meses. Simples: M = 2.200. Compostos: M = 2.205.
 

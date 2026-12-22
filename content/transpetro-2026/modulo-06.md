@@ -1,3 +1,5 @@
+Com isto, você abre o desenho de uma planta industrial e sabe o que cada símbolo faz.
+
 Este módulo cobre os itens 5.1 a 5.5 do edital e valeu 3 questões em 2023. A prova pediu pressão hidrostática, símbolos da ISA e tipo de diagrama.
 
 ### Mecânica dos fluidos
@@ -9,6 +11,8 @@ P = \frac{F}{A} \qquad P_{hid} = \rho g h \qquad A_1 v_1 = A_2 v_2
 ```latex
 P_1 + \tfrac{1}{2}\rho v_1^2 + \rho g z_1 = P_2 + \tfrac{1}{2}\rho v_2^2 + \rho g z_2 \qquad Re = \frac{\rho v D}{\mu}
 ```
+
+**P** é a pressão, **F** a força, **A** a área, **ρ** a massa específica, **g** a gravidade, h ou z a altura e **v** a velocidade. **Re** é o número de Reynolds, **D** o diâmetro do tubo e **μ** a viscosidade.
 
 - **Stevin:** a pressão cresce com a profundidade e não depende da área da base.
 - **Pascal:** pressão aplicada a um fluido em repouso transmite-se integralmente.

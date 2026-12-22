@@ -1,3 +1,5 @@
+Com circuitos, você entende por que um disjuntor cai e quanto uma bateria aguenta.
+
 Este módulo cobre os itens 1.1 a 1.8 do edital e valeu 14 questões em 2023. Domine resistência equivalente, análise nodal, Thévenin, fasores e potência.
 
 ### Grandezas e resistência
@@ -11,6 +13,8 @@ V = R \cdot I \qquad P = V I = R I^2 = \frac{V^2}{R} \qquad E = P \cdot t
 ```latex
 R = \frac{\rho L}{A}
 ```
+
+**P** é a potência, **E** a energia e **t** o tempo. **ρ** é a resistividade do material, **L** o comprimento e **A** a área do fio.
 
 Exemplo: um cabo de cobre tem ρ = 0,0172 Ω·mm²/m, 50 m e 2,5 mm². Então R = 0,0172 × 50 / 2,5 = 0,344 Ω. Com 10 A, a queda é de 3,44 V.
 
@@ -113,6 +117,8 @@ v(t) = V_p \,\text{sen}(\omega t + \phi) \qquad \omega = 2\pi f \qquad V_{ef} = 
 X_L = \omega L \qquad X_C = \frac{1}{\omega C} \qquad Z = R + j(X_L - X_C)
 ```
 
+**V_p** é o valor de pico e V_ef, o eficaz: a tensão contínua que aqueceria igual. **f** é a frequência. **X_L** é a oposição do indutor, **X_C** a do capacitor e **Z**, a impedância, junta tudo. O j marca um giro de 90°.
+
 No paralelo, some admitâncias: Y = 1/R + jωC − j/(ωL).
 
 Exemplo: R = 5 Ω, L = 10 mH e C = 300 µF em paralelo, com ω = 1000 rad/s. Y = 0,2 + j0,3 − j0,1 = 0,2 + j0,2 S. Logo Z = 1/Y = 2,5 − j2,5 Ω.
@@ -137,11 +143,15 @@ item: Z = 10 + j10 Ω | Indutiva | A parte imaginária positiva vem do indutor.
 \omega_0 = \frac{1}{\sqrt{LC}} \qquad f_0 = \frac{1}{2\pi\sqrt{LC}} \qquad Q_{série} = \frac{\omega_0 L}{R}
 ```
 
+ω₀ e f₀ são a frequência em que indutor e capacitor se anulam. Q diz quão estreito é o pico em volta dela.
+
 Em ressonância, X\_L = X\_C. O circuito série tem impedância mínima, igual a R. O paralelo ideal tem impedância máxima.
 
 Exemplo: 1 mH em série com dois capacitores de 2 mF em série (C = 1 mF). LC = 10⁻⁶, então ω0 = 1000 rad/s.
 
 ### Potência em CA
+
+**φ** é o ângulo entre a tensão e a corrente. O fator de potência diz quanto da potência aparente vira trabalho.
 
 | Grandeza | Fórmula com valores eficazes | Unidade |
 | --- | --- | --- |
@@ -176,6 +186,8 @@ Exemplo: bateria de 12 V com r = 2 Ω e carga de 4 Ω. I = 12 / 6 = 2 A. Na carg
 ```latex
 x(t) = x(\infty) + [x(0^+) - x(\infty)]\, e^{-t/\tau} \qquad \tau_{RC} = RC \qquad \tau_{RL} = \frac{L}{R}
 ```
+
+**x** é a tensão ou a corrente que muda: **x(0⁺)** é o valor inicial e **x(∞)**, o final. **τ** é a constante de tempo: depois de 1 τ, a mudança já fez cerca de 63% do caminho.
 
 A tensão do capacitor e a corrente do indutor não saltam. Logo após fechar a chave, capacitor descarregado age como curto e indutor sem corrente age como aberto. Depois de cerca de 5τ, vale o regime permanente: capacitor aberto e indutor em curto.
 

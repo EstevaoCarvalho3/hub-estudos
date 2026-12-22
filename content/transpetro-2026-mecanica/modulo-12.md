@@ -1,3 +1,5 @@
+Aqui você entende como uma barra de aço vira parafuso, eixo ou tubo soldado.
+
 Cobre os itens 13 e 20 do edital. Em 2023 caíram 4 questões: velocidade de corte no torno, processo para engrenagens helicoidais, defeito de perfil de solda e simbologia de solda.
 
 ### Conformação mecânica

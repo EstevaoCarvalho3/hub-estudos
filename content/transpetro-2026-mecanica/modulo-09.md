@@ -1,3 +1,5 @@
+O radiador do carro, o motor e a usina a vapor funcionam com as ideias desta aula.
+
 Cobre o item 15 do edital, exceto bombas, que estão no módulo anterior. Em 2023 caíram 4 questões: área de trocador de calor, caldeira no ciclo Rankine, tempos do motor e ciclos Otto e Diesel.
 
 ### Calor e transferência de calor
@@ -5,6 +7,8 @@ Cobre o item 15 do edital, exceto bombas, que estão no módulo anterior. Em 202
 ```latex
 Q = m\,c\,\Delta T \qquad Q_{latente} = m\,L
 ```
+
+**Q** é o calor, **m** a massa, **c** o calor específico e **ΔT** a variação de temperatura. Calor latente é o que muda o estado, como ferver, sem mudar a temperatura. **L** é o calor latente por quilo.
 
 | Mecanismo | Como acontece | Exemplo |
 | --- | --- | --- |
@@ -18,7 +22,7 @@ Q = m\,c\,\Delta T \qquad Q_{latente} = m\,L
 Q = U \cdot A \cdot F \cdot \Delta T_{ml} \qquad \Delta T_{ml} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1 / \Delta T_2)}
 ```
 
-U é o coeficiente global de troca, A a área, F o fator de correção para arranjos que não são contracorrente pura e ΔT_ml a diferença de temperatura média logarítmica.
+**U** é o coeficiente global de troca, **A** a área, **F** o fator de correção para arranjos que não são contracorrente pura e ΔT_ml a diferença de temperatura média logarítmica. ΔT₁ e ΔT₂ são as diferenças entre os dois fluidos em cada ponta do trocador, e ln é o logaritmo natural. Aqui, **Q** é o calor trocado por segundo, em watts.
 
 | Tipo | Destaque |
 | --- | --- |

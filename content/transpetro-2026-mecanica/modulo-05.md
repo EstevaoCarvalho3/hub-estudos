@@ -1,3 +1,5 @@
+A corrente da bicicleta, a correia do carro e o rolamento do ventilador são elementos de máquinas.
+
 Cobre o item 8 do edital. Em 2023 não teve questão isolada, mas nas provas de 2011 e 2018 foi o tema com mais citações: rolamentos, engrenagens e correias.
 
 ### Eixos, árvores e uniões
@@ -52,6 +54,8 @@ item: Mesa giratória, só com carga axial | Axial de esferas | Não serve para 
 i = \frac{n_1}{n_2} = \frac{d_2}{d_1}
 ```
 
+**i** é a relação de transmissão, **n** a rotação e **d** o diâmetro. O número 1 é a polia do motor e o 2, a da máquina.
+
 | Correia | Destaque |
 | --- | --- |
 | Plana | Altas velocidades, pode escorregar |
@@ -66,6 +70,8 @@ Correia em V não deve tocar o fundo do canal. Em conjuntos com várias correias
 ```latex
 m = \frac{d_p}{z} \qquad p = \pi\,m \qquad d_e = m\,(z + 2) \qquad i = \frac{z_2}{z_1} = \frac{n_1}{n_2}
 ```
+
+**m** é o módulo, que dá o tamanho do dente. **z** é o número de dentes, **d_p** o diâmetro primitivo, **d_e** o externo e **p** o passo, a distância entre dentes. O número 1 é a engrenagem que move e o 2, a movida.
 
 | Tipo | Eixos | Destaque |
 | --- | --- | --- |

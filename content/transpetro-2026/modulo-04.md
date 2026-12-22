@@ -1,3 +1,5 @@
+Quem mede errado decide errado: é a medida que avisa se um tanque vai transbordar.
+
 Este módulo cobre os itens 3.1, 3.2, 3.3 e 6.1 do edital e valeu 4 questões em 2023. Saiba conversões de unidade, o princípio de cada medidor e o vocabulário da metrologia.
 
 ### Sistema Internacional
@@ -138,6 +140,8 @@ O padrão de campo usa 4 mA em 0% e 20 mA em 100%. O zero vivo permite detectar 
 ```latex
 I = 4 + 16 \cdot \frac{PV - LRV}{URV - LRV}
 ```
+
+**PV** é o valor medido. **LRV** é o começo da faixa e **URV**, o fim.
 
 Exemplo: faixa de 0 a 10 bar e 7,5 bar medidos. I = 4 + 16 × 0,75 = 16 mA. Em um resistor de 250 Ω, o sinal vira 1 a 5 V.
 

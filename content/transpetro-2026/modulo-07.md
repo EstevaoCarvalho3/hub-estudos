@@ -1,3 +1,5 @@
+É como os sensores e os computadores de uma fábrica conversam.
+
 Este módulo cobre os itens 6.2 e 6.3 do edital e valeu 3 questões em 2023. A prova pediu identificar Profibus pelas variantes DP e PA, escolher topologia e contar enlaces de malha.
 
 ### Topologias

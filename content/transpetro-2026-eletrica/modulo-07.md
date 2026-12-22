@@ -1,9 +1,11 @@
+Estas regras evitam choque no chuveiro e fio quente dentro da parede.
+
 Este módulo cobre os itens 8 e 10.1 do edital e valeu 7 questões em 2023. A banca cobra esquemas de aterramento, queda de tensão e trechos da NBR 5410.
 
 ### NBR 5410 em pontos
 
 - Vale para instalações de baixa tensão: até 1.000 V em CA e 1.500 V em CC.
-- Proteção contra choque tem duas frentes: contato direto (isolação, barreiras, invólucros) e contato indireto (seccionamento automático e equipotencialização). As duas são obrigatórias.
+- Proteção contra choque tem duas frentes. Contato direto é tocar no fio energizado: evita-se com isolação, barreiras e invólucros. Contato indireto é tocar em uma carcaça que ficou energizada por defeito: evita-se com seccionamento automático e equipotencialização. As duas são obrigatórias.
 - Condutores que escoam corrente de falta, como o de proteção, precisam suportá-la sem aquecimento excessivo.
 - A instalação deve permitir seccionamento para manutenção, e reformas exigem nova inspeção.
 - O DR de 30 mA é obrigatório em áreas molhadas, tomadas externas e cozinhas, lavanderias e garagens.
@@ -11,6 +13,8 @@ Este módulo cobre os itens 8 e 10.1 do edital e valeu 7 questões em 2023. A ba
 - Cores: neutro azul-claro; proteção (PE) verde-amarela ou verde.
 
 ### Esquemas de aterramento
+
+Massa é a parte metálica que não deveria ter tensão, como a carcaça da geladeira. A primeira letra fala da fonte: **T** é aterrada, **I** é isolada. A segunda fala das massas: **T** é aterrada em eletrodo próprio, **N** é ligada ao aterramento da fonte. Depois, **S** é separado e **C** é combinado.
 
 | Esquema | Como é | Corrente de falta | Proteção típica |
 | --- | --- | --- | --- |
@@ -102,11 +106,11 @@ As redes de distribuição primária de 13,8 kV usam a classe de 15 kV. Os compo
 | 3 | Danos físicos e risco à vida: SPDA externo |
 | 4 | Sistemas elétricos e eletrônicos: medidas de proteção contra surtos (MPS) |
 
-O SPDA externo tem captação, descidas e aterramento. Os métodos de captação são ângulo de proteção (Franklin), esfera rolante e malha (gaiola de Faraday). Os níveis de proteção vão de I (mais rigoroso) a IV.
+SPDA é o sistema de proteção contra descargas atmosféricas, o para-raios do prédio. O SPDA externo tem captação, descidas e aterramento. Os métodos de captação são ângulo de proteção (Franklin), esfera rolante e malha (gaiola de Faraday). Os níveis de proteção vão de I (mais rigoroso) a IV.
 
 ### Armadilhas de prova
 
-- Achar que o esquema TN dispensa o DR.
+- Achar que o esquema TN-S dispensa o DR.
 - Usar a tubulação de água como eletrodo de aterramento.
 - Calcular a queda de tensão com a potência em vez da corrente.
 
@@ -122,7 +126,7 @@ campo: Condutores | Seção e cores
 campo: Queda de tensão | Que conta fazer?
 modelo: Há DR de 30 mA nas tomadas da cozinha.
 modelo: Tomadas com pelo menos 2,5 mm². Neutro azul-claro e PE verde-amarelo ou verde.
-modelo: Queda em volts ÷ 220 × 100. Deve ficar em até 4%.
+modelo: A queda em volts ÷ 220 × 100 fica em até 4%?
 confira: Cada item pode ser respondido com sim ou não
 confira: Usei um número da aula
 ```

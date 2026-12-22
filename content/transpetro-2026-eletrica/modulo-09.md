@@ -1,3 +1,5 @@
+Estas regras existem para quem mexe com eletricidade voltar para casa inteiro.
+
 Este módulo cobre os itens 6 e 10 do edital e valeu 3 questões em 2023. São questões de definição: leia o texto da NR-10 pelo menos uma vez.
 
 ### Perigo e risco
@@ -24,12 +26,12 @@ D) liberações verbais dadas pelo encarregado
 
 ### Desenergização, nesta ordem
 
-1. Seccionamento.
-2. Impedimento de reenergização.
-3. Constatação da ausência de tensão.
-4. Instalação de aterramento temporário com equipotencialização.
-5. Proteção dos elementos energizados na zona controlada.
-6. Instalação da sinalização de impedimento de reenergização.
+1. Seccionamento: separar o circuito da fonte.
+2. Impedimento de reenergização: travar, por exemplo com cadeado, para ninguém religar.
+3. Constatação da ausência de tensão: medir para confirmar.
+4. Instalação de aterramento temporário com equipotencialização: ligar os condutores entre si e à terra.
+5. Proteção dos elementos energizados na zona controlada: cobrir ou isolar o que continua ligado por perto.
+6. Instalação da sinalização de impedimento de reenergização: avisar que não pode religar.
 
 ```questao
 Na desenergização pela NR-10, depois do seccionamento e do impedimento de reenergização, o próximo passo é

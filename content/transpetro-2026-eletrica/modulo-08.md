@@ -1,13 +1,17 @@
+É o que faz um forno manter a temperatura e uma máquina parar quando o sensor manda.
+
 Este módulo cobre o item 9 do edital e valeu 6 questões em 2023: amplificador operacional, lógica, PID, entrada de CLP, ganho crítico e função de transferência.
 
 ### Eletrônica analógica básica
 
 - **Diodo de silício:** conduz a partir de cerca de 0,7 V em polarização direta.
 - **Transistor como chave:** em corte, não conduz; em saturação, VCE ≈ 0,2 V.
-- **Amplificador operacional ideal com realimentação negativa:** as duas entradas têm a mesma tensão e não recebem corrente.
-- **Comparador (sem realimentação negativa):** a saída satura positiva se V+ > V− e negativa se V+ < V−.
+- **Amplificador operacional ideal com realimentação negativa:** as duas entradas têm a mesma tensão (curto virtual) e não recebem corrente. Realimentar é ligar a saída de volta à entrada.
+- **Comparador (sem realimentação negativa):** V+ é a entrada não inversora e V−, a inversora. A saída satura positiva se V+ > V− e negativa se V+ < V−.
 
 Exemplo de comparador: referência de 4 V na entrada inversora e sinal Vi na não inversora. A saída é negativa quando Vi for menor que 4 V.
+
+Ganho é quantas vezes a saída é maior que a entrada. **Rf** é o resistor entre a saída e a entrada inversora. **Ri** é o outro resistor ligado à entrada inversora.
 
 | Circuito com amp-op | Ganho |
 | --- | --- |
@@ -30,11 +34,13 @@ D) 5 V
 (A \cdot B)' = A' + B' \qquad (A + B)' = A' \cdot B' \qquad A + A'B = A + B
 ```
 
+Aqui, · é E, + é OU e ' é NÃO. NAND é o E com a saída invertida, e NOR é o OU com a saída invertida. Só com NAND, ou só com NOR, dá para montar qualquer circuito.
+
 Para ler um diagrama lógico, escreva a saída de cada porta, da entrada para a saída, e só então simplifique. NAND e NOR são portas universais.
 
 ### Entrada digital de CLP com pull-up
 
-O resistor de pull-up forma um divisor com a resistência interna da entrada. Ele precisa ser pequeno o bastante para garantir nível alto e grande o bastante para não aquecer com a chave fechada.
+CLP é o controlador lógico programável, o computador que comanda máquinas. O resistor de pull-up liga a entrada do CLP ao positivo da fonte, e a chave liga a entrada ao 0 V. Com a chave aberta, a entrada fica em nível alto. Com a chave fechada, toda a tensão da fonte cai no resistor. Com a chave aberta, o resistor forma um divisor com a resistência interna da entrada. Ele precisa ser pequeno o bastante para garantir nível alto e grande o bastante para não aquecer com a chave fechada.
 
 Exemplo: 12 V, entrada com 4 kΩ, nível alto a partir de 9 V e no máximo 0,2 W no resistor.
 
@@ -59,11 +65,13 @@ D) ler entradas e atualizar saídas, sem executar o programa
 
 ### Controle em malha fechada
 
+O controle compara o valor medido com o desejado, o setpoint. A diferença é o erro. O PID soma três correções: proporcional (P), integral (I) e derivativa (D). Sobressinal é passar do valor desejado antes de voltar.
+
 | Ação do PID | Efeito | Sintoma quando falta |
 | --- | --- | --- |
 | Proporcional | Resposta à diferença atual | Resposta lenta |
 | Integral | Elimina o erro em regime | Variável nunca chega ao setpoint |
-| Derivativa | Antecipa pela tendência | Recuperação lenta de distúrbios e sobressinal |
+| Derivativa | Antecipa pela tendência | Sobressinal maior e mais oscilação |
 
 Na prova de 2023, um forno que nunca chegava ao setpoint e se recuperava devagar teve gabarito "proporcional e integral".
 

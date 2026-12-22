@@ -1,3 +1,5 @@
+Escolher o instrumento errado pode queimar o aparelho ou machucar quem mede.
+
 Este módulo cobre o item 7 do edital e valeu 4 questões em 2023. A banca pergunta qual instrumento serve para qual ensaio.
 
 ### Instrumentos
@@ -40,14 +42,16 @@ item: A corrente de um cabo sem abrir o circuito | Alicate amperímetro | Abraç
 
 ### Transformadores de instrumento
 
-- **TC:** reproduz a corrente do primário no secundário, isolado e em proporção conhecida, em geral 5 A ou 1 A. Nunca abra o secundário com o primário energizado: surge tensão perigosa.
-- **TP:** reproduz a tensão, em geral 115 V no secundário. Nunca coloque o secundário em curto.
+- **TC (transformador de corrente):** reproduz a corrente do primário no secundário, isolado e em proporção conhecida, em geral 5 A ou 1 A. Nunca abra o secundário com o primário energizado: surge tensão perigosa.
+- **TP (transformador de potencial):** reproduz a tensão, em geral 115 V no secundário. Nunca coloque o secundário em curto.
 
 ### Grandezas e SI
 
 Unidades de base: metro, quilograma, segundo, ampere, kelvin, mol e candela. Derivadas elétricas: volt, ohm, watt, joule, coulomb, farad, henry, tesla e weber. Símbolos não têm plural nem ponto.
 
 ### Retificadores
+
+Retificador transforma corrente alternada em contínua. Inversor faz o contrário. **Vp** é a tensão de pico, **Vef** a eficaz e **VL** a de linha.
 
 | Retificador | Tensão média ideal |
 | --- | --- |

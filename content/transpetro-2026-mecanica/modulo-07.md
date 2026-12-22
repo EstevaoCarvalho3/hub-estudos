@@ -1,3 +1,5 @@
+Sem o óleo certo, um motor pode travar em minutos.
+
 Cobre o item 10 do edital. Em 2023 caíram 2 questões, ambas de classificação: categoria API de óleo diesel e lubrificante AGMA para engrenagens. Lubrificação aparece em todas as provas de Mecânica da Transpetro.
 
 ### Funções e regimes

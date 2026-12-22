@@ -1,3 +1,5 @@
+É o que explica por que uma chave mais longa solta um parafuso preso.
+
 Cobre o item 6 do edital. Foi o tema mais cobrado em 2023, com 5 questões: alavancas, energia de um carrinho, torque, aceleração angular e equilíbrio de cabos.
 
 ### Estática
@@ -14,11 +16,11 @@ O braço d é a distância **perpendicular** entre a linha de ação da força e
 | --- | --- | --- | --- |
 | Interfixa | Apoio | Gangorra, alicate | Depende dos braços |
 | Inter-resistente | Carga | Carrinho de mão, quebra-nozes | Sempre reduz a força |
-| Interpotente | Força | Pinça, braço humano | Sempre aumenta a força, mas ganha deslocamento |
+| Interpotente | Força | Pinça, braço humano | Exige força maior que a carga, mas ganha deslocamento |
 
 Na alavanca, F × braço da força = P × braço da carga. Quanto maior o braço da força, menor a força necessária.
 
-Em polias, cada polia móvel divide a força por 2: com n polias móveis, F = P/2ⁿ.
+Quando cada polia móvel fica presa ao cabo da anterior, cada uma divide a força por 2: com n polias móveis, F = P/2ⁿ. Se as n polias móveis ficam no mesmo bloco, F = P/(2n).
 
 ```questao
 Uma barra apoiada no meio tem uma carga de 600 N a 0,5 m do apoio. A força para equilibrá-la, aplicada do outro lado a 1,5 m do apoio, é de
@@ -54,6 +56,8 @@ No movimento circular:
 \omega = \frac{2\pi n}{60} \qquad v = \omega\, r \qquad a_t = \alpha\, r \qquad a_c = \frac{v^2}{r} = \omega^2 r
 ```
 
+**v** é a velocidade, **a** a aceleração, **t** o tempo e **s** a posição. O zero indica o começo. No giro, **n** é a rotação em rpm, **ω** a velocidade angular em rad/s, **α** a aceleração angular e **r** o raio. **a_t** é a aceleração ao longo da curva e a_c, a que aponta para o centro.
+
 Exemplo: um carro acelera a 0,5 m/s² e a roda tem raio de 0,25 m. A aceleração angular da roda é α = a/r = 0,5/0,25 = 2 rad/s². Atenção: a prova pode dar o **diâmetro**; divida por 2 antes.
 
 ### Dinâmica, trabalho e energia
@@ -65,6 +69,8 @@ F = m\,a \qquad P = m\,g \qquad F_{at} = \mu N \qquad W = F\,d\cos\theta
 ```latex
 E_c = \frac{m v^2}{2} \qquad E_p = m\,g\,h \qquad \text{Potência} = \frac{W}{t} = F\,v = T\,\omega
 ```
+
+**m** é a massa, **g** a gravidade e **h** a altura. **μ** é o coeficiente de atrito e **N**, a força que aperta as superfícies. **W** é o trabalho, **d** a distância e **θ** o ângulo entre a força e o movimento. **T** é o torque: força vezes braço, em N·m.
 
 O trabalho da força resultante é igual à variação da energia cinética. Exemplo: um carrinho de 100 kg parte do repouso puxado por 50 N, sem atrito, por 4 m. W = 50 × 4 = 200 J = 100 × v²/2, então v = 2 m/s = 7,2 km/h. Para passar de m/s para km/h, multiplique por 3,6.
 

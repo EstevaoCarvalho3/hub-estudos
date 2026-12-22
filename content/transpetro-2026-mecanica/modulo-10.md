@@ -1,3 +1,5 @@
+Explica por que a faca corta, a panela não enferruja e a engrenagem não quebra.
+
 Cobre os itens 16, 17 e 22 do edital. Em 2023 caíram 2 questões (diagramas tensão-deformação e nomenclatura AISI), mas materiais e tratamentos térmicos estão entre os temas mais citados nas provas de 2011 e 2018.
 
 ### Diagrama ferro-carbono
@@ -10,6 +12,8 @@ Cobre os itens 16, 17 e 22 do edital. Em 2023 caíram 2 questões (diagramas ten
 | Abaixo de 0,77% | Hipoeutetoide: ferrita e perlita |
 | Acima de 0,77% | Hipereutetoide: perlita e cementita |
 
+CCC e CFC são dois jeitos de os átomos se arrumarem: cúbica de corpo centrado e cúbica de face centrada.
+
 | Constituinte | O que é | Propriedade |
 | --- | --- | --- |
 | Ferrita (α) | Ferro com pouquíssimo carbono, estrutura CCC | Mole e dúctil |
@@ -18,9 +22,11 @@ Cobre os itens 16, 17 e 22 do edital. Em 2023 caíram 2 questões (diagramas ten
 | Perlita | Lamelas de ferrita e cementita | Resistência intermediária |
 | Martensita | Formada no resfriamento rápido da austenita | A mais dura; frágil sem revenimento |
 
-A transformação eutetoide ocorre a 727 °C.
+A transformação eutetoide ocorre a 727 °C: no resfriamento lento, a austenita vira perlita.
 
 ### Tratamentos térmicos
+
+Tenacidade é a capacidade de absorver energia antes de quebrar. É o contrário de fragilidade.
 
 | Tratamento | Como | Para quê |
 | --- | --- | --- |

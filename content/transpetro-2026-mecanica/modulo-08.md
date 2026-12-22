@@ -1,3 +1,5 @@
+É o que levanta a caçamba do caminhão e empurra óleo por quilômetros de duto.
+
 Cobre o item 14 e a parte de bombas do item 15 do edital. Em 2023 caíram 2 questões: válvulas que regulam e bloqueiam, e escorva de bomba centrífuga. Na prova de Projeto, Construção e Montagem, hidráulica foi um dos temas mais frequentes.
 
 ### Hidráulica: força, velocidade e potência
@@ -43,8 +45,8 @@ O ar comprimido passa por compressor, resfriador, secador, reservatório e, ante
 | Deslocamento positivo (engrenagens, parafusos, pistão, diafragma) | Desloca um volume fixo por ciclo | Nunca operar com a descarga fechada; precisa de válvula de alívio |
 
 - **Escorva:** encher a carcaça e a sucção com o líquido para retirar o ar antes da partida.
-- **Cavitação:** a pressão na sucção cai abaixo da pressão de vapor, formam-se bolhas que implodem no rotor. Causa ruído de "cascalho", vibração e erosão. Evita-se garantindo NPSH disponível maior que o NPSH requerido.
-- **Leis de afinidade** (mesma bomba, mudando a rotação): Q ∝ n, H ∝ n², P ∝ n³.
+- **Cavitação:** a pressão na sucção cai abaixo da pressão de vapor, formam-se bolhas que implodem no rotor. Causa ruído de "cascalho", vibração e erosão. NPSH é a folga de pressão na sucção, em metros de líquido. O disponível vem da instalação; o requerido, da bomba. Para evitar a cavitação, o disponível deve ser maior.
+- **Leis de afinidade** (mesma bomba, mudando a rotação): Q ∝ n, H ∝ n², P ∝ n³. O sinal ∝ quer dizer "proporcional a". Q é a vazão, H a altura, P a potência e n a rotação.
 - **Associação:** em série, somam-se as alturas; em paralelo, as vazões.
 - **Vedação do eixo:** gaxeta precisa gotejar um pouco para se refrigerar; selo mecânico não deve vazar.
 

@@ -1,6 +1,10 @@
+O desenho é o que faz a peça sair igual, mesmo feita por quem nunca falou com o projetista.
+
 Cobre os itens 11 e 18 do edital. Em 2023 caíram 3 questões: tolerância de batimento, leitura de um desenho de conjunto com rugosidade e eixos da perspectiva isométrica.
 
 ### Projeções ortogonais
+
+Projeção ortogonal é desenhar a peça vista de frente, de cima e de lado. O diedro é a regra que diz onde cada vista fica na folha.
 
 | | 1º diedro | 3º diedro |
 | --- | --- | --- |
@@ -36,8 +40,8 @@ item: Linha de cota | Contínua estreita | Também serve para hachuras.
 ### Cortes e cotagem
 
 - **Corte total** atravessa a peça inteira; **meio-corte** é usado em peças simétricas e mostra metade em vista e metade em corte; **corte parcial** mostra só um detalhe.
-- Hachuras a 45°. Eixos, parafusos, pinos, chavetas e **nervuras** não são hachurados quando cortados no sentido longitudinal.
-- Cotas em milímetros, sem escrever a unidade. Símbolos: ⌀ diâmetro, R raio, □ quadrado, SR raio esférico.
+- Hachuras são os riscos que marcam a parte cortada, em geral a 45°. Eixos, parafusos, pinos, chavetas e **nervuras** não são hachurados quando cortados no sentido longitudinal.
+- Cota é a medida escrita no desenho. Vem em milímetros, sem escrever a unidade. Símbolos: ⌀ diâmetro, R raio, □ quadrado, SR raio esférico.
 - Não repita cotas e não cote em linha tracejada.
 - Escala 1:2 reduz à metade; 2:1 amplia ao dobro. A cota sempre mostra a medida **real**.
 

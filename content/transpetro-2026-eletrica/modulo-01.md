@@ -1,3 +1,5 @@
+Com estas contas você descobre se um fio, um resistor ou uma bateria aguenta o que vai ser ligado nele.
+
 Este módulo cobre o item 2 do edital e valeu 7 questões em 2023. Domine Ohm, Kirchhoff, Thévenin, fasores e os valores médio, eficaz e de pico.
 
 ### Corrente contínua
@@ -6,12 +8,14 @@ Este módulo cobre o item 2 do edital e valeu 7 questões em 2023. Domine Ohm, K
 V = R I \qquad P = V I = R I^2 = \frac{V^2}{R} \qquad R = \frac{\rho L}{A}
 ```
 
+**V** é a tensão (volts), **I** a corrente (ampères), **R** a resistência (ohms) e **P** a potência (watts). Na última fórmula, **ρ** é a resistividade do material, **L** o comprimento e **A** a área do fio.
+
 - **Série:** resistências somam e a corrente é a mesma.
 - **Paralelo:** a tensão é a mesma e 1/Req = Σ 1/R. Dois resistores: R1·R2/(R1 + R2).
-- **Lei dos Nós:** a soma das correntes que saem de um nó é zero.
+- **Lei dos Nós:** a soma das correntes que entram em um nó é igual à soma das que saem.
 - **Lei das Malhas:** a soma das tensões em um laço fechado é zero.
 
-Exemplo nodal: fonte de 100 V ligada ao nó por 10 Ω, com dois resistores de 10 Ω do nó ao terra. (100 − V)/10 = 2V/10, então V = 33,3 V.
+Exemplo nodal: fonte de 100 V ligada ao nó por 10 Ω, com dois resistores de 10 Ω do nó ao terra. **V** é a tensão do nó. Entra (100 − V)/10 e saem duas correntes de V/10. Então (100 − V)/10 = 2V/10, ou seja, 100 − V = 2V e V = 33,3 V.
 
 ```questao
 Dois resistores de 6 Ω em paralelo estão em série com um de 2 Ω, sob 10 V CC. A corrente total é
@@ -38,6 +42,8 @@ pergunta: Corrente da fonte | i | {(r/2+s)*i} ÷ {r/2+s} = {i} A
 
 ### Thévenin, Norton e fonte real
 
+Thévenin troca um circuito inteiro por uma fonte (Vth) em série com um resistor (Rth). Assim fica fácil achar a corrente em qualquer carga RL.
+
 1. Retire a carga e calcule a tensão em aberto: é Vth.
 2. Anule as fontes independentes: tensão vira curto e corrente vira aberto.
 3. Calcule a resistência vista dos terminais: é Rth.
@@ -52,6 +58,8 @@ Exemplo de resistência interna: uma bateria marca 11,2 V com 2 A e 10,8 V com 3
 ```latex
 V_{ef} = \frac{V_p}{\sqrt{2}} \qquad V_{pp} = 2V_p \qquad V_{med,\,meia\ onda} = \frac{V_p}{\pi} \qquad V_{med,\,onda\ completa} = \frac{2V_p}{\pi}
 ```
+
+**Vp** é o pico e Vpp vai de um pico ao outro. **Vef** é o valor eficaz: a tensão contínua que aqueceria igual. **Vmed** é a média da onda retificada.
 
 Exemplo: pico de 212 V dá eficaz de 212/1,414 ≈ 150 V. A rede de 127 V eficazes tem pico de cerca de 180 V.
 
@@ -70,6 +78,8 @@ D) 254 V
 X_L = \omega L \qquad X_C = \frac{1}{\omega C} \qquad Z = R + j(X_L - X_C) \qquad \omega = 2\pi f
 ```
 
+**Z** é a impedância, a oposição total à corrente. **XL** é a parte do indutor L e **XC**, a do capacitor C. **f** é a frequência, e j marca um giro de 90°. Fasor é uma seta que representa a onda: o tamanho é o pico e a direção é o ângulo.
+
 Some senoides de mesma frequência somando fasores. Exemplo: 30 sen(ωt) + 40 sen(ωt + 90°) tem pico de √(30² + 40²) = 50 V.
 
 No divisor RC, a saída no capacitor é Vo = Vi·XC/√(R² + XC²). Exemplo: R = 1 kΩ, XC = 1 kΩ e Vi = 10 V de pico dão Vo ≈ 7,07 V.
@@ -81,6 +91,8 @@ No indutor, a corrente atrasa 90° da tensão. No capacitor, adianta 90°. Em re
 ```latex
 \tau_{RC} = RC \qquad \tau_{RL} = \frac{L}{R} \qquad x(t) = x(\infty) + [x(0^+) - x(\infty)]\,e^{-t/\tau}
 ```
+
+**τ** é a constante de tempo: depois de 1 τ, a mudança já fez cerca de 63% do caminho. **x(0⁺)** é o valor inicial e **x(∞)**, o final.
 
 No domínio de Laplace, R vira R, L vira sL e C vira 1/(sC). Para um RLC série com saída na corrente:
 

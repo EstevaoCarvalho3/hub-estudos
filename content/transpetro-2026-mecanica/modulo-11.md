@@ -1,3 +1,5 @@
+É como se descobre uma trinca antes de a peça quebrar em uso.
+
 Cobre o item 21 do edital. Em 2023 caíram 4 questões: fluência, estricção, correlação da dureza Brinell com a resistência e penetrador Vickers.
 
 ### Ensaio de tração
@@ -7,6 +9,8 @@ O corpo de prova padronizado é puxado até romper. Dele saem:
 ```latex
 \text{alongamento} = \frac{L_f - L_0}{L_0} \times 100\% \qquad \text{estricção} = \frac{A_0 - A_f}{A_0} \times 100\%
 ```
+
+**L** é o comprimento e **A**, a área da seção. O zero indica o valor inicial e o f, o final.
 
 | Propriedade | O que mede |
 | --- | --- |
@@ -40,6 +44,8 @@ pergunta: Estricção | a | (100 − {100-a}) ÷ 100 = {a}%
 ```
 
 ### Ensaios de dureza
+
+Dureza é a resistência do material a ser marcado ou riscado. O ensaio aperta um penetrador contra a peça e mede a marca.
 
 | Método | Penetrador | Destaque |
 | --- | --- | --- |
@@ -113,8 +119,8 @@ pedido: Uma solda de aço carbono precisa ser inspecionada sem ser destruída. M
 campo: Primeiro ensaio | E o que procuro
 campo: Segundo ensaio | E o que ele acrescenta
 campo: O que esse plano não vê | Seja honesto
-modelo: Visual: mordedura, trinca visível e forma do cordão.
-modelo: Ultrassom: falta de fusão e defeitos internos.
+modelo: Visual: trincas, furos e irregularidades que dá para ver na solda.
+modelo: Ultrassom: trincas e outros defeitos internos, que o olho não vê.
 modelo: Não mede a tenacidade. Para isso, seria preciso um ensaio destrutivo.
 confira: Comecei pelo visual
 confira: Cada ensaio procura algo diferente

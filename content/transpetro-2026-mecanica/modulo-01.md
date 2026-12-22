@@ -1,8 +1,10 @@
+Um eixo só entra no furo certo se alguém mediu bem os dois.
+
 Cobre os itens 1, 2, 4 e 5 do edital. Em 2023 foram 3 questões: resolução do paquímetro, incerteza de medição e conversão de rpm para rad/s.
 
 ### Resolução dos instrumentos
 
-A resolução é a menor variação que o instrumento consegue indicar. No paquímetro, divida a menor divisão da escala fixa pelo número de divisões do nônio.
+Nônio é a escala pequena que desliza no paquímetro. A resolução é a menor variação que o instrumento consegue indicar. No paquímetro, divida a menor divisão da escala fixa pelo número de divisões do nônio.
 
 ```latex
 \text{resolução} = \frac{\text{menor divisão da escala fixa}}{\text{número de divisões do nônio}}
@@ -18,7 +20,7 @@ A resolução é a menor variação que o instrumento consegue indicar. No paqu�
 | Micrômetro com nônio | 0,001 mm | |
 | Relógio comparador | 0,01 mm | Mede por comparação com uma referência |
 
-Regra prática: a resolução deve ser de no máximo um décimo da tolerância que se quer verificar. Para conferir uma peça com ± 0,01 mm, o paquímetro não serve; use micrômetro.
+Regra prática: a resolução deve ser de no máximo um décimo da tolerância que se quer verificar. Exemplo: ± 0,01 mm é uma tolerância de 0,02 mm. Um décimo disso é 0,002 mm. O paquímetro não serve; use micrômetro com nônio, de 0,001 mm.
 
 ```questao
 Um paquímetro tem escala fixa em milímetros e nônio com 20 divisões. Sua resolução é
@@ -71,7 +73,7 @@ A tolerância é a diferença entre a dimensão máxima e a mínima permitidas. 
 
 No **furo-base**, o furo é sempre H (afastamento inferior zero) e o eixo varia. No **eixo-base**, o eixo é sempre h e o furo varia. O furo-base é o mais usado porque é mais fácil variar o diâmetro de um eixo do que o de um furo.
 
-Folga máxima = furo máximo − eixo mínimo. Interferência máxima = eixo máximo − furo mínimo.
+Folga máxima = furo máximo − eixo mínimo. Interferência máxima = eixo máximo − furo mínimo. Essas medidas costumam vir em micrômetros: 1 µm = 0,001 mm.
 
 ```questao
 Um furo mede 20,000 a 20,021 mm e o eixo, 19,980 a 19,993 mm. A folga máxima é de
@@ -137,7 +139,7 @@ campo: O que medir e a tolerância | Quanto pode variar?
 campo: Instrumento e motivo | Compare com a tolerância
 campo: Como reduzir a dúvida | Um cuidado
 modelo: O diâmetro de um pino, com tolerância de ± 0,5 mm.
-modelo: Paquímetro de 0,05 mm, porque a resolução é um décimo da tolerância.
+modelo: Paquímetro de 0,05 mm. A tolerância total é 1 mm e um décimo dela é 0,1 mm, então 0,05 mm serve.
 modelo: Medir três vezes em posições diferentes e tirar a média.
 confira: A resolução é no máximo um décimo da tolerância
 confira: Pensei em repetir a medida

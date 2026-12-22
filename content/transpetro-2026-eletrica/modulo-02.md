@@ -1,3 +1,5 @@
+É com isto que você entende a conta de luz e por que uma fábrica paga multa por reativo.
+
 Este módulo cobre o item 3 do edital e valeu 5 questões em 2023. Quase todas pedem montar o triângulo de potências.
 
 ### Triângulo de potências
@@ -5,6 +7,8 @@ Este módulo cobre o item 3 do edital e valeu 5 questões em 2023. Quase todas p
 ```latex
 P = V I \cos\varphi \qquad Q = V I \,\text{sen}\,\varphi \qquad S = V I = \sqrt{P^2 + Q^2} \qquad FP = \frac{P}{S}
 ```
+
+**φ** é o ângulo entre a tensão e a corrente. **FP** é o fator de potência: a parte da potência aparente que vira trabalho útil.
 
 | Grandeza | Unidade | O que representa |
 | --- | --- | --- |
@@ -34,6 +38,8 @@ Exemplo: motor 1 com 50 kVA e FP 0,8 tem P = 40 kW e Q = 30 kvar. Motor 2 com 20
 ```latex
 Q_C = P\,(\tan\varphi_1 - \tan\varphi_2)
 ```
+
+**Q_C** é o tamanho do banco de capacitores. **φ₁** é o ângulo antes da correção e **φ₂**, o depois.
 
 No Brasil, o fator de potência de referência para cobrança de excedente reativo é 0,92.
 

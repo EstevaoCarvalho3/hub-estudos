@@ -1,3 +1,5 @@
+Explica por que a água do chuveiro sai fraca no andar de cima.
+
 Cobre o item 9 do edital. Em 2023 caíram 3 questões, todas com conta: mistura de fluidos, continuidade num Venturi e Bernoulli.
 
 ### Propriedades dos fluidos
@@ -10,7 +12,7 @@ Cobre o item 9 do edital. Em 2023 caíram 3 questões, todas com conta: mistura 
 | Viscosidade dinâmica | μ | Pa·s |
 | Viscosidade cinemática | ν = μ/ρ | m²/s; 1 cSt = 1 mm²/s |
 
-Viscosidade de líquidos **cai** com a temperatura; a de gases **sobe**.
+Viscosidade é a resistência do fluido a escoar: o mel é mais viscoso que a água. A de líquidos **cai** com a temperatura; a de gases **sobe**.
 
 ### Hidrostática
 
@@ -62,6 +64,8 @@ item: A água acelera quando você aperta a ponta da mangueira | Continuidade | 
 \frac{p_1}{\rho g} + \frac{v_1^2}{2g} + z_1 = \frac{p_2}{\rho g} + \frac{v_2^2}{2g} + z_2 \;(+\,h_{perdas})
 ```
 
+**p** é a pressão, **v** a velocidade, **z** a altura do tubo, **ρ** a massa específica e **g** a gravidade. Cada parcela é uma altura em metros. Sem perdas, a soma é a mesma nos dois pontos.
+
 No Venturi horizontal, a velocidade aumenta na garganta e a pressão cai:
 
 ```latex
@@ -99,6 +103,8 @@ pergunta: Queda de pressão ideal | 0.5*(v*k*v*k-v*v) | 500 × ({v*k}² − {v}�
 Re = \frac{\rho\, v\, D}{\mu} = \frac{v\,D}{\nu} \qquad h_f = f\,\frac{L}{D}\,\frac{v^2}{2g} \qquad h_s = K\,\frac{v^2}{2g}
 ```
 
+**D** é o diâmetro e **L** o comprimento do tubo. **h_f** é a perda ao longo do tubo e **f**, o fator de atrito. **h_s** é a perda em uma peça, como uma curva, e K depende da peça.
+
 | Reynolds em tubo | Regime |
 | --- | --- |
 | Abaixo de cerca de 2.000 a 2.300 | Laminar |
@@ -107,7 +113,7 @@ Re = \frac{\rho\, v\, D}{\mu} = \frac{v\,D}{\nu} \qquad h_f = f\,\frac{L}{D}\,\f
 
 Perda **distribuída** acontece ao longo do tubo e cresce com o comprimento, a rugosidade e a velocidade. Perda **localizada** acontece em curvas, válvulas, reduções e entradas.
 
-Potência fornecida ao fluido por uma bomba: P = ρ g Q H; a potência no eixo é essa dividida pelo rendimento.
+Potência fornecida ao fluido por uma bomba: P = ρ g Q H, em que Q é a vazão e H, a altura que a bomba vence; a potência no eixo é essa dividida pelo rendimento.
 
 ### Armadilhas de prova
 

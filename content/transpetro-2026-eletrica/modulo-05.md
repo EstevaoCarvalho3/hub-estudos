@@ -1,6 +1,10 @@
+Aqui você aprende o que desliga a energia antes de o fio pegar fogo e como ligar um motor grande sem derrubar a rede.
+
 Este módulo cobre os itens 1, 5.6 e 5.7 do edital. Em 2023 caiu 1 questão direta, de partida estrela-triângulo, mas o tema aparece em todas as provas antigas.
 
 ### Dispositivos de proteção de baixa tensão
+
+**In** é a corrente nominal, a que o aparelho suporta em uso normal. Curva C, de 5 a 10 In, quer dizer que o disjuntor desarma na hora quando a corrente chega a uma faixa de 5 a 10 vezes a nominal.
 
 | Dispositivo | Protege contra | Observação |
 | --- | --- | --- |
@@ -43,6 +47,8 @@ item: Dois fios se encostam e causam um curto na tomada | Disjuntor | A parte ma
 | Soft-starter | Rampa por tiristores | Ajustáveis | Reduz golpes mecânicos |
 | Inversor de frequência | Controle V/f | Partida suave e controle de velocidade | Gera harmônicos |
 
+Na estrela-triângulo, o motor parte em estrela, com menos tensão em cada bobina. Já girando, ele passa para triângulo.
+
 Exemplo: motor com In = 20 A e corrente de partida de 7,5 In. Em partida direta, a corrente é 150 A. Em estrela-triângulo, cai para 50 A.
 
 ```questao
@@ -80,7 +86,7 @@ O diagrama de força mostra o caminho da energia até o motor. O diagrama de com
 | M | Motor |
 | H | Sinaleiro |
 
-Partida direta com selo: o contato auxiliar NA de K1 fica em paralelo com a botoeira de liga. A botoeira de desliga, NF, fica em série.
+Contator é uma chave acionada por uma bobina. Contato NA é aberto em repouso; NF é fechado em repouso. Partida direta com selo: o contato auxiliar NA de K1 fica em paralelo com a botoeira de liga e mantém o motor ligado depois que você solta o botão. A botoeira de desliga, NF, fica em série.
 
 Reversão de sentido: dois contatores trocam duas fases. Use intertravamento elétrico (contato NF de cada contator em série com a bobina do outro) e, de preferência, mecânico.
 

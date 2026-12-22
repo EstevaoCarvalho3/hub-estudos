@@ -1,3 +1,5 @@
+É a diferença entre trocar uma peça na hora marcada e parar a fábrica de surpresa.
+
 Cobre os itens 12, 19 e 23 do edital. Em 2023 caíram 3 questões: disponibilidade de um equipamento, manutenção definida pela análise de vibração e uma função lógica.
 
 ### Tipos de manutenção
@@ -45,7 +47,11 @@ item: Consertar a bomba que quebrou | Corretiva | Age depois da falha.
 MTBF = \frac{\text{tempo de operação}}{\text{número de falhas}} \qquad MTTR = \frac{\text{tempo de reparo}}{\text{número de reparos}} \qquad D = \frac{MTBF}{MTBF + MTTR}
 ```
 
+**MTBF** é o tempo médio entre falhas. **MTTR** é o tempo médio de reparo. **D** é a disponibilidade: a parte do tempo em que a máquina está pronta para usar.
+
 Exemplo: no mês, o equipamento ficou 150 h disponível e 50 h em manutenção. D = 150 / 200 = 0,75.
+
+Na vibração, 1× é um pico por volta do eixo e 2×, dois picos por volta. Radial é na direção do raio; axial, ao longo do eixo.
 
 | Na vibração | Sinal típico |
 | --- | --- |
@@ -88,6 +94,8 @@ Ordem de prioridade das medidas de controle: eliminar o risco, substituir, prote
 ```latex
 V = R\,I \qquad P = V\,I = R\,I^2 \qquad P_{3\phi} = \sqrt{3}\,V_L\,I_L\cos\varphi \qquad n_s = \frac{120 f}{p}
 ```
+
+**V** é a tensão, **I** a corrente, **R** a resistência e **P** a potência. V_L e I_L são a tensão e a corrente de linha, e cos φ é o fator de potência. **n_s** é a velocidade síncrona, a do campo que gira, **f** a frequência e **p** o número de polos.
 
 - Motor de indução trifásico de 4 polos em 60 Hz tem rotação síncrona de 1.800 rpm; o rotor gira um pouco abaixo (escorregamento).
 - Para inverter o sentido de giro, troque duas fases entre si.

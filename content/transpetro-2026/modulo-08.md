@@ -1,3 +1,5 @@
+É o que evita acidente, atraso e parada de surpresa.
+
 Este módulo cobre os itens 7.1 a 7.4 do edital e valeu 5 questões em 2023. São pontos rápidos: a maioria das questões pede definição, não conta. O edital escreve "PERT/COM", que tudo indica ser erro de digitação de PERT/CPM.
 
 ### Sistema Instrumentado de Segurança
@@ -34,6 +36,8 @@ item: O SIS deve ficar dentro do controle básico | Errado | Ele é separado, pa
 ```latex
 t_e = \frac{O + 4M + P}{6} \qquad \sigma = \frac{P - O}{6}
 ```
+
+**O** é o prazo otimista, **M** o mais provável e **P** o pessimista. **t_e** é a duração esperada e σ, a incerteza.
 
 Exemplo: O = 4, M = 6 e P = 14 dias. te = (4 + 24 + 14)/6 = 7 dias.
 
@@ -136,6 +140,8 @@ Comissionamento verifica se a instalação foi montada e funciona como projetado
 ```latex
 D = \frac{MTBF}{MTBF + MTTR}
 ```
+
+**D** é a disponibilidade: a parte do tempo em que a máquina está pronta. **MTBF** é o tempo médio entre falhas e **MTTR**, o tempo médio de reparo.
 
 Exemplo: MTBF = 95 h e MTTR = 5 h dão disponibilidade de 95%.
 

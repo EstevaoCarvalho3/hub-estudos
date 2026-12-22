@@ -1,3 +1,5 @@
+Transformador e motor estão no poste da rua, no portão e na bomba-d'água.
+
 Este módulo cobre os itens 5.1 a 5.5 do edital e valeu 5 questões em 2023. Motores são o termo mais frequente nas provas antigas de Elétrica.
 
 ### Eletromagnetismo aplicado
@@ -5,6 +7,8 @@ Este módulo cobre os itens 5.1 a 5.5 do edital e valeu 5 questões em 2023. Mot
 ```latex
 F = B I L \,\text{sen}\,\theta \qquad e = -N\frac{d\Phi}{dt} \qquad \Phi = B A
 ```
+
+**F** é a força, **B** o campo magnético, **I** a corrente, **L** o comprimento do fio e **θ** o ângulo entre o fio e o campo. Na segunda fórmula, **e** é a tensão induzida, **N** o número de espiras e **Φ** o fluxo magnético, que é campo vezes área.
 
 - **Força em condutor:** F = I·L × B. Use a regra da mão esquerda (motor) ou o produto vetorial.
 - **Faraday:** variação de fluxo induz tensão.
@@ -17,6 +21,8 @@ Exemplo: condutor de 0,5 m no eixo y, 20 A no sentido +y, campo de 0,8 T entrand
 ```latex
 \frac{V_1}{V_2} = \frac{N_1}{N_2} = \frac{I_2}{I_1} \qquad \eta = \frac{P_{saída}}{P_{saída} + P_{ferro} + P_{cobre}}
 ```
+
+O número 1 indica o primário (entrada) e o 2, o secundário (saída). **N** é o número de espiras e **η**, o rendimento.
 
 | Perda | Onde ocorre | Como reduzir | Ensaio que mede |
 | --- | --- | --- | --- |
@@ -45,7 +51,7 @@ pedido: Ligue a frase à perda do transformador.
 grupos: Histerese | Correntes parasitas | Cobre
 item: Diminui quando o núcleo é feito de chapas isoladas | Correntes parasitas | Laminar corta o caminho dessas correntes.
 item: Medida no ensaio em curto-circuito | Cobre | Nesse ensaio, a corrente nos enrolamentos é a nominal.
-item: Diminui quando o material do núcleo tem laço de magnetização estreito | Histerese | A área do laço é a energia perdida em cada ciclo.
+item: Diminui com aço-silício de grão orientado no núcleo | Histerese | Esse aço gasta menos energia para magnetizar e desmagnetizar.
 item: Cresce com o quadrado da corrente | Cobre | É o efeito Joule: R × I².
 ```
 
@@ -54,6 +60,8 @@ item: Cresce com o quadrado da corrente | Cobre | É o efeito Joule: R × I².
 ```latex
 n_s = \frac{120 f}{p} \qquad s = \frac{n_s - n}{n_s}
 ```
+
+**ns** é a velocidade síncrona, a do campo que gira. **n** é a velocidade do rotor, **f** a frequência, **p** o número de polos e **s** o escorregamento: quanto o rotor fica para trás.
 
 Exemplo: 6 polos em 60 Hz dão ns = 1.200 rpm. Girando a 1.164 rpm, s = 36/1.200 = 3%.
 
@@ -92,6 +100,8 @@ Exemplo: gerador de 60√3 kVA, 400 V, em Δ. IL = 60.000√3/(√3 × 400) = 15
 ```latex
 E = V - I_a R_a \qquad P_{desenv} = E\, I_a \qquad P_{saída} = P_{desenv} - P_{rotacionais}
 ```
+
+**V** é a tensão da rede. **E** é a tensão gerada dentro da armadura, a parte que gira. Ia e Ra são a corrente e a resistência da armadura. Aqui, **If** é a corrente de campo, não a de fase.
 
 No motor shunt, a corrente da rede divide-se em corrente de campo (If = V/Rf) e corrente de armadura (Ia = IL − If).
 

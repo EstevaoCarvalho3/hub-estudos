@@ -1,6 +1,10 @@
+É a energia que chega às fábricas e move quase todo motor grande.
+
 Este módulo cobre o item 4 do edital e valeu 2 questões em 2023. As outras provas trazem trifásico em quase toda edição, então vale estudar com folga.
 
 ### Estrela e triângulo
+
+Linha é o que se mede nos fios da rede: **VL** é a tensão entre dois fios de fase e **IL**, a corrente em um fio. Fase é o que cada ramo da carga recebe: tensão Vf e corrente If.
 
 | Ligação | Tensões | Correntes |
 | --- | --- | --- |
@@ -10,6 +14,8 @@ Este módulo cobre o item 4 do edital e valeu 2 questões em 2023. As outras pro
 ```latex
 P_{3\varphi} = \sqrt{3}\, V_L I_L \cos\varphi \qquad S_{3\varphi} = \sqrt{3}\, V_L I_L \qquad Z_Y = \frac{Z_\Delta}{3}
 ```
+
+**P** é a potência ativa e **S**, a aparente. A última fórmula troca uma carga em triângulo (ZΔ) por uma equivalente em estrela (ZY).
 
 No Brasil, as redes de baixa tensão mais comuns são 220/127 V e 380/220 V. O primeiro número é a tensão de linha; o segundo, a de fase.
 
