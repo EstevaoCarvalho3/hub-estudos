@@ -17,7 +17,7 @@ let aoSalvar = null;
 let aoAbrir = null;
 
 function estadoVazio() {
-  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], cartoes: {}, marcos: {}, completas: {}, cartasLivres: {}, combinado: '', meta: 30, ultima: null };
+  return { nome: '', lidos: {}, rascunhos: {}, tentativas: [], cartas: {}, srs: {}, dias: {}, erros: {}, topicos: {}, inline: {}, praticas: {}, dominio: {}, inicioAula: {}, treinos: [], cartoes: {}, marcos: {}, completas: {}, cartasLivres: {}, desenhos: {}, combinado: '', meta: 30, ultima: null };
 }
 
 function carregarEstado() {
@@ -805,6 +805,7 @@ async function telaLeitura(id, materialId, praticaId) {
   renderizarQuestoes(artigo, t, m);
   renderizarPraticas(artigo, t, m);
   prepararDesenhos(artigo);
+  prepararRabiscos(artigo, t, m);
   artigo.querySelectorAll('input[type=checkbox]:not([data-c])').forEach((caixa) => { caixa.disabled = true; });
   const sumario = document.getElementById('sumario');
   artigo.querySelectorAll('h3').forEach((h, k) => {
@@ -1398,7 +1399,7 @@ function limparBackup(dados) {
       limpo[c] = valor;
     }
   });
-  ['dias', 'dominio', 'erros', 'praticas', 'topicos', 'srs', 'rascunhos', 'cartoes'].forEach((c) => {
+  ['dias', 'dominio', 'erros', 'praticas', 'topicos', 'srs', 'rascunhos', 'cartoes', 'desenhos'].forEach((c) => {
     Object.entries(limpo[c] || {}).forEach(([k, v]) => {
       if (!v || typeof v !== 'object') {
         delete limpo[c][k];
@@ -1406,6 +1407,11 @@ function limparBackup(dados) {
     });
   });
   ['tentativas', 'treinos'].forEach((c) => { limpo[c] = (limpo[c] || []).filter((x) => x && typeof x === 'object'); });
+  Object.entries(limpo.desenhos || {}).forEach(([k, d]) => {
+    if (![d.primeiro, d.ultimo].every((x) => x && typeof x === 'object' && Array.isArray(x.tracos) && x.tracos.every(Array.isArray))) {
+      delete limpo.desenhos[k];
+    }
+  });
   Object.values(limpo.erros || {}).forEach((e) => {
     e.vezes = Number(e.vezes) || 1;
     if (e.passagem) {

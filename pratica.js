@@ -735,7 +735,7 @@ async function telaCriacoes() {
   if (!lista.length) {
     const t = cat.trilhas.find((x) => x.id === 'analista-reforma') || cat.trilhas.find((x) => x.praticas);
     app.innerHTML = `<h1>Minhas criações</h1><p class="sub">Tudo que você escrever nos exercícios "Crie agora" fica guardado aqui: regras, critérios, tarefas completas. É a prova do que você já sabe fazer.</p>
-      ${t ? `<p><a class="botao principal" href="#/trilha/${esc(t.id)}/ler/${esc(t.materiais[0].id)}">Criar a primeira</a></p>` : ''}`;
+      ${t ? `<p><a class="botao principal" href="#/trilha/${esc(t.id)}/ler/${esc(t.materiais[0].id)}">Criar a primeira</a></p>` : ''}${galeriaHtml(cat)}`;
     return;
   }
   const grupos = cat.trilhas.map((t) => ({ t, itens: t.materiais.flatMap((m) => lista.filter((x) => x.trilha === t.id && x.modulo === m.id).map((x) => ({ ...x, m }))) })).filter((g) => g.itens.length);
@@ -749,10 +749,140 @@ async function telaCriacoes() {
       <span class="etiqueta">${esc(subtituloModulo(x.m.titulo))}</span><h3>${esc(x.titulo)}</h3>${camposHtml(x.ultima.campos.slice(0, 1), x.ultima.campos.length > 1)}
       ${x.ultima.campos.length > 1 ? `<details><summary>Ver tudo</summary>${camposHtml(x.ultima.campos.slice(1), true)}</details>` : ''}
       ${x.versoes.length > 1 ? `<details><summary>Primeira e última versão</summary>${antesDepoisHtml(x.versoes[0], x.ultima)}</details>` : ''}
-      <div class="meta"><span>${esc(formatarData(x.ultima.data))} · ${x.versoes.length} ${x.versoes.length === 1 ? 'versão' : 'versões'}</span><a href="#/trilha/${esc(t.id)}/ler/${esc(x.m.id)}/${esc(x.chave.split('/')[2])}">Abrir e melhorar</a></div></article>`).join('')}</div></details>`).join('')}`;
+      <div class="meta"><span>${esc(formatarData(x.ultima.data))} · ${x.versoes.length} ${x.versoes.length === 1 ? 'versão' : 'versões'}</span><a href="#/trilha/${esc(t.id)}/ler/${esc(x.m.id)}/${esc(x.chave.split('/')[2])}">Abrir e melhorar</a></div></article>`).join('')}</div></details>`).join('')}${galeriaHtml(cat)}`;
   const tudo = grupos.map(({ t, itens }) => `# ${t.titulo}\n\n${itens.map((x) => `## ${x.titulo}\n\n${x.ultima.campos.map((c) => `**${c.rotulo}**\n\n${c.valor}`).join('\n\n')}`).join('\n\n')}`).join('\n\n');
   document.getElementById('copiar-tudo').onclick = (e) => copiarTexto(tudo, e.currentTarget);
   document.getElementById('baixar-tudo').onclick = () => baixarArquivo('minhas-criacoes.md', tudo, 'text/markdown');
+}
+
+/* ---------- Desenhe de memória ---------- */
+
+const QUADRO = { w: 340, h: 260, pontos: 2500 };
+
+/** Cada traço é [x, y, x, y…] em números inteiros: ocupa pouco e muda de cor com o tema. */
+function caminhoDoTraco(traco) {
+  const n = traco.map((v) => Math.round(Number(v)) || 0);
+  const pontos = [];
+  for (let k = 0; k + 1 < n.length; k += 2) {
+    pontos.push(`${n[k]} ${n[k + 1]}`);
+  }
+  // um toque só vira um ponto
+  return `M${pontos[0] || '0 0'}L${(pontos.length > 1 ? pontos.slice(1) : pontos).join('L') || '0 0'}`;
+}
+
+function rabiscoSvg(tracos, rotulo) {
+  return `<svg class="folha" viewBox="0 0 ${QUADRO.w} ${QUADRO.h}" role="img" aria-label="${esc(rotulo)}">${tracos.map((x) => `<path d="${caminhoDoTraco(x)}"/>`).join('')}</svg>`;
+}
+
+function meusRabiscosHtml(d) {
+  const mudou = d.vezes > 1;
+  return `<div class="rabiscos-lado">${mudou ? `<div><small>Primeiro, ${esc(formatarData(d.primeiro.data))}</small>${rabiscoSvg(d.primeiro.tracos, 'Seu primeiro desenho')}</div>` : ''}
+    <div><small>${mudou ? 'Último' : 'Seu desenho'}, ${esc(formatarData(d.ultimo.data))}</small>${rabiscoSvg(d.ultimo.tracos, 'Seu último desenho')}</div></div>`;
+}
+
+/** Depois de cada desenho da aula: esconder, desenhar o que lembra e comparar. É opcional e não conta nos passos da aula. */
+function prepararRabiscos(artigo, t, m) {
+  artigo.querySelectorAll('figure.desenho').forEach((figura, k) => {
+    const chave = `${t.id}/${m.id}/${k}`;
+    const area = document.createElement('div');
+    area.className = 'rabisco';
+    figura.append(area);
+    const convite = () => {
+      figura.classList.remove('rabiscando');
+      const meu = estado.desenhos[chave];
+      area.innerHTML = `${meu ? `<details><summary>Ver o que você desenhou</summary>${meusRabiscosHtml(meu)}</details>` : ''}
+        <button type="button" class="link" data-abrir>${meu ? 'Desenhar de novo, de memória' : 'Desenhe de memória'}</button>`;
+      area.querySelector('[data-abrir]').onclick = desenhar;
+    };
+    const desenhar = () => {
+      const tracos = [];
+      let total = 0;
+      let dedo = null;
+      figura.classList.add('rabiscando');
+      area.innerHTML = `<p><strong>O desenho sumiu. Refaça do seu jeito.</strong><small>Use o dedo ou o mouse. Pode ficar feio: o que ajuda é puxar da memória.</small></p>
+        <svg class="folha" viewBox="0 0 ${QUADRO.w} ${QUADRO.h}" role="img" aria-label="Folha em branco para desenhar"></svg>
+        <p class="aviso" role="status"></p>
+        <div class="acoes"><button type="button" class="principal" data-comparar disabled>Comparar</button><button type="button" data-desfazer disabled>Desfazer</button><button type="button" class="link" data-sair>Voltar</button></div>`;
+      const folha = area.querySelector('svg');
+      const botoes = () => ['comparar', 'desfazer'].forEach((b) => { area.querySelector(`[data-${b}]`).disabled = !tracos.length; });
+      const ponto = (e) => {
+        const r = folha.getBoundingClientRect();
+        const limite = (v, max) => Math.max(0, Math.min(max, Math.round(v)));
+        return [limite(((e.clientX - r.left) / r.width) * QUADRO.w, QUADRO.w), limite(((e.clientY - r.top) / r.height) * QUADRO.h, QUADRO.h)];
+      };
+      folha.onpointerdown = (e) => {
+        if (dedo !== null || e.button > 0) {
+          return;
+        }
+        if (total >= QUADRO.pontos) {
+          area.querySelector('.aviso').textContent = 'A folha encheu. Compare agora ou desfaça um traço.';
+          return;
+        }
+        e.preventDefault();
+        dedo = e.pointerId;
+        folha.setPointerCapture(dedo);
+        tracos.push(ponto(e));
+        total += 1;
+        folha.insertAdjacentHTML('beforeend', `<path d="${caminhoDoTraco(tracos[tracos.length - 1])}"/>`);
+        botoes();
+      };
+      folha.onpointermove = (e) => {
+        const traco = tracos[tracos.length - 1];
+        if (e.pointerId !== dedo || total >= QUADRO.pontos) {
+          return;
+        }
+        const [x, y] = ponto(e);
+        if (Math.hypot(x - traco[traco.length - 2], y - traco[traco.length - 1]) < 3) {
+          return;
+        }
+        traco.push(x, y);
+        total += 1;
+        folha.lastElementChild.setAttribute('d', caminhoDoTraco(traco));
+      };
+      folha.onpointerup = (e) => { dedo = e.pointerId === dedo ? null : dedo; };
+      folha.onpointercancel = folha.onpointerup;
+      area.querySelector('[data-desfazer]').onclick = () => {
+        total -= tracos.pop().length / 2;
+        folha.lastElementChild.remove();
+        area.querySelector('.aviso').textContent = '';
+        botoes();
+      };
+      area.querySelector('[data-sair]').onclick = () => {
+        convite();
+        focar(area.querySelector('[data-abrir]'));
+      };
+      area.querySelector('[data-comparar]').onclick = () => comparar(tracos);
+      figura.scrollIntoView({ block: 'nearest' });
+    };
+    const comparar = (tracos) => {
+      figura.classList.remove('rabiscando');
+      area.innerHTML = `<p><strong>O que faltou no seu?</strong><small>Olhe os dois. Achar a falta é o que faz lembrar da próxima vez.</small></p>${rabiscoSvg(tracos, 'O que você acabou de desenhar')}
+        <div class="acoes"><button type="button" class="principal" data-guardar>Guardar o meu</button><button type="button" data-outro>Tentar de novo</button></div>`;
+      area.querySelector('[data-outro]').onclick = desenhar;
+      area.querySelector('[data-guardar]').onclick = () => {
+        const agora = { data: dataLocal(), tracos };
+        const antes = estado.desenhos[chave];
+        estado.desenhos[chave] = { primeiro: antes ? antes.primeiro : agora, ultimo: agora, vezes: antes ? antes.vezes + 1 : 1 };
+        if (!antes) {
+          registrar('pratica');
+        }
+        salvar();
+        convite();
+        area.querySelector('details').open = true;
+        focar(area.querySelector('summary'));
+      };
+      figura.scrollIntoView({ block: 'start' });
+    };
+    convite();
+  });
+}
+
+/** Galeria em Criações, na ordem do curso. */
+function galeriaHtml(cat) {
+  const itens = cat.trilhas.flatMap((t) => t.materiais.flatMap((m) => Object.entries(estado.desenhos)
+    .filter(([chave]) => chave.startsWith(`${t.id}/${m.id}/`))
+    .map(([, d]) => ({ t, m, d }))));
+  return itens.length ? `<section class="galeria"><h2>Meus desenhos</h2><p class="sub">Feitos de memória. Abra a aula para refazer e comparar.</p><div>${itens.map(({ t, m, d }) => `<a href="#/trilha/${esc(t.id)}/ler/${esc(m.id)}">${rabiscoSvg(d.ultimo.tracos, `Seu desenho da aula ${subtituloModulo(m.titulo)}`)}<b>${esc(subtituloModulo(m.titulo))}</b><small>${esc(formatarData(d.ultimo.data))}${d.vezes > 1 ? ` · ${Number(d.vezes)} vezes` : ''}</small></a>`).join('')}</div></section>` : '';
 }
 
 /* ---------- Evolução ---------- */
@@ -1023,6 +1153,7 @@ function marcos(trilhas) {
     ['Criou a primeira coisa', feitas, 1],
     ['Voltou e melhorou um texto seu', soma('versoes'), 1],
     ['Fez um treino sem olhar a aula', soma('treinos'), 1],
+    ['Desenhou uma ideia de memória', Object.keys(estado.desenhos).length, 1],
     ['Praticou uma aula inteira', niveis.filter((n) => n >= 2).length, 1],
     ['Estudou em 7 dias diferentes', dias.filter((d) => d.pontos > 0).length, 7],
     ['Criou 5 coisas', feitas, 5],
